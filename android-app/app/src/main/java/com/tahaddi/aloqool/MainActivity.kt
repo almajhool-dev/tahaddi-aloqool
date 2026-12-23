@@ -135,7 +135,9 @@ class MainActivity : ComponentActivity() {
                         latestVersion = state.remoteConfig["appLatestVersionName"] ?: BuildConfig.VERSION_NAME,
                         message = if (lang == "en") state.remoteConfig["appUpdateMessageEn"].orEmpty()
                         else state.remoteConfig["appUpdateMessageAr"].orEmpty(),
-                        updateUrl = state.remoteConfig["appUpdateUrl"].orEmpty()
+                        updateUrl = state.remoteConfig["appUpdateUrl"].orEmpty(),
+                        isAdmin = state.isAdmin,
+                        onAdminBypass = { vm.dismissUpdateForAdminSession() }
                     )
                     return@TahaddiTheme
                 }

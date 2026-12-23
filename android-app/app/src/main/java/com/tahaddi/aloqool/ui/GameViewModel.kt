@@ -92,7 +92,8 @@ data class UiState(
     val adminRooms: List<RoomDto> = emptyList(),
     val adminQuestions: List<AdminQuestionItem> = emptyList(),
     val adminReports: List<AdminReportItem> = emptyList(),
-    val inspectedPlayer: PlayerSummary? = null
+    val inspectedPlayer: PlayerSummary? = null,
+    val adminBypassedUpdateOnce: Boolean = false
 ) {
     val isAdmin: Boolean
         get() = user?.email?.equals(FirebaseGameService.OWNER_ADMIN_EMAIL, ignoreCase = true) == true
@@ -130,7 +131,7 @@ data class UiState(
         }
 
     val forceUpdateRequired: Boolean
-        get() = !isAdmin && updateAvailableNow
+        get() = updateAvailableNow && !(isAdmin && adminBypassedUpdateOnce)
 
     val maintenanceMode: Boolean
         get() = !isAdmin && rawMaintenanceEnabled
@@ -1014,6 +1015,11 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     // --- In-App Admin Studio Controls (Strictly for pendragonartoriasama@gmail.com) ---
+    fun dismissUpdateForAdminSession() {
+        if (!_state.value.isAdmin) return
+        _state.update { it.copy(adminBypassedUpdateOnce = true) }
+    }
+
     fun loadAdminDashboardData() = launchSafe {
         if (!_state.value.isAdmin) return@launchSafe
         val users = firebase.adminListUsers()

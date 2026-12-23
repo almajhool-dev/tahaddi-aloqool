@@ -337,10 +337,11 @@ fun HomeScreen(
                     val scope = rememberCoroutineScope()
                     var downloading by remember { mutableStateOf(false) }
                     var progress by remember { mutableIntStateOf(0) }
+                    var statusLabel by remember { mutableStateOf("") }
                     var otaErr by remember { mutableStateOf<String?>(null) }
                     val latestName = state.remoteConfig["appLatestVersionName"].orEmpty().ifBlank { "جديد" }
                     val targetUrl = state.remoteConfig["appUpdateUrl"].orEmpty()
-                        .ifBlank { "https://almajhool-dev.github.io/tahaddi-aloqool/tahaddi-latest.apk" }
+                        .ifBlank { "https://almajhool-dev.github.io/tahaddi-aloqool/tahaddi-v5.0.1.apk" }
                     GameCard3D(accent = RoyalEmerald, modifier = Modifier.fillMaxWidth()) {
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -351,19 +352,23 @@ fun HomeScreen(
                                     Text("اضغط للتنزيل والتثبيت المباشر من داخل التطبيق", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 }
                             }
-                            if (downloading) {
+                            if (downloading || progress > 0) {
                                 LinearProgressIndicator(
                                     progress = { (progress / 100f).coerceIn(0f, 1f) },
                                     color = RoyalEmerald,
                                     modifier = Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(8.dp))
                                 )
-                                Text("جاري التنزيل... $progress%", fontSize = 12.sp, color = RoyalGold, fontWeight = FontWeight.Bold)
+                                Text(statusLabel.ifBlank { "جاري التنزيل... $progress%" }, fontSize = 12.sp, color = RoyalGold, fontWeight = FontWeight.Bold)
                             }
                             if (!otaErr.isNullOrBlank()) {
                                 Text(otaErr!!, fontSize = 11.sp, color = RoyalCrimson)
                             }
                             GameButton3D(
-                                text = if (downloading) "جاري التنزيل ($progress%)..." else "تحديث التطبيق الآن ($latestName)",
+                                text = when {
+                                    downloading -> "جاري التنزيل ($progress%)..."
+                                    progress == 100 -> "تثبيت التحديث الآن ($latestName)"
+                                    else -> "تحديث التطبيق الآن ($latestName)"
+                                },
                                 icon = Icons.Default.Download,
                                 enabled = !downloading,
                                 topColor = Color(0xFF34D399),
@@ -372,11 +377,11 @@ fun HomeScreen(
                                 textColor = Color.White,
                                 onClick = {
                                     downloading = true
-                                    progress = 0
                                     otaErr = null
                                     scope.launch {
-                                        val res = com.tahaddi.aloqool.service.InAppUpdater.downloadAndInstall(ctx, targetUrl) { pct ->
+                                        val res = com.tahaddi.aloqool.service.InAppUpdater.downloadAndInstall(ctx, targetUrl) { pct, label ->
                                             progress = pct
+                                            statusLabel = label
                                         }
                                         downloading = false
                                         res.onFailure { otaErr = it.message ?: "تعذّر التحديث المباشر" }

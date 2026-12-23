@@ -470,12 +470,15 @@ fun ForceUpdateOverlay3D(
     language: String,
     latestVersion: String,
     message: String,
-    updateUrl: String
+    updateUrl: String,
+    isAdmin: Boolean = false,
+    onAdminBypass: (() -> Unit)? = null
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var downloading by remember { mutableStateOf(false) }
     var progress by remember { mutableIntStateOf(0) }
+    var statusLabel by remember { mutableStateOf("") }
     var statusError by remember { mutableStateOf<String?>(null) }
 
     Box(
@@ -504,7 +507,7 @@ fun ForceUpdateOverlay3D(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 14.sp
                 )
-                if (downloading) {
+                if (downloading || progress > 0) {
                     Spacer(Modifier.height(16.dp))
                     androidx.compose.material3.LinearProgressIndicator(
                         progress = { (progress / 100f).coerceIn(0f, 1f) },
@@ -513,10 +516,13 @@ fun ForceUpdateOverlay3D(
                     )
                     Spacer(Modifier.height(6.dp))
                     Text(
-                        tr(language, "جاري تنزيل التحديث داخل التطبيق... $progress%", "Downloading update in-app... $progress%"),
+                        statusLabel.ifBlank {
+                            tr(language, "جاري تنزيل التحديث داخل التطبيق... $progress%", "Downloading update in-app... $progress%")
+                        },
                         fontWeight = FontWeight.Bold,
                         color = RoyalGold,
-                        fontSize = 13.sp
+                        fontSize = 13.sp,
+                        textAlign = TextAlign.Center
                     )
                 }
                 if (!statusError.isNullOrBlank()) {
@@ -525,18 +531,21 @@ fun ForceUpdateOverlay3D(
                 }
                 Spacer(Modifier.height(20.dp))
                 GameButton3D(
-                    text = if (downloading) tr(language, "جاري التنزيل ($progress%)...", "Downloading ($progress%)...")
-                    else tr(language, "تحديث مباشر من داخل التطبيق", "Update Now In-App"),
+                    text = when {
+                        downloading -> tr(language, "جاري التنزيل ($progress%)...", "Downloading ($progress%)...")
+                        progress == 100 -> tr(language, "تثبيت التحديث الآن", "Install Update Now")
+                        else -> tr(language, "تحديث مباشر من داخل التطبيق", "Update Now In-App")
+                    },
                     icon = Icons.Default.SystemUpdate,
                     enabled = !downloading,
                     onClick = {
-                        val target = updateUrl.ifBlank { "https://almajhool-dev.github.io/tahaddi-aloqool/tahaddi-latest.apk" }
+                        val target = updateUrl.ifBlank { "https://almajhool-dev.github.io/tahaddi-aloqool/tahaddi-v5.0.1.apk" }
                         downloading = true
-                        progress = 0
                         statusError = null
                         scope.launch {
-                            val res = com.tahaddi.aloqool.service.InAppUpdater.downloadAndInstall(context, target) { pct ->
+                            val res = com.tahaddi.aloqool.service.InAppUpdater.downloadAndInstall(context, target) { pct, label ->
                                 progress = pct
+                                statusLabel = label
                             }
                             downloading = false
                             res.onFailure { err ->
@@ -549,11 +558,16 @@ fun ForceUpdateOverlay3D(
                 Spacer(Modifier.height(8.dp))
                 androidx.compose.material3.TextButton(
                     onClick = {
-                        val target = updateUrl.ifBlank { "https://almajhool-dev.github.io/tahaddi-aloqool/tahaddi-latest.apk" }
+                        val target = updateUrl.ifBlank { "https://almajhool-dev.github.io/tahaddi-aloqool/tahaddi-v5.0.1.apk" }
                         runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(target))) }
                     }
                 ) {
                     Text(tr(language, "أو فتح رابط التنزيل بالمتصفح", "Or open download link in browser"), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                if (isAdmin && onAdminBypass != null) {
+                    androidx.compose.material3.TextButton(onClick = onAdminBypass) {
+                        Text(tr(language, "دخول مؤقت للوحة المدير", "Temporary Admin Access"), fontSize = 11.sp, color = RoyalGold)
+                    }
                 }
             }
         }
