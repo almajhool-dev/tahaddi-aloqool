@@ -39,8 +39,8 @@ android {
         applicationId = "com.tahaddi.aloqool"
         minSdk = 23
         targetSdk = 35
-        versionCode = 4
-        versionName = "2.1.0"
+        versionCode = 5
+        versionName = "3.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -118,14 +118,19 @@ dependencies {
     implementation("androidx.compose.material:material-icons-extended")
     implementation("androidx.navigation:navigation-compose:2.8.4")
 
-    // Coroutines
+    // Coroutines + Firebase Task.await()
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.9.0")
 
-    // Networking (REST + Multipart Avatar Upload + JSON)
+    // Firebase (Google Sign-In Auth + Live Cloud Firestore + FCM)
+    implementation(platform("com.google.firebase:firebase-bom:33.6.0"))
+    implementation("com.google.firebase:firebase-auth")
+    implementation("com.google.firebase:firebase-firestore")
+    implementation("com.google.firebase:firebase-messaging")
+
+    // Networking & JSON
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
     implementation("com.google.code.gson:gson:2.11.0")
-
-    // Real-time Socket.IO Client
     implementation("io.socket:socket.io-client:2.1.2") {
         exclude(group = "org.json", module = "json")
     }
@@ -137,9 +142,6 @@ dependencies {
     implementation("androidx.credentials:credentials:1.3.0")
     implementation("androidx.credentials:credentials-play-services-auth:1.3.0")
     implementation("com.google.android.libraries.identity.googleid:googleid:1.1.1")
-
-    // Firebase Cloud Messaging (activates automatically when google-services.json is configured)
-    implementation("com.google.firebase:firebase-messaging:24.1.0")
 
     // Profile Avatars Loading
     implementation("io.coil-kt:coil-compose:2.7.0")

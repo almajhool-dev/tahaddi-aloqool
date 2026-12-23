@@ -1,0 +1,165 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.uid != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && (
+          request.auth.token.email == 'pendragonartoriasama@gmail.com'
+          || (
+            exists(/databases/$(database)/documents/users/$(request.auth.uid))
+            && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'ADMIN'
+          )
+        );
+    }
+
+    function isNotBanned() {
+      return isSignedIn() && (
+        !exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        || get(/databases/$(database)/documents/users/$(request.auth.uid)).data.isBanned != true
+      );
+    }
+
+    // Remote Config (Force Update, Maintenance Mode, Live Announcements)
+    match /config/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Player Profiles (protected against privilege escalation & self-unban)
+    match /users/{uid} {
+      allow read: if isSignedIn();
+      allow create: if isOwner(uid)
+        && request.resource.data.uid == uid
+        && request.resource.data.role == 'USER'
+        && request.resource.data.isBanned == false;
+      allow update: if isAdmin() || (
+        isOwner(uid)
+        && isNotBanned()
+        && request.resource.data.role == resource.data.role
+        && request.resource.data.isBanned == resource.data.isBanned
+        && request.resource.data.banReason == resource.data.banReason
+      );
+      allow delete: if isAdmin();
+    }
+
+    // Unique username reservation registry
+    match /usernames/{uname} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn()
+        && isNotBanned()
+        && uname.matches('^[a-z0-9_]{3,24}$')
+        && request.resource.data.uid == request.auth.uid;
+      allow delete: if isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid);
+      allow update: if false;
+    }
+
+    // Friendships
+    match /friendships/{fid} {
+      allow read: if isSignedIn()
+        && (resource.data.requesterId == request.auth.uid || resource.data.addresseeId == request.auth.uid || isAdmin());
+      allow create: if isNotBanned()
+        && request.resource.data.requesterId == request.auth.uid
+        && request.resource.data.addresseeId != request.auth.uid
+        && request.resource.data.status == 'PENDING';
+      allow update: if isNotBanned()
+        && (resource.data.requesterId == request.auth.uid || resource.data.addresseeId == request.auth.uid);
+      allow delete: if isAdmin()
+        || (isSignedIn() && (resource.data.requesterId == request.auth.uid || resource.data.addresseeId == request.auth.uid));
+    }
+
+    // Live 1v1 Challenges
+    match /challenges/{cid} {
+      allow read: if isSignedIn()
+        && (resource.data.senderId == request.auth.uid || resource.data.receiverId == request.auth.uid || isAdmin());
+      allow create: if isNotBanned()
+        && request.resource.data.senderId == request.auth.uid
+        && request.resource.data.receiverId != request.auth.uid;
+      allow update: if isNotBanned()
+        && (resource.data.senderId == request.auth.uid || resource.data.receiverId == request.auth.uid);
+      allow delete: if isAdmin();
+    }
+
+    // Ludo King-Style Rooms + Live Text Chat + WebRTC Voice Signaling
+    match /rooms/{roomId} {
+      allow read: if isSignedIn() && isNotBanned();
+      allow create: if isNotBanned() && request.resource.data.hostId == request.auth.uid;
+      allow update: if isAdmin() || isNotBanned();
+      allow delete: if isAdmin() || (isSignedIn() && resource.data.hostId == request.auth.uid);
+
+      match /messages/{msgId} {
+        allow read: if isSignedIn() && isNotBanned();
+        allow create: if isNotBanned()
+          && request.resource.data.userId == request.auth.uid
+          && request.resource.data.message is string
+          && request.resource.data.message.size() >= 1
+          && request.resource.data.message.size() <= 500;
+        allow delete: if isAdmin();
+      }
+
+      // Peer-to-Peer WebRTC Voice Chat SDP Offers, Answers, and ICE Candidates
+      match /signals/{sigId} {
+        allow read: if isSignedIn() && isNotBanned();
+        allow create: if isNotBanned() && request.resource.data.fromUserId == request.auth.uid;
+        allow delete: if isSignedIn() && (
+          resource.data.fromUserId == request.auth.uid
+          || resource.data.targetUserId == request.auth.uid
+          || isAdmin()
+        );
+      }
+    }
+
+    // Live Matches & Match History
+    match /matches/{matchId} {
+      allow read: if isSignedIn() && isNotBanned();
+      allow create: if isNotBanned() && request.auth.uid in request.resource.data.playerIds;
+      allow update: if isAdmin() || (isNotBanned() && request.auth.uid in resource.data.playerIds);
+      allow delete: if isAdmin();
+    }
+
+    // Admin-managed Dynamic Questions & Categories
+    match /questions/{qId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    match /categories/{catId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    // Notifications
+    match /notifications/{notifId} {
+      allow read: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow create: if isNotBanned() || isAdmin();
+      allow update: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow delete: if isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
+    }
+
+    // User Reports (create-only for players, full moderation for Admin)
+    match /reports/{repId} {
+      allow create: if isNotBanned() && request.resource.data.reporterId == request.auth.uid;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Admin Audit Logs
+    match /audit_logs/{logId} {
+      allow read, write: if isAdmin();
+    }
+
+    // Default deny everything else
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

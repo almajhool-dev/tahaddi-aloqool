@@ -7,10 +7,12 @@ dist/
 build/
 .gradle/
 android-app/.gradle/
+android-app/.kotlin/
 android-app/build/
 android-app/app/build/
 android-app/local.properties
 admin-dashboard/dist/
+*.tsbuildinfo
 
 # Environment & Secrets (NEVER commit secrets or signing keys)
 .env

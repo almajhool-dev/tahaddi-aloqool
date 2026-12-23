@@ -1,0 +1,1335 @@
+package com.tahaddi.aloqool.data.firebase
+
+import android.content.Context
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.GoogleAuthProvider
+import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.ListenerRegistration
+import com.google.firebase.firestore.Query
+import com.google.firebase.firestore.SetOptions
+import com.tahaddi.aloqool.data.local.LocalQuestion
+import com.tahaddi.aloqool.data.local.LocalUnlimitedQuestionEngine
+import com.tahaddi.aloqool.data.local.SessionStore
+import com.tahaddi.aloqool.data.model.*
+import kotlinx.coroutines.tasks.await
+import org.json.JSONObject
+import java.text.SimpleDateFormat
+import java.util.*
+import kotlin.math.pow
+import kotlin.math.roundToInt
+import kotlin.random.Random
+
+/**
+ * 100% Serverless Live Cloud Backend powered by Google Firebase Auth + Cloud Firestore (Free Forever Spark Plan).
+ * Supports real-time multiplayer rooms, challenges, alternating-turn matches, mandatory tie-breaker,
+ * WebRTC voice signaling, levels 1-100, badges, leaderboards, and live Admin Remote Config / Force Update.
+ */
+class FirebaseGameService(
+    private val context: Context,
+    private val session: SessionStore
+) {
+    val auth: FirebaseAuth = FirebaseAuth.getInstance()
+    val db: FirebaseFirestore = FirebaseFirestore.getInstance()
+    val questionEngine = LocalUnlimitedQuestionEngine(context, session)
+
+    private val isoFormat = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.US).apply {
+        timeZone = TimeZone.getTimeZone("UTC")
+    }
+
+    private fun nowIso(): String = isoFormat.format(Date())
+
+    fun currentUid(): String? = auth.currentUser?.uid
+
+    // --- 1. Live Remote Config & Force Update ---
+    fun observeRemoteConfig(onUpdate: (Map<String, String>) -> Unit): ListenerRegistration {
+        return db.collection("config").document("public").addSnapshotListener { snap, _ ->
+            if (snap != null && snap.exists()) {
+                val map = mutableMapOf<String, String>()
+                snap.data?.forEach { (k, v) -> if (v != null) map[k] = v.toString() }
+                onUpdate(map)
+            }
+        }
+    }
+
+    // --- 2. Google Sign-In via Firebase Auth ---
+    suspend fun signInWithGoogleIdToken(idToken: String): UserProfile {
+        val credential = GoogleAuthProvider.getCredential(idToken, null)
+        val result = auth.signInWithCredential(credential).await()
+        val fUser = result.user ?: throw IllegalStateException("Firebase user missing after Google sign-in")
+        return ensureUserDocument(
+            uid = fUser.uid,
+            email = fUser.email.orEmpty().lowercase(),
+            displayName = fUser.displayName ?: fUser.email?.substringBefore("@") ?: "لاعب",
+            photoUrl = fUser.photoUrl?.toString()
+        )
+    }
+
+    private suspend fun ensureUserDocument(
+        uid: String,
+        email: String,
+        displayName: String,
+        photoUrl: String?
+    ): UserProfile {
+        val ref = db.collection("users").document(uid)
+        val snap = ref.get().await()
+        val now = nowIso()
+
+        if (!snap.exists()) {
+            val data = hashMapOf<String, Any?>(
+                "uid" to uid,
+                "email" to email,
+                "displayName" to displayName,
+                "username" to null,
+                "photoUrl" to photoUrl,
+                "bio" to "",
+                "level" to 1,
+                "xp" to 0,
+                "wins" to 0,
+                "losses" to 0,
+                "totalMatches" to 0,
+                "winStreak" to 0,
+                "bestStreak" to 0,
+                "rankScore" to 1000,
+                "role" to "USER",
+                "isBanned" to false,
+                "banReason" to "",
+                "allowEmbarrassing" to true,
+                "language" to session.language,
+                "theme" to if (session.isDarkTheme) "dark" else "light",
+                "soundEnabled" to session.soundEnabled,
+                "badges" to emptyList<String>(),
+                "lastActiveAt" to now,
+                "createdAt" to now,
+                "updatedAt" to now
+            )
+            ref.set(data).await()
+        } else {
+            if (snap.getBoolean("isBanned") == true) {
+                auth.signOut()
+                throw IllegalStateException(snap.getString("banReason")?.ifBlank { "هذا الحساب محظور من الإدارة" } ?: "الحساب محظور")
+            }
+            ref.update("lastActiveAt", now).await()
+        }
+        return fetchMe()
+    }
+
+    suspend fun fetchMe(): UserProfile {
+        val uid = currentUid() ?: throw IllegalStateException("Not signed in")
+        val snap = db.collection("users").document(uid).get().await()
+        if (!snap.exists()) throw IllegalStateException("Profile not found")
+        if (snap.getBoolean("isBanned") == true) {
+            auth.signOut()
+            throw IllegalStateException("هذا الحساب محظور من الإدارة")
+        }
+        val profile = mapUserDoc(snap.id, snap.data ?: emptyMap())
+        session.saveUser(profile)
+        return profile
+    }
+
+    suspend fun updateProfile(
+        displayName: String? = null,
+        username: String? = null,
+        bio: String? = null,
+        allowEmbarrassing: Boolean? = null,
+        language: String? = null,
+        theme: String? = null,
+        soundEnabled: Boolean? = null,
+        photoDataUri: String? = null
+    ): UserProfile {
+        val uid = currentUid() ?: throw IllegalStateException("Not signed in")
+        val updates = mutableMapOf<String, Any>("updatedAt" to nowIso())
+
+        if (!username.isNullOrBlank()) {
+            val clean = username.trim().lowercase()
+            if (!Regex("^[a-z0-9_]{3,24}$").matches(clean)) {
+                throw IllegalArgumentException("اسم المستخدم يجب أن يكون 3-24 حرفاً إنجليزياً أو أرقاماً")
+            }
+            val unameRef = db.collection("usernames").document(clean)
+            val existing = unameRef.get().await()
+            if (existing.exists() && existing.getString("uid") != uid) {
+                throw IllegalStateException("اسم المستخدم محجوز بالفعل، اختر اسماً آخر")
+            }
+            if (!existing.exists()) {
+                unameRef.set(mapOf("uid" to uid, "createdAt" to nowIso())).await()
+            }
+            updates["username"] = clean
+        }
+
+        displayName?.let { updates["displayName"] = it.trim() }
+        bio?.let { updates["bio"] = it.trim() }
+        allowEmbarrassing?.let { updates["allowEmbarrassing"] = it }
+        language?.let { updates["language"] = it }
+        theme?.let { updates["theme"] = it }
+        soundEnabled?.let { updates["soundEnabled"] = it }
+        photoDataUri?.let { updates["photoUrl"] = it }
+
+        db.collection("users").document(uid).update(updates).await()
+        return fetchMe()
+    }
+
+    // --- 3. Search & Friends ---
+    suspend fun searchUsers(queryStr: String): List<PlayerSummary> {
+        val uid = currentUid() ?: return emptyList()
+        val q = queryStr.trim().lowercase()
+        if (q.length < 2) return emptyList()
+        val snap = db.collection("users").limit(80).get().await()
+        return snap.documents
+            .filter { it.id != uid && it.getBoolean("isBanned") != true }
+            .filter { doc ->
+                val dn = doc.getString("displayName").orEmpty().lowercase()
+                val un = doc.getString("username").orEmpty().lowercase()
+                dn.contains(q) || un.contains(q)
+            }
+            .take(25)
+            .map { mapPlayerSummary(it.id, it.data ?: emptyMap()) }
+    }
+
+    suspend fun getFriends(): FriendsPayload {
+        val uid = currentUid() ?: return FriendsPayload()
+        val reqSnap = db.collection("friendships").whereEqualTo("requesterId", uid).get().await()
+        val addrSnap = db.collection("friendships").whereEqualTo("addresseeId", uid).get().await()
+
+        val friends = mutableListOf<PlayerSummary>()
+        val incoming = mutableListOf<FriendRequestItem>()
+        val outgoing = mutableListOf<FriendRequestItem>()
+
+        for (doc in reqSnap.documents + addrSnap.documents) {
+            val status = doc.getString("status") ?: continue
+            val reqId = doc.getString("requesterId") ?: continue
+            val addrId = doc.getString("addresseeId") ?: continue
+            val otherId = if (reqId == uid) addrId else reqId
+            val userDoc = db.collection("users").document(otherId).get().await()
+            if (!userDoc.exists() || userDoc.getBoolean("isBanned") == true) continue
+            val ps = mapPlayerSummary(otherId, userDoc.data ?: emptyMap())
+
+            when (status) {
+                "ACCEPTED" -> if (friends.none { it.id == ps.id }) friends.add(ps)
+                "PENDING" -> {
+                    val item = FriendRequestItem(
+                        friendshipId = doc.id,
+                        userId = ps.id,
+                        displayName = ps.displayName,
+                        username = ps.username,
+                        photoUrl = ps.photoUrl,
+                        level = ps.level,
+                        createdAt = doc.getString("createdAt").orEmpty()
+                    )
+                    if (addrId == uid) incoming.add(item) else outgoing.add(item)
+                }
+            }
+        }
+        return FriendsPayload(friends, incoming, outgoing)
+    }
+
+    suspend fun sendFriendRequest(targetUserId: String, myName: String) {
+        val uid = currentUid() ?: return
+        val id = listOf(uid, targetUserId).sorted().joinToString("_")
+        val ref = db.collection("friendships").document(id)
+        val snap = ref.get().await()
+        if (snap.exists() && snap.getString("status") == "ACCEPTED") return
+
+        ref.set(
+            mapOf(
+                "requesterId" to uid,
+                "addresseeId" to targetUserId,
+                "status" to "PENDING",
+                "createdAt" to nowIso(),
+                "updatedAt" to nowIso()
+            )
+        ).await()
+        pushNotification(targetUserId, "FRIEND_REQUEST", "طلب صداقة جديد", "New Friend Request", "أرسل لك $myName طلب صداقة", "$myName sent you a friend request")
+    }
+
+    suspend fun respondFriendRequest(friendshipId: String, accept: Boolean, myName: String) {
+        val ref = db.collection("friendships").document(friendshipId)
+        val snap = ref.get().await()
+        val reqId = snap.getString("requesterId")
+        ref.update("status", if (accept) "ACCEPTED" else "REJECTED", "updatedAt", nowIso()).await()
+        if (accept && !reqId.isNullOrBlank()) {
+            pushNotification(reqId, "FRIEND_ACCEPTED", "تم قبول الصداقة", "Friend Accepted", "قبل $myName طلب صداقتك", "$myName accepted your friend request")
+        }
+    }
+
+    // --- 4. Live 1v1 Challenges ---
+    fun observeChallenges(onList: (List<ChallengeItem>) -> Unit): ListenerRegistration? {
+        val uid = currentUid() ?: return null
+        return db.collection("challenges")
+            .whereEqualTo("receiverId", uid)
+            .addSnapshotListener { snap, _ ->
+                if (snap == null) return@addSnapshotListener
+                val items = snap.documents.map { mapChallenge(it.id, it.data ?: emptyMap(), uid) }
+                    .sortedByDescending { it.createdAt }
+                onList(items)
+            }
+    }
+
+    fun observeChallengeById(challengeId: String, onUpdate: (ChallengeItem) -> Unit): ListenerRegistration? {
+        val uid = currentUid() ?: return null
+        return db.collection("challenges").document(challengeId).addSnapshotListener { snap, _ ->
+            if (snap != null && snap.exists()) {
+                onUpdate(mapChallenge(snap.id, snap.data ?: emptyMap(), uid))
+            }
+        }
+    }
+
+    suspend fun getAllMyChallenges(): List<ChallengeItem> {
+        val uid = currentUid() ?: return emptyList()
+        val inc = db.collection("challenges").whereEqualTo("receiverId", uid).get().await()
+        val out = db.collection("challenges").whereEqualTo("senderId", uid).get().await()
+        return (inc.documents + out.documents)
+            .distinctBy { it.id }
+            .map { mapChallenge(it.id, it.data ?: emptyMap(), uid) }
+            .sortedByDescending { it.createdAt }
+    }
+
+    suspend fun sendChallenge(
+        me: UserProfile,
+        receiverId: String,
+        receiverName: String,
+        categoryId: String,
+        difficulty: String,
+        roundsPerPlayer: Int,
+        timeLimitSeconds: Int
+    ): ChallengeItem {
+        val now = nowIso()
+        val docRef = db.collection("challenges").document()
+        val data = mapOf(
+            "senderId" to me.id,
+            "senderName" to me.displayName,
+            "senderLevel" to me.level,
+            "receiverId" to receiverId,
+            "receiverName" to receiverName,
+            "status" to "PENDING",
+            "categoryId" to categoryId,
+            "difficulty" to difficulty,
+            "roundsPerPlayer" to roundsPerPlayer,
+            "timeLimitSeconds" to timeLimitSeconds,
+            "roomId" to null,
+            "createdAt" to now,
+            "updatedAt" to now
+        )
+        docRef.set(data).await()
+        pushNotification(receiverId, "CHALLENGE_RECEIVED", "تحدّي جديد!", "New Challenge!", "يتحداك ${me.displayName} في مباراة مباشرة!", "${me.displayName} challenged you!")
+        return mapChallenge(docRef.id, data, me.id)
+    }
+
+    suspend fun acceptChallenge(challengeId: String, me: UserProfile): RoomDto {
+        val chRef = db.collection("challenges").document(challengeId)
+        val snap = chRef.get().await()
+        val senderId = snap.getString("senderId") ?: throw IllegalStateException("Challenge missing")
+        val senderSnap = db.collection("users").document(senderId).get().await()
+        val senderProfile = mapUserDoc(senderId, senderSnap.data ?: emptyMap())
+
+        val room = createRoom(
+            host = senderProfile,
+            name = "تحدّي خاص",
+            visibility = "PRIVATE",
+            maxPlayers = 2,
+            categoryId = snap.getString("categoryId") ?: "general_culture",
+            difficulty = snap.getString("difficulty") ?: "medium",
+            roundsPerPlayer = (snap.getLong("roundsPerPlayer") ?: 5L).toInt(),
+            timeLimitSeconds = (snap.getLong("timeLimitSeconds") ?: 25L).toInt(),
+            allowEmbarrassing = snap.getString("categoryId") == "embarrassing_debate",
+            voiceEnabled = true
+        )
+        val joined = joinRoom(room.id, me)
+        chRef.update("status", "ACCEPTED", "roomId", joined.id, "updatedAt", nowIso()).await()
+        pushNotification(senderId, "CHALLENGE_ACCEPTED", "تم قبول التحدي!", "Challenge Accepted!", "قبل ${me.displayName} التحدي — الغرفة جاهزة!", "${me.displayName} accepted your challenge!")
+        return joined
+    }
+
+    suspend fun rejectChallenge(challengeId: String) {
+        db.collection("challenges").document(challengeId)
+            .update("status", "REJECTED", "updatedAt", nowIso()).await()
+    }
+
+    // --- 5. Ludo King-Style Rooms + Live Text Chat + WebRTC Voice Signaling ---
+    private fun generateRoomCode(): String {
+        val chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+        return (1..6).map { chars[Random.nextInt(chars.length)] }.joinToString("")
+    }
+
+    suspend fun createRoom(
+        host: UserProfile,
+        name: String,
+        visibility: String,
+        maxPlayers: Int,
+        categoryId: String,
+        difficulty: String,
+        roundsPerPlayer: Int,
+        timeLimitSeconds: Int,
+        allowEmbarrassing: Boolean,
+        voiceEnabled: Boolean
+    ): RoomDto {
+        val code = generateRoomCode()
+        val docRef = db.collection("rooms").document()
+        val memberMap = mapOf(
+            "userId" to host.id,
+            "displayName" to host.displayName,
+            "username" to host.username,
+            "photoUrl" to host.photoUrl,
+            "level" to host.level,
+            "role" to "HOST",
+            "isReady" to true,
+            "isConnected" to true,
+            "inVoice" to false,
+            "isMicMuted" to false
+        )
+        val data = hashMapOf<String, Any?>(
+            "code" to code,
+            "name" to name.ifBlank { "غرفة $code" },
+            "hostId" to host.id,
+            "visibility" to visibility,
+            "maxPlayers" to maxPlayers.coerceIn(2, 6),
+            "status" to "WAITING",
+            "categoryId" to categoryId,
+            "difficulty" to difficulty,
+            "roundsPerPlayer" to roundsPerPlayer.coerceIn(1, 20),
+            "timeLimitSeconds" to timeLimitSeconds.coerceIn(10, 90),
+            "allowEmbarrassing" to allowEmbarrassing,
+            "voiceEnabled" to voiceEnabled,
+            "activeMatchId" to null,
+            "members" to listOf(memberMap),
+            "createdAt" to nowIso(),
+            "updatedAt" to nowIso()
+        )
+        docRef.set(data).await()
+        return mapRoom(docRef.id, data)
+    }
+
+    suspend fun getPublicRooms(): List<RoomDto> {
+        val snap = db.collection("rooms")
+            .whereEqualTo("visibility", "PUBLIC")
+            .limit(40)
+            .get()
+            .await()
+        return snap.documents
+            .map { mapRoom(it.id, it.data ?: emptyMap()) }
+            .filter { it.status == "WAITING" || it.status == "PLAYING" }
+    }
+
+    suspend fun joinRoomByCode(code: String, me: UserProfile): RoomDto {
+        val snap = db.collection("rooms").whereEqualTo("code", code.trim().uppercase()).limit(1).get().await()
+        val doc = snap.documents.firstOrNull() ?: throw IllegalStateException("الغرفة غير موجودة، تأكد من الكود")
+        return joinRoom(doc.id, me)
+    }
+
+    suspend fun joinRoom(roomId: String, me: UserProfile): RoomDto {
+        val ref = db.collection("rooms").document(roomId)
+        val snap = ref.get().await()
+        if (!snap.exists()) throw IllegalStateException("الغرفة غير موجودة")
+        val room = mapRoom(snap.id, snap.data ?: emptyMap())
+        if (room.members.any { it.userId == me.id }) return room
+        if (room.members.size >= room.maxPlayers) throw IllegalStateException("الغرفة ممتلئة")
+
+        val updatedMembers = room.members + RoomMember(
+            userId = me.id,
+            displayName = me.displayName,
+            username = me.username,
+            photoUrl = me.photoUrl,
+            level = me.level,
+            role = "PLAYER",
+            isReady = false,
+            isConnected = true
+        )
+        ref.update("members", updatedMembers.map(::memberToMap), "updatedAt", nowIso()).await()
+        return room.copy(members = updatedMembers)
+    }
+
+    suspend fun leaveRoom(roomId: String, userId: String) {
+        val ref = db.collection("rooms").document(roomId)
+        val snap = ref.get().await()
+        if (!snap.exists()) return
+        val room = mapRoom(snap.id, snap.data ?: emptyMap())
+        val remaining = room.members.filterNot { it.userId == userId }
+        if (remaining.isEmpty()) {
+            ref.delete().await()
+        } else {
+            val nextHost = if (room.hostId == userId) remaining.first().userId else room.hostId
+            val fixed = remaining.map { if (it.userId == nextHost) it.copy(role = "HOST", isReady = true) else it }
+            ref.update("hostId", nextHost, "members", fixed.map(::memberToMap), "updatedAt", nowIso()).await()
+        }
+    }
+
+    suspend fun updateRoomMemberFlag(roomId: String, userId: String, transform: (RoomMember) -> RoomMember) {
+        val ref = db.collection("rooms").document(roomId)
+        val snap = ref.get().await()
+        if (!snap.exists()) return
+        val room = mapRoom(snap.id, snap.data ?: emptyMap())
+        val updated = room.members.map { if (it.userId == userId) transform(it) else it }
+        ref.update("members", updated.map(::memberToMap), "updatedAt", nowIso()).await()
+    }
+
+    suspend fun updateRoomSettings(
+        roomId: String,
+        categoryId: String,
+        difficulty: String,
+        roundsPerPlayer: Int,
+        timeLimitSeconds: Int,
+        allowEmbarrassing: Boolean
+    ): RoomDto {
+        val ref = db.collection("rooms").document(roomId)
+        ref.update(
+            mapOf(
+                "categoryId" to categoryId,
+                "difficulty" to difficulty,
+                "roundsPerPlayer" to roundsPerPlayer,
+                "timeLimitSeconds" to timeLimitSeconds,
+                "allowEmbarrassing" to allowEmbarrassing,
+                "updatedAt" to nowIso()
+            )
+        ).await()
+        val snap = ref.get().await()
+        return mapRoom(snap.id, snap.data ?: emptyMap())
+    }
+
+    suspend fun inviteFriendToRoom(room: RoomDto, friendId: String, myName: String) {
+        pushNotification(
+            friendId,
+            "ROOM_INVITE",
+            "دعوة لغرفة لعب",
+            "Room Invite",
+            "يدعوك $myName للانضمام إلى الغرفة (${room.code})",
+            "$myName invited you to room (${room.code})"
+        )
+    }
+
+    fun observeRoom(roomId: String, onUpdate: (RoomDto?) -> Unit): ListenerRegistration {
+        return db.collection("rooms").document(roomId).addSnapshotListener { snap, _ ->
+            if (snap == null || !snap.exists()) onUpdate(null)
+            else onUpdate(mapRoom(snap.id, snap.data ?: emptyMap()))
+        }
+    }
+
+    fun observeRoomMessages(roomId: String, onMessages: (List<RoomChatMessage>) -> Unit): ListenerRegistration {
+        return db.collection("rooms").document(roomId).collection("messages")
+            .orderBy("createdAt", Query.Direction.ASCENDING)
+            .limitToLast(60)
+            .addSnapshotListener { snap, _ ->
+                if (snap == null) return@addSnapshotListener
+                val list = snap.documents.map { d ->
+                    RoomChatMessage(
+                        id = d.id,
+                        roomId = roomId,
+                        userId = d.getString("userId").orEmpty(),
+                        displayName = d.getString("displayName").orEmpty(),
+                        message = d.getString("message").orEmpty(),
+                        createdAt = d.getString("createdAt").orEmpty()
+                    )
+                }
+                onMessages(list)
+            }
+    }
+
+    suspend fun sendRoomMessage(roomId: String, me: UserProfile, text: String) {
+        val clean = text.trim().take(500)
+        if (clean.isEmpty()) return
+        db.collection("rooms").document(roomId).collection("messages").add(
+            mapOf(
+                "userId" to me.id,
+                "displayName" to me.displayName,
+                "message" to clean,
+                "createdAt" to nowIso()
+            )
+        ).await()
+    }
+
+    // --- WebRTC Voice Signaling over Cloud Firestore ---
+    fun sendVoiceSignal(roomId: String, targetUserId: String, type: String, payloadJson: JSONObject) {
+        val uid = currentUid() ?: return
+        db.collection("rooms").document(roomId).collection("signals").add(
+            mapOf(
+                "fromUserId" to uid,
+                "targetUserId" to targetUserId,
+                "type" to type,
+                "payload" to payloadJson.toString(),
+                "createdAt" to nowIso()
+            )
+        )
+    }
+
+    fun observeVoiceSignals(
+        roomId: String,
+        onSignal: (fromUserId: String, type: String, payload: JSONObject) -> Unit
+    ): ListenerRegistration? {
+        val uid = currentUid() ?: return null
+        val handledIds = mutableSetOf<String>()
+        return db.collection("rooms").document(roomId).collection("signals")
+            .whereEqualTo("targetUserId", uid)
+            .addSnapshotListener { snap, _ ->
+                if (snap == null) return@addSnapshotListener
+                for (doc in snap.documents) {
+                    if (!handledIds.add(doc.id)) continue
+                    val from = doc.getString("fromUserId") ?: continue
+                    val type = doc.getString("type") ?: continue
+                    val raw = doc.getString("payload") ?: continue
+                    runCatching { JSONObject(raw) }.onSuccess { onSignal(from, type, it) }
+                    doc.reference.delete()
+                }
+            }
+    }
+
+    // --- 6. Live Alternating-Turn Multiplayer Matches (with Mandatory Tie-Breaker!) ---
+    suspend fun startLiveMatch(room: RoomDto): String {
+        val matchRef = db.collection("matches").document()
+        val categoryId = room.categoryId ?: "general_culture"
+        val players = room.members.mapIndexed { idx, m ->
+            MatchPlayerDto(
+                userId = m.userId,
+                displayName = m.displayName,
+                username = m.username,
+                photoUrl = m.photoUrl,
+                level = m.level,
+                turnOrder = idx,
+                score = 0,
+                correctAnswers = 0,
+                totalAnswers = 0,
+                connected = true
+            )
+        }
+        val usedIds = mutableSetOf<String>()
+        val firstQ = pickLiveQuestion(categoryId, room.difficulty, false, usedIds)
+
+        val data = hashMapOf<String, Any?>(
+            "roomId" to room.id,
+            "categoryId" to categoryId,
+            "difficulty" to room.difficulty,
+            "roundsPerPlayer" to room.roundsPerPlayer,
+            "timeLimitSeconds" to room.timeLimitSeconds,
+            "status" to "ACTIVE",
+            "roundNumber" to 1,
+            "turnNumber" to 1,
+            "tieBreakerRounds" to 0,
+            "playerIds" to players.map { it.userId },
+            "players" to players.map(::matchPlayerToMap),
+            "usedQuestionIds" to usedIds.toList(),
+            "currentTurnPlayerId" to players.first().userId,
+            "currentQuestion" to localQuestionToMap(firstQ),
+            "turnPhase" to "ANSWERING",
+            "openAnswerText" to null,
+            "lastResult" to null,
+            "winnerId" to null,
+            "startedAt" to nowIso(),
+            "updatedAt" to nowIso()
+        )
+        matchRef.set(data).await()
+        db.collection("rooms").document(room.id)
+            .update("status", "PLAYING", "activeMatchId", matchRef.id, "updatedAt", nowIso()).await()
+        return matchRef.id
+    }
+
+    private suspend fun pickLiveQuestion(
+        categoryId: String,
+        difficulty: String,
+        isTieBreaker: Boolean,
+        usedIds: MutableSet<String>
+    ): LocalQuestion {
+        // Merge any Admin-added dynamic Firestore questions with our 630-question specialized bank!
+        val remoteQs = runCatching {
+            val snap = db.collection("questions")
+                .whereEqualTo("categoryId", categoryId)
+                .whereEqualTo("isActive", true)
+                .limit(30)
+                .get()
+                .await()
+            snap.documents.map { d ->
+                @Suppress("UNCHECKED_CAST")
+                LocalQuestion(
+                    id = "fs_${d.id}",
+                    categoryId = categoryId,
+                    difficulty = d.getString("difficulty") ?: difficulty,
+                    questionType = d.getString("questionType") ?: "objective",
+                    textAr = d.getString("textAr").orEmpty(),
+                    textEn = d.getString("textEn").orEmpty().ifBlank { d.getString("textAr").orEmpty() },
+                    optionsAr = d.get("optionsAr") as? List<String>,
+                    optionsEn = d.get("optionsEn") as? List<String>,
+                    correctIndex = d.getLong("correctIndex")?.toInt(),
+                    explanationAr = d.getString("explanationAr").orEmpty(),
+                    explanationEn = d.getString("explanationEn").orEmpty()
+                )
+            }.filter { !usedIds.contains(it.id) && it.textAr.isNotBlank() && (!isTieBreaker || it.questionType == "objective") }
+        }.getOrDefault(emptyList())
+
+        if (remoteQs.isNotEmpty() && Random.nextInt(100) < 35) {
+            val picked = remoteQs.random()
+            usedIds.add(picked.id)
+            return picked
+        }
+        return questionEngine.nextUniqueQuestion(categoryId, difficulty, isTieBreaker, usedIds)
+    }
+
+    fun observeMatch(
+        matchId: String,
+        onUpdate: (MatchSnapshotDto?, TurnResultDto?, MatchEndedDto?) -> Unit
+    ): ListenerRegistration {
+        return db.collection("matches").document(matchId).addSnapshotListener { snap, _ ->
+            if (snap == null || !snap.exists()) {
+                onUpdate(null, null, null)
+                return@addSnapshotListener
+            }
+            val data = snap.data ?: return@addSnapshotListener
+            val status = data["status"] as? String ?: "ACTIVE"
+            val players = parseMatchPlayers(data["players"])
+            val lastRes = parseTurnResult(matchId, data["lastResult"])
+
+            if (status == "COMPLETED") {
+                val winnerId = data["winnerId"] as? String ?: ""
+                val tbRounds = (data["tieBreakerRounds"] as? Long)?.toInt() ?: 0
+                val winnerXp = (data["winnerXpEarned"] as? Long)?.toInt() ?: 120
+                val winnerNewLevel = (data["winnerNewLevel"] as? Long)?.toInt() ?: 1
+                val winnerOldLevel = (data["winnerOldLevel"] as? Long)?.toInt() ?: 1
+                val standings = players.sortedWith(compareByDescending<MatchPlayerDto> { it.userId == winnerId }.thenByDescending { it.score }).map { p ->
+                    MatchStandingDto(
+                        userId = p.userId,
+                        displayName = p.displayName,
+                        username = p.username,
+                        photoUrl = p.photoUrl,
+                        score = p.score,
+                        correctAnswers = p.correctAnswers,
+                        totalAnswers = p.totalAnswers,
+                        isWinner = p.userId == winnerId,
+                        xpEarned = if (p.userId == winnerId) winnerXp else 0
+                    )
+                }
+                val ended = MatchEndedDto(
+                    matchId = matchId,
+                    roomId = data["roomId"] as? String ?: "",
+                    winnerId = winnerId,
+                    tieBreakerRounds = tbRounds,
+                    standings = standings,
+                    winnerAward = AwardSummaryDto(
+                        userId = winnerId,
+                        xpEarned = winnerXp,
+                        oldLevel = winnerOldLevel,
+                        newLevel = winnerNewLevel,
+                        leveledUp = winnerNewLevel > winnerOldLevel
+                    )
+                )
+                onUpdate(null, lastRes, ended)
+                return@addSnapshotListener
+            }
+
+            val q = parseLocalQuestion(data["currentQuestion"])
+            val turnNum = (data["turnNumber"] as? Long)?.toInt() ?: 1
+            val roundNum = (data["roundNumber"] as? Long)?.toInt() ?: 1
+            val tbRounds = (data["tieBreakerRounds"] as? Long)?.toInt() ?: 0
+            val timeLimit = (data["timeLimitSeconds"] as? Long)?.toInt() ?: 25
+
+            val snapshot = MatchSnapshotDto(
+                matchId = matchId,
+                roomId = data["roomId"] as? String ?: "",
+                categoryId = data["categoryId"] as? String ?: "general_culture",
+                difficulty = data["difficulty"] as? String ?: "medium",
+                roundsPerPlayer = (data["roundsPerPlayer"] as? Long)?.toInt() ?: 5,
+                timeLimitSeconds = timeLimit,
+                status = status,
+                roundNumber = roundNum,
+                tieBreakerRounds = tbRounds,
+                players = players,
+                currentTurn = MatchTurnDto(
+                    turnNumber = turnNum,
+                    roundNumber = roundNum,
+                    isTieBreaker = status == "TIE_BREAKER",
+                    playerId = data["currentTurnPlayerId"] as? String ?: "",
+                    phase = data["turnPhase"] as? String ?: "ANSWERING",
+                    remainingMs = timeLimit * 1000L,
+                    question = QuestionDto(
+                        id = q.id,
+                        categoryId = q.categoryId,
+                        difficulty = q.difficulty,
+                        questionType = q.questionType,
+                        textAr = q.textAr,
+                        textEn = q.textEn,
+                        optionsAr = q.optionsAr,
+                        optionsEn = q.optionsEn,
+                        evaluationCriteria = listOf(
+                            EvaluationCriterion("clarity", "وضوح الفكرة", "Clarity", 5),
+                            EvaluationCriterion("depth", "العمق والصدق", "Depth", 5),
+                            EvaluationCriterion("persuasion", "الإقناع", "Persuasion", 5)
+                        )
+                    ),
+                    openAnswerText = data["openAnswerText"] as? String
+                )
+            )
+            onUpdate(snapshot, lastRes, null)
+        }
+    }
+
+    suspend fun submitLiveObjectiveAnswer(matchId: String, selectedIndex: Int, remainingSec: Int) {
+        val uid = currentUid() ?: return
+        val ref = db.collection("matches").document(matchId)
+        val snap = ref.get().await()
+        val data = snap.data ?: return
+        if (data["currentTurnPlayerId"] != uid) return
+        val q = parseLocalQuestion(data["currentQuestion"])
+        val isCorrect = selectedIndex >= 0 && selectedIndex == q.correctIndex
+        val timeLimit = (data["timeLimitSeconds"] as? Long)?.toInt() ?: 25
+        val base = when (q.difficulty) {
+            "easy" -> 10
+            "very_hard" -> 35
+            else -> 20
+        }
+        val bonus = ((remainingSec.toFloat() / timeLimit.coerceAtLeast(1)) * 5).roundToInt().coerceIn(0, 10)
+        val pts = if (isCorrect) base + bonus else 0
+        advanceMatchAfterAnswer(ref, data, uid, q, isCorrect, pts, selectedIndex < 0)
+    }
+
+    suspend fun submitLiveOpenAnswer(matchId: String, text: String) {
+        val uid = currentUid() ?: return
+        db.collection("matches").document(matchId).update(
+            mapOf("turnPhase" to "VOTING", "openAnswerText" to text.trim(), "updatedAt" to nowIso())
+        ).await()
+    }
+
+    suspend fun submitLiveOpenVote(matchId: String, scores: Map<String, Int>) {
+        val ref = db.collection("matches").document(matchId)
+        val snap = ref.get().await()
+        val data = snap.data ?: return
+        val turnPlayerId = data["currentTurnPlayerId"] as? String ?: return
+        val q = parseLocalQuestion(data["currentQuestion"])
+        val ratio = (scores.values.sum().toDouble() / 15.0).coerceIn(0.0, 1.0)
+        val base = when (q.difficulty) {
+            "easy" -> 13
+            "very_hard" -> 45
+            else -> 25
+        }
+        val pts = (base * ratio).roundToInt()
+        advanceMatchAfterAnswer(ref, data, turnPlayerId, q, ratio >= 0.5, pts, false)
+    }
+
+    private suspend fun advanceMatchAfterAnswer(
+        ref: com.google.firebase.firestore.DocumentReference,
+        data: Map<String, Any>,
+        answeringPlayerId: String,
+        question: LocalQuestion,
+        isCorrect: Boolean,
+        pointsAwarded: Int,
+        timedOut: Boolean
+    ) {
+        val players = parseMatchPlayers(data["players"]).map { p ->
+            if (p.userId == answeringPlayerId) {
+                p.copy(
+                    score = p.score + pointsAwarded,
+                    correctAnswers = p.correctAnswers + if (isCorrect) 1 else 0,
+                    totalAnswers = p.totalAnswers + 1
+                )
+            } else p
+        }
+        val turnNum = (data["turnNumber"] as? Long)?.toInt() ?: 1
+        val roundsPerPlayer = (data["roundsPerPlayer"] as? Long)?.toInt() ?: 5
+        val status = data["status"] as? String ?: "ACTIVE"
+        val tbRounds = (data["tieBreakerRounds"] as? Long)?.toInt() ?: 0
+        val categoryId = data["categoryId"] as? String ?: "general_culture"
+        val difficulty = data["difficulty"] as? String ?: "medium"
+        val roomId = data["roomId"] as? String ?: ""
+
+        val lastResultMap = mapOf(
+            "turnNumber" to turnNum,
+            "playerId" to answeringPlayerId,
+            "isCorrect" to isCorrect,
+            "timedOut" to timedOut,
+            "pointsAwarded" to pointsAwarded,
+            "explanationAr" to question.explanationAr,
+            "explanationEn" to question.explanationEn
+        )
+
+        val totalRegularTurns = roundsPerPlayer * players.size
+        val nextTurnNum = turnNum + 1
+        val completedFullRound = (turnNum % players.size == 0)
+
+        val shouldCheckWinner = (status == "ACTIVE" && turnNum >= totalRegularTurns) ||
+            (status == "TIE_BREAKER" && completedFullRound)
+
+        if (shouldCheckWinner) {
+            val sorted = players.sortedByDescending { it.score }
+            val topScore = sorted.first().score
+            val tiedTop = sorted.filter { it.score == topScore }
+            if (tiedTop.size == 1) {
+                // STRICT SINGLE WINNER — UPDATE XP (Levels 1-100) & STATS!
+                val winner = tiedTop.first()
+                val (xpEarned, oldLv, newLv) = applyWinnerOutcomeToFirestore(winner.userId, difficulty, winner.correctAnswers, tbRounds > 0)
+                for (loser in players.filter { it.userId != winner.userId }) {
+                    applyLoserOutcomeToFirestore(loser.userId)
+                }
+                ref.update(
+                    mapOf(
+                        "status" to "COMPLETED",
+                        "winnerId" to winner.userId,
+                        "winnerXpEarned" to xpEarned,
+                        "winnerOldLevel" to oldLv,
+                        "winnerNewLevel" to newLv,
+                        "players" to players.map(::matchPlayerToMap),
+                        "lastResult" to lastResultMap,
+                        "endedAt" to nowIso(),
+                        "updatedAt" to nowIso()
+                    )
+                ).await()
+                if (roomId.isNotBlank()) {
+                    db.collection("rooms").document(roomId)
+                        .update("status", "WAITING", "activeMatchId", null, "updatedAt", nowIso()).await()
+                }
+                return
+            }
+        }
+
+        // Continue next turn (or launch MANDATORY TIE-BREAKER!)
+        val enteringTieBreaker = status == "TIE_BREAKER" || (turnNum >= totalRegularTurns)
+        val nextTbRounds = if (enteringTieBreaker && completedFullRound) tbRounds + 1 else if (enteringTieBreaker && tbRounds == 0) 1 else tbRounds
+        val nextPlayerIdx = (nextTurnNum - 1) % players.size
+        val nextPlayerId = players[nextPlayerIdx].userId
+        val nextRoundNum = if (enteringTieBreaker) roundsPerPlayer else ((nextTurnNum - 1) / players.size) + 1
+
+        @Suppress("UNCHECKED_CAST")
+        val usedIds = ((data["usedQuestionIds"] as? List<String>) ?: emptyList()).toMutableSet()
+        val nextQ = pickLiveQuestion(categoryId, difficulty, enteringTieBreaker, usedIds)
+
+        ref.update(
+            mapOf(
+                "status" to if (enteringTieBreaker) "TIE_BREAKER" else "ACTIVE",
+                "turnNumber" to nextTurnNum,
+                "roundNumber" to nextRoundNum,
+                "tieBreakerRounds" to nextTbRounds,
+                "players" to players.map(::matchPlayerToMap),
+                "usedQuestionIds" to usedIds.toList(),
+                "currentTurnPlayerId" to nextPlayerId,
+                "currentQuestion" to localQuestionToMap(nextQ),
+                "turnPhase" to "ANSWERING",
+                "openAnswerText" to null,
+                "lastResult" to lastResultMap,
+                "updatedAt" to nowIso()
+            )
+        ).await()
+    }
+
+    private suspend fun applyWinnerOutcomeToFirestore(
+        winnerId: String,
+        difficulty: String,
+        correctAnswers: Int,
+        wonTieBreaker: Boolean
+    ): Triple<Int, Int, Int> {
+        val ref = db.collection("users").document(winnerId)
+        val snap = ref.get().await()
+        val oldXp = (snap.getLong("xp") ?: 0L).toInt()
+        val oldLevel = (snap.getLong("level") ?: 1L).toInt()
+        val oldWins = (snap.getLong("wins") ?: 0L).toInt()
+        val oldTotal = (snap.getLong("totalMatches") ?: 0L).toInt()
+        val newStreak = (snap.getLong("winStreak") ?: 0L).toInt() + 1
+        val bestStreak = maxOf((snap.getLong("bestStreak") ?: 0L).toInt(), newStreak)
+        val oldRank = (snap.getLong("rankScore") ?: 1000L).toInt()
+
+        val diffBonus = when (difficulty) {
+            "very_hard" -> 100
+            "medium" -> 50
+            else -> 20
+        }
+        val xpEarned = 100 + diffBonus + (correctAnswers * 8).coerceAtMost(60) + (if (wonTieBreaker) 40 else 0)
+        val newXp = oldXp + xpEarned
+        val (newLevel, _, _, _) = computeLevelProgress(newXp)
+        val rankDelta = if (difficulty == "very_hard") 35 else if (difficulty == "medium") 25 else 18
+
+        @Suppress("UNCHECKED_CAST")
+        val badges = ((snap.get("badges") as? List<String>) ?: emptyList()).toMutableSet()
+        if (oldWins + 1 >= 1) badges.add("FIRST_WIN")
+        if (newStreak >= 3) badges.add("STREAK_3")
+        if (wonTieBreaker) badges.add("CLUTCH_TIEBREAKER")
+        if (difficulty == "very_hard") badges.add("GENIUS_SLAYER")
+        if (newLevel >= 10) badges.add("LEVEL_10")
+        if (newLevel >= 100) badges.add("LEGEND_100")
+
+        // Only owner can update own doc in strict Firestore rules; loser updates their own when match ends
+        if (currentUid() == winnerId) {
+            ref.update(
+                mapOf(
+                    "xp" to newXp,
+                    "level" to newLevel,
+                    "wins" to oldWins + 1,
+                    "totalMatches" to oldTotal + 1,
+                    "winStreak" to newStreak,
+                    "bestStreak" to bestStreak,
+                    "rankScore" to oldRank + rankDelta,
+                    "badges" to badges.toList(),
+                    "updatedAt" to nowIso()
+                )
+            ).await()
+        }
+        return Triple(xpEarned, oldLevel, newLevel)
+    }
+
+    private suspend fun applyLoserOutcomeToFirestore(loserId: String) {
+        if (currentUid() != loserId) return
+        val ref = db.collection("users").document(loserId)
+        val snap = ref.get().await()
+        val oldLosses = (snap.getLong("losses") ?: 0L).toInt()
+        val oldTotal = (snap.getLong("totalMatches") ?: 0L).toInt()
+        val oldRank = (snap.getLong("rankScore") ?: 1000L).toInt()
+        ref.update(
+            mapOf(
+                "losses" to oldLosses + 1,
+                "totalMatches" to oldTotal + 1,
+                "winStreak" to 0,
+                "rankScore" to (oldRank - 12).coerceAtLeast(100),
+                "updatedAt" to nowIso()
+            )
+        ).await()
+    }
+
+    // --- 7. Leaderboards, Badges, Notifications, Reports ---
+    suspend fun getLeaderboard(scope: String): List<LeaderboardEntry> {
+        val uid = currentUid() ?: return emptyList()
+        val snap = db.collection("users")
+            .orderBy("rankScore", Query.Direction.DESCENDING)
+            .limit(100)
+            .get()
+            .await()
+
+        val friendIds = if (scope == "friends") {
+            getFriends().friends.map { it.id }.toSet() + uid
+        } else null
+
+        return snap.documents
+            .filter { it.getBoolean("isBanned") != true }
+            .filter { friendIds == null || friendIds.contains(it.id) }
+            .mapIndexed { idx, d ->
+                LeaderboardEntry(
+                    rank = idx + 1,
+                    userId = d.id,
+                    displayName = d.getString("displayName").orEmpty(),
+                    username = d.getString("username"),
+                    photoUrl = d.getString("photoUrl"),
+                    level = (d.getLong("level") ?: 1L).toInt(),
+                    xp = (d.getLong("xp") ?: 0L).toInt(),
+                    wins = (d.getLong("wins") ?: 0L).toInt(),
+                    losses = (d.getLong("losses") ?: 0L).toInt(),
+                    rankScore = (d.getLong("rankScore") ?: 1000L).toInt(),
+                    isCurrentUser = d.id == uid
+                )
+            }
+    }
+
+    suspend fun getBadges(user: UserProfile): List<BadgeDto> {
+        val unlocked = user.badges.map { it.code }.toSet()
+        return listOf(
+            BadgeDto("1", "FIRST_WIN", "الانتصار الأول", "First Victory", "فز بأول مباراة", "Win your first match", "emoji_events", "BRONZE", unlocked.contains("FIRST_WIN")),
+            BadgeDto("2", "STREAK_3", "سلسلة مشتعلة", "Hot Streak", "3 انتصارات متتالية", "3 wins in a row", "whatshot", "BRONZE", unlocked.contains("STREAK_3")),
+            BadgeDto("3", "CLUTCH_TIEBREAKER", "بطل كسر التعادل", "Tie-Breaker Hero", "فز بجولة كسر التعادل", "Win a tie-breaker", "military_tech", "SILVER", unlocked.contains("CLUTCH_TIEBREAKER")),
+            BadgeDto("4", "GENIUS_SLAYER", "قاهر الصعب جداً", "Very Hard Master", "فز بالمستوى الصعب جداً", "Win on Very Hard", "auto_awesome", "GOLD", unlocked.contains("GENIUS_SLAYER")),
+            BadgeDto("5", "LEVEL_10", "المفكر الصاعد", "Rising Mind", "وصل للمستوى 10", "Reach Level 10", "stars", "SILVER", unlocked.contains("LEVEL_10")),
+            BadgeDto("6", "LEGEND_100", "أسطورة العقول", "Mind Legend", "وصل للمستوى 100", "Reach Level 100", "crown", "LEGEND", unlocked.contains("LEGEND_100"))
+        )
+    }
+
+    suspend fun getMatchHistory(): List<MatchHistoryEntry> {
+        val uid = currentUid() ?: return emptyList()
+        val snap = db.collection("matches")
+            .whereArrayContains("playerIds", uid)
+            .limit(30)
+            .get()
+            .await()
+        return snap.documents
+            .filter { it.getString("status") == "COMPLETED" }
+            .map { d ->
+                val players = parseMatchPlayers(d.get("players"))
+                val me = players.find { it.userId == uid }
+                val won = d.getString("winnerId") == uid
+                val catId = d.getString("categoryId") ?: "general_culture"
+                val cat = questionEngine.categories.find { it.id == catId }
+                MatchHistoryEntry(
+                    matchId = d.id,
+                    categoryId = catId,
+                    categoryNameAr = cat?.nameAr ?: catId,
+                    categoryNameEn = cat?.nameEn ?: catId,
+                    difficulty = d.getString("difficulty") ?: "medium",
+                    status = "COMPLETED",
+                    isWinner = won,
+                    score = me?.score ?: 0,
+                    correctAnswers = me?.correctAnswers ?: 0,
+                    totalAnswers = me?.totalAnswers ?: 0,
+                    xpEarned = if (won) (d.getLong("winnerXpEarned") ?: 120L).toInt() else 0,
+                    tieBreakerRounds = (d.getLong("tieBreakerRounds") ?: 0L).toInt(),
+                    startedAt = d.getString("startedAt").orEmpty()
+                )
+            }
+            .sortedByDescending { it.startedAt }
+    }
+
+    fun observeNotifications(onList: (List<NotificationDto>) -> Unit): ListenerRegistration? {
+        val uid = currentUid() ?: return null
+        return db.collection("notifications")
+            .whereEqualTo("userId", uid)
+            .limit(40)
+            .addSnapshotListener { snap, _ ->
+                if (snap == null) return@addSnapshotListener
+                val list = snap.documents.map { d ->
+                    NotificationDto(
+                        id = d.id,
+                        type = d.getString("type").orEmpty(),
+                        titleAr = d.getString("titleAr").orEmpty(),
+                        titleEn = d.getString("titleEn").orEmpty(),
+                        bodyAr = d.getString("bodyAr").orEmpty(),
+                        bodyEn = d.getString("bodyEn").orEmpty(),
+                        isRead = d.getBoolean("isRead") == true,
+                        createdAt = d.getString("createdAt").orEmpty()
+                    )
+                }.sortedByDescending { it.createdAt }
+                onList(list)
+            }
+    }
+
+    suspend fun markAllNotificationsRead() {
+        val uid = currentUid() ?: return
+        val snap = db.collection("notifications").whereEqualTo("userId", uid).whereEqualTo("isRead", false).get().await()
+        for (doc in snap.documents) {
+            doc.reference.update("isRead", true).await()
+        }
+    }
+
+    suspend fun submitReport(targetType: String, targetId: String, reason: String, details: String) {
+        val uid = currentUid() ?: return
+        db.collection("reports").add(
+            mapOf(
+                "reporterId" to uid,
+                "targetType" to targetType,
+                "targetId" to targetId,
+                "reason" to reason,
+                "details" to details,
+                "status" to "OPEN",
+                "createdAt" to nowIso(),
+                "updatedAt" to nowIso()
+            )
+        ).await()
+    }
+
+    private suspend fun pushNotification(userId: String, type: String, titleAr: String, titleEn: String, bodyAr: String, bodyEn: String) {
+        runCatching {
+            db.collection("notifications").add(
+                mapOf(
+                    "userId" to userId,
+                    "type" to type,
+                    "titleAr" to titleAr,
+                    "titleEn" to titleEn,
+                    "bodyAr" to bodyAr,
+                    "bodyEn" to bodyEn,
+                    "isRead" to false,
+                    "createdAt" to nowIso()
+                )
+            ).await()
+        }
+    }
+
+    // --- Helpers & Mappers ---
+    private fun computeLevelProgress(totalXp: Int): Quad<Int, Int, Int, Int> {
+        var remaining = totalXp.coerceAtLeast(0)
+        var level = 1
+        while (level < 100) {
+            val needed = (100 + 25 * level.toDouble().pow(1.45)).roundToInt()
+            if (remaining >= needed) {
+                remaining -= needed
+                level++
+            } else {
+                return Quad(level, remaining, needed, ((remaining * 100) / needed).coerceIn(0, 100))
+            }
+        }
+        return Quad(100, 0, 0, 100)
+    }
+
+    private data class Quad<A, B, C, D>(val a: A, val b: B, val c: C, val d: D)
+
+    private fun mapUserDoc(uid: String, data: Map<String, Any>): UserProfile {
+        val xp = (data["xp"] as? Number)?.toInt() ?: 0
+        val (lv, curXp, nextXp, pct) = computeLevelProgress(xp)
+        val wins = (data["wins"] as? Number)?.toInt() ?: 0
+        val losses = (data["losses"] as? Number)?.toInt() ?: 0
+        val total = (data["totalMatches"] as? Number)?.toInt() ?: (wins + losses)
+        @Suppress("UNCHECKED_CAST")
+        val badgeCodes = (data["badges"] as? List<String>) ?: emptyList()
+
+        return UserProfile(
+            id = uid,
+            email = data["email"] as? String,
+            displayName = data["displayName"] as? String ?: "لاعب",
+            username = data["username"] as? String,
+            photoUrl = data["photoUrl"] as? String,
+            bio = data["bio"] as? String ?: "",
+            level = lv,
+            xp = xp,
+            currentLevelXp = curXp,
+            nextLevelXp = nextXp,
+            levelProgressPercent = pct,
+            wins = wins,
+            losses = losses,
+            totalMatches = total,
+            winRate = if (total > 0) (wins * 100) / total else 0,
+            winStreak = (data["winStreak"] as? Number)?.toInt() ?: 0,
+            bestStreak = (data["bestStreak"] as? Number)?.toInt() ?: 0,
+            rankScore = (data["rankScore"] as? Number)?.toInt() ?: 1000,
+            globalRank = 1,
+            role = data["role"] as? String ?: "USER",
+            allowEmbarrassing = data["allowEmbarrassing"] as? Boolean ?: true,
+            language = data["language"] as? String ?: session.language,
+            theme = data["theme"] as? String ?: "dark",
+            soundEnabled = data["soundEnabled"] as? Boolean ?: true,
+            needsProfileSetup = (data["username"] as? String).isNullOrBlank(),
+            badges = badgeCodes.map { BadgeDto(code = it, nameAr = it, nameEn = it, unlocked = true) }
+        )
+    }
+
+    private fun mapPlayerSummary(uid: String, data: Map<String, Any>) = PlayerSummary(
+        id = uid,
+        displayName = data["displayName"] as? String ?: "لاعب",
+        username = data["username"] as? String,
+        photoUrl = data["photoUrl"] as? String,
+        bio = data["bio"] as? String ?: "",
+        level = (data["level"] as? Number)?.toInt() ?: 1,
+        rankScore = (data["rankScore"] as? Number)?.toInt() ?: 1000,
+        wins = (data["wins"] as? Number)?.toInt() ?: 0,
+        losses = (data["losses"] as? Number)?.toInt() ?: 0
+    )
+
+    private fun mapChallenge(id: String, d: Map<String, Any?>, myUid: String): ChallengeItem {
+        val senderId = d["senderId"] as? String ?: ""
+        val receiverId = d["receiverId"] as? String ?: ""
+        return ChallengeItem(
+            id = id,
+            senderId = senderId,
+            receiverId = receiverId,
+            direction = if (senderId == myUid) "OUTGOING" else "INCOMING",
+            status = d["status"] as? String ?: "PENDING",
+            categoryId = d["categoryId"] as? String ?: "general_culture",
+            difficulty = d["difficulty"] as? String ?: "medium",
+            roundsPerPlayer = (d["roundsPerPlayer"] as? Number)?.toInt() ?: 5,
+            timeLimitSeconds = (d["timeLimitSeconds"] as? Number)?.toInt() ?: 25,
+            roomId = d["roomId"] as? String,
+            sender = PlayerSummary(id = senderId, displayName = d["senderName"] as? String ?: "لاعب", level = (d["senderLevel"] as? Number)?.toInt() ?: 1),
+            receiver = PlayerSummary(id = receiverId, displayName = d["receiverName"] as? String ?: "لاعب"),
+            createdAt = d["createdAt"] as? String ?: ""
+        )
+    }
+
+    @Suppress("UNCHECKED_CAST")
+    private fun mapRoom(id: String, d: Map<String, Any?>): RoomDto {
+        val rawMembers = (d["members"] as? List<Map<String, Any?>>) ?: emptyList()
+        val members = rawMembers.map { m ->
+            RoomMember(
+                userId = m["userId"] as? String ?: "",
+                displayName = m["displayName"] as? String ?: "",
+                username = m["username"] as? String,
+                photoUrl = m["photoUrl"] as? String,
+                level = (m["level"] as? Number)?.toInt() ?: 1,
+                role = m["role"] as? String ?: "PLAYER",
+                isReady = m["isReady"] as? Boolean ?: false,
+                isConnected = m["isConnected"] as? Boolean ?: true,
+                inVoice = m["inVoice"] as? Boolean ?: false,
+                isMicMuted = m["isMicMuted"] as? Boolean ?: false
+            )
+        }
+        return RoomDto(
+            id = id,
+            code = d["code"] as? String ?: "",
+            name = d["name"] as? String ?: "",
+            hostId = d["hostId"] as? String ?: "",
+            visibility = d["visibility"] as? String ?: "PRIVATE",
+            maxPlayers = (d["maxPlayers"] as? Number)?.toInt() ?: 2,
+            status = d["status"] as? String ?: "WAITING",
+            categoryId = d["categoryId"] as? String,
+            difficulty = d["difficulty"] as? String ?: "medium",
+            roundsPerPlayer = (d["roundsPerPlayer"] as? Number)?.toInt() ?: 5,
+            timeLimitSeconds = (d["timeLimitSeconds"] as? Number)?.toInt() ?: 25,
+            allowEmbarrassing = d["allowEmbarrassing"] as? Boolean ?: false,
+            voiceEnabled = d["voiceEnabled"] as? Boolean ?: true,
+            activeMatchId = d["activeMatchId"] as? String,
+            members = members
+        )
+    }
+
+    private fun memberToMap(m: RoomMember) = mapOf(
+        "userId" to m.userId,
+        "displayName" to m.displayName,
+        "username" to m.username,
+        "photoUrl" to m.photoUrl,
+        "level" to m.level,
+        "role" to m.role,
+        "isReady" to m.isReady,
+        "isConnected" to m.isConnected,
+        "inVoice" to m.inVoice,
+        "isMicMuted" to m.isMicMuted
+    )
+
+    private fun matchPlayerToMap(p: MatchPlayerDto) = mapOf(
+        "userId" to p.userId,
+        "displayName" to p.displayName,
+        "username" to p.username,
+        "photoUrl" to p.photoUrl,
+        "level" to p.level,
+        "turnOrder" to p.turnOrder,
+        "score" to p.score,
+        "correctAnswers" to p.correctAnswers,
+        "totalAnswers" to p.totalAnswers,
+        "connected" to p.connected
+    )
+
+    @Suppress("UNCHECKED_CAST")
+    private fun parseMatchPlayers(raw: Any?): List<MatchPlayerDto> {
+        val list = raw as? List<Map<String, Any?>> ?: return emptyList()
+        return list.map { m ->
+            MatchPlayerDto(
+                userId = m["userId"] as? String ?: "",
+                displayName = m["displayName"] as? String ?: "",
+                username = m["username"] as? String,
+                photoUrl = m["photoUrl"] as? String,
+                level = (m["level"] as? Number)?.toInt() ?: 1,
+                turnOrder = (m["turnOrder"] as? Number)?.toInt() ?: 0,
+                score = (m["score"] as? Number)?.toInt() ?: 0,
+                correctAnswers = (m["correctAnswers"] as? Number)?.toInt() ?: 0,
+                totalAnswers = (m["totalAnswers"] as? Number)?.toInt() ?: 0,
+                connected = m["connected"] as? Boolean ?: true
+            )
+        }
+    }
+
+    private fun localQuestionToMap(q: LocalQuestion) = mapOf(
+        "id" to q.id,
+        "categoryId" to q.categoryId,
+        "difficulty" to q.difficulty,
+        "questionType" to q.questionType,
+        "textAr" to q.textAr,
+        "textEn" to q.textEn,
+        "optionsAr" to q.optionsAr,
+        "optionsEn" to q.optionsEn,
+        "correctIndex" to q.correctIndex,
+        "explanationAr" to q.explanationAr,
+        "explanationEn" to q.explanationEn
+    )
+
+    @Suppress("UNCHECKED_CAST")
+    private fun parseLocalQuestion(raw: Any?): LocalQuestion {
+        val m = raw as? Map<String, Any?> ?: return LocalQuestion()
+        return LocalQuestion(
+            id = m["id"] as? String ?: "",
+            categoryId = m["categoryId"] as? String ?: "",
+            difficulty = m["difficulty"] as? String ?: "medium",
+            questionType = m["questionType"] as? String ?: "objective",
+            textAr = m["textAr"] as? String ?: "",
+            textEn = m["textEn"] as? String ?: "",
+            optionsAr = m["optionsAr"] as? List<String>,
+            optionsEn = m["optionsEn"] as? List<String>,
+            correctIndex = (m["correctIndex"] as? Number)?.toInt(),
+            explanationAr = m["explanationAr"] as? String ?: "",
+            explanationEn = m["explanationEn"] as? String ?: ""
+        )
+    }
+
+    @Suppress("UNCHECKED_CAST")
+    private fun parseTurnResult(matchId: String, raw: Any?): TurnResultDto? {
+        val m = raw as? Map<String, Any?> ?: return null
+        return TurnResultDto(
+            matchId = matchId,
+            turnNumber = (m["turnNumber"] as? Number)?.toInt() ?: 0,
+            playerId = m["playerId"] as? String ?: "",
+            isCorrect = m["isCorrect"] as? Boolean ?: false,
+            timedOut = m["timedOut"] as? Boolean ?: false,
+            pointsAwarded = (m["pointsAwarded"] as? Number)?.toInt() ?: 0,
+            explanationAr = m["explanationAr"] as? String ?: "",
+            explanationEn = m["explanationEn"] as? String ?: ""
+        )
+    }
+}

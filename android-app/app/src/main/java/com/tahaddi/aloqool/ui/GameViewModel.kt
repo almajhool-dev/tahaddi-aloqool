@@ -5,14 +5,17 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
+import android.util.Base64
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.google.firebase.firestore.ListenerRegistration
+import com.tahaddi.aloqool.BuildConfig
+import com.tahaddi.aloqool.data.firebase.FirebaseGameService
 import com.tahaddi.aloqool.data.local.SessionStore
 import com.tahaddi.aloqool.data.model.*
-import com.tahaddi.aloqool.data.network.ApiClient
 import com.tahaddi.aloqool.data.realtime.RealtimeEvent
-import com.tahaddi.aloqool.data.realtime.SocketManager
 import com.tahaddi.aloqool.data.voice.VoiceChatManager
+import com.tahaddi.aloqool.data.voice.VoiceSignalTransport
 import com.tahaddi.aloqool.service.GoogleAuthHelper
 import com.tahaddi.aloqool.service.NotificationHelper
 import com.tahaddi.aloqool.service.SoundEffectsManager
@@ -22,15 +25,16 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.json.JSONObject
 import java.io.ByteArrayOutputStream
 
 data class SetupDraft(
-    val mode: String = "CREATE_PRIVATE", // CREATE_PRIVATE | CREATE_PUBLIC | CHALLENGE | EDIT_ROOM
+    val mode: String = "CREATE_PRIVATE",
     val targetFriendId: String? = null,
     val targetFriendName: String? = null,
     val editingRoomId: String? = null,
     val roomName: String = "",
-    val categoryId: String = "general_culture",
+    val categoryId: String = "religious_islamic",
     val difficulty: String = "medium",
     val roundsPerPlayer: Int = 5,
     val timeLimitSeconds: Int = 25,
@@ -49,7 +53,7 @@ data class UiState(
     val isDarkTheme: Boolean = true,
     val soundEnabled: Boolean = true,
     val serverUrl: String = "",
-    val socketConnected: Boolean = false,
+    val socketConnected: Boolean = true,
 
     val friendsPayload: FriendsPayload = FriendsPayload(),
     val searchResults: List<PlayerSummary> = emptyList(),
@@ -80,9 +84,9 @@ data class UiState(
         get() {
             val minVer = remoteConfig["appMinVersionCode"]?.toIntOrNull() ?: 0
             val forced = remoteConfig["forceUpdate"] == "true"
-            return (minVer > com.tahaddi.aloqool.BuildConfig.VERSION_CODE) ||
-                (forced && (remoteConfig["appLatestVersionName"]?.isNotBlank() == true) &&
-                    remoteConfig["appLatestVersionName"] != com.tahaddi.aloqool.BuildConfig.VERSION_NAME)
+            return (minVer > BuildConfig.VERSION_CODE) ||
+                (forced && !remoteConfig["appLatestVersionName"].isNullOrBlank() &&
+                    remoteConfig["appLatestVersionName"] != BuildConfig.VERSION_NAME)
         }
     val maintenanceMode: Boolean
         get() = remoteConfig["maintenanceMode"] == "true"
@@ -90,17 +94,63 @@ data class UiState(
 
 class GameViewModel(application: Application) : AndroidViewModel(application) {
     val session = SessionStore(application)
-    val api = ApiClient(session)
-    val socket = SocketManager(session)
-    val voice = VoiceChatManager(application, socket)
+    val firebase = FirebaseGameService(application, session)
     val sounds = SoundEffectsManager(application, session)
+
+    private val voiceTransport = object : VoiceSignalTransport {
+        override fun onJoinVoice(roomId: String, onPeersReady: (List<String>) -> Unit) {
+            val myUid = firebase.currentUid() ?: return
+            viewModelScope.launch {
+                runCatching {
+                    firebase.updateRoomMemberFlag(roomId, myUid) { it.copy(inVoice = true, isMicMuted = false) }
+                }
+                val peers = _state.value.activeRoom?.members
+                    ?.filter { it.inVoice && it.userId != myUid }
+                    ?.map { it.userId }
+                    ?: emptyList()
+                onPeersReady(peers)
+            }
+        }
+
+        override fun onLeaveVoice(roomId: String) {
+            val myUid = firebase.currentUid() ?: return
+            viewModelScope.launch {
+                runCatching {
+                    firebase.updateRoomMemberFlag(roomId, myUid) { it.copy(inVoice = false, isMicMuted = false) }
+                }
+            }
+        }
+
+        override fun onMuteChanged(roomId: String, isMuted: Boolean) {
+            val myUid = firebase.currentUid() ?: return
+            viewModelScope.launch {
+                runCatching {
+                    firebase.updateRoomMemberFlag(roomId, myUid) { it.copy(isMicMuted = isMuted) }
+                }
+            }
+        }
+
+        override fun sendOffer(roomId: String, targetUserId: String, sdp: JSONObject) {
+            firebase.sendVoiceSignal(roomId, targetUserId, "offer", sdp)
+        }
+
+        override fun sendAnswer(roomId: String, targetUserId: String, sdp: JSONObject) {
+            firebase.sendVoiceSignal(roomId, targetUserId, "answer", sdp)
+        }
+
+        override fun sendIce(roomId: String, targetUserId: String, candidate: JSONObject) {
+            firebase.sendVoiceSignal(roomId, targetUserId, "ice", candidate)
+        }
+    }
+
+    val voice = VoiceChatManager(application, voiceTransport)
 
     private val _state = MutableStateFlow(
         UiState(
             language = session.language,
             isDarkTheme = session.isDarkTheme,
             soundEnabled = session.soundEnabled,
-            serverUrl = session.serverUrl,
+            categories = firebase.questionEngine.categories,
             user = session.getCachedUser()
         )
     )
@@ -110,21 +160,28 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     val micMuted: StateFlow<Boolean> = voice.micMuted
     val locallyMutedPeers: StateFlow<Set<String>> = voice.locallyMutedPeers
 
+    private var configListener: ListenerRegistration? = null
+    private var notifListener: ListenerRegistration? = null
+    private var challengeListener: ListenerRegistration? = null
+    private var pendingChallengeListener: ListenerRegistration? = null
+    private var roomListener: ListenerRegistration? = null
+    private var roomMsgListener: ListenerRegistration? = null
+    private var voiceSignalListener: ListenerRegistration? = null
+    private var matchListener: ListenerRegistration? = null
     private var timerJob: Job? = null
+    private var lastObservedTurnKey: String = ""
 
     init {
-        observeSocket()
+        configListener = firebase.observeRemoteConfig { cfg ->
+            _state.update { it.copy(remoteConfig = cfg) }
+        }
         bootstrap()
     }
 
     private fun bootstrap() {
         viewModelScope.launch {
-            // Always check live Remote Config & Force Update status from production server
-            runCatching { api.fetchPublicConfig() }
-                .onSuccess { cfg -> _state.update { it.copy(remoteConfig = cfg) } }
-
-            if (session.accessToken.isNotBlank()) {
-                runCatching { api.fetchMe() }
+            if (firebase.currentUid() != null) {
+                runCatching { firebase.fetchMe() }
                     .onSuccess { user ->
                         _state.update {
                             it.copy(
@@ -132,204 +189,42 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                                 user = user,
                                 language = user.language,
                                 isDarkTheme = user.theme != "light",
-                                soundEnabled = user.soundEnabled
+                                soundEnabled = user.soundEnabled,
+                                socketConnected = true
                             )
                         }
-                        session.language = user.language
-                        session.isDarkTheme = user.theme != "light"
-                        session.soundEnabled = user.soundEnabled
-                        socket.connect()
+                        attachUserListeners()
                         refreshHomeData()
                     }
                     .onFailure {
-                        _state.update { it.copy(initialized = true) }
+                        _state.update { it.copy(initialized = true, user = null) }
                     }
             } else {
-                delay(700)
-                _state.update { it.copy(initialized = true) }
+                delay(650)
+                _state.update { it.copy(initialized = true, user = null) }
             }
         }
     }
 
-    private fun observeSocket() {
-        viewModelScope.launch {
-            socket.connected.collect { ok ->
-                _state.update { it.copy(socketConnected = ok) }
+    private fun attachUserListeners() {
+        notifListener?.remove()
+        notifListener = firebase.observeNotifications { list ->
+            val prevIds = _state.value.notifications.map { it.id }.toSet()
+            val newest = list.firstOrNull { !it.isRead && !prevIds.contains(it.id) }
+            if (newest != null && prevIds.isNotEmpty()) {
+                val isEn = _state.value.language == "en"
+                NotificationHelper.showNotification(
+                    getApplication(),
+                    if (isEn) newest.titleEn else newest.titleAr,
+                    if (isEn) newest.bodyEn else newest.bodyAr
+                )
             }
+            _state.update { it.copy(notifications = list) }
         }
 
-        viewModelScope.launch {
-            socket.events.collect { event ->
-                when (event) {
-                    is RealtimeEvent.RoomUpdated -> {
-                        _state.update { it.copy(activeRoom = event.room) }
-                    }
-                    is RealtimeEvent.RoomClosed -> {
-                        if (_state.value.activeRoom?.id == event.roomId) {
-                            voice.leaveVoiceChannel()
-                            _state.update {
-                                it.copy(activeRoom = null, activeMatch = null, navigationTrigger = "home")
-                            }
-                        }
-                    }
-                    is RealtimeEvent.ChatMessage -> {
-                        _state.update { it.copy(roomMessages = (it.roomMessages + event.message).takeLast(80)) }
-                    }
-                    is RealtimeEvent.ChallengeReceived -> {
-                        sounds.playJoin()
-                        refreshChallenges()
-                        NotificationHelper.showNotification(
-                            getApplication(),
-                            if (_state.value.language == "en") "New Challenge!" else "تحدّي جديد!",
-                            if (_state.value.language == "en") "${event.senderName} challenged you!"
-                            else "يتحداك ${event.senderName} في مباراة مباشرة!"
-                        )
-                    }
-                    is RealtimeEvent.ChallengeAccepted -> {
-                        sounds.playJoin()
-                        enterRoom(event.room)
-                        _state.update { it.copy(pendingChallenge = null, navigationTrigger = "room_lobby") }
-                    }
-                    is RealtimeEvent.ChallengeRejected -> {
-                        _state.update {
-                            it.copy(
-                                pendingChallenge = null,
-                                info = if (it.language == "en") "Challenge declined" else "تم رفض التحدي",
-                                navigationTrigger = "challenges"
-                            )
-                        }
-                    }
-                    is RealtimeEvent.MatchStarted -> {
-                        sounds.playJoin()
-                        _state.update {
-                            it.copy(
-                                activeMatch = event.snapshot,
-                                lastTurnResult = null,
-                                pendingOpenVote = null,
-                                tieBreakerBannerRound = 0,
-                                matchEnded = null,
-                                navigationTrigger = "match"
-                            )
-                        }
-                        startCountdown(event.snapshot.timeLimitSeconds)
-                    }
-                    is RealtimeEvent.TurnStarted -> {
-                        _state.update { curr ->
-                            val m = curr.activeMatch ?: return@update curr
-                            val nextTurn = MatchTurnDto(
-                                turnNumber = event.turnNumber,
-                                roundNumber = event.roundNumber,
-                                isTieBreaker = event.isTieBreaker,
-                                playerId = event.playerId,
-                                phase = "ANSWERING",
-                                remainingMs = event.timeLimitSeconds * 1000L,
-                                question = event.question
-                            )
-                            curr.copy(
-                                activeMatch = m.copy(
-                                    status = if (event.isTieBreaker) "TIE_BREAKER" else "ACTIVE",
-                                    roundNumber = event.roundNumber,
-                                    tieBreakerRounds = event.tieBreakerRound,
-                                    currentTurn = nextTurn
-                                ),
-                                pendingOpenVote = null
-                            )
-                        }
-                        startCountdown(event.timeLimitSeconds)
-                    }
-                    is RealtimeEvent.OpenAnswerSubmitted -> {
-                        _state.update { it.copy(pendingOpenVote = event) }
-                    }
-                    is RealtimeEvent.TurnResult -> {
-                        timerJob?.cancel()
-                        if (event.result.isCorrect) sounds.playCorrect() else sounds.playWrong()
-                        _state.update { curr ->
-                            val m = curr.activeMatch
-                            val updatedPlayers = m?.players?.map { p ->
-                                val scoreMatch = event.result.scores.find { it.userId == p.userId }
-                                if (scoreMatch != null) p.copy(score = scoreMatch.score, correctAnswers = scoreMatch.correctAnswers)
-                                else p
-                            } ?: emptyList()
-                            curr.copy(
-                                activeMatch = m?.copy(players = updatedPlayers),
-                                lastTurnResult = event.result,
-                                pendingOpenVote = null
-                            )
-                        }
-                    }
-                    is RealtimeEvent.TieBreakerStarted -> {
-                        sounds.playJoin()
-                        _state.update { it.copy(tieBreakerBannerRound = event.round) }
-                    }
-                    is RealtimeEvent.MatchEnded -> {
-                        timerJob?.cancel()
-                        val myId = _state.value.user?.id
-                        if (event.ended.winnerId == myId) sounds.playWin() else sounds.playLose()
-                        _state.update {
-                            it.copy(
-                                activeMatch = null,
-                                matchEnded = event.ended,
-                                pendingOpenVote = null,
-                                navigationTrigger = "match_result"
-                            )
-                        }
-                        refreshProfile()
-                    }
-                    is RealtimeEvent.MatchStateSync -> {
-                        val first = event.matches.firstOrNull()
-                        if (first != null) {
-                            _state.update {
-                                it.copy(activeMatch = first, navigationTrigger = "match")
-                            }
-                            startCountdown((first.currentTurn?.remainingMs ?: 20000L).toInt() / 1000)
-                        }
-                    }
-                    is RealtimeEvent.PlayerConnection -> {
-                        _state.update { curr ->
-                            val m = curr.activeMatch ?: return@update curr
-                            curr.copy(
-                                activeMatch = m.copy(
-                                    players = m.players.map { p ->
-                                        if (p.userId == event.userId) p.copy(connected = event.connected) else p
-                                    }
-                                )
-                            )
-                        }
-                    }
-                    is RealtimeEvent.NotificationArrived -> {
-                        val n = event.notification
-                        _state.update { it.copy(notifications = listOf(n) + it.notifications) }
-                        val isEn = _state.value.language == "en"
-                        NotificationHelper.showNotification(
-                            getApplication(),
-                            if (isEn) n.titleEn else n.titleAr,
-                            if (isEn) n.bodyEn else n.bodyAr
-                        )
-                    }
-                    is RealtimeEvent.AppConfigUpdated -> {
-                        _state.update { it.copy(remoteConfig = event.settings) }
-                    }
-                    is RealtimeEvent.VoicePeerJoined -> Unit
-                    is RealtimeEvent.VoicePeerLeft -> voice.handlePeerLeft(event.userId)
-                    is RealtimeEvent.WebRtcOffer -> voice.handleIncomingOffer(event.roomId, event.fromUserId, event.sdp)
-                    is RealtimeEvent.WebRtcAnswer -> voice.handleIncomingAnswer(event.roomId, event.fromUserId, event.sdp)
-                    is RealtimeEvent.WebRtcIceCandidate -> voice.handleIncomingIce(event.roomId, event.fromUserId, event.candidate)
-                }
-            }
-        }
-    }
-
-    private fun startCountdown(seconds: Int) {
-        timerJob?.cancel()
-        _state.update { it.copy(turnRemainingSeconds = seconds.coerceAtLeast(1)) }
-        timerJob = viewModelScope.launch {
-            var remaining = seconds.coerceAtLeast(1)
-            while (remaining > 0) {
-                delay(1000)
-                remaining -= 1
-                _state.update { it.copy(turnRemainingSeconds = remaining) }
-                if (remaining in 1..5) sounds.playTick()
-            }
+        challengeListener?.remove()
+        challengeListener = firebase.observeChallenges { _ ->
+            refreshChallenges()
         }
     }
 
@@ -347,34 +242,30 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             val tokenResult = GoogleAuthHelper(activityContext).signInAndGetIdToken(null)
             tokenResult.fold(
                 onSuccess = { idToken ->
-                    runCatching { api.signInWithGoogle(idToken) }
-                        .onSuccess { authRes ->
+                    runCatching { firebase.signInWithGoogleIdToken(idToken) }
+                        .onSuccess { user ->
                             _state.update {
                                 it.copy(
                                     loading = false,
-                                    user = authRes.user,
-                                    navigationTrigger = if (authRes.user.needsProfileSetup) "profile_setup" else "home"
+                                    user = user,
+                                    socketConnected = true,
+                                    navigationTrigger = if (user.needsProfileSetup) "profile_setup" else "home"
                                 )
                             }
-                            socket.connect()
+                            attachUserListeners()
                             refreshHomeData()
                         }
                         .onFailure { err ->
-                            val msg = if (_state.value.language == "en") {
-                                "Could not reach game server. Try Instant 3D Mode or retry shortly."
-                            } else {
-                                "تعذّر الاتصال بالسيرفر الآن — يمكنك اللعب فوراً في وضع التحدّي 3D أو المحاولة بعد ثوانٍ."
-                            }
-                            _state.update { it.copy(loading = false, error = err.message?.takeIf { it.contains("BANNED") } ?: msg) }
+                            _state.update { it.copy(loading = false, error = err.message ?: "خطأ في تسجيل الدخول") }
                         }
                 },
-                onFailure = {
-                    val friendly = if (_state.value.language == "en") {
-                        "Google Sign-In is being activated on this build. Use Play Now 3D right away!"
-                    } else {
-                        "تسجيل Google بانتظار ربط OAuth Client ID في لوحة Google — يمكنك الضغط على (العب الآن 3D) فوراً!"
+                onFailure = { err ->
+                    _state.update {
+                        it.copy(
+                            loading = false,
+                            error = err.localizedMessage ?: "تعذّر فتح نافذة Google، تأكد من وجود حساب Google على الهاتف"
+                        )
                     }
-                    _state.update { it.copy(loading = false, error = friendly) }
                 }
             )
         }
@@ -387,13 +278,12 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         refreshChallenges()
         refreshPublicRooms()
         refreshLeaderboard(_state.value.leaderboardScope)
-        refreshNotifications()
     }
 
     fun refreshProfile() = launchSafe {
-        val user = api.fetchMe()
-        val badges = runCatching { api.getBadges() }.getOrDefault(emptyList())
-        val history = runCatching { api.getMatchHistory() }.getOrDefault(emptyList())
+        val user = firebase.fetchMe()
+        val badges = firebase.getBadges(user)
+        val history = runCatching { firebase.getMatchHistory() }.getOrDefault(emptyList())
         _state.update { it.copy(user = user, allBadges = badges, matchHistory = history) }
     }
 
@@ -401,13 +291,13 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             _state.update { it.copy(loading = true, error = null) }
             runCatching {
-                api.updateProfile(displayName = displayName, username = username, bio = bio)
+                firebase.updateProfile(displayName = displayName, username = username, bio = bio)
             }.onSuccess { user ->
                 _state.update {
                     it.copy(
                         loading = false,
                         user = user,
-                        info = if (it.language == "en") "Profile saved" else "تم حفظ الملف الشخصي",
+                        info = if (it.language == "en") "Profile saved" else "تم حفظ الملف الشخصي بنجاح",
                         navigationTrigger = if (navigateHomeAfter) "home" else null
                     )
                 }
@@ -421,24 +311,20 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             _state.update { it.copy(loading = true, error = null) }
             runCatching {
-                val bytes = withContext(Dispatchers.IO) {
+                val dataUri = withContext(Dispatchers.IO) {
                     val stream = getApplication<Application>().contentResolver.openInputStream(uri)
-                        ?: throw IllegalStateException("Cannot read image")
+                        ?: throw IllegalStateException("تعذّر قراءة الصورة")
                     val bmp = BitmapFactory.decodeStream(stream)
                     stream.close()
-                    val scaled = Bitmap.createScaledBitmap(bmp, 512, 512, true)
+                    val scaled = Bitmap.createScaledBitmap(bmp, 180, 180, true)
                     val out = ByteArrayOutputStream()
-                    scaled.compress(Bitmap.CompressFormat.JPEG, 85, out)
-                    out.toByteArray()
+                    scaled.compress(Bitmap.CompressFormat.JPEG, 78, out)
+                    "data:image/jpeg;base64," + Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP)
                 }
-                api.uploadAvatar(bytes, "image/jpeg")
+                firebase.updateProfile(photoDataUri = dataUri)
             }.onSuccess { user ->
                 _state.update {
-                    it.copy(
-                        loading = false,
-                        user = user,
-                        info = if (it.language == "en") "Avatar updated" else "تم تحديث الصورة الشخصية"
-                    )
+                    it.copy(loading = false, user = user, info = if (it.language == "en") "Avatar updated" else "تم تحديث صورتك الشخصية")
                 }
             }.onFailure { err ->
                 _state.update { it.copy(loading = false, error = err.message) }
@@ -462,46 +348,48 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                 soundEnabled = soundEnabled ?: it.soundEnabled
             )
         }
-        launchSafe {
-            val updated = api.updateProfile(
-                language = language,
-                theme = isDarkTheme?.let { if (it) "dark" else "light" },
-                soundEnabled = soundEnabled,
-                allowEmbarrassing = allowEmbarrassing
-            )
-            _state.update { it.copy(user = updated) }
-            if (allowEmbarrassing != null) refreshCategories()
+        if (firebase.currentUid() != null) {
+            launchSafe {
+                val updated = firebase.updateProfile(
+                    language = language,
+                    theme = isDarkTheme?.let { if (it) "dark" else "light" },
+                    soundEnabled = soundEnabled,
+                    allowEmbarrassing = allowEmbarrassing
+                )
+                _state.update { it.copy(user = updated) }
+                if (allowEmbarrassing != null) refreshCategories()
+            }
         }
     }
 
     fun searchUsers(query: String) = launchSafe {
-        val list = if (query.trim().length >= 2) api.searchUsers(query.trim()) else emptyList()
+        val list = firebase.searchUsers(query)
         _state.update { it.copy(searchResults = list) }
     }
 
     fun refreshFriends() = launchSafe {
-        val payload = api.getFriends()
+        val payload = firebase.getFriends()
         _state.update { it.copy(friendsPayload = payload) }
     }
 
     fun sendFriendRequest(targetUserId: String) = launchSafe {
-        api.sendFriendRequest(targetUserId)
+        firebase.sendFriendRequest(targetUserId, _state.value.user?.displayName ?: "لاعب")
         _state.update { it.copy(info = if (it.language == "en") "Friend request sent" else "تم إرسال طلب الصداقة") }
         refreshFriends()
     }
 
     fun acceptFriend(friendshipId: String) = launchSafe {
-        api.acceptFriendRequest(friendshipId)
+        firebase.respondFriendRequest(friendshipId, true, _state.value.user?.displayName ?: "لاعب")
         refreshFriends()
     }
 
     fun rejectFriend(friendshipId: String) = launchSafe {
-        api.rejectFriendRequest(friendshipId)
+        firebase.respondFriendRequest(friendshipId, false, _state.value.user?.displayName ?: "لاعب")
         refreshFriends()
     }
 
     fun refreshChallenges() = launchSafe {
-        val list = api.getChallenges()
+        val list = firebase.getAllMyChallenges()
         _state.update { it.copy(challenges = list) }
     }
 
@@ -540,13 +428,16 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
 
     fun confirmSetupAndProceed() {
         val draft = _state.value.setupDraft
+        val me = _state.value.user ?: return
         viewModelScope.launch {
             _state.update { it.copy(loading = true, error = null) }
             runCatching {
                 when (draft.mode) {
                     "CHALLENGE" -> {
-                        val ch = api.sendChallenge(
+                        val ch = firebase.sendChallenge(
+                            me = me,
                             receiverId = draft.targetFriendId!!,
+                            receiverName = draft.targetFriendName ?: "صديق",
                             categoryId = draft.categoryId,
                             difficulty = draft.difficulty,
                             roundsPerPlayer = draft.roundsPerPlayer,
@@ -555,10 +446,27 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                         _state.update {
                             it.copy(loading = false, pendingChallenge = ch, navigationTrigger = "challenge_waiting")
                         }
+                        pendingChallengeListener?.remove()
+                        pendingChallengeListener = firebase.observeChallengeById(ch.id) { updated ->
+                            if (updated.status == "ACCEPTED" && !updated.roomId.isNullOrBlank()) {
+                                pendingChallengeListener?.remove()
+                                enterRoomById(updated.roomId)
+                                _state.update { it.copy(pendingChallenge = null, navigationTrigger = "room_lobby") }
+                            } else if (updated.status == "REJECTED") {
+                                pendingChallengeListener?.remove()
+                                _state.update {
+                                    it.copy(
+                                        pendingChallenge = null,
+                                        info = if (it.language == "en") "Challenge declined" else "تم رفض التحدي",
+                                        navigationTrigger = "challenges"
+                                    )
+                                }
+                            }
+                        }
                         refreshChallenges()
                     }
                     "EDIT_ROOM" -> {
-                        val updated = api.updateRoomSettings(
+                        val updated = firebase.updateRoomSettings(
                             roomId = draft.editingRoomId!!,
                             categoryId = draft.categoryId,
                             difficulty = draft.difficulty,
@@ -569,7 +477,8 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                         _state.update { it.copy(loading = false, activeRoom = updated, navigationTrigger = "room_lobby") }
                     }
                     else -> {
-                        val room = api.createRoom(
+                        val room = firebase.createRoom(
+                            host = me,
                             name = draft.roomName,
                             visibility = if (draft.mode == "CREATE_PUBLIC") "PUBLIC" else "PRIVATE",
                             maxPlayers = draft.maxPlayers,
@@ -591,130 +500,217 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun acceptChallenge(challengeId: String) = launchSafe {
-        val room = api.acceptChallenge(challengeId)
+        val me = _state.value.user ?: return@launchSafe
+        val room = firebase.acceptChallenge(challengeId, me)
         enterRoom(room)
         _state.update { it.copy(navigationTrigger = "room_lobby") }
         refreshChallenges()
     }
 
     fun rejectChallenge(challengeId: String) = launchSafe {
-        api.rejectChallenge(challengeId)
+        firebase.rejectChallenge(challengeId)
         refreshChallenges()
     }
 
     fun joinRoomByCode(code: String) {
+        val me = _state.value.user ?: return
         viewModelScope.launch {
             _state.update { it.copy(loading = true, error = null) }
-            runCatching { api.joinRoomByCode(code) }
-                .onSuccess { (room, activeMatch) ->
+            runCatching { firebase.joinRoomByCode(code, me) }
+                .onSuccess { room ->
                     enterRoom(room)
-                    _state.update {
-                        it.copy(
-                            loading = false,
-                            activeMatch = activeMatch,
-                            navigationTrigger = if (activeMatch != null) "match" else "room_lobby"
-                        )
-                    }
+                    _state.update { it.copy(loading = false, navigationTrigger = "room_lobby") }
                 }
                 .onFailure { err -> _state.update { it.copy(loading = false, error = err.message) } }
         }
     }
 
     fun joinPublicRoom(roomId: String) {
+        val me = _state.value.user ?: return
         viewModelScope.launch {
             _state.update { it.copy(loading = true, error = null) }
-            runCatching { api.joinRoom(roomId) }
-                .onSuccess { (room, activeMatch) ->
+            runCatching { firebase.joinRoom(roomId, me) }
+                .onSuccess { room ->
                     enterRoom(room)
-                    _state.update {
-                        it.copy(
-                            loading = false,
-                            activeMatch = activeMatch,
-                            navigationTrigger = if (activeMatch != null) "match" else "room_lobby"
-                        )
-                    }
+                    _state.update { it.copy(loading = false, navigationTrigger = "room_lobby") }
                 }
                 .onFailure { err -> _state.update { it.copy(loading = false, error = err.message) } }
         }
     }
 
+    private fun enterRoomById(roomId: String) {
+        enterRoom(RoomDto(id = roomId))
+    }
+
     private fun enterRoom(room: RoomDto) {
         sounds.playJoin()
         _state.update { it.copy(activeRoom = room, roomMessages = emptyList()) }
-        socket.subscribeRoom(room.id) { freshRoom, msgs, liveMatch ->
-            _state.update {
-                it.copy(
-                    activeRoom = freshRoom ?: room,
-                    roomMessages = msgs,
-                    activeMatch = liveMatch ?: it.activeMatch
-                )
+
+        roomListener?.remove()
+        roomListener = firebase.observeRoom(room.id) { fresh ->
+            if (fresh == null) {
+                voice.leaveVoiceChannel()
+                _state.update { it.copy(activeRoom = null, activeMatch = null, navigationTrigger = "home") }
+                return@observeRoom
+            }
+            val prevMatchId = _state.value.activeRoom?.activeMatchId
+            _state.update { it.copy(activeRoom = fresh) }
+            if (!fresh.activeMatchId.isNullOrBlank() && fresh.activeMatchId != prevMatchId) {
+                attachMatchListener(fresh.activeMatchId)
+            }
+        }
+
+        roomMsgListener?.remove()
+        roomMsgListener = firebase.observeRoomMessages(room.id) { msgs ->
+            _state.update { it.copy(roomMessages = msgs) }
+        }
+
+        voiceSignalListener?.remove()
+        voiceSignalListener = firebase.observeVoiceSignals(room.id) { fromUid, type, payload ->
+            when (type) {
+                "offer" -> voice.handleIncomingOffer(room.id, fromUid, payload)
+                "answer" -> voice.handleIncomingAnswer(room.id, fromUid, payload)
+                "ice" -> voice.handleIncomingIce(room.id, fromUid, payload)
+            }
+        }
+    }
+
+    private fun attachMatchListener(matchId: String) {
+        matchListener?.remove()
+        lastObservedTurnKey = ""
+        _state.update { it.copy(matchEnded = null, lastTurnResult = null, navigationTrigger = "match") }
+
+        matchListener = firebase.observeMatch(matchId) { snapshot, lastRes, ended ->
+            if (ended != null) {
+                timerJob?.cancel()
+                matchListener?.remove()
+                val myId = firebase.currentUid()
+                if (ended.winnerId == myId) sounds.playWin() else sounds.playLose()
+                _state.update {
+                    it.copy(
+                        activeMatch = null,
+                        lastTurnResult = lastRes,
+                        matchEnded = ended,
+                        pendingOpenVote = null,
+                        navigationTrigger = "match_result"
+                    )
+                }
+                refreshProfile()
+                return@observeMatch
+            }
+            if (snapshot != null) {
+                val turn = snapshot.currentTurn
+                val turnKey = "${snapshot.matchId}_${turn?.turnNumber}_${turn?.phase}"
+                val openVote = if (turn?.phase == "VOTING" && !turn.openAnswerText.isNullOrBlank()) {
+                    RealtimeEvent.OpenAnswerSubmitted(
+                        matchId = snapshot.matchId,
+                        turnNumber = turn.turnNumber,
+                        playerId = turn.playerId,
+                        openAnswerText = turn.openAnswerText,
+                        criteria = turn.question.evaluationCriteria ?: emptyList()
+                    )
+                } else null
+
+                _state.update {
+                    it.copy(
+                        activeMatch = snapshot,
+                        lastTurnResult = lastRes,
+                        pendingOpenVote = openVote,
+                        tieBreakerBannerRound = snapshot.tieBreakerRounds
+                    )
+                }
+                if (turnKey != lastObservedTurnKey && turn?.phase == "ANSWERING") {
+                    lastObservedTurnKey = turnKey
+                    if (lastRes != null) {
+                        if (lastRes.isCorrect) sounds.playCorrect() else sounds.playWrong()
+                    }
+                    startCountdown(snapshot.matchId, snapshot.timeLimitSeconds, turn.playerId == firebase.currentUid())
+                }
+            }
+        }
+    }
+
+    private fun startCountdown(matchId: String, seconds: Int, isMyTurn: Boolean) {
+        timerJob?.cancel()
+        _state.update { it.copy(turnRemainingSeconds = seconds.coerceAtLeast(1)) }
+        timerJob = viewModelScope.launch {
+            var remaining = seconds.coerceAtLeast(1)
+            while (remaining > 0) {
+                delay(1000)
+                remaining -= 1
+                _state.update { it.copy(turnRemainingSeconds = remaining) }
+                if (remaining in 1..5) sounds.playTick()
+            }
+            if (isMyTurn) {
+                runCatching { firebase.submitLiveObjectiveAnswer(matchId, -1, 0) }
             }
         }
     }
 
     fun leaveActiveRoom() {
         val roomId = _state.value.activeRoom?.id ?: return
+        val uid = firebase.currentUid() ?: return
         voice.leaveVoiceChannel()
-        launchSafe { api.leaveRoom(roomId) }
+        roomListener?.remove()
+        roomMsgListener?.remove()
+        voiceSignalListener?.remove()
+        matchListener?.remove()
+        launchSafe { firebase.leaveRoom(roomId, uid) }
         _state.update { it.copy(activeRoom = null, activeMatch = null, roomMessages = emptyList(), navigationTrigger = "home") }
     }
 
     fun toggleReady() {
         val room = _state.value.activeRoom ?: return
-        val me = room.members.find { it.userId == _state.value.user?.id } ?: return
-        socket.setReady(room.id, !me.isReady)
+        val uid = firebase.currentUid() ?: return
+        launchSafe {
+            firebase.updateRoomMemberFlag(room.id, uid) { it.copy(isReady = !it.isReady) }
+        }
     }
 
     fun inviteFriendToActiveRoom(friendUserId: String) = launchSafe {
-        val roomId = _state.value.activeRoom?.id ?: return@launchSafe
-        api.inviteToRoom(roomId, friendUserId)
+        val room = _state.value.activeRoom ?: return@launchSafe
+        firebase.inviteFriendToRoom(room, friendUserId, _state.value.user?.displayName ?: "لاعب")
         _state.update { it.copy(info = if (it.language == "en") "Invite sent!" else "تم إرسال الدعوة بنجاح!") }
     }
 
     fun sendRoomChat(text: String) {
         val roomId = _state.value.activeRoom?.id ?: return
-        if (text.isBlank()) return
-        socket.sendChat(roomId, text.trim())
+        val me = _state.value.user ?: return
+        launchSafe { firebase.sendRoomMessage(roomId, me, text) }
     }
 
     fun startActiveRoomMatch() {
-        val roomId = _state.value.activeRoom?.id ?: return
+        val room = _state.value.activeRoom ?: return
         viewModelScope.launch {
             _state.update { it.copy(loading = true, error = null) }
-            runCatching { api.startMatch(roomId) }
-                .onSuccess { _state.update { it.copy(loading = false) } }
+            runCatching { firebase.startLiveMatch(room) }
+                .onSuccess { matchId ->
+                    _state.update { it.copy(loading = false) }
+                    attachMatchListener(matchId)
+                }
                 .onFailure { err -> _state.update { it.copy(loading = false, error = err.message) } }
         }
     }
 
     fun submitObjectiveAnswer(optionIndex: Int) {
         val match = _state.value.activeMatch ?: return
-        val turn = match.currentTurn ?: return
-        socket.submitObjectiveAnswer(match.matchId, turn.turnNumber, optionIndex) { ok, err ->
-            if (!ok && !err.isNullOrBlank()) {
-                _state.update { it.copy(error = err) }
-            }
+        timerJob?.cancel()
+        launchSafe {
+            firebase.submitLiveObjectiveAnswer(match.matchId, optionIndex, _state.value.turnRemainingSeconds)
         }
     }
 
     fun submitOpenAnswer(text: String) {
         val match = _state.value.activeMatch ?: return
-        val turn = match.currentTurn ?: return
-        socket.submitOpenAnswer(match.matchId, turn.turnNumber, text) { ok, err ->
-            if (!ok && !err.isNullOrBlank()) {
-                _state.update { it.copy(error = err) }
-            }
-        }
+        timerJob?.cancel()
+        launchSafe { firebase.submitLiveOpenAnswer(match.matchId, text) }
     }
 
     fun submitOpenVote(scores: Map<String, Int>) {
-        val voteEvent = _state.value.pendingOpenVote ?: return
-        socket.submitOpenVote(voteEvent.matchId, voteEvent.turnNumber, scores) { ok, err ->
-            if (ok) {
-                _state.update { it.copy(pendingOpenVote = null) }
-            } else if (!err.isNullOrBlank()) {
-                _state.update { it.copy(error = err) }
-            }
+        val vote = _state.value.pendingOpenVote ?: return
+        launchSafe {
+            firebase.submitLiveOpenVote(vote.matchId, scores)
+            _state.update { it.copy(pendingOpenVote = null) }
         }
     }
 
@@ -727,39 +723,42 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     fun toggleMicMute() = voice.toggleMicMute()
     fun toggleMutePeer(peerUserId: String) = voice.toggleMuteRemotePeer(peerUserId)
 
-    fun refreshCategories(includeSensitive: Boolean? = null) = launchSafe {
-        val list = api.getCategories(includeSensitive)
-        _state.update { it.copy(categories = list) }
+    fun refreshCategories(includeSensitive: Boolean? = null) {
+        val allow = includeSensitive ?: (_state.value.user?.allowEmbarrassing == true)
+        val filtered = firebase.questionEngine.categories.filter { allow || !it.isSensitive }
+        _state.update { it.copy(categories = filtered) }
     }
 
     fun refreshPublicRooms() = launchSafe {
-        val list = api.getPublicRooms()
+        val list = firebase.getPublicRooms()
         _state.update { it.copy(publicRooms = list) }
     }
 
     fun refreshLeaderboard(scope: String) = launchSafe {
-        val list = api.getLeaderboard(scope)
+        val list = firebase.getLeaderboard(scope)
         _state.update { it.copy(leaderboardScope = scope, leaderboard = list) }
     }
 
-    fun refreshNotifications() = launchSafe {
-        val list = api.getNotifications()
-        _state.update { it.copy(notifications = list) }
-    }
+    fun refreshNotifications() {}
 
     fun markAllNotificationsRead() = launchSafe {
-        api.markNotificationsRead()
-        refreshNotifications()
+        firebase.markAllNotificationsRead()
     }
 
     fun submitReport(targetType: String, targetId: String, reason: String, details: String) = launchSafe {
-        api.submitReport(targetType, targetId, reason, details)
-        _state.update { it.copy(info = if (it.language == "en") "Report submitted" else "تم إرسال البلاغ للمراجعة") }
+        firebase.submitReport(targetType, targetId, reason, details)
+        _state.update { it.copy(info = if (it.language == "en") "Report sent" else "تم إرسال البلاغ للإدارة") }
     }
 
     fun logout() {
         voice.leaveVoiceChannel()
-        socket.disconnect()
+        roomListener?.remove()
+        roomMsgListener?.remove()
+        voiceSignalListener?.remove()
+        matchListener?.remove()
+        notifListener?.remove()
+        challengeListener?.remove()
+        firebase.auth.signOut()
         session.clearSession()
         _state.update {
             it.copy(
@@ -783,8 +782,15 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     override fun onCleared() {
         super.onCleared()
         timerJob?.cancel()
+        configListener?.remove()
+        notifListener?.remove()
+        challengeListener?.remove()
+        pendingChallengeListener?.remove()
+        roomListener?.remove()
+        roomMsgListener?.remove()
+        voiceSignalListener?.remove()
+        matchListener?.remove()
         voice.leaveVoiceChannel()
-        socket.disconnect()
         sounds.release()
     }
 }

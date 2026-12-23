@@ -2,28 +2,36 @@ package com.tahaddi.aloqool.data.voice
 
 import android.content.Context
 import android.media.AudioManager
-import com.tahaddi.aloqool.data.model.IceServerConfig
-import com.tahaddi.aloqool.data.realtime.SocketManager
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import org.json.JSONObject
 import org.webrtc.*
 import java.util.concurrent.ConcurrentHashMap
 
+interface VoiceSignalTransport {
+    fun onJoinVoice(roomId: String, onPeersReady: (List<String>) -> Unit)
+    fun onLeaveVoice(roomId: String)
+    fun onMuteChanged(roomId: String, isMuted: Boolean)
+    fun sendOffer(roomId: String, targetUserId: String, sdp: JSONObject)
+    fun sendAnswer(roomId: String, targetUserId: String, sdp: JSONObject)
+    fun sendIce(roomId: String, targetUserId: String, candidate: JSONObject)
+}
+
 /**
- * Genuine Peer-to-Peer Mesh WebRTC Voice Engine for room voice chat (2-6 players).
- * Uses Socket.IO signaling + free Google STUN (and optional TURN if configured on server).
+ * Real Peer-to-Peer Mesh WebRTC Voice Chat Engine for rooms (2-6 players).
+ * Uses Firestore real-time signaling + Google STUN servers (100% free forever, no external media server).
  */
 class VoiceChatManager(
     private val context: Context,
-    private val socketManager: SocketManager
+    private val transport: VoiceSignalTransport
 ) {
     private var factory: PeerConnectionFactory? = null
     private var audioSource: AudioSource? = null
     private var localAudioTrack: AudioTrack? = null
     private var currentRoomId: String? = null
-    private var iceServers: List<PeerConnection.IceServer> = listOf(
-        PeerConnection.IceServer.builder("stun:stun.l.google.com:19302").createIceServer()
+    private val iceServers: List<PeerConnection.IceServer> = listOf(
+        PeerConnection.IceServer.builder("stun:stun.l.google.com:19302").createIceServer(),
+        PeerConnection.IceServer.builder("stun:stun1.l.google.com:19302").createIceServer()
     )
 
     private val peers = ConcurrentHashMap<String, PeerConnection>()
@@ -55,6 +63,7 @@ class VoiceChatManager(
         currentRoomId = roomId
         val audioManager = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
         audioManager.mode = AudioManager.MODE_IN_COMMUNICATION
+        @Suppress("DEPRECATION")
         audioManager.isSpeakerphoneOn = true
 
         val constraints = MediaConstraints().apply {
@@ -70,8 +79,7 @@ class VoiceChatManager(
         _inVoice.value = true
         _micMuted.value = false
 
-        socketManager.joinVoice(roomId) { existingPeerIds, serverIce ->
-            iceServers = parseIceServers(serverIce)
+        transport.onJoinVoice(roomId) { existingPeerIds ->
             for (peerId in existingPeerIds) {
                 createOfferForPeer(roomId, peerId)
             }
@@ -83,7 +91,7 @@ class VoiceChatManager(
         val nextMuted = !_micMuted.value
         _micMuted.value = nextMuted
         localAudioTrack?.setEnabled(!nextMuted)
-        socketManager.setVoiceMuted(roomId, nextMuted)
+        transport.onMuteChanged(roomId, nextMuted)
     }
 
     fun toggleMuteRemotePeer(peerUserId: String) {
@@ -108,7 +116,7 @@ class VoiceChatManager(
             override fun onCreateSuccess(desc: SessionDescription) {
                 pc.setLocalDescription(SimpleSdpObserver(), desc)
                 val out = JSONObject().put("type", "answer").put("sdp", desc.description)
-                socketManager.sendWebRtcAnswer(roomId, fromUserId, out)
+                transport.sendAnswer(roomId, fromUserId, out)
             }
         }, MediaConstraints())
     }
@@ -139,7 +147,7 @@ class VoiceChatManager(
     fun leaveVoiceChannel() {
         val roomId = currentRoomId
         if (roomId != null) {
-            socketManager.leaveVoice(roomId)
+            transport.onLeaveVoice(roomId)
         }
         peers.values.forEach { runCatching { it.close() } }
         peers.clear()
@@ -165,7 +173,7 @@ class VoiceChatManager(
             override fun onCreateSuccess(desc: SessionDescription) {
                 pc.setLocalDescription(SimpleSdpObserver(), desc)
                 val out = JSONObject().put("type", "offer").put("sdp", desc.description)
-                socketManager.sendWebRtcOffer(roomId, peerUserId, out)
+                transport.sendOffer(roomId, peerUserId, out)
             }
         }, MediaConstraints())
     }
@@ -182,7 +190,7 @@ class VoiceChatManager(
                     .put("sdpMid", candidate.sdpMid)
                     .put("sdpMLineIndex", candidate.sdpMLineIndex)
                     .put("candidate", candidate.sdp)
-                socketManager.sendWebRtcIce(roomId, peerUserId, obj)
+                transport.sendIce(roomId, peerUserId, obj)
             }
 
             override fun onTrack(transceiver: RtpTransceiver?) {
@@ -211,26 +219,6 @@ class VoiceChatManager(
 
         peers[peerUserId] = pc
         return pc
-    }
-
-    private fun parseIceServers(configs: List<IceServerConfig>): List<PeerConnection.IceServer> {
-        val result = mutableListOf<PeerConnection.IceServer>()
-        for (cfg in configs) {
-            val urls = when (val u = cfg.urls) {
-                is String -> listOf(u)
-                is List<*> -> u.filterIsInstance<String>()
-                else -> emptyList()
-            }
-            for (url in urls) {
-                val builder = PeerConnection.IceServer.builder(url)
-                if (!cfg.username.isNullOrBlank()) builder.setUsername(cfg.username)
-                if (!cfg.credential.isNullOrBlank()) builder.setPassword(cfg.credential)
-                result.add(builder.createIceServer())
-            }
-        }
-        return if (result.isNotEmpty()) result else listOf(
-            PeerConnection.IceServer.builder("stun:stun.l.google.com:19302").createIceServer()
-        )
     }
 
     private open class SimpleSdpObserver : SdpObserver {
