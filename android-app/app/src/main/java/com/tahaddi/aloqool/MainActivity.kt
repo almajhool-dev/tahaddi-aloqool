@@ -9,35 +9,43 @@ import androidx.activity.compose.setContent
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.tahaddi.aloqool.service.NotificationHelper
+import com.tahaddi.aloqool.service.SecurityGuard
 import com.tahaddi.aloqool.ui.GameViewModel
 import com.tahaddi.aloqool.ui.screens.*
-import com.tahaddi.aloqool.ui.theme.ForceUpdateOverlay3D
-import com.tahaddi.aloqool.ui.theme.MaintenanceOverlay3D
-import com.tahaddi.aloqool.ui.theme.TahaddiTheme
-import com.tahaddi.aloqool.ui.theme.tr
+import com.tahaddi.aloqool.ui.theme.*
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         NotificationHelper.ensureChannel(this)
+        val tamperViolation = SecurityGuard.verifyIntegrity(this)
 
         setContent {
             val vm: GameViewModel = viewModel()
             val state by vm.state.collectAsState()
             val navController = rememberNavController()
             val snackbarHostState = remember { SnackbarHostState() }
+
+            if (tamperViolation != null) {
+                TahaddiTheme(darkTheme = true, language = state.language) {
+                    SecurityTamperOverlay3D(language = state.language, reason = tamperViolation)
+                }
+                return@setContent
+            }
 
             val notifPermissionLauncher = rememberLauncherForActivityResult(
                 ActivityResultContracts.RequestPermission()
@@ -53,6 +61,18 @@ class MainActivity : ComponentActivity() {
                 ActivityResultContracts.PickVisualMedia()
             ) { uri ->
                 if (uri != null) vm.uploadAvatarFromUri(uri)
+            }
+
+            val adminLogoPicker = rememberLauncherForActivityResult(
+                ActivityResultContracts.PickVisualMedia()
+            ) { uri ->
+                if (uri != null) vm.adminUploadImageFromUri(uri, "logo")
+            }
+
+            val adminBgPicker = rememberLauncherForActivityResult(
+                ActivityResultContracts.PickVisualMedia()
+            ) { uri ->
+                if (uri != null) vm.adminUploadImageFromUri(uri, "bg")
             }
 
             LaunchedEffect(Unit) {
@@ -77,7 +97,7 @@ class MainActivity : ComponentActivity() {
                 }
             }
 
-            // Handle reactive navigation triggers from ViewModel (challenge accepted, match started, match ended, logout)
+            // Handle reactive navigation triggers from ViewModel
             LaunchedEffect(state.navigationTrigger) {
                 val target = state.navigationTrigger ?: return@LaunchedEffect
                 navController.navigate(target) {
@@ -102,12 +122,16 @@ class MainActivity : ComponentActivity() {
             val route = backStack?.destination?.route ?: "splash"
             val showBottomBar = route in setOf("home", "friends", "challenges", "leaderboard", "profile")
 
-            TahaddiTheme(darkTheme = state.isDarkTheme, language = state.language) {
+            TahaddiTheme(
+                darkTheme = state.isDarkTheme,
+                language = state.language,
+                template = state.activeTemplate
+            ) {
                 if (state.forceUpdateRequired) {
                     val lang = state.language
                     ForceUpdateOverlay3D(
                         language = lang,
-                        latestVersion = state.remoteConfig["appLatestVersionName"] ?: "2.0.0",
+                        latestVersion = state.remoteConfig["appLatestVersionName"] ?: BuildConfig.VERSION_NAME,
                         message = if (lang == "en") state.remoteConfig["appUpdateMessageEn"].orEmpty()
                         else state.remoteConfig["appUpdateMessageAr"].orEmpty(),
                         updateUrl = state.remoteConfig["appUpdateUrl"].orEmpty()
@@ -124,112 +148,143 @@ class MainActivity : ComponentActivity() {
                     return@TahaddiTheme
                 }
 
-                Scaffold(
-                    snackbarHost = { SnackbarHost(snackbarHostState) },
-                    bottomBar = {
-                        if (showBottomBar) {
-                            val lang = state.language
-                            NavigationBar {
-                                val items = listOf(
-                                    Triple("home", tr(lang, "الرئيسية", "Home"), Icons.Default.Home),
-                                    Triple("friends", tr(lang, "الأصدقاء", "Friends"), Icons.Default.Group),
-                                    Triple("challenges", tr(lang, "التحديات", "Duels"), Icons.Default.FlashOn),
-                                    Triple("leaderboard", tr(lang, "الترتيب", "Ranks"), Icons.Default.Leaderboard),
-                                    Triple("profile", tr(lang, "حسابي", "Profile"), Icons.Default.Person)
-                                )
-                                items.forEach { (r, label, icon) ->
-                                    NavigationBarItem(
-                                        selected = route == r,
-                                        onClick = {
-                                            navController.navigate(r) {
-                                                popUpTo("home") { saveState = true }
-                                                launchSingleTop = true
-                                                restoreState = true
-                                            }
-                                        },
-                                        icon = { Icon(icon, contentDescription = label) },
-                                        label = { Text(label) }
+                Box(Modifier.fillMaxSize()) {
+                    // 60fps Live Animated 3D Background / Custom Admin Background across the entire app
+                    AnimatedGameBackground(
+                        style = state.animatedBgStyle,
+                        customBgUri = state.customBgUri
+                    )
+
+                    Scaffold(
+                        containerColor = Color.Transparent,
+                        snackbarHost = { SnackbarHost(snackbarHostState) },
+                        bottomBar = {
+                            if (showBottomBar) {
+                                val lang = state.language
+                                NavigationBar(containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f)) {
+                                    val items = listOf(
+                                        Triple("home", tr(lang, "الرئيسية", "Home"), Icons.Default.Home),
+                                        Triple("friends", tr(lang, "الأصدقاء", "Friends"), Icons.Default.Group),
+                                        Triple("challenges", tr(lang, "التحديات", "Duels"), Icons.Default.FlashOn),
+                                        Triple("leaderboard", tr(lang, "الترتيب", "Ranks"), Icons.Default.Leaderboard),
+                                        Triple("profile", tr(lang, "حسابي", "Profile"), Icons.Default.Person)
                                     )
+                                    items.forEach { (r, label, icon) ->
+                                        NavigationBarItem(
+                                            selected = route == r,
+                                            onClick = {
+                                                navController.navigate(r) {
+                                                    popUpTo("home") { saveState = true }
+                                                    launchSingleTop = true
+                                                    restoreState = true
+                                                }
+                                            },
+                                            icon = { Icon(icon, contentDescription = label) },
+                                            label = { Text(label) }
+                                        )
+                                    }
                                 }
                             }
                         }
-                    }
-                ) { padding ->
-                    Box(Modifier.padding(padding)) {
-                        NavHost(navController = navController, startDestination = "splash") {
-                            composable("splash") { SplashScreen(state.language) }
-                            composable("login") {
-                                LoginScreen(state, vm) {
-                                    navController.navigate("local_duel")
+                    ) { padding ->
+                        Box(Modifier.padding(padding)) {
+                            NavHost(navController = navController, startDestination = "splash") {
+                                composable("splash") {
+                                    SplashScreen(state.language, state.customLogoUri, state.customAppTitle)
                                 }
-                            }
-                            composable("local_duel") {
-                                LocalDuelScreen(state.language, vm) {
-                                    navController.popBackStack()
-                                }
-                            }
-                            composable("profile_setup") { ProfileSetupScreen(state, vm) }
-                            composable("home") { HomeScreen(state, vm) { navController.navigate(it) } }
-                            composable("friends") { FriendsScreen(state, vm) }
-                            composable("challenges") { ChallengesScreen(state, vm) { navController.navigate(it) } }
-                            composable("challenge_waiting") { ChallengeWaitingScreen(state) { navController.popBackStack() } }
-                            composable("leaderboard") { LeaderboardScreen(state, vm) }
-                            composable("profile") {
-                                ProfileScreen(state, vm) {
-                                    photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-                                }
-                            }
-                            composable("settings") { SettingsScreen(state, vm) { navController.popBackStack() } }
-                            composable("rooms_browser") { RoomsBrowserScreen(state, vm) { navController.popBackStack() } }
-                            composable("category_select") {
-                                CategorySelectionScreen(
-                                    state = state,
-                                    vm = vm,
-                                    onBack = { navController.popBackStack() },
-                                    onNext = { navController.navigate("difficulty_setup") }
-                                )
-                            }
-                            composable("difficulty_setup") {
-                                DifficultySetupScreen(state, vm) { navController.popBackStack() }
-                            }
-                            composable("room_lobby") {
-                                RoomLobbyScreen(
-                                    state = state,
-                                    vm = vm,
-                                    onRequestMicPermission = { micPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO) },
-                                    onEditSettings = {
-                                        val r = state.activeRoom ?: return@RoomLobbyScreen
-                                        vm.updateSetupDraft {
-                                            it.copy(
-                                                mode = "EDIT_ROOM",
-                                                editingRoomId = r.id,
-                                                categoryId = r.categoryId ?: "general_culture",
-                                                difficulty = r.difficulty,
-                                                roundsPerPlayer = r.roundsPerPlayer,
-                                                timeLimitSeconds = r.timeLimitSeconds,
-                                                allowEmbarrassing = r.allowEmbarrassing
-                                            )
-                                        }
-                                        navController.navigate("category_select")
+                                composable("login") {
+                                    LoginScreen(state, vm) {
+                                        navController.navigate("local_duel")
                                     }
-                                )
-                            }
-                            composable("match") { MatchScreen(state, vm) }
-                            composable("match_result") {
-                                MatchResultScreen(
-                                    state = state,
-                                    onBackToRoom = {
-                                        navController.navigate("room_lobby") {
-                                            popUpTo("home")
-                                            launchSingleTop = true
-                                        }
-                                    },
-                                    onBackHome = {
-                                        navController.navigate("home") {
-                                            popUpTo(0) { inclusive = true }
-                                        }
+                                }
+                                composable("local_duel") {
+                                    LocalDuelScreen(state.language, vm) {
+                                        navController.popBackStack()
                                     }
-                                )
+                                }
+                                composable("profile_setup") { ProfileSetupScreen(state, vm) }
+                                composable("home") { HomeScreen(state, vm) { navController.navigate(it) } }
+                                composable("friends") { FriendsScreen(state, vm) }
+                                composable("challenges") { ChallengesScreen(state, vm) { navController.navigate(it) } }
+                                composable("challenge_waiting") { ChallengeWaitingScreen(state) { navController.popBackStack() } }
+                                composable("leaderboard") { LeaderboardScreen(state, vm) }
+                                composable("profile") {
+                                    ProfileScreen(state, vm) {
+                                        photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                                    }
+                                }
+                                composable("settings") { SettingsScreen(state, vm) { navController.popBackStack() } }
+                                composable("admin_studio") {
+                                    AdminStudioScreen(
+                                        state = state,
+                                        vm = vm,
+                                        onBack = { navController.popBackStack() },
+                                        onPickHeroLogo = {
+                                            adminLogoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                                        },
+                                        onPickBackgroundImage = {
+                                            adminBgPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                                        }
+                                    )
+                                }
+                                composable("rooms_browser") { RoomsBrowserScreen(state, vm) { navController.popBackStack() } }
+                                composable("category_select") {
+                                    CategorySelectionScreen(
+                                        state = state,
+                                        vm = vm,
+                                        onBack = { navController.popBackStack() },
+                                        onNext = { navController.navigate("difficulty_setup") }
+                                    )
+                                }
+                                composable("difficulty_setup") {
+                                    DifficultySetupScreen(state, vm) { navController.popBackStack() }
+                                }
+                                composable("room_lobby") {
+                                    RoomLobbyScreen(
+                                        state = state,
+                                        vm = vm,
+                                        onRequestMicPermission = { micPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO) },
+                                        onEditSettings = {
+                                            val r = state.activeRoom ?: return@RoomLobbyScreen
+                                            vm.updateSetupDraft {
+                                                it.copy(
+                                                    mode = "EDIT_ROOM",
+                                                    editingRoomId = r.id,
+                                                    categoryId = r.categoryId ?: "general_culture",
+                                                    difficulty = r.difficulty,
+                                                    roundsPerPlayer = r.roundsPerPlayer,
+                                                    timeLimitSeconds = r.timeLimitSeconds,
+                                                    allowEmbarrassing = r.allowEmbarrassing,
+                                                    allowSpectators = r.allowSpectators
+                                                )
+                                            }
+                                            navController.navigate("category_select")
+                                        }
+                                    )
+                                }
+                                composable("match") {
+                                    MatchScreen(
+                                        state = state,
+                                        vm = vm,
+                                        onRequestMicPermission = { micPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO) }
+                                    )
+                                }
+                                composable("match_result") {
+                                    MatchResultScreen(
+                                        state = state,
+                                        onBackToRoom = {
+                                            navController.navigate("room_lobby") {
+                                                popUpTo("home")
+                                                launchSingleTop = true
+                                            }
+                                        },
+                                        onBackHome = {
+                                            navController.navigate("home") {
+                                                popUpTo(0) { inclusive = true }
+                                            }
+                                        }
+                                    )
+                                }
                             }
                         }
                     }

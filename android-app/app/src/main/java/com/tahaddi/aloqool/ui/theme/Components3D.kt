@@ -2,7 +2,8 @@ package com.tahaddi.aloqool.ui.theme
 
 import android.content.Intent
 import android.net.Uri
-import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.*
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -14,6 +15,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Build
+import androidx.compose.material.icons.filled.Security
 import androidx.compose.material.icons.filled.SystemUpdate
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -25,6 +27,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -36,7 +39,165 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil.compose.AsyncImage
 import com.tahaddi.aloqool.R
+import kotlin.math.PI
+import kotlin.math.cos
+import kotlin.math.sin
+
+/**
+ * 60fps Hardware-Accelerated Live Animated Background + Custom Admin Image Background.
+ * Controlled in real time by pendragonartoriasama@gmail.com from In-App Admin Studio.
+ */
+@Composable
+fun AnimatedGameBackground(
+    style: String,
+    customBgUri: String?,
+    modifier: Modifier = Modifier
+) {
+    val bgBase = MaterialTheme.colorScheme.background
+    val primary = MaterialTheme.colorScheme.primary
+    val secondary = MaterialTheme.colorScheme.secondary
+
+    Box(modifier = modifier.fillMaxSize().background(bgBase)) {
+        // Optional Admin-uploaded Custom Background Image
+        if (!customBgUri.isNullOrBlank()) {
+            AsyncImage(
+                model = customBgUri,
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize()
+            )
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(bgBase.copy(alpha = 0.62f))
+            )
+        }
+
+        if (style != "NONE") {
+            val infinite = rememberInfiniteTransition(label = "bgAnim")
+            val phase by infinite.animateFloat(
+                initialValue = 0f,
+                targetValue = (2 * PI).toFloat(),
+                animationSpec = infiniteRepeatable(
+                    animation = tween(durationMillis = 12000, easing = LinearEasing),
+                    repeatMode = RepeatMode.Restart
+                ),
+                label = "phase"
+            )
+
+            Canvas(modifier = Modifier.fillMaxSize()) {
+                val w = size.width
+                val h = size.height
+                when (style) {
+                    "COSMIC_STARS" -> {
+                        for (i in 0 until 26) {
+                            val seed = i * 1.618f
+                            val x = ((sin(seed * 3.1f + phase * 0.15f) * 0.5f + 0.5f) * w)
+                            val y = (((i * 0.039f + phase / (2 * PI).toFloat()) % 1f) * h)
+                            val r = 2.5f + (i % 4) * 1.6f
+                            val alpha = 0.25f + 0.45f * ((sin(phase * 2f + i) + 1f) / 2f)
+                            drawCircle(
+                                color = if (i % 3 == 0) RoyalGoldLight.copy(alpha = alpha) else Color.White.copy(alpha = alpha),
+                                radius = r,
+                                center = Offset(x, y)
+                            )
+                        }
+                    }
+                    "GOLDEN_PARTICLES" -> {
+                        for (i in 0 until 20) {
+                            val x = ((cos(i * 1.9f + phase * 0.4f) * 0.45f + 0.5f) * w)
+                            val y = h - (((i * 0.052f + phase / (2 * PI).toFloat()) % 1f) * h)
+                            val r = 4f + (i % 5) * 3f
+                            drawCircle(
+                                color = RoyalGold.copy(alpha = 0.22f),
+                                radius = r * 2.2f,
+                                center = Offset(x, y)
+                            )
+                            drawCircle(
+                                color = RoyalGoldLight.copy(alpha = 0.55f),
+                                radius = r,
+                                center = Offset(x, y)
+                            )
+                        }
+                    }
+                    "CYBER_NEON" -> {
+                        val gridStep = 90f
+                        val shiftY = (phase / (2 * PI).toFloat()) * gridStep
+                        var y = shiftY % gridStep
+                        while (y < h) {
+                            drawLine(
+                                color = primary.copy(alpha = 0.14f),
+                                start = Offset(0f, y),
+                                end = Offset(w, y),
+                                strokeWidth = 1.5f
+                            )
+                            y += gridStep
+                        }
+                        var x = 0f
+                        while (x < w) {
+                            drawLine(
+                                color = secondary.copy(alpha = 0.10f),
+                                start = Offset(x, 0f),
+                                end = Offset(x, h),
+                                strokeWidth = 1.2f
+                            )
+                            x += gridStep
+                        }
+                        drawCircle(
+                            brush = Brush.radialGradient(
+                                colors = listOf(primary.copy(alpha = 0.26f), Color.Transparent),
+                                center = Offset(w * (0.5f + 0.3f * cos(phase)), h * 0.25f),
+                                radius = w * 0.65f
+                            )
+                        )
+                    }
+                    "EMERALD_WAVES" -> {
+                        val cx1 = w * (0.25f + 0.25f * sin(phase))
+                        val cy1 = h * (0.22f + 0.08f * cos(phase))
+                        val cx2 = w * (0.75f + 0.20f * cos(phase))
+                        val cy2 = h * (0.78f + 0.08f * sin(phase))
+                        drawCircle(
+                            brush = Brush.radialGradient(
+                                listOf(RoyalEmerald.copy(alpha = 0.28f), Color.Transparent),
+                                center = Offset(cx1, cy1),
+                                radius = w * 0.7f
+                            )
+                        )
+                        drawCircle(
+                            brush = Brush.radialGradient(
+                                listOf(RoyalGold.copy(alpha = 0.20f), Color.Transparent),
+                                center = Offset(cx2, cy2),
+                                radius = w * 0.65f
+                            )
+                        )
+                    }
+                    else -> { // ROYAL_AURORA (default smooth 60fps aurora)
+                        val cx1 = w * (0.2f + 0.25f * sin(phase))
+                        val cy1 = h * (0.18f + 0.08f * cos(phase))
+                        val cx2 = w * (0.8f - 0.22f * cos(phase))
+                        val cy2 = h * (0.75f + 0.10f * sin(phase))
+                        drawCircle(
+                            brush = Brush.radialGradient(
+                                colors = listOf(primary.copy(alpha = 0.22f), Color.Transparent),
+                                center = Offset(cx1, cy1),
+                                radius = w * 0.72f
+                            )
+                        )
+                        drawCircle(
+                            brush = Brush.radialGradient(
+                                colors = listOf(secondary.copy(alpha = 0.20f), Color.Transparent),
+                                center = Offset(cx2, cy2),
+                                radius = w * 0.68f
+                            )
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
 
 /**
  * Tactile 3D Raised Game Button with glossy gradient top, beveled 3D depth lip,
@@ -57,7 +218,6 @@ fun GameButton3D(
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     val pressed by interactionSource.collectIsPressedAsState()
-    val lipDepth by animateDpAsState(targetValue = if (pressed || !enabled) 1.dp else 6.dp, label = "btn3d")
     val topOffset by animateDpAsState(targetValue = if (pressed || !enabled) 5.dp else 0.dp, label = "btn3dOff")
 
     Box(
@@ -86,7 +246,6 @@ fun GameButton3D(
                 .fillMaxWidth()
                 .height(height)
                 .offset(y = topOffset)
-                .padding(bottom = if (lipDepth > 2.dp) 0.dp else 0.dp)
                 .clip(RoundedCornerShape(20.dp))
                 .background(
                     if (enabled) Brush.verticalGradient(listOf(topColor, bottomColor))
@@ -136,8 +295,8 @@ fun GameCard3D(
             .background(
                 Brush.verticalGradient(
                     listOf(
-                        MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.96f),
-                        MaterialTheme.colorScheme.surface.copy(alpha = 0.98f)
+                        MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.94f),
+                        MaterialTheme.colorScheme.surface.copy(alpha = 0.96f)
                     )
                 )
             )
@@ -152,10 +311,10 @@ fun GameCard3D(
 }
 
 /**
- * Glowing 3D Generated App Logo (Crown + Sapphire Brain).
+ * Glowing 3D App Logo — supports instant live override from Admin Studio!
  */
 @Composable
-fun AppLogo3D(size: Dp = 116.dp) {
+fun AppLogo3D(size: Dp = 116.dp, customLogoUri: String? = null) {
     Box(
         modifier = Modifier
             .size(size)
@@ -163,17 +322,26 @@ fun AppLogo3D(size: Dp = 116.dp) {
             .clip(CircleShape)
             .border(3.dp, Brush.linearGradient(listOf(RoyalGoldLight, RoyalGold, Color(0xFFB45309))), CircleShape)
     ) {
-        Image(
-            painter = painterResource(id = R.drawable.app_logo_3d),
-            contentDescription = "تحدّي العقول",
-            contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxSize()
-        )
+        if (!customLogoUri.isNullOrBlank()) {
+            AsyncImage(
+                model = customLogoUri,
+                contentDescription = "تحدّي العقول",
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize()
+            )
+        } else {
+            Image(
+                painter = painterResource(id = R.drawable.app_logo_3d),
+                contentDescription = "تحدّي العقول",
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize()
+            )
+        }
     }
 }
 
 /**
- * Non-dismissible Mandatory In-App Update Overlay controlled live from the Admin Dashboard.
+ * Non-dismissible Mandatory In-App Update Overlay controlled live from the Admin Studio.
  */
 @Composable
 fun ForceUpdateOverlay3D(
@@ -211,7 +379,7 @@ fun ForceUpdateOverlay3D(
                 )
                 Spacer(Modifier.height(22.dp))
                 GameButton3D(
-                    text = tr(language, "تحديث التطبيق الآن", "Update App Now"),
+                    text = tr(language, "تنزيل وتحديث التطبيق الآن", "Download & Update Now"),
                     icon = Icons.Default.SystemUpdate,
                     onClick = {
                         val target = updateUrl.ifBlank { "https://github.com/almajhool-dev/tahaddi-aloqool/releases/latest" }
@@ -227,7 +395,7 @@ fun ForceUpdateOverlay3D(
 }
 
 /**
- * Live Maintenance Mode Overlay controlled from the Admin Dashboard.
+ * Live Maintenance Mode Overlay controlled from the Admin Studio.
  */
 @Composable
 fun MaintenanceOverlay3D(language: String, message: String) {
@@ -243,15 +411,55 @@ fun MaintenanceOverlay3D(language: String, message: String) {
                 Icon(Icons.Default.Build, contentDescription = null, tint = RoyalGold, modifier = Modifier.size(64.dp))
                 Spacer(Modifier.height(14.dp))
                 Text(
-                    text = tr(language, "التطبيق في وضع الصيانة", "Under Maintenance"),
+                    text = tr(language, "اللعبة مغلقة مؤقتاً للصيانة", "Game Temporarily Closed"),
                     fontSize = 22.sp,
-                    fontWeight = FontWeight.ExtraBold
+                    fontWeight = FontWeight.ExtraBold,
+                    textAlign = TextAlign.Center
                 )
                 Spacer(Modifier.height(10.dp))
                 Text(
-                    text = message.ifBlank { tr(language, "نجري تحسينات سريعة وسنعود خلال دقائق.", "We are making quick upgrades and will be right back.") },
+                    text = message.ifBlank { tr(language, "نجري تحسينات وتحديثات سريعة وسنعود قريباً.", "We are making quick upgrades and will be right back.") },
                     textAlign = TextAlign.Center,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
+    }
+}
+
+/**
+ * Anti-Tamper Integrity Shield Overlay — blocks re-signed / modified / hooked APKs.
+ */
+@Composable
+fun SecurityTamperOverlay3D(language: String, reason: String) {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color(0xFF09090B))
+            .padding(24.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        GameCard3D(accent = RoyalCrimson, modifier = Modifier.fillMaxWidth()) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
+                Icon(Icons.Default.Security, contentDescription = null, tint = RoyalCrimson, modifier = Modifier.size(64.dp))
+                Spacer(Modifier.height(14.dp))
+                Text(
+                    text = tr(language, "تم إيقاف التطبيق لأسباب أمنية", "Security Integrity Violation"),
+                    fontSize = 21.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = RoyalCrimson,
+                    textAlign = TextAlign.Center
+                )
+                Spacer(Modifier.height(10.dp))
+                Text(
+                    text = tr(
+                        language,
+                        "تم اكتشاف تعديل غير مصرّح به على ملف التطبيق ($reason). يرجى تثبيت النسخة الرسمية فقط.",
+                        "Unauthorized app tampering detected ($reason). Please install the official release."
+                    ),
+                    textAlign = TextAlign.Center,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontSize = 13.sp
                 )
             }
         }

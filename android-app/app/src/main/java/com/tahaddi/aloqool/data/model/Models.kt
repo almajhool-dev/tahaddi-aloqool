@@ -139,8 +139,32 @@ data class RoomDto(
     val timeLimitSeconds: Int = 25,
     val allowEmbarrassing: Boolean = false,
     val voiceEnabled: Boolean = true,
+    val allowSpectators: Boolean = false,
+    val playerIds: List<String> = emptyList(),
+    val spectatorIds: List<String> = emptyList(),
     val activeMatchId: String? = null,
     val members: List<RoomMember> = emptyList()
+)
+
+data class AdminUserItem(
+    val uid: String = "",
+    val email: String = "",
+    val displayName: String = "",
+    val username: String? = null,
+    val level: Int = 1,
+    val wins: Int = 0,
+    val losses: Int = 0,
+    val isBanned: Boolean = false,
+    val banReason: String = ""
+)
+
+data class AdminQuestionItem(
+    val id: String = "",
+    val categoryId: String = "",
+    val difficulty: String = "medium",
+    val textAr: String = "",
+    val optionsAr: List<String> = emptyList(),
+    val correctIndex: Int = 0
 )
 
 data class RoomChatMessage(

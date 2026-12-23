@@ -222,6 +222,17 @@ fun ChallengesScreen(state: UiState, vm: GameViewModel, onNavigate: (String) -> 
                                         Text(tr(lang, "رفض", "Decline"))
                                     }
                                 }
+                            } else if (ch.status == "ACCEPTED" && !ch.roomId.isNullOrBlank()) {
+                                Spacer(Modifier.height(10.dp))
+                                Button(
+                                    onClick = { vm.openAcceptedChallengeRoom(ch.roomId) },
+                                    colors = ButtonDefaults.buttonColors(containerColor = RoyalGold, contentColor = Color(0xFF111827)),
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    Icon(Icons.Default.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
+                                    Spacer(Modifier.width(6.dp))
+                                    Text(tr(lang, "دخول غرفة التحدي الآن", "Enter Challenge Room"), fontWeight = FontWeight.ExtraBold)
+                                }
                             }
                         }
                     }

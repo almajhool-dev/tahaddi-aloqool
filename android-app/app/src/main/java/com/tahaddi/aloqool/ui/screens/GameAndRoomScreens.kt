@@ -235,6 +235,21 @@ fun DifficultySetupScreen(
                                 onCheckedChange = { v -> vm.updateSetupDraft { it.copy(voiceEnabled = v) } }
                             )
                         }
+
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                            Column(Modifier.weight(1f)) {
+                                Text(tr(lang, "السماح للآخرين بالمشاهدة فقط", "Allow Spectators (View-Only)"), fontWeight = FontWeight.Bold)
+                                Text(
+                                    tr(lang, "المشاهد يرى المباراة فقط ولا يسمع صوتكم ولا يقرأ رسائلكم", "Spectators can ONLY watch — zero voice or chat access"),
+                                    fontSize = 11.sp,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            Switch(
+                                checked = draft.allowSpectators,
+                                onCheckedChange = { v -> vm.updateSetupDraft { it.copy(allowSpectators = v) } }
+                            )
+                        }
                     }
                 }
             }
@@ -269,6 +284,10 @@ fun RoomsBrowserScreen(state: UiState, vm: GameViewModel, onBack: () -> Unit) {
     val lang = state.language
     LaunchedEffect(Unit) { vm.refreshPublicRooms() }
 
+    val allRooms = remember(state.publicRooms, state.spectatableRooms) {
+        (state.publicRooms + state.spectatableRooms).distinctBy { it.id }
+    }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -277,7 +296,7 @@ fun RoomsBrowserScreen(state: UiState, vm: GameViewModel, onBack: () -> Unit) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 IconButton(onClick = onBack) { Icon(Icons.Default.ArrowBack, contentDescription = null) }
-                Text(tr(lang, "غرف اللعب والصوت العامة", "Public Voice & Game Rooms"), fontSize = 19.sp, fontWeight = FontWeight.ExtraBold)
+                Text(tr(lang, "غرف اللعب والمشاهدة الحية", "Live Rooms & Spectate"), fontSize = 19.sp, fontWeight = FontWeight.ExtraBold)
             }
             IconButton(onClick = { vm.refreshPublicRooms() }) { Icon(Icons.Default.Refresh, contentDescription = null) }
         }
@@ -295,28 +314,41 @@ fun RoomsBrowserScreen(state: UiState, vm: GameViewModel, onBack: () -> Unit) {
         }
         Spacer(Modifier.height(12.dp))
 
-        if (state.publicRooms.isEmpty()) {
+        if (allRooms.isEmpty()) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text(tr(lang, "لا توجد غرف عامة حالياً — أنشئ أول غرفة!", "No public rooms yet — create the first one!"), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(tr(lang, "لا توجد غرف متاحة حالياً — أنشئ أول غرفة!", "No live rooms yet — create the first one!"), color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         } else {
             LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                items(state.publicRooms) { r ->
+                items(allRooms, key = { it.id }) { r ->
                     Card(shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth()) {
-                        Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
-                            Column(Modifier.weight(1f)) {
-                                Text(r.name, fontWeight = FontWeight.ExtraBold, fontSize = 16.sp)
-                                Text(
-                                    "${tr(lang, "الكود", "Code")}: ${r.code} • ${r.members.size}/${r.maxPlayers} • ${r.difficulty}",
-                                    fontSize = 12.sp,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
+                        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Column(Modifier.weight(1f)) {
+                                    Text(r.name, fontWeight = FontWeight.ExtraBold, fontSize = 16.sp)
+                                    Text(
+                                        "${tr(lang, "الكود", "Code")}: ${r.code} • ${r.members.size}/${r.maxPlayers} • ${r.difficulty}" +
+                                            if (r.allowSpectators) " • 👁 ${r.spectatorIds.size}" else "",
+                                        fontSize = 12.sp,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                                if (r.visibility == "PUBLIC" && r.status == "WAITING" && r.members.size < r.maxPlayers) {
+                                    Button(onClick = { vm.joinPublicRoom(r.id) }) {
+                                        Text(tr(lang, "انضمام", "Join"))
+                                    }
+                                }
                             }
-                            Button(
-                                onClick = { vm.joinPublicRoom(r.id) },
-                                enabled = r.status == "WAITING" && r.members.size < r.maxPlayers
-                            ) {
-                                Text(tr(lang, "انضمام", "Join"))
+                            if (r.allowSpectators) {
+                                OutlinedButton(
+                                    onClick = { vm.watchRoomAsSpectator(r.id) },
+                                    modifier = Modifier.fillMaxWidth(),
+                                    border = BorderStroke(1.dp, RoyalGold)
+                                ) {
+                                    Icon(Icons.Default.Visibility, contentDescription = null, tint = RoyalGold, modifier = Modifier.size(16.dp))
+                                    Spacer(Modifier.width(6.dp))
+                                    Text(tr(lang, "مشاهدة المباراة فقط (بدون صوت أو دردشة)", "Watch Only (No Voice/Chat)"), color = RoyalGold, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                                }
                             }
                         }
                     }
@@ -336,9 +368,12 @@ fun RoomLobbyScreen(
     val lang = state.language
     val room = state.activeRoom ?: return
     val myId = state.user?.id ?: ""
-    val isHost = room.hostId == myId
+    val isSpectating = state.isSpectating
+    val isHost = !isSpectating && room.hostId == myId
     val inVoice by vm.inVoice.collectAsState()
     val micMuted by vm.micMuted.collectAsState()
+    val speakerOn by vm.speakerOn.collectAsState()
+    val voiceStatus by vm.voiceStatus.collectAsState()
     val locallyMutedPeers by vm.locallyMutedPeers.collectAsState()
     val context = LocalContext.current
 
@@ -384,10 +419,12 @@ fun RoomLobbyScreen(
                 }
                 Spacer(Modifier.height(10.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedButton(onClick = { showInviteDialog = true }, modifier = Modifier.weight(1f)) {
-                        Icon(Icons.Default.PersonAdd, contentDescription = null, modifier = Modifier.size(16.dp))
-                        Spacer(Modifier.width(4.dp))
-                        Text(tr(lang, "دعوة صديق", "Invite"), fontSize = 12.sp)
+                    if (!isSpectating) {
+                        OutlinedButton(onClick = { showInviteDialog = true }, modifier = Modifier.weight(1f)) {
+                            Icon(Icons.Default.PersonAdd, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Spacer(Modifier.width(4.dp))
+                            Text(tr(lang, "دعوة صديق", "Invite"), fontSize = 12.sp)
+                        }
                     }
                     if (isHost) {
                         OutlinedButton(onClick = onEditSettings, modifier = Modifier.weight(1f)) {
@@ -398,9 +435,38 @@ fun RoomLobbyScreen(
                     }
                     OutlinedButton(
                         onClick = { vm.leaveActiveRoom() },
-                        colors = ButtonDefaults.outlinedButtonColors(contentColor = RoyalCrimson)
+                        colors = ButtonDefaults.outlinedButtonColors(contentColor = RoyalCrimson),
+                        modifier = if (isSpectating) Modifier.fillMaxWidth() else Modifier
                     ) {
                         Icon(Icons.Default.ExitToApp, contentDescription = null, modifier = Modifier.size(16.dp))
+                        if (isSpectating) {
+                            Spacer(Modifier.width(6.dp))
+                            Text(tr(lang, "مغادرة المشاهدة", "Leave Spectating"))
+                        }
+                    }
+                }
+
+                // Live Host Toggle: Allow Spectators (View-Only, NO voice/chat)
+                if (isHost) {
+                    Spacer(Modifier.height(8.dp))
+                    Row(
+                        Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(Icons.Default.Visibility, contentDescription = null, tint = RoyalGold, modifier = Modifier.size(16.dp))
+                            Spacer(Modifier.width(6.dp))
+                            Text(
+                                "${tr(lang, "السماح بالمشاهدة للآخرين", "Allow Spectators")} (${room.spectatorIds.size})",
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
+                        Switch(
+                            checked = room.allowSpectators,
+                            onCheckedChange = { vm.toggleAllowSpectators(it) }
+                        )
                     }
                 }
             }
@@ -408,8 +474,33 @@ fun RoomLobbyScreen(
 
         Spacer(Modifier.height(10.dp))
 
-        // Real-Time WebRTC Voice Bar
-        if (room.voiceEnabled) {
+        // SPECTATOR VIEW-ONLY PRIVACY BANNER (Voice & Chat COMPLETELY HIDDEN & BLOCKED!)
+        if (isSpectating) {
+            Card(
+                shape = RoundedCornerShape(16.dp),
+                colors = CardDefaults.cardColors(containerColor = RoyalGold.copy(alpha = 0.16f)),
+                border = BorderStroke(1.dp, RoyalGold),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Default.Visibility, contentDescription = null, tint = RoyalGold)
+                    Spacer(Modifier.width(10.dp))
+                    Text(
+                        tr(
+                            lang,
+                            "وضع المشاهدة فقط — بانتظار بدء المباراة. الصوت والدردشة مغلقان تماماً لحماية خصوصية اللاعبين.",
+                            "Spectator View-Only Mode — Voice & Chat are strictly locked for player privacy."
+                        ),
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            }
+            Spacer(Modifier.height(10.dp))
+        }
+
+        // HD Real-Time WebRTC Voice Bar (PLAYERS ONLY — NEVER SHOWN TO SPECTATORS!)
+        if (!isSpectating && room.voiceEnabled) {
             Card(
                 shape = RoundedCornerShape(16.dp),
                 colors = CardDefaults.cardColors(containerColor = if (inVoice) RoyalEmerald.copy(alpha = 0.18f) else MaterialTheme.colorScheme.surfaceVariant),
@@ -423,14 +514,33 @@ fun RoomLobbyScreen(
                         tint = if (inVoice) RoyalEmerald else RoyalGold
                     )
                     Spacer(Modifier.width(10.dp))
-                    Text(
-                        if (inVoice) tr(lang, "الدردشة الصوتية المباشرة متصلة", "Live WebRTC Voice Connected")
-                        else tr(lang, "الدردشة الصوتية المباشرة للغرفة", "Room Live Voice Chat"),
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 13.sp,
-                        modifier = Modifier.weight(1f)
-                    )
+                    Column(Modifier.weight(1f)) {
+                        Text(
+                            if (inVoice) tr(lang, "صوت HD مباشر", "HD Live Voice")
+                            else tr(lang, "الدردشة الصوتية المباشرة HD", "HD Room Voice Chat"),
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 13.sp
+                        )
+                        if (inVoice) {
+                            Text(
+                                when (voiceStatus) {
+                                    "CONNECTED" -> tr(lang, "متصل بوضوح عالٍ (مكبر الصوت مفعّل)", "Connected HD (Speaker Active)")
+                                    "RECONNECTING" -> tr(lang, "إعادة الاتصال بالصوت...", "Reconnecting...")
+                                    else -> tr(lang, "جاري ربط الصوت...", "Connecting audio...")
+                                },
+                                fontSize = 11.sp,
+                                color = RoyalEmerald
+                            )
+                        }
+                    }
                     if (inVoice) {
+                        IconButton(onClick = { vm.toggleSpeakerphone() }) {
+                            Icon(
+                                if (speakerOn) Icons.Default.VolumeUp else Icons.Default.Hearing,
+                                contentDescription = null,
+                                tint = if (speakerOn) RoyalGold else MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
                         IconButton(onClick = { vm.toggleMicMute() }) {
                             Icon(
                                 if (micMuted) Icons.Default.MicOff else Icons.Default.Mic,
@@ -447,7 +557,7 @@ fun RoomLobbyScreen(
                             colors = ButtonDefaults.buttonColors(containerColor = RoyalEmerald),
                             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
                         ) {
-                            Text(tr(lang, "انضمام للصوت", "Join Voice"), fontSize = 12.sp)
+                            Text(tr(lang, "فتح المايك HD", "Join HD Voice"), fontSize = 12.sp, fontWeight = FontWeight.Bold)
                         }
                     }
                 }
@@ -455,7 +565,7 @@ fun RoomLobbyScreen(
             Spacer(Modifier.height(10.dp))
         }
 
-        // Ludo King-Style Player Seats List (with per-player mute)
+        // Ludo King-Style Player Seats List (with per-player mute for players only)
         Text("${tr(lang, "اللاعبون في الغرفة", "Players")} (${room.members.size}/${room.maxPlayers})", fontWeight = FontWeight.Bold, fontSize = 14.sp)
         Spacer(Modifier.height(6.dp))
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -475,7 +585,7 @@ fun RoomLobbyScreen(
                             }
                             Text("Lv.${member.level} • ${if (member.isReady) tr(lang, "جاهز", "Ready") else tr(lang, "ينتظر", "Waiting")}", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
-                        if (member.inVoice) {
+                        if (!isSpectating && member.inVoice) {
                             Icon(
                                 if (member.isMicMuted) Icons.Default.MicOff else Icons.Default.Mic,
                                 contentDescription = null,
@@ -499,74 +609,76 @@ fun RoomLobbyScreen(
 
         Spacer(Modifier.height(10.dp))
 
-        // Live Room Text Chat
-        Card(
-            shape = RoundedCornerShape(16.dp),
-            modifier = Modifier
-                .fillMaxWidth()
-                .weight(1f)
-        ) {
-            Column(Modifier.fillMaxSize().padding(10.dp)) {
-                Text(tr(lang, "دردشة الغرفة", "Room Chat"), fontWeight = FontWeight.Bold, fontSize = 13.sp, color = RoyalGold)
-                LazyColumn(
-                    modifier = Modifier.weight(1f).padding(vertical = 6.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp)
-                ) {
-                    items(state.roomMessages) { msg ->
-                        Text(
-                            text = "${msg.displayName}: ${msg.message}",
-                            fontSize = 13.sp
+        // Live Room Text Chat (PLAYERS ONLY — COMPLETELY HIDDEN & BLOCKED FOR SPECTATORS!)
+        if (!isSpectating) {
+            Card(
+                shape = RoundedCornerShape(16.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f)
+            ) {
+                Column(Modifier.fillMaxSize().padding(10.dp)) {
+                    Text(tr(lang, "دردشة الغرفة (خاصة باللاعبين)", "Room Chat (Players Only)"), fontWeight = FontWeight.Bold, fontSize = 13.sp, color = RoyalGold)
+                    LazyColumn(
+                        modifier = Modifier.weight(1f).padding(vertical = 6.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        items(state.roomMessages, key = { it.id }) { msg ->
+                            Text(
+                                text = "${msg.displayName}: ${msg.message}",
+                                fontSize = 13.sp
+                            )
+                        }
+                    }
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        OutlinedTextField(
+                            value = chatInput,
+                            onValueChange = { chatInput = it },
+                            placeholder = { Text(tr(lang, "اكتب رسالة...", "Type message..."), fontSize = 13.sp) },
+                            singleLine = true,
+                            modifier = Modifier.weight(1f)
                         )
+                        IconButton(onClick = {
+                            vm.sendRoomChat(chatInput)
+                            chatInput = ""
+                        }) {
+                            Icon(Icons.Default.Send, contentDescription = null, tint = RoyalGold)
+                        }
                     }
                 }
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    OutlinedTextField(
-                        value = chatInput,
-                        onValueChange = { chatInput = it },
-                        placeholder = { Text(tr(lang, "اكتب رسالة...", "Type message..."), fontSize = 13.sp) },
-                        singleLine = true,
-                        modifier = Modifier.weight(1f)
+            }
+
+            Spacer(Modifier.height(10.dp))
+
+            // Start Match / Ready CTA
+            if (isHost) {
+                Button(
+                    onClick = { vm.startActiveRoomMatch() },
+                    enabled = room.members.size >= 2 && !state.loading,
+                    shape = RoundedCornerShape(16.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = RoyalGold, contentColor = Color(0xFF111827)),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(52.dp)
+                ) {
+                    Icon(Icons.Default.PlayArrow, contentDescription = null)
+                    Spacer(Modifier.width(8.dp))
+                    Text(
+                        if (room.members.size < 2) tr(lang, "بانتظار انضمام لاعب ثانٍ...", "Waiting for at least 2 players...")
+                        else tr(lang, "ابدأ المباراة المباشرة الآن!", "Start Live Match!"),
+                        fontWeight = FontWeight.ExtraBold
                     )
-                    IconButton(onClick = {
-                        vm.sendRoomChat(chatInput)
-                        chatInput = ""
-                    }) {
-                        Icon(Icons.Default.Send, contentDescription = null, tint = RoyalGold)
-                    }
                 }
-            }
-        }
-
-        Spacer(Modifier.height(10.dp))
-
-        // Start Match / Ready CTA
-        if (isHost) {
-            Button(
-                onClick = { vm.startActiveRoomMatch() },
-                enabled = room.members.size >= 2 && !state.loading,
-                shape = RoundedCornerShape(16.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = RoyalGold, contentColor = Color(0xFF111827)),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(52.dp)
-            ) {
-                Icon(Icons.Default.PlayArrow, contentDescription = null)
-                Spacer(Modifier.width(8.dp))
-                Text(
-                    if (room.members.size < 2) tr(lang, "بانتظار انضمام لاعب ثانٍ...", "Waiting for at least 2 players...")
-                    else tr(lang, "ابدأ المباراة المباشرة الآن!", "Start Live Match!"),
-                    fontWeight = FontWeight.ExtraBold
-                )
-            }
-        } else {
-            Button(
-                onClick = { vm.toggleReady() },
-                shape = RoundedCornerShape(16.dp),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(50.dp)
-            ) {
-                Text(tr(lang, "تبديل حالة الاستعداد (جاهز)", "Toggle Ready"), fontWeight = FontWeight.Bold)
+            } else {
+                Button(
+                    onClick = { vm.toggleReady() },
+                    shape = RoundedCornerShape(16.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(50.dp)
+                ) {
+                    Text(tr(lang, "تبديل حالة الاستعداد (جاهز)", "Toggle Ready"), fontWeight = FontWeight.Bold)
+                }
             }
         }
     }
@@ -577,7 +689,7 @@ fun RoomLobbyScreen(
             title = { Text(tr(lang, "دعوة صديق إلى الغرفة", "Invite Friend to Room")) },
             text = {
                 LazyColumn(modifier = Modifier.heightIn(max = 260.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    items(state.friendsPayload.friends) { f ->
+                    items(state.friendsPayload.friends, key = { it.id }) { f ->
                         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                             Text(f.displayName, modifier = Modifier.weight(1f), fontWeight = FontWeight.Bold)
                             Button(onClick = {
@@ -594,12 +706,16 @@ fun RoomLobbyScreen(
 }
 
 @Composable
-fun MatchScreen(state: UiState, vm: GameViewModel) {
+fun MatchScreen(state: UiState, vm: GameViewModel, onRequestMicPermission: () -> Unit = {}) {
     val lang = state.language
     val match = state.activeMatch ?: return
     val turn = match.currentTurn
     val myId = state.user?.id ?: ""
-    val isMyTurn = turn?.playerId == myId
+    val isSpectating = state.isSpectating
+    val isMyTurn = !isSpectating && turn?.playerId == myId
+    val inVoice by vm.inVoice.collectAsState()
+    val micMuted by vm.micMuted.collectAsState()
+    val speakerOn by vm.speakerOn.collectAsState()
     var openAnswerInput by remember(turn?.turnNumber) { mutableStateOf("") }
     var submittedTurn by remember(turn?.turnNumber) { mutableStateOf(false) }
 
@@ -617,6 +733,68 @@ fun MatchScreen(state: UiState, vm: GameViewModel) {
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
+        // Top Spectator Privacy Bar OR Compact In-Match HD Voice Controls for Players
+        if (isSpectating) {
+            Card(
+                shape = RoundedCornerShape(14.dp),
+                colors = CardDefaults.cardColors(containerColor = RoyalGold.copy(alpha = 0.2f)),
+                border = BorderStroke(1.dp, RoyalGold),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Row(Modifier.padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Default.Visibility, contentDescription = null, tint = RoyalGold, modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.width(8.dp))
+                    Text(
+                        tr(lang, "مشاهدة مباشرة فقط (الصوت والدردشة مخفيان)", "Spectating Live (No Voice/Chat)"),
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.weight(1f)
+                    )
+                    TextButton(onClick = { vm.leaveActiveRoom() }) {
+                        Text(tr(lang, "خروج", "Exit"), color = RoyalCrimson, fontWeight = FontWeight.Bold)
+                    }
+                }
+            }
+        } else if (state.activeRoom?.voiceEnabled == true) {
+            Card(
+                shape = RoundedCornerShape(14.dp),
+                colors = CardDefaults.cardColors(containerColor = if (inVoice) RoyalEmerald.copy(alpha = 0.16f) else MaterialTheme.colorScheme.surfaceVariant),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Row(Modifier.padding(horizontal = 12.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Icon(
+                        if (inVoice) Icons.Default.GraphicEq else Icons.Default.Mic,
+                        contentDescription = null,
+                        tint = if (inVoice) RoyalEmerald else RoyalGold,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Spacer(Modifier.width(8.dp))
+                    Text(
+                        if (inVoice) tr(lang, "الصوت المباشر HD يعمل", "HD Voice Live")
+                        else tr(lang, "صوت المباراة المباشر", "Match Voice"),
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.weight(1f)
+                    )
+                    if (inVoice) {
+                        IconButton(onClick = { vm.toggleSpeakerphone() }, modifier = Modifier.size(36.dp)) {
+                            Icon(if (speakerOn) Icons.Default.VolumeUp else Icons.Default.Hearing, contentDescription = null, tint = RoyalGold, modifier = Modifier.size(18.dp))
+                        }
+                        IconButton(onClick = { vm.toggleMicMute() }, modifier = Modifier.size(36.dp)) {
+                            Icon(if (micMuted) Icons.Default.MicOff else Icons.Default.Mic, contentDescription = null, tint = if (micMuted) RoyalCrimson else RoyalEmerald, modifier = Modifier.size(18.dp))
+                        }
+                        IconButton(onClick = { vm.leaveRoomVoice() }, modifier = Modifier.size(36.dp)) {
+                            Icon(Icons.Default.CallEnd, contentDescription = null, tint = RoyalCrimson, modifier = Modifier.size(18.dp))
+                        }
+                    } else {
+                        TextButton(onClick = onRequestMicPermission) {
+                            Text(tr(lang, "فتح المايك", "Join Mic"), color = RoyalEmerald, fontWeight = FontWeight.Bold)
+                        }
+                    }
+                }
+            }
+        }
+
         // Sudden-Death Tie-Breaker Banner
         if (match.status == "TIE_BREAKER" || state.tieBreakerBannerRound > 0) {
             Card(
@@ -715,7 +893,7 @@ fun MatchScreen(state: UiState, vm: GameViewModel) {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Text(tr(lang, "إجابة اللاعب:", "Player's Answer:"), fontWeight = FontWeight.Bold, color = RoyalGold)
                         Text(voteEvent.openAnswerText, fontSize = 15.sp)
-                        if (voteEvent.playerId != myId) {
+                        if (!isSpectating && voteEvent.playerId != myId) {
                             Text(tr(lang, "قيّم الإجابة حسب المعايير (1 إلى 5):", "Rate answer by rubric (1 to 5):"), fontWeight = FontWeight.Bold)
                             voteEvent.criteria.forEach { c ->
                                 val score = voteScores[c.key] ?: 3

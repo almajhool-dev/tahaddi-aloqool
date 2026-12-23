@@ -1,4 +1,10 @@
-# Keep Gson models and API DTOs
+# Aggressive R8 Full-Mode Obfuscation & Shrinking
+-repackageclasses 'x'
+-allowaccessmodification
+-optimizationpasses 5
+-renamesourcefileattribute SourceFile
+
+# Keep Gson / Firestore data models & local question deserialization
 -keep class com.tahaddi.aloqool.data.model.** { *; }
 -keep class com.tahaddi.aloqool.data.local.LocalQuestion { *; }
 -keepattributes Signature
@@ -8,18 +14,20 @@
 -keep class io.socket.** { *; }
 -dontwarn io.socket.**
 
-# Keep WebRTC native JNI methods
+# Keep WebRTC native JNI bindings
 -keep class org.webrtc.** { *; }
 -dontwarn org.webrtc.**
 
-# Strip all debug/info/verbose Android Log calls in Release builds for security
+# Strip ALL Android Log calls in Release builds (zero telemetry/debug leakage)
 -assumenosideeffects class android.util.Log {
     public static int v(...);
     public static int d(...);
     public static int i(...);
     public static int w(...);
+    public static int e(...);
+    public static int wtf(...);
 }
 
-# Keep OkHttp
+# Keep OkHttp / Kotlin Coroutines
 -dontwarn okhttp3.**
 -dontwarn okio.**

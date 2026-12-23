@@ -41,7 +41,8 @@ data class SetupDraft(
     val timeLimitSeconds: Int = 25,
     val maxPlayers: Int = 2,
     val allowEmbarrassing: Boolean = false,
-    val voiceEnabled: Boolean = true
+    val voiceEnabled: Boolean = true,
+    val allowSpectators: Boolean = false
 )
 
 data class UiState(
@@ -62,6 +63,7 @@ data class UiState(
     val pendingChallenge: ChallengeItem? = null,
     val categories: List<CategoryItem> = emptyList(),
     val publicRooms: List<RoomDto> = emptyList(),
+    val spectatableRooms: List<RoomDto> = emptyList(),
     val leaderboard: List<LeaderboardEntry> = emptyList(),
     val leaderboardScope: String = "global",
     val allBadges: List<BadgeDto> = emptyList(),
@@ -70,6 +72,7 @@ data class UiState(
 
     val setupDraft: SetupDraft = SetupDraft(),
     val activeRoom: RoomDto? = null,
+    val isSpectating: Boolean = false,
     val roomMessages: List<RoomChatMessage> = emptyList(),
 
     val activeMatch: MatchSnapshotDto? = null,
@@ -79,18 +82,50 @@ data class UiState(
     val turnRemainingSeconds: Int = 0,
     val matchEnded: MatchEndedDto? = null,
     val navigationTrigger: String? = null,
-    val remoteConfig: Map<String, String> = emptyMap()
+    val remoteConfig: Map<String, String> = emptyMap(),
+    val customLogoUri: String? = null,
+    val customBgUri: String? = null,
+
+    // In-App Admin Studio State (loaded strictly for pendragonartoriasama@gmail.com)
+    val adminUsers: List<AdminUserItem> = emptyList(),
+    val adminRooms: List<RoomDto> = emptyList(),
+    val adminQuestions: List<AdminQuestionItem> = emptyList()
 ) {
+    val isAdmin: Boolean
+        get() = user?.email?.equals(FirebaseGameService.OWNER_ADMIN_EMAIL, ignoreCase = true) == true
+
+    val activeTemplate: String
+        get() = remoteConfig["uiTemplate"]?.takeIf { it.isNotBlank() } ?: "ROYAL_3D"
+
+    val animatedBgStyle: String
+        get() = remoteConfig["animatedBg"]?.takeIf { it.isNotBlank() } ?: "ROYAL_AURORA"
+
+    val customAppTitle: String?
+        get() = remoteConfig["appTitleAr"]?.takeIf { it.isNotBlank() }
+
+    val homeSectionOrder: List<String>
+        get() {
+            val raw = remoteConfig["homeLayoutOrder"].orEmpty()
+            val parsed = raw.split(",").map { it.trim() }.filter { it.isNotBlank() }
+            return if (parsed.isNotEmpty()) parsed
+            else listOf("ANNOUNCEMENT", "PROFILE", "ARENA", "SPECTATE", "CHALLENGES")
+        }
+
+    val rawMaintenanceEnabled: Boolean
+        get() = remoteConfig["maintenanceMode"] == "true"
+
     val forceUpdateRequired: Boolean
         get() {
+            if (isAdmin) return false // Owner is never locked out of Admin Studio
             val minVer = remoteConfig["appMinVersionCode"]?.toIntOrNull() ?: 0
             val forced = remoteConfig["forceUpdate"] == "true"
             return (minVer > BuildConfig.VERSION_CODE) ||
                 (forced && !remoteConfig["appLatestVersionName"].isNullOrBlank() &&
                     remoteConfig["appLatestVersionName"] != BuildConfig.VERSION_NAME)
         }
+
     val maintenanceMode: Boolean
-        get() = remoteConfig["maintenanceMode"] == "true"
+        get() = !isAdmin && rawMaintenanceEnabled
 }
 
 class GameViewModel(application: Application) : AndroidViewModel(application) {
@@ -100,6 +135,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
 
     private val voiceTransport = object : VoiceSignalTransport {
         override fun onJoinVoice(roomId: String, onPeersReady: (List<String>) -> Unit) {
+            if (_state.value.isSpectating) return
             val myUid = firebase.currentUid() ?: return
             viewModelScope.launch {
                 runCatching {
@@ -114,6 +150,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         }
 
         override fun onLeaveVoice(roomId: String) {
+            if (_state.value.isSpectating) return
             val myUid = firebase.currentUid() ?: return
             viewModelScope.launch {
                 runCatching {
@@ -123,6 +160,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         }
 
         override fun onMuteChanged(roomId: String, isMuted: Boolean) {
+            if (_state.value.isSpectating) return
             val myUid = firebase.currentUid() ?: return
             viewModelScope.launch {
                 runCatching {
@@ -132,15 +170,15 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         }
 
         override fun sendOffer(roomId: String, targetUserId: String, sdp: JSONObject) {
-            firebase.sendVoiceSignal(roomId, targetUserId, "offer", sdp)
+            if (!_state.value.isSpectating) firebase.sendVoiceSignal(roomId, targetUserId, "offer", sdp)
         }
 
         override fun sendAnswer(roomId: String, targetUserId: String, sdp: JSONObject) {
-            firebase.sendVoiceSignal(roomId, targetUserId, "answer", sdp)
+            if (!_state.value.isSpectating) firebase.sendVoiceSignal(roomId, targetUserId, "answer", sdp)
         }
 
         override fun sendIce(roomId: String, targetUserId: String, candidate: JSONObject) {
-            firebase.sendVoiceSignal(roomId, targetUserId, "ice", candidate)
+            if (!_state.value.isSpectating) firebase.sendVoiceSignal(roomId, targetUserId, "ice", candidate)
         }
     }
 
@@ -159,9 +197,12 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
 
     val inVoice: StateFlow<Boolean> = voice.inVoice
     val micMuted: StateFlow<Boolean> = voice.micMuted
+    val speakerOn: StateFlow<Boolean> = voice.speakerOn
+    val voiceStatus: StateFlow<String> = voice.voiceStatus
     val locallyMutedPeers: StateFlow<Set<String>> = voice.locallyMutedPeers
 
     private var configListener: ListenerRegistration? = null
+    private var themeListener: ListenerRegistration? = null
     private var notifListener: ListenerRegistration? = null
     private var challengeListener: ListenerRegistration? = null
     private var pendingChallengeListener: ListenerRegistration? = null
@@ -175,6 +216,9 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     init {
         configListener = firebase.observeRemoteConfig { cfg ->
             _state.update { it.copy(remoteConfig = cfg) }
+        }
+        themeListener = firebase.observeThemeMedia { logo, bg ->
+            _state.update { it.copy(customLogoUri = logo, customBgUri = bg) }
         }
         bootstrap()
     }
@@ -201,7 +245,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                         _state.update { it.copy(initialized = true, user = null) }
                     }
             } else {
-                delay(650)
+                delay(450)
                 _state.update { it.copy(initialized = true, user = null) }
             }
         }
@@ -481,7 +525,8 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                             difficulty = draft.difficulty,
                             roundsPerPlayer = draft.roundsPerPlayer,
                             timeLimitSeconds = draft.timeLimitSeconds,
-                            allowEmbarrassing = draft.allowEmbarrassing
+                            allowEmbarrassing = draft.allowEmbarrassing,
+                            allowSpectators = draft.allowSpectators
                         )
                         _state.update { it.copy(loading = false, activeRoom = updated, navigationTrigger = "room_lobby") }
                     }
@@ -496,9 +541,10 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                             roundsPerPlayer = draft.roundsPerPlayer,
                             timeLimitSeconds = draft.timeLimitSeconds,
                             allowEmbarrassing = draft.allowEmbarrassing,
-                            voiceEnabled = draft.voiceEnabled
+                            voiceEnabled = draft.voiceEnabled,
+                            allowSpectators = draft.allowSpectators
                         )
-                        enterRoom(room)
+                        enterRoom(room, asSpectator = false)
                         _state.update { it.copy(loading = false, navigationTrigger = "room_lobby") }
                     }
                 }
@@ -511,9 +557,15 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     fun acceptChallenge(challengeId: String) = launchSafe {
         val me = _state.value.user ?: return@launchSafe
         val room = firebase.acceptChallenge(challengeId, me)
-        enterRoom(room)
+        enterRoom(room, asSpectator = false)
         _state.update { it.copy(navigationTrigger = "room_lobby") }
         refreshChallenges()
+    }
+
+    fun openAcceptedChallengeRoom(roomId: String) = launchSafe {
+        val room = firebase.getRoomById(roomId) ?: throw IllegalStateException("انتهت الغرفة")
+        enterRoom(room, asSpectator = false)
+        _state.update { it.copy(navigationTrigger = if (room.activeMatchId != null) "match" else "room_lobby") }
     }
 
     fun rejectChallenge(challengeId: String) = launchSafe {
@@ -526,9 +578,10 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             _state.update { it.copy(loading = true, error = null) }
             runCatching { firebase.joinRoomByCode(code, me) }
-                .onSuccess { room ->
-                    enterRoom(room)
-                    _state.update { it.copy(loading = false, navigationTrigger = "room_lobby") }
+                .onSuccess { (room, asSpectator) ->
+                    enterRoom(room, asSpectator = asSpectator)
+                    val dest = if (asSpectator && !room.activeMatchId.isNullOrBlank()) "match" else "room_lobby"
+                    _state.update { it.copy(loading = false, navigationTrigger = dest) }
                 }
                 .onFailure { err -> _state.update { it.copy(loading = false, error = err.message) } }
         }
@@ -540,26 +593,73 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             _state.update { it.copy(loading = true, error = null) }
             runCatching { firebase.joinRoom(roomId, me) }
                 .onSuccess { room ->
-                    enterRoom(room)
+                    enterRoom(room, asSpectator = false)
                     _state.update { it.copy(loading = false, navigationTrigger = "room_lobby") }
                 }
                 .onFailure { err -> _state.update { it.copy(loading = false, error = err.message) } }
         }
     }
 
-    private fun enterRoomById(roomId: String) {
-        enterRoom(RoomDto(id = roomId))
+    fun watchRoomAsSpectator(roomId: String) {
+        val me = _state.value.user ?: return
+        viewModelScope.launch {
+            _state.update { it.copy(loading = true, error = null) }
+            runCatching { firebase.joinRoomAsSpectator(roomId, me) }
+                .onSuccess { room ->
+                    enterRoom(room, asSpectator = true)
+                    val dest = if (!room.activeMatchId.isNullOrBlank()) "match" else "room_lobby"
+                    _state.update {
+                        it.copy(
+                            loading = false,
+                            info = if (it.language == "en") "Spectator mode: View only (Voice & Chat locked)" else "وضع المشاهدة فقط — الصوت والدردشة مغلقان للخصوصية",
+                            navigationTrigger = dest
+                        )
+                    }
+                }
+                .onFailure { err -> _state.update { it.copy(loading = false, error = err.message) } }
+        }
     }
 
-    private fun enterRoom(room: RoomDto) {
+    fun toggleAllowSpectators(allow: Boolean) {
+        val room = _state.value.activeRoom ?: return
+        if (room.hostId != firebase.currentUid()) return
+        launchSafe {
+            firebase.setAllowSpectators(room.id, allow)
+            _state.update {
+                it.copy(
+                    info = if (allow) trSimple(it.language, "تم السماح للآخرين بالمشاهدة فقط (بدون صوت أو دردشة)", "Spectators allowed (view-only)")
+                    else trSimple(it.language, "تم إغلاق المشاهدة للغرفة", "Spectators disabled")
+                )
+            }
+        }
+    }
+
+    private fun trSimple(lang: String, ar: String, en: String) = if (lang == "en") en else ar
+
+    private fun enterRoomById(roomId: String) {
+        enterRoom(RoomDto(id = roomId), asSpectator = false)
+    }
+
+    private fun enterRoom(room: RoomDto, asSpectator: Boolean = false) {
         sounds.playJoin()
-        _state.update { it.copy(activeRoom = room, roomMessages = emptyList()) }
+        if (asSpectator) {
+            voice.leaveVoiceChannel()
+        }
+        _state.update { it.copy(activeRoom = room, isSpectating = asSpectator, roomMessages = emptyList()) }
 
         roomListener?.remove()
         roomListener = firebase.observeRoom(room.id) { fresh ->
             if (fresh == null) {
                 voice.leaveVoiceChannel()
-                _state.update { it.copy(activeRoom = null, activeMatch = null, navigationTrigger = "home") }
+                _state.update { it.copy(activeRoom = null, isSpectating = false, activeMatch = null, navigationTrigger = "home") }
+                return@observeRoom
+            }
+            // If host turned off spectators while we are spectating, exit cleanly!
+            if (_state.value.isSpectating && !fresh.allowSpectators) {
+                leaveActiveRoom()
+                _state.update {
+                    it.copy(info = trSimple(it.language, "أغلق المضيف المشاهدة لهذه الغرفة", "Host closed spectator mode"))
+                }
                 return@observeRoom
             }
             val prevMatchId = _state.value.activeRoom?.activeMatchId
@@ -569,18 +669,25 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             }
         }
 
+        // STRICT SPECTATOR PRIVACY ISOLATION:
+        // Spectators NEVER subscribe to room text chat OR WebRTC voice signals!
         roomMsgListener?.remove()
-        roomMsgListener = firebase.observeRoomMessages(room.id) { msgs ->
-            _state.update { it.copy(roomMessages = msgs) }
+        voiceSignalListener?.remove()
+        if (!asSpectator) {
+            roomMsgListener = firebase.observeRoomMessages(room.id) { msgs ->
+                _state.update { it.copy(roomMessages = msgs) }
+            }
+            voiceSignalListener = firebase.observeVoiceSignals(room.id) { fromUid, type, payload ->
+                when (type) {
+                    "offer" -> voice.handleIncomingOffer(room.id, fromUid, payload)
+                    "answer" -> voice.handleIncomingAnswer(room.id, fromUid, payload)
+                    "ice" -> voice.handleIncomingIce(room.id, fromUid, payload)
+                }
+            }
         }
 
-        voiceSignalListener?.remove()
-        voiceSignalListener = firebase.observeVoiceSignals(room.id) { fromUid, type, payload ->
-            when (type) {
-                "offer" -> voice.handleIncomingOffer(room.id, fromUid, payload)
-                "answer" -> voice.handleIncomingAnswer(room.id, fromUid, payload)
-                "ice" -> voice.handleIncomingIce(room.id, fromUid, payload)
-            }
+        if (!room.activeMatchId.isNullOrBlank()) {
+            attachMatchListener(room.activeMatchId)
         }
     }
 
@@ -594,7 +701,13 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                 timerJob?.cancel()
                 matchListener?.remove()
                 val myId = firebase.currentUid()
-                if (ended.winnerId == myId) sounds.playWin() else sounds.playLose()
+                if (!_state.value.isSpectating) {
+                    if (ended.winnerId == myId) sounds.playWin() else sounds.playLose()
+                    viewModelScope.launch {
+                        runCatching { firebase.syncMyCompletedMatchStats(matchId, ended) }
+                        refreshProfile()
+                    }
+                }
                 _state.update {
                     it.copy(
                         activeMatch = null,
@@ -604,7 +717,6 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                         navigationTrigger = "match_result"
                     )
                 }
-                refreshProfile()
                 return@observeMatch
             }
             if (snapshot != null) {
@@ -633,7 +745,8 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                     if (lastRes != null) {
                         if (lastRes.isCorrect) sounds.playCorrect() else sounds.playWrong()
                     }
-                    startCountdown(snapshot.matchId, snapshot.timeLimitSeconds, turn.playerId == firebase.currentUid())
+                    val isMyTurn = !_state.value.isSpectating && turn.playerId == firebase.currentUid()
+                    startCountdown(snapshot.matchId, snapshot.timeLimitSeconds, isMyTurn)
                 }
             }
         }
@@ -664,11 +777,13 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         roomMsgListener?.remove()
         voiceSignalListener?.remove()
         matchListener?.remove()
+        timerJob?.cancel()
         launchSafe { firebase.leaveRoom(roomId, uid) }
-        _state.update { it.copy(activeRoom = null, activeMatch = null, roomMessages = emptyList(), navigationTrigger = "home") }
+        _state.update { it.copy(activeRoom = null, isSpectating = false, activeMatch = null, roomMessages = emptyList(), navigationTrigger = "home") }
     }
 
     fun toggleReady() {
+        if (_state.value.isSpectating) return
         val room = _state.value.activeRoom ?: return
         val uid = firebase.currentUid() ?: return
         launchSafe {
@@ -677,18 +792,21 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun inviteFriendToActiveRoom(friendUserId: String) = launchSafe {
+        if (_state.value.isSpectating) return@launchSafe
         val room = _state.value.activeRoom ?: return@launchSafe
         firebase.inviteFriendToRoom(room, friendUserId, _state.value.user?.displayName ?: "لاعب")
         _state.update { it.copy(info = if (it.language == "en") "Invite sent!" else "تم إرسال الدعوة بنجاح!") }
     }
 
     fun sendRoomChat(text: String) {
+        if (_state.value.isSpectating) return
         val roomId = _state.value.activeRoom?.id ?: return
         val me = _state.value.user ?: return
         launchSafe { firebase.sendRoomMessage(roomId, me, text) }
     }
 
     fun startActiveRoomMatch() {
+        if (_state.value.isSpectating) return
         val room = _state.value.activeRoom ?: return
         viewModelScope.launch {
             _state.update { it.copy(loading = true, error = null) }
@@ -702,6 +820,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun submitObjectiveAnswer(optionIndex: Int) {
+        if (_state.value.isSpectating) return
         val match = _state.value.activeMatch ?: return
         timerJob?.cancel()
         launchSafe {
@@ -710,12 +829,14 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun submitOpenAnswer(text: String) {
+        if (_state.value.isSpectating) return
         val match = _state.value.activeMatch ?: return
         timerJob?.cancel()
         launchSafe { firebase.submitLiveOpenAnswer(match.matchId, text) }
     }
 
     fun submitOpenVote(scores: Map<String, Int>) {
+        if (_state.value.isSpectating) return
         val vote = _state.value.pendingOpenVote ?: return
         launchSafe {
             firebase.submitLiveOpenVote(vote.matchId, scores)
@@ -724,12 +845,14 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun joinRoomVoice() {
+        if (_state.value.isSpectating) return
         val roomId = _state.value.activeRoom?.id ?: return
         voice.joinVoiceChannel(roomId)
     }
 
     fun leaveRoomVoice() = voice.leaveVoiceChannel()
     fun toggleMicMute() = voice.toggleMicMute()
+    fun toggleSpeakerphone() = voice.toggleSpeakerphone()
     fun toggleMutePeer(peerUserId: String) = voice.toggleMuteRemotePeer(peerUserId)
 
     fun refreshCategories(includeSensitive: Boolean? = null) {
@@ -739,8 +862,9 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun refreshPublicRooms() = launchSafe {
-        val list = firebase.getPublicRooms()
-        _state.update { it.copy(publicRooms = list) }
+        val pub = firebase.getPublicRooms()
+        val spec = runCatching { firebase.getSpectatableRooms() }.getOrDefault(emptyList())
+        _state.update { it.copy(publicRooms = pub, spectatableRooms = spec) }
     }
 
     fun refreshLeaderboard(scope: String) = launchSafe {
@@ -759,6 +883,95 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         _state.update { it.copy(info = if (it.language == "en") "Report sent" else "تم إرسال البلاغ للإدارة") }
     }
 
+    // --- In-App Admin Studio Controls (Strictly for pendragonartoriasama@gmail.com) ---
+    fun loadAdminDashboardData() = launchSafe {
+        if (!_state.value.isAdmin) return@launchSafe
+        val users = firebase.adminListUsers()
+        val rooms = firebase.adminListActiveRooms()
+        val qs = firebase.adminListCustomQuestions()
+        _state.update { it.copy(adminUsers = users, adminRooms = rooms, adminQuestions = qs) }
+    }
+
+    fun adminSaveRemoteConfig(updates: Map<String, Any>, successMsg: String = "تم الحفظ ونشر التغييرات فوراً لجميع اللاعبين!") = launchSafe {
+        if (!_state.value.isAdmin) return@launchSafe
+        firebase.adminSaveRemoteConfig(updates)
+        _state.update { it.copy(info = successMsg) }
+    }
+
+    fun adminUploadImageFromUri(uri: Uri, target: String) {
+        if (!_state.value.isAdmin) return
+        viewModelScope.launch {
+            _state.update { it.copy(loading = true, error = null) }
+            runCatching {
+                val dataUri = withContext(Dispatchers.IO) {
+                    val stream = getApplication<Application>().contentResolver.openInputStream(uri)
+                        ?: throw IllegalStateException("تعذّر قراءة الصورة")
+                    val bmp = BitmapFactory.decodeStream(stream)
+                    stream.close()
+                    val maxDim = if (target == "logo") 360 else 720
+                    val ratio = minOf(maxDim.toFloat() / bmp.width, maxDim.toFloat() / bmp.height, 1f)
+                    val w = (bmp.width * ratio).toInt().coerceAtLeast(64)
+                    val h = (bmp.height * ratio).toInt().coerceAtLeast(64)
+                    val scaled = Bitmap.createScaledBitmap(bmp, w, h, true)
+                    val out = ByteArrayOutputStream()
+                    scaled.compress(Bitmap.CompressFormat.JPEG, 76, out)
+                    "data:image/jpeg;base64," + Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP)
+                }
+                if (target == "logo") firebase.adminSaveThemeMedia(logoDataUri = dataUri)
+                else firebase.adminSaveThemeMedia(bgDataUri = dataUri)
+            }.onSuccess {
+                _state.update {
+                    it.copy(
+                        loading = false,
+                        info = if (target == "logo") "تم تحديث شعار الواجهة للجميع فوراً!" else "تم تحديث خلفية اللعبة للجميع فوراً!"
+                    )
+                }
+            }.onFailure { err ->
+                _state.update { it.copy(loading = false, error = err.message) }
+            }
+        }
+    }
+
+    fun adminClearMedia(clearLogo: Boolean = false, clearBg: Boolean = false) = launchSafe {
+        if (!_state.value.isAdmin) return@launchSafe
+        firebase.adminSaveThemeMedia(clearLogo = clearLogo, clearBg = clearBg)
+        _state.update { it.copy(info = "تمت استعادة التصميم الافتراضي") }
+    }
+
+    fun adminToggleBan(uid: String, banned: Boolean, reason: String) = launchSafe {
+        if (!_state.value.isAdmin) return@launchSafe
+        firebase.adminSetBan(uid, banned, reason)
+        loadAdminDashboardData()
+        _state.update { it.copy(info = if (banned) "تم حظر الحساب" else "تم فك الحظر عن الحساب") }
+    }
+
+    fun adminCloseRoom(roomId: String) = launchSafe {
+        if (!_state.value.isAdmin) return@launchSafe
+        firebase.adminCloseRoom(roomId)
+        loadAdminDashboardData()
+        _state.update { it.copy(info = "تم إغلاق الغرفة فوراً") }
+    }
+
+    fun adminAddQuestion(catId: String, diff: String, textAr: String, opts: List<String>, correctIdx: Int, explanation: String) = launchSafe {
+        if (!_state.value.isAdmin) return@launchSafe
+        firebase.adminAddQuestion(catId, diff, textAr, opts, correctIdx, explanation)
+        loadAdminDashboardData()
+        _state.update { it.copy(info = "تمت إضافة السؤال ونشره للجميع!") }
+    }
+
+    fun adminDeleteQuestion(qId: String) = launchSafe {
+        if (!_state.value.isAdmin) return@launchSafe
+        firebase.adminDeleteQuestion(qId)
+        loadAdminDashboardData()
+        _state.update { it.copy(info = "تم حذف السؤال") }
+    }
+
+    fun adminBroadcast(title: String, body: String) = launchSafe {
+        if (!_state.value.isAdmin) return@launchSafe
+        firebase.adminBroadcastNotification(title, body)
+        _state.update { it.copy(info = "تم إرسال الإشعار العام لجميع اللاعبين!") }
+    }
+
     fun logout() {
         voice.leaveVoiceChannel()
         roomListener?.remove()
@@ -773,6 +986,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             it.copy(
                 user = null,
                 activeRoom = null,
+                isSpectating = false,
                 activeMatch = null,
                 matchEnded = null,
                 navigationTrigger = "login"
@@ -792,6 +1006,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         super.onCleared()
         timerJob?.cancel()
         configListener?.remove()
+        themeListener?.remove()
         notifListener?.remove()
         challengeListener?.remove()
         pendingChallengeListener?.remove()
@@ -803,3 +1018,4 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         sounds.release()
     }
 }
+
