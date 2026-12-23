@@ -17,6 +17,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -125,7 +126,7 @@ class MainActivity : ComponentActivity() {
             TahaddiTheme(
                 darkTheme = state.isDarkTheme,
                 language = state.language,
-                template = state.activeTemplate
+                designConfig = state.designConfig
             ) {
                 if (state.forceUpdateRequired) {
                     val lang = state.language
@@ -149,7 +150,7 @@ class MainActivity : ComponentActivity() {
                 }
 
                 Box(Modifier.fillMaxSize()) {
-                    // 60fps Live Animated 3D Background / Custom Admin Background across the entire app
+                    // Hardware-accelerated Background / Custom Admin Background across the entire app
                     AnimatedGameBackground(
                         style = state.animatedBgStyle,
                         customBgUri = state.customBgUri
@@ -162,7 +163,11 @@ class MainActivity : ComponentActivity() {
                         bottomBar = {
                             if (showBottomBar) {
                                 val lang = state.language
-                                NavigationBar(containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f)) {
+                                val isIos = state.designConfig.isIosMode
+                                NavigationBar(
+                                    containerColor = MaterialTheme.colorScheme.surface.copy(alpha = if (isIos) 0.88f else 0.94f),
+                                    tonalElevation = if (isIos) 0.dp else 3.dp
+                                ) {
                                     val items = listOf(
                                         Triple("home", tr(lang, "الرئيسية", "Home"), Icons.Default.Home),
                                         Triple("friends", tr(lang, "الأصدقاء", "Friends"), Icons.Default.Group),
@@ -181,7 +186,7 @@ class MainActivity : ComponentActivity() {
                                                 }
                                             },
                                             icon = { Icon(icon, contentDescription = label) },
-                                            label = { Text(label) }
+                                            label = { Text(label, maxLines = 1) }
                                         )
                                     }
                                 }
@@ -189,13 +194,32 @@ class MainActivity : ComponentActivity() {
                         }
                     ) { padding ->
                         Box(Modifier.padding(padding)) {
+                            // Silky 150ms Facebook / Instagram / iOS-style fluid navigation transitions
+                            val fastSpec = androidx.compose.animation.core.tween<Float>(
+                                durationMillis = 150,
+                                easing = androidx.compose.animation.core.FastOutSlowInEasing
+                            )
+                            val slideSpec = androidx.compose.animation.core.tween<androidx.compose.ui.unit.IntOffset>(
+                                durationMillis = 170,
+                                easing = androidx.compose.animation.core.FastOutSlowInEasing
+                            )
                             NavHost(
                                 navController = navController,
                                 startDestination = "splash",
-                                enterTransition = { androidx.compose.animation.EnterTransition.None },
-                                exitTransition = { androidx.compose.animation.ExitTransition.None },
-                                popEnterTransition = { androidx.compose.animation.EnterTransition.None },
-                                popExitTransition = { androidx.compose.animation.ExitTransition.None }
+                                enterTransition = {
+                                    androidx.compose.animation.fadeIn(fastSpec) +
+                                        androidx.compose.animation.slideInHorizontally(slideSpec) { it / 14 }
+                                },
+                                exitTransition = {
+                                    androidx.compose.animation.fadeOut(fastSpec)
+                                },
+                                popEnterTransition = {
+                                    androidx.compose.animation.fadeIn(fastSpec) +
+                                        androidx.compose.animation.slideInHorizontally(slideSpec) { -it / 14 }
+                                },
+                                popExitTransition = {
+                                    androidx.compose.animation.fadeOut(fastSpec)
+                                }
                             ) {
                                 composable("splash") {
                                     SplashScreen(state.language, state.customLogoUri, state.customAppTitle)
@@ -301,6 +325,11 @@ class MainActivity : ComponentActivity() {
                         PublicPlayerProfileDialog(
                             player = player,
                             language = state.language,
+                            isMe = player.id == state.user?.id,
+                            onReportUser = { reason ->
+                                vm.submitReport("USER", player.id, reason, "بلاغ عن اللاعب ${player.displayName} (@${player.username ?: ""})")
+                                vm.dismissInspectedPlayer()
+                            },
                             onDismiss = { vm.dismissInspectedPlayer() }
                         )
                     }

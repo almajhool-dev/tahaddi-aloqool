@@ -30,6 +30,7 @@ import coil.compose.AsyncImage
 import com.tahaddi.aloqool.ui.GameViewModel
 import com.tahaddi.aloqool.ui.UiState
 import com.tahaddi.aloqool.ui.theme.*
+import kotlinx.coroutines.launch
 
 @Composable
 fun SplashScreen(language: String, customLogoUri: String? = null, customTitle: String? = null) {
@@ -153,6 +154,12 @@ fun ProfileSetupScreen(state: UiState, vm: GameViewModel) {
     var displayName by remember { mutableStateOf(state.user?.displayName ?: "") }
     var username by remember { mutableStateOf(state.user?.username ?: "") }
     var bio by remember { mutableStateOf(state.user?.bio ?: "") }
+    var birthYear by remember { mutableStateOf("") }
+    var birthMonth by remember { mutableStateOf("") }
+    var birthDay by remember { mutableStateOf("") }
+    val birthDateValid = (birthYear.toIntOrNull() in 1920..2013) &&
+        (birthMonth.toIntOrNull() in 1..12) &&
+        (birthDay.toIntOrNull() in 1..31)
 
     Column(
         modifier = Modifier
@@ -161,14 +168,15 @@ fun ProfileSetupScreen(state: UiState, vm: GameViewModel) {
         verticalArrangement = Arrangement.Center
     ) {
         Text(
-            text = tr(lang, "أكمل ملفك الشخصي", "Complete Your Profile"),
-            fontSize = 26.sp,
+            text = tr(lang, "أكمل ملفك الشخصي وتحقق من العمر", "Complete Profile & Age Check"),
+            fontSize = 24.sp,
             fontWeight = FontWeight.ExtraBold
         )
         Text(
-            text = tr(lang, "اختر اسمك واسم مستخدم فريد ليجدك أصدقاؤك بسهولة", "Choose your display name and unique username"),
+            text = tr(lang, "اختر اسمك واسم مستخدم فريد وتاريخ ميلادك (13 سنة فأكثر)", "Choose your name, unique username, and birth date (13+)"),
             color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(top = 4.dp, bottom = 20.dp)
+            fontSize = 13.sp,
+            modifier = Modifier.padding(top = 4.dp, bottom = 18.dp)
         )
 
         OutlinedTextField(
@@ -178,7 +186,7 @@ fun ProfileSetupScreen(state: UiState, vm: GameViewModel) {
             singleLine = true,
             modifier = Modifier.fillMaxWidth()
         )
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(10.dp))
         OutlinedTextField(
             value = username,
             onValueChange = { username = it.lowercase().filter { ch -> ch.isLetterOrDigit() || ch == '_' } },
@@ -187,25 +195,50 @@ fun ProfileSetupScreen(state: UiState, vm: GameViewModel) {
             singleLine = true,
             modifier = Modifier.fillMaxWidth()
         )
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(10.dp))
+        Text(tr(lang, "🎂 تاريخ الميلاد (إلزامي للتحقق من العمر)", "🎂 Date of Birth (Required)"), fontWeight = FontWeight.Bold, fontSize = 13.sp, color = RoyalGold)
+        Spacer(Modifier.height(6.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+            OutlinedTextField(
+                value = birthDay,
+                onValueChange = { birthDay = it.filter { c -> c.isDigit() }.take(2) },
+                label = { Text(tr(lang, "اليوم", "Day")) },
+                singleLine = true,
+                modifier = Modifier.weight(1f)
+            )
+            OutlinedTextField(
+                value = birthMonth,
+                onValueChange = { birthMonth = it.filter { c -> c.isDigit() }.take(2) },
+                label = { Text(tr(lang, "الشهر", "Month")) },
+                singleLine = true,
+                modifier = Modifier.weight(1f)
+            )
+            OutlinedTextField(
+                value = birthYear,
+                onValueChange = { birthYear = it.filter { c -> c.isDigit() }.take(4) },
+                label = { Text(tr(lang, "السنة", "Year")) },
+                singleLine = true,
+                modifier = Modifier.weight(1.4f)
+            )
+        }
+        Spacer(Modifier.height(10.dp))
         OutlinedTextField(
             value = bio,
             onValueChange = { bio = it },
-            label = { Text(tr(lang, "نبذة عنك (Bio)", "Bio")) },
-            maxLines = 3,
+            label = { Text(tr(lang, "نبذة عنك (اختياري)", "Bio (optional)")) },
+            maxLines = 2,
             modifier = Modifier.fillMaxWidth()
         )
-        Spacer(Modifier.height(24.dp))
-        Button(
-            onClick = { vm.saveProfile(displayName, username, bio, navigateHomeAfter = true) },
-            enabled = displayName.trim().length >= 2 && username.trim().length >= 3 && !state.loading,
-            shape = RoundedCornerShape(16.dp),
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(52.dp)
-        ) {
-            Text(tr(lang, "حفظ والانطلاق للساحة", "Save & Enter Arena"), fontWeight = FontWeight.Bold)
-        }
+        Spacer(Modifier.height(22.dp))
+        GameButton3D(
+            text = tr(lang, "تأكيد العمر والدخول للساحة", "Verify Age & Enter Arena"),
+            enabled = displayName.trim().length >= 2 && username.trim().length >= 3 && birthDateValid && !state.loading,
+            onClick = {
+                val dob = "${birthYear.trim()}-${birthMonth.trim().padStart(2, '0')}-${birthDay.trim().padStart(2, '0')}"
+                vm.saveProfile(displayName, username, bio, birthDate = dob, navigateHomeAfter = true)
+            },
+            modifier = Modifier.fillMaxWidth()
+        )
     }
 }
 
@@ -281,7 +314,82 @@ fun HomeScreen(
             verticalArrangement = Arrangement.spacedBy(14.dp),
             contentPadding = PaddingValues(vertical = 12.dp)
         ) {
-            // Admin-only quick entry & maintenance status bar (100% invisible to regular players!)
+            // Official Admin Warning Banner if player received a warning
+            if ((user?.warningsCount ?: 0) > 0 && !user?.lastWarning.isNullOrBlank()) {
+                item(key = "user_warning_banner") {
+                    GameCard3D(accent = RoyalCrimson, modifier = Modifier.fillMaxWidth()) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(Icons.Default.Warning, contentDescription = null, tint = RoyalCrimson)
+                            Spacer(Modifier.width(10.dp))
+                            Column(Modifier.weight(1f)) {
+                                Text("⚠️ تنبيه رسمي من الإدارة (${user?.warningsCount})", fontWeight = FontWeight.ExtraBold, color = RoyalCrimson, fontSize = 13.sp)
+                                Text(user?.lastWarning.orEmpty(), fontSize = 12.sp)
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Admin-only 1-tap In-App OTA Update Banner (when a newer version is live, even Admin can update in-app without being locked out)
+            if (state.isAdmin && state.updateAvailableNow) {
+                item(key = "admin_ota_update_card") {
+                    val ctx = LocalContext.current
+                    val scope = rememberCoroutineScope()
+                    var downloading by remember { mutableStateOf(false) }
+                    var progress by remember { mutableIntStateOf(0) }
+                    var otaErr by remember { mutableStateOf<String?>(null) }
+                    val latestName = state.remoteConfig["appLatestVersionName"].orEmpty().ifBlank { "جديد" }
+                    val targetUrl = state.remoteConfig["appUpdateUrl"].orEmpty()
+                        .ifBlank { "https://almajhool-dev.github.io/tahaddi-aloqool/tahaddi-latest.apk" }
+                    GameCard3D(accent = RoyalEmerald, modifier = Modifier.fillMaxWidth()) {
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Icon(Icons.Default.SystemUpdate, contentDescription = null, tint = RoyalEmerald, modifier = Modifier.size(28.dp))
+                                Spacer(Modifier.width(10.dp))
+                                Column(Modifier.weight(1f)) {
+                                    Text("🚀 تحديث جاهز ($latestName)", fontWeight = FontWeight.ExtraBold, color = RoyalEmerald, fontSize = 14.sp)
+                                    Text("اضغط للتنزيل والتثبيت المباشر من داخل التطبيق", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                }
+                            }
+                            if (downloading) {
+                                LinearProgressIndicator(
+                                    progress = { (progress / 100f).coerceIn(0f, 1f) },
+                                    color = RoyalEmerald,
+                                    modifier = Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(8.dp))
+                                )
+                                Text("جاري التنزيل... $progress%", fontSize = 12.sp, color = RoyalGold, fontWeight = FontWeight.Bold)
+                            }
+                            if (!otaErr.isNullOrBlank()) {
+                                Text(otaErr!!, fontSize = 11.sp, color = RoyalCrimson)
+                            }
+                            GameButton3D(
+                                text = if (downloading) "جاري التنزيل ($progress%)..." else "تحديث التطبيق الآن ($latestName)",
+                                icon = Icons.Default.Download,
+                                enabled = !downloading,
+                                topColor = Color(0xFF34D399),
+                                bottomColor = Color(0xFF059669),
+                                lipColor = Color(0xFF065F46),
+                                textColor = Color.White,
+                                onClick = {
+                                    downloading = true
+                                    progress = 0
+                                    otaErr = null
+                                    scope.launch {
+                                        val res = com.tahaddi.aloqool.service.InAppUpdater.downloadAndInstall(ctx, targetUrl) { pct ->
+                                            progress = pct
+                                        }
+                                        downloading = false
+                                        res.onFailure { otaErr = it.message ?: "تعذّر التحديث المباشر" }
+                                    }
+                                },
+                                modifier = Modifier.fillMaxWidth()
+                            )
+                        }
+                    }
+                }
+            }
+
+            // Admin-only quick entry & maintenance/update bar (100% invisible to regular players!)
             if (state.isAdmin) {
                 item(key = "admin_quick_bar") {
                     GameCard3D(accent = if (state.rawMaintenanceEnabled) RoyalCrimson else RoyalGold, modifier = Modifier.fillMaxWidth()) {
@@ -292,10 +400,10 @@ fun HomeScreen(
                             Icon(Icons.Default.AdminPanelSettings, contentDescription = null, tint = RoyalGold, modifier = Modifier.size(28.dp))
                             Spacer(Modifier.width(10.dp))
                             Column(Modifier.weight(1f)) {
-                                Text("👑 لوحة تحكم المدير (داخل التطبيق)", fontWeight = FontWeight.ExtraBold, color = RoyalGold, fontSize = 14.sp)
+                                Text("👑 استوديو المدير (1,000 قالب + iOS + مستخدمين)", fontWeight = FontWeight.ExtraBold, color = RoyalGold, fontSize = 13.sp)
                                 Text(
                                     if (state.rawMaintenanceEnabled) "🔒 اللعبة مغلقة حالياً على اللاعبين — اضغط لإدارتها"
-                                    else "إغلاق/تحديث اللعبة، تغيير الخلفيات المتحركة، القوالب، واللاعبين",
+                                    else "إغلاق/تحديث OTA، الأيقونة، الـ 1000 قالب، الـ IP والبلاغات",
                                     fontSize = 11.sp,
                                     color = if (state.rawMaintenanceEnabled) RoyalCrimson else MaterialTheme.colorScheme.onSurfaceVariant
                                 )

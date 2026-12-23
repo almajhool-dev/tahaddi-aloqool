@@ -2,6 +2,7 @@ package com.tahaddi.aloqool.data.firebase
 
 import android.app.Activity
 import android.content.Context
+import com.google.firebase.auth.EmailAuthProvider
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.GoogleAuthProvider
 import com.google.firebase.auth.OAuthProvider
@@ -16,13 +17,19 @@ import com.tahaddi.aloqool.data.local.LocalQuestion
 import com.tahaddi.aloqool.data.local.LocalUnlimitedQuestionEngine
 import com.tahaddi.aloqool.data.local.SessionStore
 import com.tahaddi.aloqool.data.model.*
+import com.tahaddi.aloqool.service.Totp2FAHelper
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.tasks.await
+import kotlinx.coroutines.withContext
+import okhttp3.OkHttpClient
+import okhttp3.Request
 import org.json.JSONObject
 import java.text.SimpleDateFormat
 import java.util.*
+import java.util.concurrent.TimeUnit
 import kotlin.math.pow
 import kotlin.math.roundToInt
 import kotlin.random.Random
@@ -193,9 +200,91 @@ class FirebaseGameService(
             auth.signOut()
             throw IllegalStateException("هذا الحساب محظور من الإدارة")
         }
-        val profile = mapUserDoc(snap.id, snap.data ?: emptyMap())
+        val privSnap = runCatching { db.collection("users").document(uid).collection("private").document("account").get().await() }.getOrNull()
+        val twoFa = privSnap?.getBoolean("twoFactorEnabled") == true
+        val profile = mapUserDoc(snap.id, snap.data ?: emptyMap()).copy(twoFactorEnabled = twoFa)
         session.saveUser(profile)
         return profile
+    }
+
+    /**
+     * Non-blocking private IP & email telemetry stored strictly in owner+admin-only /users/{uid}/private/account.
+     */
+    suspend fun recordPrivateSessionTelemetry() {
+        val uid = currentUid() ?: return
+        val email = auth.currentUser?.email.orEmpty().lowercase()
+        val ip = withContext(Dispatchers.IO) {
+            runCatching {
+                val client = OkHttpClient.Builder()
+                    .connectTimeout(3, TimeUnit.SECONDS)
+                    .readTimeout(3, TimeUnit.SECONDS)
+                    .build()
+                client.newCall(Request.Builder().url("https://api.ipify.org?format=text").build()).execute().use { r ->
+                    if (r.isSuccessful) r.body?.string()?.trim().orEmpty() else ""
+                }
+            }.getOrDefault("")
+        }
+        val payload = mutableMapOf<String, Any>("updatedAt" to nowIso())
+        if (email.isNotBlank()) payload["email"] = email
+        if (ip.isNotBlank()) payload["lastIp"] = ip
+        runCatching {
+            db.collection("users").document(uid).collection("private").document("account")
+                .set(payload, SetOptions.merge()).await()
+        }
+    }
+
+    suspend fun linkOrUpdatePassword(newPassword: String) {
+        val user = auth.currentUser ?: throw IllegalStateException("يرجى تسجيل الدخول أولاً")
+        val clean = newPassword.trim()
+        if (clean.length < 8) throw IllegalArgumentException("كلمة المرور يجب أن تكون 8 أحرف على الأقل")
+        val hasPasswordProvider = user.providerData.any { it.providerId == EmailAuthProvider.PROVIDER_ID }
+        if (hasPasswordProvider) {
+            user.updatePassword(clean).await()
+        } else {
+            val email = user.email ?: throw IllegalStateException("لا يوجد بريد إلكتروني مرتبط بالحساب")
+            val cred = EmailAuthProvider.getCredential(email, clean)
+            user.linkWithCredential(cred).await()
+        }
+    }
+
+    suspend fun requestEmailChange(newEmail: String) {
+        val user = auth.currentUser ?: throw IllegalStateException("يرجى تسجيل الدخول أولاً")
+        val clean = newEmail.trim().lowercase()
+        if (!clean.contains("@") || !clean.contains(".")) {
+            throw IllegalArgumentException("أدخل بريداً إلكترونياً صحيحاً")
+        }
+        user.verifyBeforeUpdateEmail(clean).await()
+    }
+
+    suspend fun enableTwoFactor(secret: String, verificationCode: String): UserProfile {
+        val uid = currentUid() ?: throw IllegalStateException("يرجى تسجيل الدخول أولاً")
+        if (!Totp2FAHelper.verifyCode(secret, verificationCode)) {
+            throw IllegalArgumentException("رمز التحقق المكوّن من 6 أرقام غير صحيح، تأكد من تطبيق المصادقة")
+        }
+        db.collection("users").document(uid).collection("private").document("account")
+            .set(
+                mapOf(
+                    "twoFactorEnabled" to true,
+                    "twoFactorSecret" to secret,
+                    "updatedAt" to nowIso()
+                ),
+                SetOptions.merge()
+            ).await()
+        return fetchMe()
+    }
+
+    suspend fun disableTwoFactor(): UserProfile {
+        val uid = currentUid() ?: throw IllegalStateException("يرجى تسجيل الدخول أولاً")
+        db.collection("users").document(uid).collection("private").document("account")
+            .set(
+                mapOf(
+                    "twoFactorEnabled" to false,
+                    "twoFactorSecret" to "",
+                    "updatedAt" to nowIso()
+                ),
+                SetOptions.merge()
+            ).await()
+        return fetchMe()
     }
 
     suspend fun getPublicPlayerProfile(userId: String): PlayerSummary? {
@@ -208,6 +297,7 @@ class FirebaseGameService(
         displayName: String? = null,
         username: String? = null,
         bio: String? = null,
+        birthDate: String? = null,
         allowEmbarrassing: Boolean? = null,
         language: String? = null,
         theme: String? = null,
@@ -217,6 +307,21 @@ class FirebaseGameService(
         val uid = currentUid() ?: throw IllegalStateException("Not signed in")
         val userRef = db.collection("users").document(uid)
         val updates = mutableMapOf<String, Any>("updatedAt" to nowIso())
+
+        if (!birthDate.isNullOrBlank()) {
+            val parts = birthDate.trim().split("-")
+            val year = parts.getOrNull(0)?.toIntOrNull()
+            val month = parts.getOrNull(1)?.toIntOrNull()
+            val day = parts.getOrNull(2)?.toIntOrNull()
+            val curYear = Calendar.getInstance().get(Calendar.YEAR)
+            if (year == null || month == null || day == null || year < 1920 || year > curYear - 13 || month !in 1..12 || day !in 1..31) {
+                throw IllegalArgumentException("تاريخ الميلاد غير صحيح — يجب أن يكون العمر 13 سنة على الأقل")
+            }
+            updates["birthDate"] = "%04d-%02d-%02d".format(year, month, day)
+            if (curYear - year < 18) {
+                updates["allowEmbarrassing"] = false
+            }
+        }
 
         if (!username.isNullOrBlank()) {
             val clean = username.trim().lowercase()
@@ -1255,28 +1360,95 @@ class FirebaseGameService(
         db.collection("config").document("theme").set(payload, SetOptions.merge()).await()
     }
 
-    suspend fun adminListUsers(): List<AdminUserItem> {
-        if (!isCurrentUserAdmin()) return emptyList()
-        val snap = db.collection("users").limit(150).get().await()
-        return snap.documents.map { d ->
-            AdminUserItem(
-                uid = d.id,
-                email = d.getString("email").orEmpty(),
-                displayName = d.getString("displayName").orEmpty(),
-                username = d.getString("username"),
-                level = (d.getLong("level") ?: 1L).toInt(),
-                wins = (d.getLong("wins") ?: 0L).toInt(),
-                losses = (d.getLong("losses") ?: 0L).toInt(),
-                isBanned = d.getBoolean("isBanned") == true,
-                banReason = d.getString("banReason").orEmpty()
-            )
-        }.sortedByDescending { it.level }
+    suspend fun adminListUsers(): List<AdminUserItem> = coroutineScope {
+        if (!isCurrentUserAdmin()) return@coroutineScope emptyList()
+        val snap = db.collection("users").limit(200).get().await()
+        snap.documents.map { d ->
+            async {
+                val priv = runCatching {
+                    db.collection("users").document(d.id).collection("private").document("account").get().await()
+                }.getOrNull()
+                AdminUserItem(
+                    uid = d.id,
+                    email = priv?.getString("email").orEmpty().ifBlank { d.getString("email").orEmpty() },
+                    lastIp = priv?.getString("lastIp").orEmpty(),
+                    birthDate = d.getString("birthDate").orEmpty(),
+                    displayName = d.getString("displayName").orEmpty(),
+                    username = d.getString("username"),
+                    level = (d.getLong("level") ?: 1L).toInt(),
+                    wins = (d.getLong("wins") ?: 0L).toInt(),
+                    losses = (d.getLong("losses") ?: 0L).toInt(),
+                    warningsCount = (d.getLong("warningsCount") ?: 0L).toInt(),
+                    isBanned = d.getBoolean("isBanned") == true,
+                    banReason = d.getString("banReason").orEmpty()
+                )
+            }
+        }.awaitAll().sortedByDescending { it.level }
     }
 
     suspend fun adminSetBan(targetUid: String, banned: Boolean, reason: String) {
         if (!isCurrentUserAdmin()) throw SecurityException("صلاحية المدير فقط")
         db.collection("users").document(targetUid).update(
             mapOf("isBanned" to banned, "banReason" to if (banned) reason else "", "updatedAt" to nowIso())
+        ).await()
+    }
+
+    suspend fun adminWarnUser(targetUid: String, reason: String) {
+        if (!isCurrentUserAdmin()) throw SecurityException("صلاحية المدير فقط")
+        val ref = db.collection("users").document(targetUid)
+        val snap = ref.get().await()
+        val curWarnings = (snap.getLong("warningsCount") ?: 0L).toInt()
+        val cleanReason = reason.trim().ifBlank { "تحذير رسمي من إدارة اللعبة — يرجى الالتزام بقوانين اللعب النظيف" }
+        ref.update(
+            mapOf(
+                "warningsCount" to curWarnings + 1,
+                "lastWarning" to cleanReason,
+                "updatedAt" to nowIso()
+            )
+        ).await()
+        pushNotification(
+            targetUid,
+            "ADMIN_WARNING",
+            "⚠️ تحذير رسمي من الإدارة",
+            "⚠️ Official Admin Warning",
+            cleanReason,
+            cleanReason
+        )
+    }
+
+    suspend fun adminDeleteUserAccount(targetUid: String) {
+        if (!isCurrentUserAdmin()) throw SecurityException("صلاحية المدير فقط")
+        val ref = db.collection("users").document(targetUid)
+        val snap = ref.get().await()
+        val uname = snap.getString("username")?.trim()?.lowercase()
+        if (!uname.isNullOrBlank()) {
+            runCatching { db.collection("usernames").document(uname).delete().await() }
+        }
+        runCatching { ref.collection("private").document("account").delete().await() }
+        ref.delete().await()
+    }
+
+    suspend fun adminListReports(): List<AdminReportItem> {
+        if (!isCurrentUserAdmin()) return emptyList()
+        val snap = db.collection("reports").limit(100).get().await()
+        return snap.documents.map { d ->
+            AdminReportItem(
+                id = d.id,
+                reporterId = d.getString("reporterId").orEmpty(),
+                targetType = d.getString("targetType").orEmpty(),
+                targetId = d.getString("targetId").orEmpty(),
+                reason = d.getString("reason").orEmpty(),
+                details = d.getString("details").orEmpty(),
+                status = d.getString("status") ?: "OPEN",
+                createdAt = d.getString("createdAt").orEmpty()
+            )
+        }.sortedByDescending { it.createdAt }
+    }
+
+    suspend fun adminResolveReport(reportId: String, status: String) {
+        if (!isCurrentUserAdmin()) throw SecurityException("صلاحية المدير فقط")
+        db.collection("reports").document(reportId).update(
+            mapOf("status" to status, "updatedAt" to nowIso())
         ).await()
     }
 
@@ -1557,6 +1729,9 @@ class FirebaseGameService(
             theme = data["theme"] as? String ?: "dark",
             soundEnabled = data["soundEnabled"] as? Boolean ?: true,
             needsProfileSetup = (data["username"] as? String).isNullOrBlank(),
+            birthDate = data["birthDate"] as? String,
+            warningsCount = (data["warningsCount"] as? Number)?.toInt() ?: 0,
+            lastWarning = data["lastWarning"] as? String ?: "",
             badges = badgeCodes.map { BadgeDto(code = it, nameAr = it, nameEn = it, unlocked = true) }
         )
     }

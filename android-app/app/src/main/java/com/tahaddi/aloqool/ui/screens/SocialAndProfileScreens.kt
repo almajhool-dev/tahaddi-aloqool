@@ -16,10 +16,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.tahaddi.aloqool.service.Totp2FAHelper
 import com.tahaddi.aloqool.ui.GameViewModel
 import com.tahaddi.aloqool.ui.UiState
 import com.tahaddi.aloqool.ui.theme.*
@@ -204,7 +208,7 @@ fun ChallengesScreen(state: UiState, vm: GameViewModel, onNavigate: (String) -> 
                                 Column(Modifier.weight(1f)) {
                                     Text(other?.displayName ?: "", fontWeight = FontWeight.Bold)
                                     Text(
-                                        "${ch.categoryId} • ${ch.difficulty} • ${ch.roundsPerPlayer} ${tr(lang, "جولات", "rds")}",
+                                        "${DesignStudioCatalog.arabicCategoryName(ch.categoryId)} • ${DesignStudioCatalog.arabicDifficultyName(ch.difficulty)} • ${ch.roundsPerPlayer} ${tr(lang, "جولات", "rds")}",
                                         fontSize = 12.sp,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -500,13 +504,46 @@ private fun StatBadge(label: String, value: String, color: Color) {
 fun PublicPlayerProfileDialog(
     player: com.tahaddi.aloqool.data.model.PlayerSummary,
     language: String,
+    isMe: Boolean = false,
+    onReportUser: ((String) -> Unit)? = null,
     onDismiss: () -> Unit
 ) {
+    var showReportBox by remember { mutableStateOf(false) }
+    var reportReason by remember { mutableStateOf("") }
+
     AlertDialog(
         onDismissRequest = onDismiss,
         confirmButton = {
-            TextButton(onClick = onDismiss) {
-                Text(tr(language, "إغلاق", "Close"), fontWeight = FontWeight.Bold, color = RoyalGold)
+            if (showReportBox) {
+                Button(
+                    onClick = {
+                        if (reportReason.trim().length >= 3) {
+                            onReportUser?.invoke(reportReason.trim())
+                            showReportBox = false
+                            reportReason = ""
+                            onDismiss()
+                        }
+                    },
+                    colors = ButtonDefaults.buttonColors(containerColor = RoyalCrimson)
+                ) {
+                    Text(tr(language, "إرسال البلاغ", "Send Report"), color = Color.White, fontWeight = FontWeight.Bold)
+                }
+            } else {
+                TextButton(onClick = onDismiss) {
+                    Text(tr(language, "إغلاق", "Close"), fontWeight = FontWeight.Bold, color = RoyalGold)
+                }
+            }
+        },
+        dismissButton = {
+            if (!isMe && onReportUser != null) {
+                TextButton(onClick = { showReportBox = !showReportBox }) {
+                    Text(
+                        if (showReportBox) tr(language, "رجوع", "Back")
+                        else tr(language, "🚩 إبلاغ عن الحساب", "🚩 Report Account"),
+                        color = RoyalCrimson,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
             }
         },
         text = {
@@ -533,6 +570,18 @@ fun PublicPlayerProfileDialog(
                     StatBadge(tr(language, "فوز", "Wins"), "${player.wins}", RoyalEmerald)
                     StatBadge(tr(language, "خسارة", "Losses"), "${player.losses}", RoyalCrimson)
                     StatBadge(tr(language, "النقاط", "Score"), "${player.rankScore}", RoyalBlue)
+                }
+                if (showReportBox) {
+                    Spacer(Modifier.height(14.dp))
+                    OutlinedTextField(
+                        value = reportReason,
+                        onValueChange = { reportReason = it },
+                        label = { Text(tr(language, "سبب الإبلاغ عن هذا الحساب", "Reason for reporting this account")) },
+                        singleLine = false,
+                        maxLines = 3,
+                        shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    )
                 }
             }
         }
@@ -609,63 +658,344 @@ fun LeaderboardScreen(state: UiState, vm: GameViewModel) {
 @Composable
 fun SettingsScreen(state: UiState, vm: GameViewModel, onBack: () -> Unit) {
     val lang = state.language
+    val user = state.user
+    val clipboard = LocalClipboardManager.current
+
     var reportReason by remember { mutableStateOf("") }
     var reportDetails by remember { mutableStateOf("") }
     var showReportDialog by remember { mutableStateOf(false) }
 
-    Column(
+    // Account Security Dialogs (Password, Email Change, RFC-6238 TOTP 2FA)
+    var showPasswordDialog by remember { mutableStateOf(false) }
+    var newPassword by remember { mutableStateOf("") }
+    var confirmPassword by remember { mutableStateOf("") }
+
+    var showEmailDialog by remember { mutableStateOf(false) }
+    var newEmail by remember { mutableStateOf("") }
+
+    var show2FADialog by remember { mutableStateOf(false) }
+    var pending2FASecret by remember { mutableStateOf("") }
+    var totpCodeInput by remember { mutableStateOf("") }
+    var copiedSecret by remember { mutableStateOf(false) }
+
+    LazyColumn(
         modifier = Modifier
             .fillMaxSize()
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp)
+            .padding(horizontal = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
+        contentPadding = PaddingValues(vertical = 14.dp)
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = onBack) { Icon(Icons.Default.ArrowBack, contentDescription = null) }
-            Text(tr(lang, "الإعدادات", "Settings"), fontSize = 22.sp, fontWeight = FontWeight.ExtraBold)
+        item {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                IconButton(onClick = onBack) { Icon(Icons.Default.ArrowBack, contentDescription = null) }
+                Text(tr(lang, "الإعدادات والأمان", "Settings & Security"), fontSize = 22.sp, fontWeight = FontWeight.ExtraBold)
+            }
         }
 
-        GameCard3D(accent = RoyalGold, modifier = Modifier.fillMaxWidth()) {
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                    Text(tr(lang, "اللغة", "Language"), fontWeight = FontWeight.Bold)
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        FilterChip(selected = lang == "ar", onClick = { vm.updatePreferences(language = "ar") }, label = { Text("العربية") })
-                        FilterChip(selected = lang == "en", onClick = { vm.updatePreferences(language = "en") }, label = { Text("EN") })
+        item {
+            GameCard3D(accent = RoyalGold, modifier = Modifier.fillMaxWidth()) {
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text(tr(lang, "تفضيلات التطبيق", "App Preferences"), fontWeight = FontWeight.ExtraBold, color = RoyalGold, fontSize = 14.sp)
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                        Text(tr(lang, "اللغة", "Language"), fontWeight = FontWeight.Bold)
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            FilterChip(selected = lang == "ar", onClick = { vm.updatePreferences(language = "ar") }, label = { Text("العربية") })
+                            FilterChip(selected = lang == "en", onClick = { vm.updatePreferences(language = "en") }, label = { Text("EN") })
+                        }
                     }
-                }
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                    Text(tr(lang, "الوضع الليلي", "Dark Mode"), fontWeight = FontWeight.Bold)
-                    Switch(checked = state.isDarkTheme, onCheckedChange = { vm.updatePreferences(isDarkTheme = it) })
-                }
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                    Text(tr(lang, "المؤثرات الصوتية", "Sound Effects"), fontWeight = FontWeight.Bold)
-                    Switch(checked = state.soundEnabled, onCheckedChange = { vm.updatePreferences(soundEnabled = it) })
-                }
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                    Text(tr(lang, "الأسئلة المحرجة", "Bold Debate Questions"), fontWeight = FontWeight.Bold)
-                    Switch(
-                        checked = state.user?.allowEmbarrassing == true,
-                        onCheckedChange = { vm.updatePreferences(allowEmbarrassing = it) }
-                    )
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                        Text(tr(lang, "الوضع الليلي", "Dark Mode"), fontWeight = FontWeight.Bold)
+                        Switch(checked = state.isDarkTheme, onCheckedChange = { vm.updatePreferences(isDarkTheme = it) })
+                    }
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                        Text(tr(lang, "المؤثرات الصوتية", "Sound Effects"), fontWeight = FontWeight.Bold)
+                        Switch(checked = state.soundEnabled, onCheckedChange = { vm.updatePreferences(soundEnabled = it) })
+                    }
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                        Text(tr(lang, "الأسئلة المحرجة", "Bold Debate Questions"), fontWeight = FontWeight.Bold)
+                        Switch(
+                            checked = user?.allowEmbarrassing == true,
+                            onCheckedChange = { vm.updatePreferences(allowEmbarrassing = it) }
+                        )
+                    }
                 }
             }
         }
 
-        OutlinedButton(onClick = { showReportDialog = true }, shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth()) {
-            Icon(Icons.Default.Flag, contentDescription = null)
-            Spacer(Modifier.width(8.dp))
-            Text(tr(lang, "إرسال بلاغ للإدارة", "Send Report to Admin"))
+        // Account Security Center: Password, Email Change, Real TOTP 2FA
+        item {
+            GameCard3D(accent = RoyalEmerald, modifier = Modifier.fillMaxWidth()) {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icons.Default.Security, contentDescription = null, tint = RoyalEmerald)
+                        Spacer(Modifier.width(8.dp))
+                        Text(tr(lang, "مركز أمان الحساب", "Account Security Center"), fontWeight = FontWeight.ExtraBold, color = RoyalEmerald, fontSize = 15.sp)
+                    }
+                    if (!user?.email.isNullOrBlank()) {
+                        Text(
+                            tr(lang, "بريدك الخاص (مخفي عن الجميع): ${user?.email}", "Your private email (hidden from others): ${user?.email}"),
+                            fontSize = 12.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    if (!user?.birthDate.isNullOrBlank()) {
+                        Text(
+                            tr(lang, "تاريخ الميلاد الموثّق: ${user?.birthDate}", "Verified Birth Date: ${user?.birthDate}"),
+                            fontSize = 12.sp,
+                            color = RoyalGold,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+
+                    OutlinedButton(
+                        onClick = {
+                            newPassword = ""
+                            confirmPassword = ""
+                            showPasswordDialog = true
+                        },
+                        shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Icon(Icons.Default.Key, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(Modifier.width(8.dp))
+                        Text(tr(lang, "تعيين أو تغيير كلمة المرور", "Set or Change Password"))
+                    }
+
+                    OutlinedButton(
+                        onClick = {
+                            newEmail = ""
+                            showEmailDialog = true
+                        },
+                        shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Icon(Icons.Default.Email, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(Modifier.width(8.dp))
+                        Text(tr(lang, "تغيير البريد الإلكتروني", "Change Email Address"))
+                    }
+
+                    val twoFactorOn = user?.twoFactorEnabled == true
+                    Surface(
+                        shape = RoundedCornerShape(14.dp),
+                        color = if (twoFactorOn) RoyalEmerald.copy(alpha = 0.14f) else MaterialTheme.colorScheme.surface,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(12.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(
+                                if (twoFactorOn) Icons.Default.VerifiedUser else Icons.Default.PhonelinkLock,
+                                contentDescription = null,
+                                tint = if (twoFactorOn) RoyalEmerald else RoyalGold
+                            )
+                            Spacer(Modifier.width(10.dp))
+                            Column(Modifier.weight(1f)) {
+                                Text(
+                                    tr(lang, "المصادقة الثنائية (2FA)", "Two-Factor Auth (2FA)"),
+                                    fontWeight = FontWeight.Bold,
+                                    fontSize = 14.sp
+                                )
+                                Text(
+                                    if (twoFactorOn) tr(lang, "مفعّلة عبر تطبيق Google Authenticator", "Active via Google Authenticator")
+                                    else tr(lang, "حماية إضافية برمز 6 أرقام متغيّر", "Extra 6-digit authenticator protection"),
+                                    fontSize = 11.sp,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            if (twoFactorOn) {
+                                TextButton(onClick = { vm.disableTwoFactor() }) {
+                                    Text(tr(lang, "إيقاف", "Disable"), color = RoyalCrimson, fontWeight = FontWeight.Bold)
+                                }
+                            } else {
+                                Button(
+                                    onClick = {
+                                        pending2FASecret = Totp2FAHelper.generateSecret()
+                                        totpCodeInput = ""
+                                        copiedSecret = false
+                                        show2FADialog = true
+                                    },
+                                    colors = ButtonDefaults.buttonColors(containerColor = RoyalEmerald)
+                                ) {
+                                    Text(tr(lang, "تفعيل", "Enable"), color = Color.White, fontWeight = FontWeight.Bold)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
         }
 
-        GameButton3D(
-            text = tr(lang, "تسجيل الخروج", "Sign Out"),
-            icon = Icons.Default.Logout,
-            topColor = Color(0xFFF87171),
-            bottomColor = Color(0xFFDC2626),
-            lipColor = Color(0xFF7F1D1D),
-            textColor = Color.White,
-            onClick = { vm.logout() },
-            modifier = Modifier.fillMaxWidth()
+        item {
+            OutlinedButton(onClick = { showReportDialog = true }, shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth()) {
+                Icon(Icons.Default.Flag, contentDescription = null)
+                Spacer(Modifier.width(8.dp))
+                Text(tr(lang, "إرسال بلاغ للإدارة", "Send Report to Admin"))
+            }
+        }
+
+        item {
+            GameButton3D(
+                text = tr(lang, "تسجيل الخروج", "Sign Out"),
+                icon = Icons.Default.Logout,
+                topColor = Color(0xFFF87171),
+                bottomColor = Color(0xFFDC2626),
+                lipColor = Color(0xFF7F1D1D),
+                textColor = Color.White,
+                onClick = { vm.logout() },
+                modifier = Modifier.fillMaxWidth()
+            )
+        }
+    }
+
+    if (showPasswordDialog) {
+        val pwdValid = newPassword.length >= 6 && newPassword == confirmPassword
+        AlertDialog(
+            onDismissRequest = { showPasswordDialog = false },
+            title = { Text(tr(lang, "تغيير كلمة المرور", "Change Password")) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(
+                        tr(lang, "أدخل كلمة مرور جديدة (6 أحرف أو أرقام على الأقل):", "Enter a new password (min 6 characters):"),
+                        fontSize = 12.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    OutlinedTextField(
+                        value = newPassword,
+                        onValueChange = { newPassword = it },
+                        label = { Text(tr(lang, "كلمة المرور الجديدة", "New Password")) },
+                        visualTransformation = PasswordVisualTransformation(),
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    OutlinedTextField(
+                        value = confirmPassword,
+                        onValueChange = { confirmPassword = it },
+                        label = { Text(tr(lang, "تأكيد كلمة المرور", "Confirm Password")) },
+                        visualTransformation = PasswordVisualTransformation(),
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    if (confirmPassword.isNotEmpty() && newPassword != confirmPassword) {
+                        Text(tr(lang, "كلمتا المرور غير متطابقتين", "Passwords do not match"), color = RoyalCrimson, fontSize = 12.sp)
+                    }
+                }
+            },
+            confirmButton = {
+                Button(
+                    enabled = pwdValid,
+                    onClick = {
+                        vm.updateAccountPassword(newPassword)
+                        showPasswordDialog = false
+                    }
+                ) { Text(tr(lang, "حفظ", "Save")) }
+            },
+            dismissButton = {
+                TextButton(onClick = { showPasswordDialog = false }) { Text(tr(lang, "إلغاء", "Cancel")) }
+            }
+        )
+    }
+
+    if (showEmailDialog) {
+        val emailValid = newEmail.trim().contains("@") && newEmail.trim().contains(".")
+        AlertDialog(
+            onDismissRequest = { showEmailDialog = false },
+            title = { Text(tr(lang, "تغيير البريد الإلكتروني", "Change Email Address")) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(
+                        tr(lang, "سنرسل رابط تأكيد رسمي إلى البريد الجديد لتفعيله بأمان:", "We'll send an official verification link to your new email:"),
+                        fontSize = 12.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    OutlinedTextField(
+                        value = newEmail,
+                        onValueChange = { newEmail = it },
+                        label = { Text(tr(lang, "البريد الإلكتروني الجديد", "New Email")) },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
+            },
+            confirmButton = {
+                Button(
+                    enabled = emailValid,
+                    onClick = {
+                        vm.requestEmailChange(newEmail.trim())
+                        showEmailDialog = false
+                    }
+                ) { Text(tr(lang, "إرسال التأكيد", "Send Verification")) }
+            },
+            dismissButton = {
+                TextButton(onClick = { showEmailDialog = false }) { Text(tr(lang, "إلغاء", "Cancel")) }
+            }
+        )
+    }
+
+    if (show2FADialog) {
+        AlertDialog(
+            onDismissRequest = { show2FADialog = false },
+            title = { Text(tr(lang, "تفعيل المصادقة الثنائية (2FA)", "Enable 2FA (Authenticator)")) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(
+                        tr(
+                            lang,
+                            "1. انسخ المفتاح السري التالي وأضفه في تطبيق Google Authenticator أو Authy:\n2. ثم أدخل الرمز المكوّن من 6 أرقام لتفعيل الحماية فوراً.",
+                            "1. Copy this secret key into Google Authenticator or Authy.\n2. Enter the generated 6-digit code below to activate."
+                        ),
+                        fontSize = 12.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Surface(
+                        shape = RoundedCornerShape(12.dp),
+                        color = MaterialTheme.colorScheme.surfaceVariant,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(10.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                pending2FASecret,
+                                fontWeight = FontWeight.ExtraBold,
+                                color = RoyalGold,
+                                fontSize = 14.sp,
+                                modifier = Modifier.weight(1f)
+                            )
+                            IconButton(onClick = {
+                                clipboard.setText(AnnotatedString(pending2FASecret))
+                                copiedSecret = true
+                            }) {
+                                Icon(Icons.Default.ContentCopy, contentDescription = "Copy", tint = RoyalEmerald)
+                            }
+                        }
+                    }
+                    if (copiedSecret) {
+                        Text(tr(lang, "✅ تم نسخ المفتاح السري!", "✅ Secret key copied!"), fontSize = 11.sp, color = RoyalEmerald)
+                    }
+                    OutlinedTextField(
+                        value = totpCodeInput,
+                        onValueChange = { v -> totpCodeInput = v.filter { it.isDigit() }.take(6) },
+                        label = { Text(tr(lang, "رمز التحقق (6 أرقام)", "6-Digit Code")) },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
+            },
+            confirmButton = {
+                Button(
+                    enabled = totpCodeInput.length == 6,
+                    onClick = {
+                        vm.enableTwoFactor(pending2FASecret, totpCodeInput)
+                        show2FADialog = false
+                    },
+                    colors = ButtonDefaults.buttonColors(containerColor = RoyalEmerald)
+                ) { Text(tr(lang, "تحقق وتفعيل", "Verify & Enable"), color = Color.White) }
+            },
+            dismissButton = {
+                TextButton(onClick = { show2FADialog = false }) { Text(tr(lang, "إلغاء", "Cancel")) }
+            }
         )
     }
 

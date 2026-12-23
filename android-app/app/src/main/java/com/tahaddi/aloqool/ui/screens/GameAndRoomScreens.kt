@@ -327,7 +327,7 @@ fun RoomsBrowserScreen(state: UiState, vm: GameViewModel, onBack: () -> Unit) {
                                 Column(Modifier.weight(1f)) {
                                     Text(r.name, fontWeight = FontWeight.ExtraBold, fontSize = 16.sp)
                                     Text(
-                                        "${tr(lang, "الكود", "Code")}: ${r.code} • ${r.members.size}/${r.maxPlayers} • ${r.difficulty}" +
+                                        "${tr(lang, "الكود", "Code")}: ${r.code} • ${r.members.size}/${r.maxPlayers} • ${DesignStudioCatalog.arabicDifficultyName(r.difficulty)}" +
                                             if (r.allowSpectators) " • 👁 ${r.spectatorIds.size}" else "",
                                         fontSize = 12.sp,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -396,7 +396,7 @@ fun RoomLobbyScreen(
                     Column {
                         Text(room.name, fontWeight = FontWeight.ExtraBold, fontSize = 18.sp)
                         Text(
-                            "${room.categoryId} • ${room.difficulty} • ${room.roundsPerPlayer} ${tr(lang, "جولات", "rds")} • ${room.timeLimitSeconds}s",
+                            "${DesignStudioCatalog.arabicCategoryName(room.categoryId)} • ${DesignStudioCatalog.arabicDifficultyName(room.difficulty)} • ${room.roundsPerPlayer} ${tr(lang, "جولات", "rds")} • ${room.timeLimitSeconds}s",
                             fontSize = 12.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )

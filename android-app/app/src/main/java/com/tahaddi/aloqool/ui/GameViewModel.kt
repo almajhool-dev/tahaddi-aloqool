@@ -91,16 +91,20 @@ data class UiState(
     val adminUsers: List<AdminUserItem> = emptyList(),
     val adminRooms: List<RoomDto> = emptyList(),
     val adminQuestions: List<AdminQuestionItem> = emptyList(),
+    val adminReports: List<AdminReportItem> = emptyList(),
     val inspectedPlayer: PlayerSummary? = null
 ) {
     val isAdmin: Boolean
         get() = user?.email?.equals(FirebaseGameService.OWNER_ADMIN_EMAIL, ignoreCase = true) == true
 
+    val designConfig: com.tahaddi.aloqool.ui.theme.DesignThemeConfig
+        get() = com.tahaddi.aloqool.ui.theme.DesignStudioCatalog.resolveFromConfig(remoteConfig)
+
     val activeTemplate: String
-        get() = remoteConfig["uiTemplate"]?.takeIf { it.isNotBlank() } ?: "ROYAL_3D"
+        get() = designConfig.paletteKey
 
     val animatedBgStyle: String
-        get() = remoteConfig["animatedBg"]?.takeIf { it.isNotBlank() } ?: "NONE"
+        get() = designConfig.animatedBg
 
     val customAppTitle: String?
         get() = remoteConfig["appTitleAr"]?.takeIf { it.isNotBlank() }
@@ -116,15 +120,17 @@ data class UiState(
     val rawMaintenanceEnabled: Boolean
         get() = remoteConfig["maintenanceMode"] == "true"
 
-    val forceUpdateRequired: Boolean
+    val updateAvailableNow: Boolean
         get() {
-            if (isAdmin) return false // Owner is never locked out of Admin Studio
             val minVer = remoteConfig["appMinVersionCode"]?.toIntOrNull() ?: 0
             val forced = remoteConfig["forceUpdate"] == "true"
             return (minVer > BuildConfig.VERSION_CODE) ||
                 (forced && !remoteConfig["appLatestVersionName"].isNullOrBlank() &&
                     remoteConfig["appLatestVersionName"] != BuildConfig.VERSION_NAME)
         }
+
+    val forceUpdateRequired: Boolean
+        get() = !isAdmin && updateAvailableNow
 
     val maintenanceMode: Boolean
         get() = !isAdmin && rawMaintenanceEnabled
@@ -218,6 +224,10 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     init {
         configListener = firebase.observeRemoteConfig { cfg ->
             _state.update { it.copy(remoteConfig = cfg) }
+            val iconKey = cfg["launcherIcon"]
+            if (!iconKey.isNullOrBlank()) {
+                com.tahaddi.aloqool.service.LauncherIconManager.applyIfChanged(getApplication(), iconKey)
+            }
         }
         themeListener = firebase.observeThemeMedia { logo, bg ->
             _state.update { it.copy(customLogoUri = logo, customBgUri = bg) }
@@ -242,6 +252,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             }
             attachUserListeners()
             viewModelScope.launch {
+                runCatching { firebase.recordPrivateSessionTelemetry() }
                 runCatching { firebase.fetchMe() }.onSuccess { fresh ->
                     _state.update { it.copy(user = fresh) }
                 }
@@ -336,6 +347,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                     )
                 }
                 attachUserListeners()
+                launchSafe { firebase.recordPrivateSessionTelemetry() }
                 refreshHomeData()
             }.onFailure { err ->
                 _state.update {
@@ -395,11 +407,17 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    fun saveProfile(displayName: String, username: String, bio: String, navigateHomeAfter: Boolean = false) {
+    fun saveProfile(
+        displayName: String,
+        username: String,
+        bio: String,
+        birthDate: String? = null,
+        navigateHomeAfter: Boolean = false
+    ) {
         viewModelScope.launch {
             _state.update { it.copy(loading = true, error = null) }
             runCatching {
-                firebase.updateProfile(displayName = displayName, username = username, bio = bio)
+                firebase.updateProfile(displayName = displayName, username = username, bio = bio, birthDate = birthDate)
             }.onSuccess { user ->
                 syncUpdatedProfileToActiveRoom(user)
                 lastLeaderboardRefreshMs = 0L
@@ -415,6 +433,41 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             }.onFailure { err ->
                 _state.update { it.copy(loading = false, error = err.message) }
             }
+        }
+    }
+
+    fun updateAccountPassword(newPassword: String) = launchSafe {
+        firebase.linkOrUpdatePassword(newPassword)
+        _state.update { it.copy(info = if (it.language == "en") "Password updated securely!" else "تم حفظ وتحديث كلمة المرور بنجاح!") }
+    }
+
+    fun requestEmailChange(newEmail: String) = launchSafe {
+        firebase.requestEmailChange(newEmail)
+        _state.update {
+            it.copy(
+                info = if (it.language == "en") "Verification link sent to $newEmail"
+                else "تم إرسال رابط تأكيد إلى $newEmail — اضغطه لتفعيل البريد الجديد"
+            )
+        }
+    }
+
+    fun enableTwoFactor(secret: String, code: String) = launchSafe {
+        val updated = firebase.enableTwoFactor(secret, code)
+        _state.update {
+            it.copy(
+                user = updated,
+                info = if (it.language == "en") "2FA Authentication enabled!" else "تم تفعيل المصادقة الثنائية (2FA) لحسابك بنجاح!"
+            )
+        }
+    }
+
+    fun disableTwoFactor() = launchSafe {
+        val updated = firebase.disableTwoFactor()
+        _state.update {
+            it.copy(
+                user = updated,
+                info = if (it.language == "en") "2FA disabled" else "تم إيقاف المصادقة الثنائية"
+            )
         }
     }
 
@@ -966,7 +1019,49 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         val users = firebase.adminListUsers()
         val rooms = firebase.adminListActiveRooms()
         val qs = firebase.adminListCustomQuestions()
-        _state.update { it.copy(adminUsers = users, adminRooms = rooms, adminQuestions = qs) }
+        val reports = firebase.adminListReports()
+        _state.update { it.copy(adminUsers = users, adminRooms = rooms, adminQuestions = qs, adminReports = reports) }
+    }
+
+    fun adminApplyPresetNumber(num: Int) {
+        if (!_state.value.isAdmin) return
+        val preset = com.tahaddi.aloqool.ui.theme.DesignStudioCatalog.templateByNumber(num)
+        adminSaveRemoteConfig(
+            mapOf(
+                "designPresetNumber" to preset.templateNumber.toString(),
+                "uiTemplate" to preset.paletteKey,
+                "questionTemplate" to preset.questionStyle,
+                "profileTemplate" to preset.profileStyle,
+                "roomTemplate" to preset.roomStyle,
+                "homeStyle" to preset.homeStyle,
+                "fontStyle" to preset.fontStyle,
+                "animatedBg" to preset.animatedBg,
+                "launcherIcon" to preset.launcherIcon,
+                "iosMode" to preset.isIosMode.toString()
+            ),
+            "تم تطبيق القالب الاحترافي #${preset.templateNumber} على جميع المستخدمين!"
+        )
+    }
+
+    fun adminWarnUser(uid: String, reason: String) = launchSafe {
+        if (!_state.value.isAdmin) return@launchSafe
+        firebase.adminWarnUser(uid, reason)
+        loadAdminDashboardData()
+        _state.update { it.copy(info = "⚠️ تم إرسال التحذير الرسمي لحساب اللاعب!") }
+    }
+
+    fun adminDeleteUser(uid: String) = launchSafe {
+        if (!_state.value.isAdmin) return@launchSafe
+        firebase.adminDeleteUserAccount(uid)
+        loadAdminDashboardData()
+        _state.update { it.copy(info = "🗑️ تم حذف حساب اللاعب نهائياً") }
+    }
+
+    fun adminResolveReport(reportId: String, status: String) = launchSafe {
+        if (!_state.value.isAdmin) return@launchSafe
+        firebase.adminResolveReport(reportId, status)
+        loadAdminDashboardData()
+        _state.update { it.copy(info = "تم تحديث حالة البلاغ") }
     }
 
     fun adminSaveRemoteConfig(updates: Map<String, Any>, successMsg: String = "تم الحفظ ونشر التغييرات فوراً لجميع اللاعبين!") {

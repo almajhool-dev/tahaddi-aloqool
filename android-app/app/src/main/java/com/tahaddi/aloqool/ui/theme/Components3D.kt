@@ -45,6 +45,7 @@ import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.tahaddi.aloqool.R
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.math.PI
 import kotlin.math.cos
@@ -251,6 +252,29 @@ fun AnimatedGameBackground(
                             )
                         )
                     }
+                    "IOS_MESH" -> {
+                        val cx1 = w * (0.28f + 0.18f * sin(phase))
+                        val cy1 = h * (0.18f + 0.08f * cos(phase))
+                        val cx2 = w * (0.74f - 0.16f * cos(phase))
+                        val cy2 = h * (0.76f + 0.09f * sin(phase))
+                        drawCircle(Brush.radialGradient(listOf(IosBlue.copy(alpha = 0.24f), Color.Transparent), Offset(cx1, cy1), w * 0.78f))
+                        drawCircle(Brush.radialGradient(listOf(Color(0xFF5E5CE6).copy(alpha = 0.20f), Color.Transparent), Offset(cx2, cy2), w * 0.72f))
+                    }
+                    "CRIMSON_PULSE" -> {
+                        val pulseR = w * (0.62f + 0.12f * sin(phase * 2f))
+                        drawCircle(Brush.radialGradient(listOf(Color(0xFFF43F5E).copy(alpha = 0.26f), Color.Transparent), Offset(w * 0.5f, h * 0.25f), pulseR))
+                        drawCircle(Brush.radialGradient(listOf(RoyalGold.copy(alpha = 0.18f), Color.Transparent), Offset(w * 0.5f, h * 0.85f), w * 0.6f))
+                    }
+                    "SUNSET_GLOW" -> {
+                        val cx = w * (0.5f + 0.25f * cos(phase))
+                        drawCircle(Brush.radialGradient(listOf(Color(0xFFF97316).copy(alpha = 0.24f), Color.Transparent), Offset(cx, h * 0.2f), w * 0.75f))
+                        drawCircle(Brush.radialGradient(listOf(Color(0xFFEC4899).copy(alpha = 0.20f), Color.Transparent), Offset(w - cx, h * 0.8f), w * 0.72f))
+                    }
+                    "ARCTIC_MIST" -> {
+                        val cx = w * (0.3f + 0.3f * sin(phase))
+                        drawCircle(Brush.radialGradient(listOf(Color(0xFF38BDF8).copy(alpha = 0.22f), Color.Transparent), Offset(cx, h * 0.25f), w * 0.75f))
+                        drawCircle(Brush.radialGradient(listOf(Color(0xFF2DD4BF).copy(alpha = 0.18f), Color.Transparent), Offset(w - cx, h * 0.75f), w * 0.70f))
+                    }
                     else -> { // ROYAL_AURORA (default smooth 60fps aurora)
                         val cx1 = w * (0.2f + 0.25f * sin(phase))
                         val cy1 = h * (0.18f + 0.08f * cos(phase))
@@ -366,25 +390,39 @@ fun GameCard3D(
     accent: Color = RoyalGold,
     content: @Composable ColumnScope.() -> Unit
 ) {
+    val design = LocalDesignConfig.current
+    val shape = RoundedCornerShape(design.cardCornerDp)
+    val borderWidth = if (design.isIosMode) 0.8.dp else 1.5.dp
+    val effectiveAccent = if (design.isIosMode) MaterialTheme.colorScheme.onSurface.copy(alpha = 0.16f) else accent
+
     Box(
         modifier = modifier
-            .shadow(3.dp, RoundedCornerShape(26.dp))
-            .clip(RoundedCornerShape(26.dp))
+            .shadow(if (design.isIosMode) 1.dp else 3.dp, shape)
+            .clip(shape)
             .background(
-                Brush.verticalGradient(
-                    listOf(
-                        MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.94f),
-                        MaterialTheme.colorScheme.surface.copy(alpha = 0.96f)
+                if (design.isIosMode) {
+                    Brush.verticalGradient(
+                        listOf(
+                            MaterialTheme.colorScheme.surface.copy(alpha = 0.92f),
+                            MaterialTheme.colorScheme.surface.copy(alpha = 0.88f)
+                        )
                     )
-                )
+                } else {
+                    Brush.verticalGradient(
+                        listOf(
+                            MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.94f),
+                            MaterialTheme.colorScheme.surface.copy(alpha = 0.96f)
+                        )
+                    )
+                }
             )
             .border(
-                width = 1.5.dp,
-                brush = Brush.verticalGradient(listOf(accent.copy(alpha = 0.65f), accent.copy(alpha = 0.14f))),
-                shape = RoundedCornerShape(26.dp)
+                width = borderWidth,
+                brush = Brush.verticalGradient(listOf(effectiveAccent.copy(alpha = 0.65f), effectiveAccent.copy(alpha = 0.14f))),
+                shape = shape
             )
     ) {
-        Column(modifier = Modifier.padding(20.dp), content = content)
+        Column(modifier = Modifier.padding(if (design.isIosMode) 16.dp else 20.dp), content = content)
     }
 }
 
@@ -393,12 +431,14 @@ fun GameCard3D(
  */
 @Composable
 fun AppLogo3D(size: Dp = 116.dp, customLogoUri: String? = null) {
+    val design = LocalDesignConfig.current
+    val ringColor = if (design.isIosMode) IosBlue else RoyalGold
     Box(
         modifier = Modifier
             .size(size)
             .shadow(3.dp, CircleShape)
             .clip(CircleShape)
-            .border(2.5.dp, Brush.linearGradient(listOf(RoyalGoldLight, RoyalGold, Color(0xFFB45309))), CircleShape)
+            .border(2.5.dp, Brush.linearGradient(listOf(ringColor.copy(alpha = 0.9f), ringColor, Color(0xFFB45309))), CircleShape)
     ) {
         val defaultLogo: @Composable () -> Unit = {
             Image(
@@ -423,7 +463,7 @@ fun AppLogo3D(size: Dp = 116.dp, customLogoUri: String? = null) {
 }
 
 /**
- * Non-dismissible Mandatory In-App Update Overlay controlled live from the Admin Studio.
+ * Real In-App Mandatory Auto-Updater Overlay (downloads APK with 0..100% progress bar & launches native installer).
  */
 @Composable
 fun ForceUpdateOverlay3D(
@@ -433,6 +473,11 @@ fun ForceUpdateOverlay3D(
     updateUrl: String
 ) {
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var downloading by remember { mutableStateOf(false) }
+    var progress by remember { mutableIntStateOf(0) }
+    var statusError by remember { mutableStateOf<String?>(null) }
+
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -445,7 +490,7 @@ fun ForceUpdateOverlay3D(
                 Icon(Icons.Default.SystemUpdate, contentDescription = null, tint = RoyalGold, modifier = Modifier.size(64.dp))
                 Spacer(Modifier.height(14.dp))
                 Text(
-                    text = tr(language, "تحديث إجباري جديد ($latestVersion)", "Required Update ($latestVersion)"),
+                    text = tr(language, "تحديث جديد جاهز ($latestVersion)", "New Update Ready ($latestVersion)"),
                     fontSize = 22.sp,
                     fontWeight = FontWeight.ExtraBold,
                     textAlign = TextAlign.Center
@@ -453,24 +498,63 @@ fun ForceUpdateOverlay3D(
                 Spacer(Modifier.height(10.dp))
                 Text(
                     text = message.ifBlank {
-                        tr(language, "يتوفر إصدار جديد من تحدّي العقول — يرجى التحديث الآن للاستمرار.", "A new version of Mind Challenge is required to continue.")
+                        tr(language, "يتوفر إصدار جديد بمزايا وأمان أقوى — اضغط تحديث للتنزيل والتثبيت المباشر من داخل التطبيق.", "A new update is ready — tap Update to download & install directly inside the app.")
                     },
                     textAlign = TextAlign.Center,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 14.sp
                 )
-                Spacer(Modifier.height(22.dp))
+                if (downloading) {
+                    Spacer(Modifier.height(16.dp))
+                    androidx.compose.material3.LinearProgressIndicator(
+                        progress = { (progress / 100f).coerceIn(0f, 1f) },
+                        color = RoyalEmerald,
+                        modifier = Modifier.fillMaxWidth().height(10.dp).clip(RoundedCornerShape(8.dp))
+                    )
+                    Spacer(Modifier.height(6.dp))
+                    Text(
+                        tr(language, "جاري تنزيل التحديث داخل التطبيق... $progress%", "Downloading update in-app... $progress%"),
+                        fontWeight = FontWeight.Bold,
+                        color = RoyalGold,
+                        fontSize = 13.sp
+                    )
+                }
+                if (!statusError.isNullOrBlank()) {
+                    Spacer(Modifier.height(10.dp))
+                    Text(statusError!!, color = RoyalCrimson, fontSize = 12.sp, textAlign = TextAlign.Center)
+                }
+                Spacer(Modifier.height(20.dp))
                 GameButton3D(
-                    text = tr(language, "تنزيل وتحديث التطبيق الآن", "Download & Update Now"),
+                    text = if (downloading) tr(language, "جاري التنزيل ($progress%)...", "Downloading ($progress%)...")
+                    else tr(language, "تحديث مباشر من داخل التطبيق", "Update Now In-App"),
                     icon = Icons.Default.SystemUpdate,
+                    enabled = !downloading,
                     onClick = {
-                        val target = updateUrl.ifBlank { "https://github.com/almajhool-dev/tahaddi-aloqool/releases/latest" }
-                        runCatching {
-                            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(target)))
+                        val target = updateUrl.ifBlank { "https://almajhool-dev.github.io/tahaddi-aloqool/tahaddi-latest.apk" }
+                        downloading = true
+                        progress = 0
+                        statusError = null
+                        scope.launch {
+                            val res = com.tahaddi.aloqool.service.InAppUpdater.downloadAndInstall(context, target) { pct ->
+                                progress = pct
+                            }
+                            downloading = false
+                            res.onFailure { err ->
+                                statusError = err.message ?: "تعذّر التحديث المباشر"
+                            }
                         }
                     },
                     modifier = Modifier.fillMaxWidth()
                 )
+                Spacer(Modifier.height(8.dp))
+                androidx.compose.material3.TextButton(
+                    onClick = {
+                        val target = updateUrl.ifBlank { "https://almajhool-dev.github.io/tahaddi-aloqool/tahaddi-latest.apk" }
+                        runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(target))) }
+                    }
+                ) {
+                    Text(tr(language, "أو فتح رابط التنزيل بالمتصفح", "Or open download link in browser"), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
             }
         }
     }

@@ -39,6 +39,10 @@ data class UserProfile(
     val theme: String = "dark",
     val soundEnabled: Boolean = true,
     val needsProfileSetup: Boolean = false,
+    val birthDate: String? = null,
+    val warningsCount: Int = 0,
+    val lastWarning: String = "",
+    val twoFactorEnabled: Boolean = false,
     val badges: List<BadgeDto> = emptyList()
 )
 
@@ -149,13 +153,27 @@ data class RoomDto(
 data class AdminUserItem(
     val uid: String = "",
     val email: String = "",
+    val lastIp: String = "",
+    val birthDate: String = "",
     val displayName: String = "",
     val username: String? = null,
     val level: Int = 1,
     val wins: Int = 0,
     val losses: Int = 0,
+    val warningsCount: Int = 0,
     val isBanned: Boolean = false,
     val banReason: String = ""
+)
+
+data class AdminReportItem(
+    val id: String = "",
+    val reporterId: String = "",
+    val targetType: String = "",
+    val targetId: String = "",
+    val reason: String = "",
+    val details: String = "",
+    val status: String = "OPEN",
+    val createdAt: String = ""
 )
 
 data class AdminQuestionItem(
