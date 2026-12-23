@@ -146,8 +146,8 @@ dependencies {
     // Profile Avatars Loading
     implementation("io.coil-kt:coil-compose:2.7.0")
 
-    // Play & Learn On-Device OCR (Textbook Photos & PDFs — 100% Free & Offline)
-    implementation("com.google.mlkit:text-recognition:16.0.1")
+    // Play & Learn Thin Play-Services ML Kit OCR (~150 KB instead of 42 MB bundled — 100% Free!)
+    implementation("com.google.android.gms:play-services-mlkit-text-recognition:19.0.1")
 
     testImplementation("junit:junit:4.13.2")
 }
