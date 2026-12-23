@@ -437,14 +437,12 @@ fun HomeScreen(
                 ) {
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Box(
-                                modifier = Modifier
-                                    .clip(CircleShape)
-                                    .border(2.5.dp, Brush.linearGradient(listOf(earnedFrame.ringColor, earnedFrame.glowColor)), CircleShape)
-                                    .padding(3.dp)
-                            ) {
-                                PlayerAvatar(photoUrl = user?.photoUrl, name = user?.displayName ?: "?", size = 56)
-                            }
+                            PlayerAvatar(
+                                photoUrl = user?.photoUrl,
+                                name = user?.displayName ?: "?",
+                                size = 58,
+                                borderColor = earnedFrame.ringColor
+                            )
                             Spacer(Modifier.width(12.dp))
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
@@ -455,7 +453,7 @@ fun HomeScreen(
                                     overflow = TextOverflow.Ellipsis
                                 )
                                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                    Text("@${user?.username ?: "..."}", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
+                                    Text("\u200E@${user?.username ?: "..."}", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
                                     Surface(
                                         shape = RoundedCornerShape(8.dp),
                                         color = earnedTitle.badgeColor.copy(alpha = 0.18f)
@@ -845,36 +843,53 @@ fun IllustratedBannerTile(
 }
 
 @Composable
-fun PlayerAvatar(photoUrl: String?, name: String, size: Int = 48) {
+fun PlayerAvatar(photoUrl: String?, name: String, size: Int = 48, borderColor: Color = RoyalGold) {
+    val outerStroke = if (size >= 80) 3.dp else 2.dp
+    val ringGap = if (size >= 80) 3.5.dp else 2.dp
     val letterFallback: @Composable () -> Unit = {
         Box(
             modifier = Modifier
-                .size(size.dp)
+                .fillMaxSize()
                 .clip(CircleShape)
-                .background(RoyalBlue.copy(alpha = 0.35f))
-                .border(2.dp, RoyalGold, CircleShape),
+                .background(RoyalBlue.copy(alpha = 0.42f)),
             contentAlignment = Alignment.Center
         ) {
             Text(
                 text = name.trim().take(1).uppercase().ifBlank { "?" },
                 fontWeight = FontWeight.ExtraBold,
-                fontSize = (size / 2.4).sp,
+                fontSize = (size / 2.5).sp,
                 color = Color.White
             )
         }
     }
-    if (!photoUrl.isNullOrBlank()) {
-        SmartImage(
-            source = photoUrl,
-            contentDescription = name,
-            contentScale = ContentScale.Crop,
+    Box(
+        modifier = Modifier
+            .size(size.dp)
+            .clip(CircleShape)
+            .background(Color(0xFF10182F))
+            .border(outerStroke, borderColor, CircleShape)
+            .padding(ringGap),
+        contentAlignment = Alignment.Center
+    ) {
+        Box(
             modifier = Modifier
-                .size(size.dp)
+                .fillMaxSize()
                 .clip(CircleShape)
-                .border(2.dp, RoyalGold, CircleShape),
-            fallback = letterFallback
-        )
-    } else {
-        letterFallback()
+                .background(Color(0xFF1B264B))
+                .border(1.dp, Color.White.copy(alpha = 0.24f), CircleShape),
+            contentAlignment = Alignment.Center
+        ) {
+            if (!photoUrl.isNullOrBlank()) {
+                SmartImage(
+                    source = photoUrl,
+                    contentDescription = name,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize().clip(CircleShape),
+                    fallback = letterFallback
+                )
+            } else {
+                letterFallback()
+            }
+        }
     }
 }

@@ -39,8 +39,8 @@ android {
         applicationId = "com.tahaddi.aloqool"
         minSdk = 23
         targetSdk = 35
-        versionCode = 14
-        versionName = "7.1.0"
+        versionCode = 15
+        versionName = "7.1.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -143,8 +143,9 @@ dependencies {
     implementation("androidx.credentials:credentials-play-services-auth:1.3.0")
     implementation("com.google.android.libraries.identity.googleid:googleid:1.1.1")
 
-    // Profile Avatars Loading
+    // Profile Avatars Loading + EXIF Orientation Fix
     implementation("io.coil-kt:coil-compose:2.7.0")
+    implementation("androidx.exifinterface:exifinterface:1.3.7")
 
     // Play & Learn Thin Play-Services ML Kit OCR (~150 KB instead of 42 MB bundled — 100% Free!)
     implementation("com.google.android.gms:play-services-mlkit-text-recognition:19.0.1")

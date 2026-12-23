@@ -1,6 +1,7 @@
 package com.tahaddi.aloqool.ui.screens
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -333,105 +334,200 @@ fun ProfileScreen(state: UiState, vm: GameViewModel, onPickAvatar: () -> Unit) {
                 "GLASS_HERO" -> RoyalPurple
                 else -> RoyalGold
             }
-            val profBannerRes = when (profStyle) {
-                "GOLD_VIP" -> com.tahaddi.aloqool.R.drawable.tpl_bg_golden_arena
-                "ESPORTS_CARD" -> com.tahaddi.aloqool.R.drawable.tpl_bg_crimson_duel
-                "NEON_GAMER" -> com.tahaddi.aloqool.R.drawable.tpl_bg_cyber
-                "IOS_CONTACT" -> com.tahaddi.aloqool.R.drawable.tpl_bg_arctic_glass
-                "ROYAL_BANNER" -> com.tahaddi.aloqool.R.drawable.tpl_bg_royal_palace
-                else -> com.tahaddi.aloqool.R.drawable.tpl_bg_space
+            val bannerTopColor = when (profStyle) {
+                "GOLD_VIP" -> Color(0xFF352408)
+                "ESPORTS_CARD" -> Color(0xFF380D1B)
+                "NEON_GAMER" -> Color(0xFF0A2438)
+                "IOS_CONTACT" -> Color(0xFF0E213E)
+                "ROYAL_BANNER" -> Color(0xFF102A28)
+                else -> Color(0xFF161A36)
+            }
+            val bannerMidColor = when (profStyle) {
+                "GOLD_VIP" -> Color(0xFF1E170A)
+                "ESPORTS_CARD" -> Color(0xFF1C101A)
+                "NEON_GAMER" -> Color(0xFF0F172A)
+                "IOS_CONTACT" -> Color(0xFF131D30)
+                "ROYAL_BANNER" -> Color(0xFF0E1D24)
+                else -> Color(0xFF131A30)
             }
             Card(
                 shape = RoundedCornerShape(24.dp),
                 border = androidx.compose.foundation.BorderStroke(1.5.dp, profAccent.copy(alpha = 0.55f)),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.96f)),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Box(modifier = Modifier.fillMaxWidth()) {
-                    androidx.compose.foundation.Image(
-                        painter = androidx.compose.ui.res.painterResource(profBannerRes),
-                        contentDescription = null,
-                        contentScale = androidx.compose.ui.layout.ContentScale.Crop,
-                        modifier = Modifier.fillMaxWidth().height(118.dp)
-                    )
+                    // 100% level, symmetrical horizontal studio header (zero diagonal ribbons!)
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(118.dp)
+                            .height(104.dp)
                             .background(
                                 androidx.compose.ui.graphics.Brush.verticalGradient(
-                                    listOf(Color.Black.copy(alpha = 0.25f), MaterialTheme.colorScheme.surface)
+                                    listOf(bannerTopColor, bannerMidColor)
                                 )
                             )
-                    )
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(104.dp)
+                                .background(
+                                    androidx.compose.ui.graphics.Brush.radialGradient(
+                                        colors = listOf(profAccent.copy(alpha = 0.24f), Color.Transparent),
+                                        radius = 420f
+                                    )
+                                )
+                        )
+                        // Crisp 1dp horizontal level hairline separating banner from card body
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(1.dp)
+                                .align(Alignment.BottomCenter)
+                                .background(profAccent.copy(alpha = 0.5f))
+                        )
+                    }
+
                     Column(
-                        modifier = Modifier.padding(20.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 20.dp, vertical = 18.dp),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
-                        Box(contentAlignment = Alignment.BottomEnd) {
-                            PlayerAvatar(user.photoUrl, user.displayName, 88)
-                            SmallFloatingActionButton(
-                                onClick = onPickAvatar,
-                                containerColor = profAccent,
-                                contentColor = Color(0xFF111827),
-                                modifier = Modifier.size(32.dp)
+                        Spacer(Modifier.height(32.dp))
+                        Box(
+                            modifier = Modifier.size(108.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            PlayerAvatar(
+                                photoUrl = user.photoUrl,
+                                name = user.displayName,
+                                size = 108,
+                                borderColor = profAccent
+                            )
+                            Box(
+                                modifier = Modifier
+                                    .size(32.dp)
+                                    .align(Alignment.BottomEnd)
+                                    .clip(CircleShape)
+                                    .background(profAccent)
+                                    .border(2.dp, MaterialTheme.colorScheme.surface, CircleShape)
+                                    .clickable { onPickAvatar() },
+                                contentAlignment = Alignment.Center
                             ) {
-                                Icon(Icons.Default.PhotoCamera, contentDescription = null, modifier = Modifier.size(16.dp))
+                                Icon(
+                                    Icons.Default.PhotoCamera,
+                                    contentDescription = tr(lang, "تغيير الصورة", "Change Photo"),
+                                    tint = Color(0xFF0F172A),
+                                    modifier = Modifier.size(16.dp)
+                                )
                             }
                         }
                         Spacer(Modifier.height(10.dp))
-                        Text(user.displayName, fontWeight = FontWeight.ExtraBold, fontSize = 22.sp)
-                        Text("@${user.username ?: "..."}", fontSize = 13.sp, color = profAccent, fontWeight = FontWeight.Bold)
-                    if (!user.email.isNullOrBlank()) {
-                        Surface(
-                            shape = RoundedCornerShape(10.dp),
-                            color = MaterialTheme.colorScheme.surface.copy(alpha = 0.7f),
-                            modifier = Modifier.padding(top = 6.dp)
+                        Text(user.displayName, fontWeight = FontWeight.ExtraBold, fontSize = 22.sp, textAlign = TextAlign.Center)
+                        Text("\u200E@${user.username ?: "..."}", fontSize = 13.sp, color = profAccent, fontWeight = FontWeight.Bold)
+
+                        // Quick Photo Actions: Change Photo & One-Tap Straighten/Clarify Current Photo
+                        Spacer(Modifier.height(8.dp))
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Row(
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
-                                verticalAlignment = Alignment.CenterVertically
+                            if (!user.photoUrl.isNullOrBlank()) {
+                                Surface(
+                                    shape = RoundedCornerShape(18.dp),
+                                    color = profAccent.copy(alpha = 0.14f),
+                                    border = androidx.compose.foundation.BorderStroke(1.dp, profAccent.copy(alpha = 0.5f)),
+                                    modifier = Modifier.clickable { vm.openExistingAvatarStraightener() }
+                                ) {
+                                    Row(
+                                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(5.dp)
+                                    ) {
+                                        Icon(Icons.Default.CropRotate, contentDescription = null, tint = profAccent, modifier = Modifier.size(14.dp))
+                                        Text(
+                                            tr(lang, "ضبط واستقامة الصورة", "Straighten Photo"),
+                                            fontSize = 11.sp,
+                                            fontWeight = FontWeight.Bold,
+                                            color = profAccent
+                                        )
+                                    }
+                                }
+                            }
+                            Surface(
+                                shape = RoundedCornerShape(18.dp),
+                                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.65f),
+                                border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.18f)),
+                                modifier = Modifier.clickable { onPickAvatar() }
                             ) {
-                                Icon(Icons.Default.Lock, contentDescription = null, tint = RoyalEmerald, modifier = Modifier.size(12.dp))
-                                Spacer(Modifier.width(4.dp))
-                                Text(
-                                    "${user.email} (${tr(lang, "خاص بك فقط", "Private — Only You")})",
-                                    fontSize = 11.sp,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
+                                Row(
+                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(5.dp)
+                                ) {
+                                    Icon(Icons.Default.PhotoLibrary, contentDescription = null, modifier = Modifier.size(14.dp))
+                                    Text(
+                                        tr(lang, "تغيير الصورة", "Change Photo"),
+                                        fontSize = 11.sp,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                }
                             }
                         }
-                    }
-                    if (user.bio.isNotBlank()) {
-                        Text(user.bio, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 8.dp), fontSize = 14.sp)
-                    }
-                    Spacer(Modifier.height(12.dp))
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-                        StatBadge(tr(lang, "المستوى", "Level"), "${user.level}/100", RoyalGold)
-                        StatBadge(tr(lang, "فوز", "Wins"), "${user.wins}", RoyalEmerald)
-                        StatBadge(tr(lang, "خسارة", "Losses"), "${user.losses}", RoyalCrimson)
-                        StatBadge(tr(lang, "التصنيف", "Rank"), "#${user.globalRank}", RoyalBlue)
-                    }
-                    Spacer(Modifier.height(12.dp))
-                    LinearProgressIndicator(
-                        progress = { user.levelProgressPercent / 100f },
-                        color = RoyalGold,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(8.dp)
-                            .clip(RoundedCornerShape(8.dp))
-                    )
-                    Text(
-                        "${user.currentLevelXp} / ${user.nextLevelXp} XP",
-                        fontSize = 11.sp,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(top = 4.dp)
-                    )
-                    Spacer(Modifier.height(10.dp))
-                    OutlinedButton(onClick = { editing = !editing }) {
-                        Icon(Icons.Default.Edit, contentDescription = null, modifier = Modifier.size(16.dp))
-                        Spacer(Modifier.width(6.dp))
-                        Text(tr(lang, if (editing) "إغلاق التعديل" else "تعديل الملف الشخصي", if (editing) "Close Editor" else "Edit Profile"))
-                    }
+
+                        if (!user.email.isNullOrBlank()) {
+                            Surface(
+                                shape = RoundedCornerShape(10.dp),
+                                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.65f),
+                                modifier = Modifier.padding(top = 8.dp)
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Icon(Icons.Default.Lock, contentDescription = null, tint = RoyalEmerald, modifier = Modifier.size(12.dp))
+                                    Spacer(Modifier.width(4.dp))
+                                    Text(
+                                        "\u200E${user.email} (${tr(lang, "خاص بك فقط", "Private — Only You")})",
+                                        fontSize = 11.sp,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                            }
+                        }
+                        if (user.bio.isNotBlank()) {
+                            Text(user.bio, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 8.dp), fontSize = 14.sp)
+                        }
+                        Spacer(Modifier.height(14.dp))
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+                            StatBadge(tr(lang, "المستوى", "Level"), "\u200E${user.level}/100", RoyalGold)
+                            StatBadge(tr(lang, "فوز", "Wins"), "${user.wins}", RoyalEmerald)
+                            StatBadge(tr(lang, "خسارة", "Losses"), "${user.losses}", RoyalCrimson)
+                            StatBadge(tr(lang, "التصنيف", "Rank"), "\u200E#${user.globalRank}", RoyalBlue)
+                        }
+                        Spacer(Modifier.height(12.dp))
+                        LinearProgressIndicator(
+                            progress = { user.levelProgressPercent / 100f },
+                            color = RoyalGold,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(8.dp)
+                                .clip(RoundedCornerShape(8.dp))
+                        )
+                        Text(
+                            "\u200E${user.currentLevelXp} / ${user.nextLevelXp} XP",
+                            fontSize = 11.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(top = 4.dp)
+                        )
+                        Spacer(Modifier.height(10.dp))
+                        OutlinedButton(onClick = { editing = !editing }) {
+                            Icon(Icons.Default.Edit, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Spacer(Modifier.width(6.dp))
+                            Text(tr(lang, if (editing) "إغلاق التعديل" else "تعديل الملف الشخصي", if (editing) "Close Editor" else "Edit Profile"))
+                        }
                     }
                 }
             }
@@ -594,10 +690,24 @@ fun PublicPlayerProfileDialog(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                PlayerAvatar(player.photoUrl, player.displayName, 84)
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(18.dp))
+                        .background(
+                            androidx.compose.ui.graphics.Brush.verticalGradient(
+                                listOf(Color(0xFF10203F), Color(0xFF151C33))
+                            )
+                        )
+                        .border(1.dp, RoyalGold.copy(alpha = 0.45f), RoundedCornerShape(18.dp))
+                        .padding(vertical = 14.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    PlayerAvatar(player.photoUrl, player.displayName, 96, RoyalGold)
+                }
                 Spacer(Modifier.height(10.dp))
-                Text(player.displayName, fontWeight = FontWeight.ExtraBold, fontSize = 20.sp)
-                Text("@${player.username ?: "..."}", fontSize = 13.sp, color = RoyalGold, fontWeight = FontWeight.Bold)
+                Text(player.displayName, fontWeight = FontWeight.ExtraBold, fontSize = 20.sp, textAlign = TextAlign.Center)
+                Text("\u200E@${player.username ?: "..."}", fontSize = 13.sp, color = RoyalGold, fontWeight = FontWeight.Bold)
                 if (player.bio.isNotBlank()) {
                     Spacer(Modifier.height(8.dp))
                     Text(
@@ -609,7 +719,7 @@ fun PublicPlayerProfileDialog(
                 }
                 Spacer(Modifier.height(14.dp))
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-                    StatBadge(tr(language, "المستوى", "Level"), "Lv.${player.level}", RoyalGold)
+                    StatBadge(tr(language, "المستوى", "Level"), "\u200ELv.${player.level}", RoyalGold)
                     StatBadge(tr(language, "فوز", "Wins"), "${player.wins}", RoyalEmerald)
                     StatBadge(tr(language, "خسارة", "Losses"), "${player.losses}", RoyalCrimson)
                     StatBadge(tr(language, "النقاط", "Score"), "${player.rankScore}", RoyalBlue)

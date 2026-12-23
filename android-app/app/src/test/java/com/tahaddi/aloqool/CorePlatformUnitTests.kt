@@ -224,4 +224,28 @@ class CorePlatformUnitTests {
         assertEquals("NEON_HEX_GLOW", resolved.logoStyle)
         assertEquals("NEON_OUTLINE", resolved.buttonStyle)
     }
+
+    @Test
+    fun exifTransformParamsHandlesAllEightOrientations() {
+        val m = com.tahaddi.aloqool.ui.theme.IconCropMath
+        assertEquals(0f to false, m.exifTransformParams(androidx.exifinterface.media.ExifInterface.ORIENTATION_NORMAL))
+        assertEquals(90f to false, m.exifTransformParams(androidx.exifinterface.media.ExifInterface.ORIENTATION_ROTATE_90))
+        assertEquals(180f to false, m.exifTransformParams(androidx.exifinterface.media.ExifInterface.ORIENTATION_ROTATE_180))
+        assertEquals(270f to false, m.exifTransformParams(androidx.exifinterface.media.ExifInterface.ORIENTATION_ROTATE_270))
+        assertEquals(0f to true, m.exifTransformParams(androidx.exifinterface.media.ExifInterface.ORIENTATION_FLIP_HORIZONTAL))
+        assertEquals(180f to true, m.exifTransformParams(androidx.exifinterface.media.ExifInterface.ORIENTATION_FLIP_VERTICAL))
+        assertEquals(90f to true, m.exifTransformParams(androidx.exifinterface.media.ExifInterface.ORIENTATION_TRANSPOSE))
+        assertEquals(270f to true, m.exifTransformParams(androidx.exifinterface.media.ExifInterface.ORIENTATION_TRANSVERSE))
+    }
+
+    @Test
+    fun autoZoomForTiltPreventsEmptyCorners() {
+        val m = com.tahaddi.aloqool.ui.theme.IconCropMath
+        assertEquals(1.0f, m.autoZoomForTiltDegrees(0f), 0.001f)
+        assertEquals(1.0f, m.autoZoomForTiltDegrees(90f), 0.001f)
+        assertEquals(1.0f, m.autoZoomForTiltDegrees(180f), 0.001f)
+        assertTrue("Expected > 1.2 for 15° tilt", m.autoZoomForTiltDegrees(15f) > 1.2f)
+        assertTrue("Expected symmetric negative tilt", kotlin.math.abs(m.autoZoomForTiltDegrees(-15f) - m.autoZoomForTiltDegrees(15f)) < 0.001f)
+        assertTrue("Expected ~1.414 at 45°", kotlin.math.abs(m.autoZoomForTiltDegrees(45f) - 1.4142f) < 0.01f)
+    }
 }

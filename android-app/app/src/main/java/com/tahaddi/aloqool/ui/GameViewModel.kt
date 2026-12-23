@@ -99,6 +99,8 @@ data class UiState(
     val favoriteTemplateIds: Set<String> = emptySet(),
     val pendingIconCropUri: Uri? = null,
     val pendingTemplatePhotoUri: Uri? = null,
+    val pendingAvatarCropUri: Uri? = null,
+    val pendingAvatarEditBitmap: android.graphics.Bitmap? = null,
     val inspectedPlayer: PlayerSummary? = null,
     val isServerVerifiedAdmin: Boolean = false,
     val adminBypassedUpdateOnce: Boolean = false,
@@ -525,24 +527,93 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    fun openAvatarCropEditor(uri: Uri) {
+        _state.update { it.copy(pendingAvatarCropUri = uri, pendingAvatarEditBitmap = null) }
+    }
+
+    fun openExistingAvatarStraightener() {
+        val currentUrl = _state.value.user?.photoUrl
+        if (currentUrl.isNullOrBlank()) {
+            _state.update { it.copy(info = "اختر صورة شخصية أولاً من المعرض لتعديلها") }
+            return
+        }
+        viewModelScope.launch {
+            _state.update { it.copy(loading = true, error = null) }
+            val bmp = withContext(Dispatchers.IO) {
+                if (currentUrl.startsWith("data:image", ignoreCase = true)) {
+                    com.tahaddi.aloqool.ui.theme.IconCropMath.decodeDataUriBitmap(currentUrl)
+                } else {
+                    runCatching {
+                        val client = okhttp3.OkHttpClient()
+                        val req = okhttp3.Request.Builder().url(currentUrl).build()
+                        client.newCall(req).execute().use { res ->
+                            val bytes = res.body?.bytes() ?: return@use null
+                            BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
+                        }
+                    }.getOrNull()
+                }
+            }
+            if (bmp != null) {
+                _state.update { it.copy(loading = false, pendingAvatarCropUri = null, pendingAvatarEditBitmap = bmp) }
+            } else {
+                _state.update { it.copy(loading = false, error = "تعذّر تحميل الصورة الحالية للتعديل — اخترها من المعرض") }
+            }
+        }
+    }
+
+    fun dismissAvatarCropEditor() {
+        _state.update { it.copy(pendingAvatarCropUri = null, pendingAvatarEditBitmap = null) }
+    }
+
+    fun approveCroppedUserAvatar(cropped: Bitmap) {
+        _state.update { it.copy(pendingAvatarCropUri = null, pendingAvatarEditBitmap = null, loading = true, error = null) }
+        viewModelScope.launch {
+            runCatching {
+                val (dataUri, bmpScaled) = withContext(Dispatchers.IO) {
+                    val scaled = Bitmap.createScaledBitmap(cropped, 320, 320, true)
+                    val out = ByteArrayOutputStream()
+                    scaled.compress(Bitmap.CompressFormat.JPEG, 88, out)
+                    val encoded = "data:image/jpeg;base64," + Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP)
+                    encoded to scaled
+                }
+                com.tahaddi.aloqool.ui.theme.SmartImageCache.put(dataUri, bmpScaled.asImageBitmap())
+                firebase.updateProfile(photoDataUri = dataUri)
+            }.onSuccess { user ->
+                syncUpdatedProfileToActiveRoom(user)
+                lastLeaderboardRefreshMs = 0L
+                lastFriendsRefreshMs = 0L
+                _state.update {
+                    it.copy(
+                        loading = false,
+                        user = user,
+                        info = if (it.language == "en") "Straightened avatar updated for everyone!" else "تم ضبط وتحديث صورتك الشخصية بوضوح واستقامة للجميع!"
+                    )
+                }
+            }.onFailure { err ->
+                _state.update { it.copy(loading = false, error = err.message) }
+            }
+        }
+    }
+
     fun uploadAvatarFromUri(uri: Uri) {
         viewModelScope.launch {
             _state.update { it.copy(loading = true, error = null) }
             runCatching {
                 val (dataUri, bmpScaled) = withContext(Dispatchers.IO) {
-                    val stream = getApplication<Application>().contentResolver.openInputStream(uri)
-                        ?: throw IllegalStateException("تعذّر قراءة الصورة")
-                    val bmp = BitmapFactory.decodeStream(stream)
-                        ?: throw IllegalStateException("صيغة الصورة غير مدعومة")
-                    stream.close()
-                    // Center-crop square for sharp circular avatar
-                    val side = minOf(bmp.width, bmp.height)
-                    val x = (bmp.width - side) / 2
-                    val y = (bmp.height - side) / 2
-                    val square = Bitmap.createBitmap(bmp, x, y, side, side)
-                    val scaled = Bitmap.createScaledBitmap(square, 220, 220, true)
+                    val bmp = com.tahaddi.aloqool.ui.theme.IconCropMath.decodeBoundedBitmap(
+                        getApplication(),
+                        uri,
+                        1024
+                    ) ?: throw IllegalStateException("تعذّر قراءة الصورة")
+                    val scaled = com.tahaddi.aloqool.ui.theme.IconCropMath.renderCroppedBitmap(
+                        source = bmp,
+                        zoom = 1f,
+                        panXFraction = 0f,
+                        panYFraction = 0f,
+                        outputSizePx = 320
+                    )
                     val out = ByteArrayOutputStream()
-                    scaled.compress(Bitmap.CompressFormat.JPEG, 82, out)
+                    scaled.compress(Bitmap.CompressFormat.JPEG, 88, out)
                     val encoded = "data:image/jpeg;base64," + Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP)
                     encoded to scaled
                 }
@@ -1452,12 +1523,12 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             _state.update { it.copy(loading = true, error = null) }
             runCatching {
                 val (dataUri, scaledBmp) = withContext(Dispatchers.IO) {
-                    val stream = getApplication<Application>().contentResolver.openInputStream(uri)
-                        ?: throw IllegalStateException("تعذّر قراءة الصورة")
-                    val bmp = BitmapFactory.decodeStream(stream)
-                        ?: throw IllegalStateException("صيغة الصورة غير مدعومة")
-                    stream.close()
                     val maxDim = if (target == "logo") 256 else 640
+                    val bmp = com.tahaddi.aloqool.ui.theme.IconCropMath.decodeBoundedBitmap(
+                        getApplication(),
+                        uri,
+                        maxDim * 2
+                    ) ?: throw IllegalStateException("تعذّر قراءة الصورة")
                     val ratio = minOf(maxDim.toFloat() / bmp.width, maxDim.toFloat() / bmp.height, 1f)
                     val w = (bmp.width * ratio).toInt().coerceAtLeast(64)
                     val h = (bmp.height * ratio).toInt().coerceAtLeast(64)
@@ -1603,11 +1674,11 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             _state.update { it.copy(loading = true) }
             runCatching {
                 val encoded = withContext(Dispatchers.IO) {
-                    val stream = getApplication<Application>().contentResolver.openInputStream(uri)
-                        ?: throw IllegalStateException("تعذّر قراءة الصورة")
-                    val bmp = BitmapFactory.decodeStream(stream)
-                        ?: throw IllegalStateException("صيغة الصورة غير مدعومة")
-                    stream.close()
+                    val bmp = com.tahaddi.aloqool.ui.theme.IconCropMath.decodeBoundedBitmap(
+                        getApplication(),
+                        uri,
+                        1024
+                    ) ?: throw IllegalStateException("تعذّر قراءة الصورة")
                     val ratio = minOf(640f / bmp.width, 640f / bmp.height, 1f)
                     val w = (bmp.width * ratio).toInt().coerceAtLeast(64)
                     val h = (bmp.height * ratio).toInt().coerceAtLeast(64)

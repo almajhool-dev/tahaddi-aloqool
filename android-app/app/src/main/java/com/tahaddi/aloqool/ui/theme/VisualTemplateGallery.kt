@@ -931,8 +931,8 @@ private fun MiniProfileCardArtwork(style: String, accent: Color, large: Boolean)
         "GOLD_VIP" -> R.drawable.tpl_bg_golden_arena
         "ESPORTS_CARD" -> R.drawable.tpl_bg_crimson_duel
         "NEON_GAMER" -> R.drawable.tpl_bg_cyber
-        "IOS_CONTACT" -> R.drawable.tpl_bg_arctic_glass
         "ROYAL_BANNER" -> R.drawable.tpl_bg_royal_palace
+        "IOS_CONTACT" -> null
         else -> R.drawable.tpl_bg_space
     }
     val ring = when (style) {
@@ -943,8 +943,23 @@ private fun MiniProfileCardArtwork(style: String, accent: Color, large: Boolean)
         else -> accent
     }
     Box(Modifier.fillMaxSize()) {
-        Image(painterResource(bgRes), null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
-        Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.45f)))
+        if (bgRes != null) {
+            Image(painterResource(bgRes), null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+            Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.45f)))
+        } else {
+            Box(
+                Modifier
+                    .fillMaxSize()
+                    .background(Brush.verticalGradient(listOf(Color(0xFF0E213E), Color(0xFF131D30))))
+            )
+            Box(
+                Modifier
+                    .fillMaxWidth()
+                    .height(1.dp)
+                    .align(Alignment.Center)
+                    .background(ring.copy(alpha = 0.45f))
+            )
+        }
         Column(
             modifier = Modifier.fillMaxSize().padding(if (large) 14.dp else 6.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -954,11 +969,21 @@ private fun MiniProfileCardArtwork(style: String, accent: Color, large: Boolean)
                 modifier = Modifier
                     .size(if (large) 58.dp else 30.dp)
                     .clip(CircleShape)
-                    .background(ring.copy(alpha = 0.25f))
-                    .border(2.2.dp, ring, CircleShape),
+                    .background(Color(0xFF10182F))
+                    .border(2.2.dp, ring, CircleShape)
+                    .padding(2.dp),
                 contentAlignment = Alignment.Center
             ) {
-                Text("ف", color = Color.White, fontWeight = FontWeight.ExtraBold, fontSize = if (large) 22.sp else 12.sp)
+                Box(
+                    Modifier
+                        .fillMaxSize()
+                        .clip(CircleShape)
+                        .background(ring.copy(alpha = 0.25f))
+                        .border(1.dp, Color.White.copy(alpha = 0.22f), CircleShape),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text("ف", color = Color.White, fontWeight = FontWeight.ExtraBold, fontSize = if (large) 22.sp else 12.sp)
+                }
             }
             Spacer(Modifier.height(if (large) 8.dp else 3.dp))
             Text("فارس العقول", color = Color.White, fontWeight = FontWeight.ExtraBold, fontSize = if (large) 14.sp else 8.sp)

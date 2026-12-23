@@ -100,7 +100,7 @@ class MainActivity : ComponentActivity() {
             val photoPicker = rememberLauncherForActivityResult(
                 ActivityResultContracts.PickVisualMedia()
             ) { uri ->
-                if (uri != null) vm.uploadAvatarFromUri(uri)
+                if (uri != null) vm.openAvatarCropEditor(uri)
             }
 
             val directChatPhotoPicker = rememberLauncherForActivityResult(
@@ -489,6 +489,17 @@ class MainActivity : ComponentActivity() {
                                 vm.dismissInspectedPlayer()
                             },
                             onDismiss = { vm.dismissInspectedPlayer() }
+                        )
+                    }
+
+                    if (state.pendingAvatarCropUri != null || state.pendingAvatarEditBitmap != null) {
+                        IconCropEditorDialog(
+                            sourceUri = state.pendingAvatarCropUri,
+                            initialBitmap = state.pendingAvatarEditBitmap,
+                            appTitle = state.customAppTitle ?: "تحدّي العقول",
+                            isAvatarMode = true,
+                            onApprove = { cropped -> vm.approveCroppedUserAvatar(cropped) },
+                            onCancel = { vm.dismissAvatarCropEditor() }
                         )
                     }
                 }
