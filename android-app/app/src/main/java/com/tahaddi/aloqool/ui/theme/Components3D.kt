@@ -140,7 +140,8 @@ fun AnimatedGameBackground(
                 )
             )
     ) {
-        // Optional Admin-uploaded Custom Background Image (supports Base64 & HTTPS!)
+        // 1. Optional Admin-uploaded Custom Background Image (supports Base64 & HTTPS!)
+        val builtInArtRes = backgroundDrawableFor(style)
         if (!customBgUri.isNullOrBlank()) {
             SmartImage(
                 source = customBgUri,
@@ -151,11 +152,23 @@ fun AnimatedGameBackground(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(bgBase.copy(alpha = 0.36f))
+                    .background(bgBase.copy(alpha = 0.42f))
+            )
+        } else if (builtInArtRes != null) {
+            Image(
+                painter = painterResource(builtInArtRes),
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize()
+            )
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(bgBase.copy(alpha = 0.46f))
             )
         }
 
-        if (style != "NONE") {
+        if (style != "NONE" && builtInArtRes == null) {
             val infinite = rememberInfiniteTransition(label = "bgAnim")
             val phase by infinite.animateFloat(
                 initialValue = 0f,
@@ -478,13 +491,26 @@ fun GameCard3D(
 @Composable
 fun AppLogo3D(size: Dp = 116.dp, customLogoUri: String? = null) {
     val design = LocalDesignConfig.current
-    val ringColor = if (design.isIosMode) IosBlue else RoyalGold
+    val logoShape = when (design.logoStyle) {
+        "IOS_SQUIRCLE" -> RoundedCornerShape(size * 0.24f)
+        "NEON_HEX_GLOW" -> RoundedCornerShape(size * 0.18f)
+        "ESPORTS_SHIELD" -> RoundedCornerShape(topStart = size * 0.22f, topEnd = size * 0.22f, bottomStart = size * 0.42f, bottomEnd = size * 0.42f)
+        else -> CircleShape
+    }
+    val ringColor = when (design.logoStyle) {
+        "NEON_HEX_GLOW" -> Color(0xFF22D3EE)
+        "IOS_SQUIRCLE" -> IosBlue
+        "ESPORTS_SHIELD" -> Color(0xFFF43F5E)
+        "EMERALD_CREST" -> RoyalEmerald
+        "MINIMAL_CLEAN" -> Color.White.copy(alpha = 0.85f)
+        else -> if (design.isIosMode) IosBlue else RoyalGold
+    }
     Box(
         modifier = Modifier
             .size(size)
-            .shadow(3.dp, CircleShape)
-            .clip(CircleShape)
-            .border(2.5.dp, Brush.linearGradient(listOf(ringColor.copy(alpha = 0.9f), ringColor, Color(0xFFB45309))), CircleShape)
+            .shadow(4.dp, logoShape)
+            .clip(logoShape)
+            .border(2.5.dp, Brush.linearGradient(listOf(ringColor.copy(alpha = 0.95f), ringColor, ringColor.copy(alpha = 0.45f))), logoShape)
     ) {
         val defaultLogo: @Composable () -> Unit = {
             Image(

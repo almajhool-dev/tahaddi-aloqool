@@ -85,7 +85,9 @@ data class UiState(
     val navigationTrigger: String? = null,
     val remoteConfig: Map<String, String> = emptyMap(),
     val customLogoUri: String? = null,
+    val previousLogoUri: String? = null,
     val customBgUri: String? = null,
+    val identityVersion: Int = 1,
 
     // In-App Admin Studio State (loaded strictly for pendragonartoriasama@gmail.com)
     val adminUsers: List<AdminUserItem> = emptyList(),
@@ -93,6 +95,10 @@ data class UiState(
     val adminQuestions: List<AdminQuestionItem> = emptyList(),
     val adminReports: List<AdminReportItem> = emptyList(),
     val adminTotalMatches: Int = 0,
+    val customTemplates: List<CustomTemplateItem> = emptyList(),
+    val favoriteTemplateIds: Set<String> = emptySet(),
+    val pendingIconCropUri: Uri? = null,
+    val pendingTemplatePhotoUri: Uri? = null,
     val inspectedPlayer: PlayerSummary? = null,
     val isServerVerifiedAdmin: Boolean = false,
     val adminBypassedUpdateOnce: Boolean = false,
@@ -255,8 +261,16 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                 com.tahaddi.aloqool.service.LauncherIconManager.applyIfChanged(getApplication(), iconKey)
             }
         }
-        themeListener = firebase.observeThemeMedia { logo, bg ->
-            _state.update { it.copy(customLogoUri = logo, customBgUri = bg) }
+        _state.update { it.copy(favoriteTemplateIds = session.getFavoriteTemplateIds()) }
+        themeListener = firebase.observeThemeMedia { logo, prevLogo, bg, idVer ->
+            _state.update {
+                it.copy(
+                    customLogoUri = logo,
+                    previousLogoUri = prevLogo,
+                    customBgUri = bg,
+                    identityVersion = idVer
+                )
+            }
         }
         bootstrap()
     }
@@ -1119,14 +1133,227 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         val qs = firebase.adminListCustomQuestions()
         val reports = firebase.adminListReports()
         val matchCount = firebase.adminCountMatches()
+        val templates = firebase.listCustomTemplates(includeHidden = true)
         _state.update {
             it.copy(
                 adminUsers = users,
                 adminRooms = rooms,
                 adminQuestions = qs,
                 adminReports = reports,
-                adminTotalMatches = matchCount
+                adminTotalMatches = matchCount,
+                customTemplates = templates
             )
+        }
+    }
+
+    fun toggleFavoriteTemplate(templateKey: String) {
+        val updated = session.toggleFavoriteTemplateId(templateKey)
+        _state.update { it.copy(favoriteTemplateIds = updated) }
+    }
+
+    fun openIconCropEditor(uri: Uri) {
+        _state.update { it.copy(pendingIconCropUri = uri) }
+    }
+
+    fun dismissIconCropEditor() {
+        _state.update { it.copy(pendingIconCropUri = null) }
+    }
+
+    fun openNewTemplatePickerResult(uri: Uri) {
+        _state.update { it.copy(pendingTemplatePhotoUri = uri) }
+    }
+
+    fun dismissNewTemplateDraft() {
+        _state.update { it.copy(pendingTemplatePhotoUri = null) }
+    }
+
+    fun adminApproveCroppedIcon(cropped: Bitmap, notifyPlayers: Boolean = true) {
+        if (!_state.value.isAdmin) return
+        _state.update { it.copy(pendingIconCropUri = null, loading = true, error = null) }
+        viewModelScope.launch {
+            runCatching {
+                val dataUri = withContext(Dispatchers.IO) {
+                    val scaled = Bitmap.createScaledBitmap(cropped, 256, 256, true)
+                    val out = ByteArrayOutputStream()
+                    scaled.compress(Bitmap.CompressFormat.JPEG, 84, out)
+                    "data:image/jpeg;base64," + Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP)
+                }
+                com.tahaddi.aloqool.ui.theme.SmartImageCache.put(dataUri, cropped.asImageBitmap())
+                val oldLogo = _state.value.customLogoUri
+                _state.update {
+                    it.copy(
+                        previousLogoUri = oldLogo ?: it.previousLogoUri,
+                        customLogoUri = dataUri,
+                        identityVersion = it.identityVersion + 1
+                    )
+                }
+                firebase.adminSaveThemeMedia(
+                    logoDataUri = dataUri,
+                    notifyPlayersOnBrandChange = notifyPlayers
+                )
+            }.onSuccess {
+                _state.update {
+                    it.copy(
+                        loading = false,
+                        info = "تم اعتماد أيقونة وشعار التطبيق ونشر الهوية الجديدة لجميع المستخدمين!"
+                    )
+                }
+            }.onFailure { err ->
+                _state.update { it.copy(loading = false, error = err.message ?: "فشل حفظ الأيقونة") }
+            }
+        }
+    }
+
+    fun adminRestorePreviousLogo() {
+        if (!_state.value.isAdmin) return
+        viewModelScope.launch {
+            _state.update { it.copy(loading = true, error = null) }
+            runCatching { firebase.adminRestorePreviousLogo() }
+                .onSuccess { restored ->
+                    if (restored != null) {
+                        _state.update {
+                            it.copy(
+                                loading = false,
+                                customLogoUri = restored,
+                                info = "تمت استعادة الأيقونة السابقة بنجاح للجميع!"
+                            )
+                        }
+                    } else {
+                        _state.update {
+                            it.copy(
+                                loading = false,
+                                info = "لا توجد نسخة احتياطية سابقة — جاري استخدام الأيقونة الافتراضية"
+                            )
+                        }
+                    }
+                }
+                .onFailure { err ->
+                    _state.update { it.copy(loading = false, error = err.message) }
+                }
+        }
+    }
+
+    fun adminSaveAppName(newName: String) {
+        if (!_state.value.isAdmin) return
+        val clean = newName.trim()
+        if (clean.length < 2) {
+            _state.update { it.copy(error = "يرجى إدخال اسم صالح للعبة (حرفان على الأقل)") }
+            return
+        }
+        adminSaveRemoteConfig(
+            mapOf("appTitleAr" to clean),
+            "تم تحديث اسم اللعبة إلى «$clean» في جميع الواجهات فوراً!"
+        )
+    }
+
+    fun adminCreateCustomTemplate(uri: Uri, name: String, description: String, category: String) {
+        if (!_state.value.isAdmin) return
+        viewModelScope.launch {
+            _state.update { it.copy(loading = true, error = null) }
+            runCatching {
+                val (fullUri, thumbUri, fullBmp) = withContext(Dispatchers.IO) {
+                    val bmp = com.tahaddi.aloqool.ui.theme.IconCropMath.decodeBoundedBitmap(
+                        getApplication(),
+                        uri,
+                        720
+                    ) ?: throw IllegalStateException("تعذّر قراءة صورة القالب")
+                    val maxFull = 640
+                    val ratioF = minOf(maxFull.toFloat() / bmp.width, maxFull.toFloat() / bmp.height, 1f)
+                    val full = Bitmap.createScaledBitmap(
+                        bmp,
+                        (bmp.width * ratioF).toInt().coerceAtLeast(120),
+                        (bmp.height * ratioF).toInt().coerceAtLeast(120),
+                        true
+                    )
+                    val maxThumb = 240
+                    val ratioT = minOf(maxThumb.toFloat() / bmp.width, maxThumb.toFloat() / bmp.height, 1f)
+                    val thumb = Bitmap.createScaledBitmap(
+                        bmp,
+                        (bmp.width * ratioT).toInt().coerceAtLeast(80),
+                        (bmp.height * ratioT).toInt().coerceAtLeast(80),
+                        true
+                    )
+                    val fullOut = ByteArrayOutputStream().apply { full.compress(Bitmap.CompressFormat.JPEG, 70, this) }
+                    val thumbOut = ByteArrayOutputStream().apply { thumb.compress(Bitmap.CompressFormat.JPEG, 65, this) }
+                    Triple(
+                        "data:image/jpeg;base64," + Base64.encodeToString(fullOut.toByteArray(), Base64.NO_WRAP),
+                        "data:image/jpeg;base64," + Base64.encodeToString(thumbOut.toByteArray(), Base64.NO_WRAP),
+                        full
+                    )
+                }
+                com.tahaddi.aloqool.ui.theme.SmartImageCache.put(fullUri, fullBmp.asImageBitmap())
+                firebase.adminCreateCustomTemplate(name, description, category, fullUri, thumbUri)
+            }.onSuccess { created ->
+                _state.update {
+                    it.copy(
+                        loading = false,
+                        pendingTemplatePhotoUri = null,
+                        customTemplates = listOf(created) + it.customTemplates,
+                        info = "تم رفع ونشر القالب «${created.name}» بنجاح!"
+                    )
+                }
+            }.onFailure { err ->
+                _state.update { it.copy(loading = false, error = err.message ?: "فشل رفع القالب") }
+            }
+        }
+    }
+
+    fun adminToggleCustomTemplatePublished(item: CustomTemplateItem) = launchSafe {
+        if (!_state.value.isAdmin) return@launchSafe
+        val next = !item.isPublished
+        firebase.adminUpdateCustomTemplate(item.id, item.name, item.description, next, item.sortOrder)
+        _state.update { st ->
+            st.copy(
+                customTemplates = st.customTemplates.map { if (it.id == item.id) it.copy(isPublished = next) else it },
+                info = if (next) "تم نشر القالب للمستخدمين" else "تم إخفاء القالب"
+            )
+        }
+    }
+
+    fun adminEditCustomTemplate(id: String, name: String, description: String, sortOrder: Int, isPublished: Boolean) = launchSafe {
+        if (!_state.value.isAdmin) return@launchSafe
+        firebase.adminUpdateCustomTemplate(id, name, description, isPublished, sortOrder)
+        loadAdminDashboardData()
+        _state.update { it.copy(info = "تم تحديث بيانات القالب بنجاح") }
+    }
+
+    fun adminDeleteCustomTemplate(id: String) = launchSafe {
+        if (!_state.value.isAdmin) return@launchSafe
+        firebase.adminDeleteCustomTemplate(id)
+        _state.update { st ->
+            st.copy(
+                customTemplates = st.customTemplates.filterNot { it.id == id },
+                info = "تم حذف القالب من المكتبة"
+            )
+        }
+    }
+
+    fun applyCustomTemplate(item: CustomTemplateItem) {
+        if (!_state.value.isAdmin) return
+        viewModelScope.launch {
+            runCatching {
+                when (item.category.uppercase()) {
+                    "LOGO" -> {
+                        _state.update { it.copy(customLogoUri = item.imageDataUri) }
+                        firebase.adminSaveThemeMedia(logoDataUri = item.imageDataUri)
+                    }
+                    else -> {
+                        _state.update { it.copy(customBgUri = item.imageDataUri) }
+                        firebase.adminSaveThemeMedia(bgDataUri = item.imageDataUri)
+                    }
+                }
+                firebase.incrementTemplateUsage(item.id)
+                _state.update { st ->
+                    st.copy(
+                        customTemplates = st.customTemplates.map {
+                            if (it.id == item.id) it.copy(usageCount = it.usageCount + 1) else it
+                        },
+                        info = "تم تطبيق القالب «${item.name}» بنجاح للجميع!"
+                    )
+                }
+            }.onFailure { err ->
+                _state.update { it.copy(error = err.message) }
+            }
         }
     }
 
@@ -1145,6 +1372,10 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                 "fontStyle" to preset.fontStyle,
                 "animatedBg" to preset.animatedBg,
                 "launcherIcon" to preset.launcherIcon,
+                "loginStyle" to preset.loginStyle,
+                "resultStyle" to preset.resultStyle,
+                "transitionStyle" to preset.transitionStyle,
+                "logoStyle" to preset.logoStyle,
                 "iosMode" to preset.isIosMode.toString()
             ),
             "تم تطبيق القالب الاحترافي #${preset.templateNumber} على جميع المستخدمين!"
@@ -1182,7 +1413,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     private val designKeys = setOf(
         "designPresetNumber", "uiTemplate", "questionTemplate", "profileTemplate",
         "roomTemplate", "homeStyle", "buttonStyle", "fontStyle", "animatedBg",
-        "launcherIcon", "iosMode"
+        "launcherIcon", "loginStyle", "resultStyle", "transitionStyle", "logoStyle", "iosMode"
     )
 
     fun adminSaveRemoteConfig(updates: Map<String, Any>, successMsg: String = "تم الحفظ ونشر التغييرات فوراً لجميع اللاعبين!") {
@@ -1191,16 +1422,22 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         val prevSnapshot = if (isDesignUpdate) {
             _state.value.remoteConfig.filterKeys { it in designKeys }
         } else null
+        // Clear custom uploaded bg when selecting a built-in illustrated wallpaper so the chosen template is immediately visible!
+        val clearBgToo = updates.containsKey("animatedBg") && !_state.value.customBgUri.isNullOrBlank()
         // Apply immediately in 0ms on UI, then sync to Firestore live for all users!
         val optimistic = updates.mapValues { it.value.toString() }
         _state.update {
             it.copy(
                 remoteConfig = it.remoteConfig + optimistic,
+                customBgUri = if (clearBgToo) null else it.customBgUri,
                 previousDesignBackup = prevSnapshot ?: it.previousDesignBackup
             )
         }
         viewModelScope.launch {
-            runCatching { firebase.adminSaveRemoteConfig(updates) }
+            runCatching {
+                firebase.adminSaveRemoteConfig(updates)
+                if (clearBgToo) firebase.adminSaveThemeMedia(clearBg = true)
+            }
                 .onSuccess { _state.update { it.copy(info = successMsg) } }
                 .onFailure { err ->
                     com.tahaddi.aloqool.service.PerformanceMonitor.recordError()
@@ -1220,13 +1457,13 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                     val bmp = BitmapFactory.decodeStream(stream)
                         ?: throw IllegalStateException("صيغة الصورة غير مدعومة")
                     stream.close()
-                    val maxDim = if (target == "logo") 240 else 640
+                    val maxDim = if (target == "logo") 256 else 640
                     val ratio = minOf(maxDim.toFloat() / bmp.width, maxDim.toFloat() / bmp.height, 1f)
                     val w = (bmp.width * ratio).toInt().coerceAtLeast(64)
                     val h = (bmp.height * ratio).toInt().coerceAtLeast(64)
                     val scaled = Bitmap.createScaledBitmap(bmp, w, h, true)
                     val out = ByteArrayOutputStream()
-                    scaled.compress(Bitmap.CompressFormat.JPEG, if (target == "logo") 76 else 68, out)
+                    scaled.compress(Bitmap.CompressFormat.JPEG, if (target == "logo") 82 else 68, out)
                     val encoded = "data:image/jpeg;base64," + Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP)
                     encoded to scaled
                 }
@@ -1236,7 +1473,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                     if (target == "logo") it.copy(customLogoUri = dataUri)
                     else it.copy(customBgUri = dataUri)
                 }
-                if (target == "logo") firebase.adminSaveThemeMedia(logoDataUri = dataUri)
+                if (target == "logo") firebase.adminSaveThemeMedia(logoDataUri = dataUri, notifyPlayersOnBrandChange = true)
                 else firebase.adminSaveThemeMedia(bgDataUri = dataUri)
             }.onSuccess {
                 _state.update {

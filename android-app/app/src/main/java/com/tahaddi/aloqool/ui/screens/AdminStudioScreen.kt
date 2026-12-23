@@ -1,10 +1,15 @@
 package com.tahaddi.aloqool.ui.screens
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -15,10 +20,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.tahaddi.aloqool.BuildConfig
+import com.tahaddi.aloqool.R
+import com.tahaddi.aloqool.data.model.CustomTemplateItem
 import com.tahaddi.aloqool.service.PerformanceMonitor
 import com.tahaddi.aloqool.ui.GameViewModel
 import com.tahaddi.aloqool.ui.UiState
@@ -26,9 +37,12 @@ import com.tahaddi.aloqool.ui.theme.*
 import kotlin.random.Random
 
 /**
- * Separate, Server-Verified Protected Admin Control Center.
- * Completely removed from the Player Home Screen — accessible strictly from Profile/Settings
- * only when BOTH owner email AND Firestore server-side authorization pass!
+ * Separate, Server-Verified Protected Owner Control Center.
+ * Tab 0: هوية التطبيق وإدارة الأيقونة (Change App Icon with interactive Crop/Zoom/Pan + Restore Previous + Change Game Name + 6 Native Activity Aliases)
+ * Tab 1: مكتبة القوالب الحقيقية (10 Categories + Real Illustrated Artworks + Favorites + Pagination + Owner Cloud Template Upload/Manage)
+ * Tab 2: الإحصائيات و OTA (KPIs, Adoption, Performance, Mandatory/Optional OTA, Maintenance)
+ * Tab 3: اللاعبون والبلاغات (Users, Outdated devices, Reports, Warn/Ban/Delete)
+ * Tab 4: الغرف والأسئلة (Broadcast, Cloud Question Authoring, Active Rooms)
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -36,8 +50,9 @@ fun AdminStudioScreen(
     state: UiState,
     vm: GameViewModel,
     onBack: () -> Unit,
-    onPickHeroLogo: () -> Unit,
-    onPickBackgroundImage: () -> Unit
+    onPickHeroLogoForCrop: () -> Unit,
+    onPickBackgroundImage: () -> Unit,
+    onPickNewTemplatePhoto: () -> Unit
 ) {
     if (!state.isAdmin) {
         LaunchedEffect(Unit) { onBack() }
@@ -52,7 +67,20 @@ fun AdminStudioScreen(
     val design = state.designConfig
     val ota = state.otaConfig
 
-    // Tab 0: OTA & System Settings State
+    // Tab 0: Brand Identity & App Icon
+    var appTitleAr by remember(cfg["appTitleAr"]) { mutableStateOf(cfg["appTitleAr"] ?: "تحدّي العقول") }
+    var notifyOnIconChange by remember { mutableStateOf(true) }
+    var showCurrentIconPreview by remember { mutableStateOf(false) }
+
+    // Tab 1: Real 10-Category Template Library + Cloud Templates
+    val allBuiltInTemplates = remember { buildAllBuiltInTemplateItems() }
+    var selectedCategory by remember { mutableStateOf("BG") } // BG, LOGO, BUTTON, PROFILE, LOGIN, HOME, QUESTION, RESULT, ROOM, TRANSITION, PALETTE, FONT, FAVORITES, CLOUD
+    var currentPage by remember(selectedCategory) { mutableIntStateOf(0) }
+    var presetInput by remember(design.templateNumber) { mutableStateOf(design.templateNumber.toString()) }
+    var previewingItem by remember { mutableStateOf<VisualTemplatePreviewItem?>(null) }
+    var managingCustomTemplate by remember { mutableStateOf<CustomTemplateItem?>(null) }
+
+    // Tab 2: OTA & System Settings State
     var maintenanceOn by remember(cfg["maintenanceMode"]) { mutableStateOf(cfg["maintenanceMode"] == "true") }
     var maintenanceMsg by remember(cfg["maintenanceMessageAr"]) { mutableStateOf(cfg["maintenanceMessageAr"] ?: "اللعبة في صيانة سريعة وسنعود خلال دقائق.") }
     var otaEnabled by remember(cfg["appUpdateEnabled"]) { mutableStateOf(ota.enabled) }
@@ -61,24 +89,19 @@ fun AdminStudioScreen(
     var latestCode by remember(cfg["appLatestVersionCode"]) { mutableStateOf(cfg["appLatestVersionCode"] ?: BuildConfig.VERSION_CODE.toString()) }
     var minVersionCode by remember(cfg["appMinVersionCode"]) { mutableStateOf(cfg["appMinVersionCode"] ?: BuildConfig.VERSION_CODE.toString()) }
     var releaseDate by remember(cfg["appUpdateReleaseDate"]) { mutableStateOf(cfg["appUpdateReleaseDate"] ?: "2026-12-23") }
-    var updateUrl by remember(cfg["appUpdateUrl"]) { mutableStateOf(cfg["appUpdateUrl"] ?: "https://almajhool-dev.github.io/tahaddi-aloqool/tahaddi-v6.0.0.apk") }
+    var updateUrl by remember(cfg["appUpdateUrl"]) { mutableStateOf(cfg["appUpdateUrl"] ?: "https://almajhool-dev.github.io/tahaddi-aloqool/tahaddi-v7.1.0.apk") }
     var updateSha256 by remember(cfg["appUpdateSha256"]) { mutableStateOf(cfg["appUpdateSha256"].orEmpty()) }
     var updateMsg by remember(cfg["appUpdateMessageAr"]) { mutableStateOf(cfg["appUpdateMessageAr"] ?: "تحديث جديد بمزايا قوية — حدّث مباشرة من داخل التطبيق!") }
     var announcementAr by remember(cfg["liveAnnouncementAr"]) { mutableStateOf(cfg["liveAnnouncementAr"].orEmpty()) }
-    var appTitleAr by remember(cfg["appTitleAr"]) { mutableStateOf(cfg["appTitleAr"] ?: "تحدّي العقول") }
 
-    // Tab 1: Visual Template Studio + Preview Dialog
-    var presetInput by remember(design.templateNumber) { mutableStateOf(design.templateNumber.toString()) }
-    var previewingItem by remember { mutableStateOf<VisualTemplatePreviewItem?>(null) }
-
-    // Tab 2: Users, Outdated Devices & Reports
+    // Tab 3: Users, Outdated Devices & Reports
     var userSearch by remember { mutableStateOf("") }
     var showOutdatedOnly by remember { mutableStateOf(false) }
     var warnTargetUser by remember { mutableStateOf<Pair<String, String>?>(null) }
     var warnReasonInput by remember { mutableStateOf("مخالفة قوانين اللعب النظيف") }
     var deleteTargetUser by remember { mutableStateOf<Pair<String, String>?>(null) }
 
-    // Tab 3: Rooms, Questions & Broadcast
+    // Tab 4: Rooms, Questions & Broadcast
     var broadcastTitle by remember { mutableStateOf("") }
     var broadcastBody by remember { mutableStateOf("") }
     var qCat by remember { mutableStateOf("religious_islamic") }
@@ -101,6 +124,22 @@ fun AdminStudioScreen(
     val outdatedUsersCount = (totalUsers - updatedUsersCount).coerceAtLeast(0)
     val adoptionPct = if (totalUsers > 0) (updatedUsersCount * 100) / totalUsers else 100
 
+    fun isTemplateSelected(item: VisualTemplatePreviewItem): Boolean = when (item.category) {
+        "BG" -> design.animatedBg == item.key && state.customBgUri.isNullOrBlank()
+        "LOGO" -> design.logoStyle == item.key
+        "BUTTON" -> design.buttonStyle == item.key
+        "PROFILE" -> design.profileStyle == item.key
+        "LOGIN" -> design.loginStyle == item.key
+        "HOME" -> design.homeStyle == item.key
+        "QUESTION" -> design.questionStyle == item.key
+        "RESULT" -> design.resultStyle == item.key
+        "ROOM" -> design.roomStyle == item.key
+        "TRANSITION" -> design.transitionStyle == item.key
+        "PALETTE" -> design.paletteKey == item.key
+        "FONT" -> design.fontStyle == item.key
+        else -> false
+    }
+
     Scaffold(
         containerColor = Color.Transparent,
         contentColor = MaterialTheme.colorScheme.onBackground,
@@ -109,7 +148,7 @@ fun AdminStudioScreen(
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
                 title = {
                     Column {
-                        Text("لوحة تحكم المدير المحمية", fontWeight = FontWeight.ExtraBold, color = RoyalGold, fontSize = 17.sp)
+                        Text("لوحة تحكم المالك المحمية", fontWeight = FontWeight.ExtraBold, color = RoyalGold, fontSize = 17.sp)
                         Text("صلاحية موثّقة من السيرفر • v${BuildConfig.VERSION_NAME}", fontSize = 10.sp, color = RoyalEmerald)
                     }
                 },
@@ -128,19 +167,530 @@ fun AdminStudioScreen(
     ) { padding ->
         Column(modifier = Modifier.fillMaxSize().padding(padding)) {
             ScrollableTabRow(selectedTabIndex = selectedTab, edgePadding = 8.dp) {
-                Tab(selected = selectedTab == 0, onClick = { selectedTab = 0 }, text = { Text("الإحصائيات و OTA", fontWeight = FontWeight.Bold, fontSize = 12.sp) })
-                Tab(selected = selectedTab == 1, onClick = { selectedTab = 1 }, text = { Text("القوالب المصوّرة", fontWeight = FontWeight.Bold, fontSize = 12.sp) })
-                Tab(selected = selectedTab == 2, onClick = { selectedTab = 2 }, text = { Text("اللاعبون والبلاغات", fontWeight = FontWeight.Bold, fontSize = 12.sp) })
-                Tab(selected = selectedTab == 3, onClick = { selectedTab = 3 }, text = { Text("الغرف والأسئلة", fontWeight = FontWeight.Bold, fontSize = 12.sp) })
+                Tab(selected = selectedTab == 0, onClick = { selectedTab = 0 }, text = { Text("الهوية والأيقونة", fontWeight = FontWeight.Bold, fontSize = 12.sp) })
+                Tab(selected = selectedTab == 1, onClick = { selectedTab = 1 }, text = { Text("مكتبة القوالب", fontWeight = FontWeight.Bold, fontSize = 12.sp) })
+                Tab(selected = selectedTab == 2, onClick = { selectedTab = 2 }, text = { Text("الإحصائيات و OTA", fontWeight = FontWeight.Bold, fontSize = 12.sp) })
+                Tab(selected = selectedTab == 3, onClick = { selectedTab = 3 }, text = { Text("اللاعبون والبلاغات", fontWeight = FontWeight.Bold, fontSize = 12.sp) })
+                Tab(selected = selectedTab == 4, onClick = { selectedTab = 4 }, text = { Text("الغرف والأسئلة", fontWeight = FontWeight.Bold, fontSize = 12.sp) })
             }
 
             when (selectedTab) {
+                // TAB 0: هوية التطبيق وإدارة الأيقونة + تغيير اسم اللعبة
                 0 -> LazyColumn(
                     modifier = Modifier.fillMaxSize().padding(horizontal = 14.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                     contentPadding = PaddingValues(vertical = 12.dp)
                 ) {
-                    // Executive KPI Grid (Moved completely out of Player Home Screen!)
+                    item {
+                        GameCard3D(accent = RoyalGold, modifier = Modifier.fillMaxWidth()) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.SpaceBetween
+                            ) {
+                                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    Icon(Icons.Default.Verified, contentDescription = null, tint = RoyalGold)
+                                    Text("هوية التطبيق وإدارة الأيقونة", fontWeight = FontWeight.ExtraBold, color = RoyalGold, fontSize = 16.sp)
+                                }
+                                Surface(shape = RoundedCornerShape(10.dp), color = RoyalEmerald.copy(alpha = 0.2f)) {
+                                    Text(
+                                        "هوية #${state.identityVersion}",
+                                        fontSize = 11.sp,
+                                        color = RoyalEmerald,
+                                        fontWeight = FontWeight.Bold,
+                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                                    )
+                                }
+                            }
+
+                            Spacer(Modifier.height(14.dp))
+
+                            // Side-by-side Live Current Icon vs Backed-Up Previous Icon
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceEvenly,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                    AppLogo3D(size = 86.dp, customLogoUri = state.customLogoUri)
+                                    Spacer(Modifier.height(6.dp))
+                                    Text("الأيقونة الحالية", fontWeight = FontWeight.ExtraBold, fontSize = 12.sp, color = RoyalGold)
+                                    Text(
+                                        if (state.customLogoUri.isNullOrBlank()) "الافتراضية 3D" else "مخصصة من المعرض",
+                                        fontSize = 10.sp,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+
+                                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                    Box(
+                                        modifier = Modifier
+                                            .size(66.dp)
+                                            .clip(CircleShape)
+                                            .background(MaterialTheme.colorScheme.surface)
+                                            .border(1.5.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.25f), CircleShape),
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        if (!state.previousLogoUri.isNullOrBlank()) {
+                                            SmartImage(source = state.previousLogoUri, contentDescription = null, modifier = Modifier.fillMaxSize())
+                                        } else {
+                                            Icon(Icons.Default.History, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                                        }
+                                    }
+                                    Spacer(Modifier.height(6.dp))
+                                    Text("الأيقونة السابقة", fontWeight = FontWeight.Bold, fontSize = 11.sp)
+                                    Text(
+                                        if (state.previousLogoUri.isNullOrBlank()) "لا توجد نسخة سابقة" else "محفوظة احتياطياً",
+                                        fontSize = 10.sp,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                            }
+
+                            Spacer(Modifier.height(12.dp))
+
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.SpaceBetween
+                            ) {
+                                Text("إرسال إشعار للاعبين عند نشر الأيقونة", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                                Switch(checked = notifyOnIconChange, onCheckedChange = { notifyOnIconChange = it })
+                            }
+
+                            Spacer(Modifier.height(10.dp))
+
+                            // PRIMARY PROMINENT BUTTON: تغيير أيقونة التطبيق
+                            GameButton3D(
+                                text = "تغيير أيقونة التطبيق (من معرض الهاتف)",
+                                icon = Icons.Default.AddPhotoAlternate,
+                                topColor = Color(0xFFFBBF24),
+                                bottomColor = Color(0xFFD97706),
+                                lipColor = Color(0xFF92400E),
+                                textColor = Color(0xFF111827),
+                                loading = state.loading,
+                                onClick = onPickHeroLogoForCrop,
+                                modifier = Modifier.fillMaxWidth()
+                            )
+
+                            Spacer(Modifier.height(10.dp))
+
+                            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                OutlinedButton(
+                                    onClick = { showCurrentIconPreview = true },
+                                    modifier = Modifier.weight(1f)
+                                ) {
+                                    Icon(Icons.Default.Visibility, contentDescription = null, modifier = Modifier.size(15.dp))
+                                    Spacer(Modifier.width(4.dp))
+                                    Text("معاينة", fontSize = 11.sp)
+                                }
+                                OutlinedButton(
+                                    enabled = !state.previousLogoUri.isNullOrBlank() && !state.loading,
+                                    onClick = { vm.adminRestorePreviousLogo() },
+                                    modifier = Modifier.weight(1.3f)
+                                ) {
+                                    Icon(Icons.Default.Restore, contentDescription = null, modifier = Modifier.size(15.dp), tint = RoyalGold)
+                                    Spacer(Modifier.width(4.dp))
+                                    Text("استعادة السابقة", fontSize = 11.sp, color = RoyalGold)
+                                }
+                                OutlinedButton(
+                                    enabled = !state.customLogoUri.isNullOrBlank() && !state.loading,
+                                    onClick = { vm.adminClearMedia(clearLogo = true) },
+                                    modifier = Modifier.weight(0.95f)
+                                ) {
+                                    Text("افتراضي", fontSize = 11.sp)
+                                }
+                            }
+
+                            Spacer(Modifier.height(12.dp))
+
+                            // Honest Technical Distinction Callout
+                            Surface(
+                                shape = RoundedCornerShape(14.dp),
+                                color = RoyalBlue.copy(alpha = 0.14f),
+                                border = BorderStroke(1.dp, RoyalBlue.copy(alpha = 0.4f)),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                    Text("توضيح تقني صادق حول نظام أندرويد:", fontWeight = FontWeight.ExtraBold, fontSize = 12.sp, color = RoyalBlue)
+                                    Text(
+                                        "1) الشعار داخل اللعبة: عند اختيار صورة من معرض هاتفك واعتمادها، تُحفظ سحابياً وتتغيّر فوراً عند جميع اللاعبين في البداية وتسجيل الدخول والصفحة الرئيسية والملفات.",
+                                        fontSize = 11.sp,
+                                        color = MaterialTheme.colorScheme.onSurface
+                                    )
+                                    Text(
+                                        "2) أيقونة الشاشة الرئيسية لهاتف Android: يسمح نظام أندرويد بالتبديل الفوري بين الأيقونات الست المدمجة أدناه (Activity Aliases). أما وضع صورة عشوائية جديدة من المعرض على أيقونة مشغّل الهاتف فيتطلب إصدار APK موقّع بنفس الشهادة وإيصاله عبر OTA الداخلي.",
+                                        fontSize = 11.sp,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                            }
+                        }
+                    }
+
+                    // 6 Real Pre-Packaged Android Launcher Icon Activity Aliases with Real Drawables
+                    item {
+                        GameCard3D(accent = RoyalPurple, modifier = Modifier.fillMaxWidth()) {
+                            Text("أيقونة الشاشة الرئيسية للهاتف (6 أيقونات أندرويد أصلية)", fontWeight = FontWeight.ExtraBold, fontSize = 14.sp, color = RoyalGold)
+                            Text("اضغط أي أيقونة لتفعيلها كأيقونة أصلية على مشغّل أندرويد عبر Activity Alias:", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Spacer(Modifier.height(10.dp))
+                            LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                items(DesignStudioCatalog.launcherIcons) { (key, label, _) ->
+                                    val isSelected = design.launcherIcon == key
+                                    val iconRes = launcherIconResFor(key)
+                                    Surface(
+                                        shape = RoundedCornerShape(16.dp),
+                                        color = MaterialTheme.colorScheme.surface,
+                                        border = BorderStroke(
+                                            if (isSelected) 2.2.dp else 1.dp,
+                                            if (isSelected) RoyalEmerald else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.16f)
+                                        ),
+                                        modifier = Modifier
+                                            .width(106.dp)
+                                            .clickable {
+                                                vm.adminSaveRemoteConfig(
+                                                    mapOf("launcherIcon" to key),
+                                                    "تم تفعيل أيقونة أندرويد ($label)!"
+                                                )
+                                            }
+                                    ) {
+                                        Column(
+                                            modifier = Modifier.padding(10.dp),
+                                            horizontalAlignment = Alignment.CenterHorizontally
+                                        ) {
+                                            Image(
+                                                painter = painterResource(iconRes),
+                                                contentDescription = label,
+                                                contentScale = ContentScale.Crop,
+                                                modifier = Modifier
+                                                    .size(54.dp)
+                                                    .clip(RoundedCornerShape(14.dp))
+                                                    .border(1.dp, RoyalGold.copy(alpha = 0.4f), RoundedCornerShape(14.dp))
+                                            )
+                                            Spacer(Modifier.height(6.dp))
+                                            Text(label, fontSize = 10.sp, fontWeight = FontWeight.Bold, maxLines = 2, textAlign = TextAlign.Center)
+                                            if (isSelected) {
+                                                Text("مفعّلة ✓", fontSize = 10.sp, color = RoyalEmerald, fontWeight = FontWeight.ExtraBold)
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    // Card 2: تغيير اسم اللعبة (Right inside the same Brand Identity section!)
+                    item {
+                        GameCard3D(accent = RoyalEmerald, modifier = Modifier.fillMaxWidth()) {
+                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Icon(Icons.Default.Edit, contentDescription = null, tint = RoyalEmerald)
+                                Text("تغيير اسم اللعبة", fontWeight = FontWeight.ExtraBold, fontSize = 16.sp, color = RoyalEmerald)
+                            }
+                            Text(
+                                "يتحدّث فوراً في شاشة البداية، تسجيل الدخول، الصفحة الرئيسية، الإشعارات، ومعلومات التطبيق لجميع المستخدمين.",
+                                fontSize = 11.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(top = 4.dp, bottom = 10.dp)
+                            )
+                            OutlinedTextField(
+                                value = appTitleAr,
+                                onValueChange = { appTitleAr = it },
+                                label = { Text("الاسم الجديد للعبة") },
+                                singleLine = true,
+                                modifier = Modifier.fillMaxWidth()
+                            )
+                            Spacer(Modifier.height(10.dp))
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                                GameButton3D(
+                                    text = "حفظ اسم اللعبة للجميع",
+                                    icon = Icons.Default.Save,
+                                    topColor = Color(0xFF34D399),
+                                    bottomColor = Color(0xFF059669),
+                                    lipColor = Color(0xFF065F46),
+                                    textColor = Color.White,
+                                    onClick = { vm.adminSaveAppName(appTitleAr) },
+                                    modifier = Modifier.weight(1.6f)
+                                )
+                                OutlinedButton(
+                                    onClick = {
+                                        appTitleAr = "تحدّي العقول"
+                                        vm.adminSaveAppName("تحدّي العقول")
+                                    },
+                                    modifier = Modifier.weight(0.8f).height(56.dp)
+                                ) {
+                                    Text("افتراضي", fontSize = 11.sp)
+                                }
+                            }
+                        }
+                    }
+
+                    // Custom Wallpaper Quick Picker
+                    item {
+                        GameCard3D(accent = RoyalBlue, modifier = Modifier.fillMaxWidth()) {
+                            Text("خلفية مخصصة مباشرة من معرض الهاتف", fontWeight = FontWeight.ExtraBold, fontSize = 14.sp, color = RoyalBlue)
+                            Spacer(Modifier.height(8.dp))
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                                Button(
+                                    onClick = onPickBackgroundImage,
+                                    enabled = !state.loading,
+                                    colors = ButtonDefaults.buttonColors(containerColor = RoyalBlue),
+                                    modifier = Modifier.weight(1.3f)
+                                ) {
+                                    Icon(Icons.Default.Wallpaper, contentDescription = null, tint = Color.White, modifier = Modifier.size(16.dp))
+                                    Spacer(Modifier.width(6.dp))
+                                    Text("اختيار خلفية من الهاتف", fontSize = 12.sp, color = Color.White)
+                                }
+                                OutlinedButton(
+                                    onClick = { vm.adminClearMedia(clearBg = true) },
+                                    modifier = Modifier.weight(0.8f)
+                                ) {
+                                    Text("إزالة الخلفية", fontSize = 11.sp)
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // TAB 1: مكتبة القوالب الحقيقية (10 تصنيفات + صور حقيقية + رفع قوالب من الهاتف + Pagination + المفضلة)
+                1 -> {
+                    val filteredBuiltIn = remember(selectedCategory, state.favoriteTemplateIds, allBuiltInTemplates) {
+                        when (selectedCategory) {
+                            "ALL" -> allBuiltInTemplates
+                            "FAVORITES" -> allBuiltInTemplates.filter { state.favoriteTemplateIds.contains(it.id) }
+                            "CLOUD" -> emptyList()
+                            else -> allBuiltInTemplates.filter { it.category == selectedCategory }
+                        }
+                    }
+                    val pageSize = 8
+                    val totalPages = ((filteredBuiltIn.size + pageSize - 1) / pageSize).coerceAtLeast(1)
+                    val safePage = currentPage.coerceIn(0, totalPages - 1)
+                    val pageItems = filteredBuiltIn.drop(safePage * pageSize).take(pageSize)
+                    val rows = pageItems.chunked(2)
+
+                    LazyColumn(
+                        modifier = Modifier.fillMaxSize().padding(horizontal = 14.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                        contentPadding = PaddingValues(vertical = 12.dp)
+                    ) {
+                        // Library Header + Upload New Template from Phone + Undo
+                        item {
+                            GameCard3D(accent = RoyalGold, modifier = Modifier.fillMaxWidth()) {
+                                Text("مكتبة القوالب المصوّرة الحقيقية", fontWeight = FontWeight.ExtraBold, color = RoyalGold, fontSize = 16.sp)
+                                Spacer(Modifier.height(4.dp))
+                                Text(
+                                    "قوالب جاهزة بتصاميم حقيقية مدمجة: ${allBuiltInTemplates.size} قالب (عبر 12 تصنيفاً) • قوالب المالك السحابية: ${state.customTemplates.size} • المفضلة: ${state.favoriteTemplateIds.size}",
+                                    fontSize = 11.sp,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                                Spacer(Modifier.height(10.dp))
+                                GameButton3D(
+                                    text = "رفع قالب جديد من معرض الهاتف",
+                                    icon = Icons.Default.CloudUpload,
+                                    topColor = Color(0xFF34D399),
+                                    bottomColor = Color(0xFF059669),
+                                    lipColor = Color(0xFF065F46),
+                                    textColor = Color.White,
+                                    onClick = onPickNewTemplatePhoto,
+                                    modifier = Modifier.fillMaxWidth()
+                                )
+                                if (state.previousDesignBackup != null) {
+                                    Spacer(Modifier.height(8.dp))
+                                    OutlinedButton(
+                                        onClick = { vm.adminUndoLastDesign() },
+                                        modifier = Modifier.fillMaxWidth()
+                                    ) {
+                                        Icon(Icons.Default.Undo, contentDescription = null, tint = RoyalGold, modifier = Modifier.size(16.dp))
+                                        Spacer(Modifier.width(6.dp))
+                                        Text("استعادة التصميم السابق (تراجع فوري)", color = RoyalGold, fontWeight = FontWeight.Bold)
+                                    }
+                                }
+                            }
+                        }
+
+                        // Category Filter Bar (All 10 Categories + Palette + Font + Favorites + Cloud)
+                        item {
+                            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                item {
+                                    FilterChip(
+                                        selected = selectedCategory == "CLOUD",
+                                        onClick = { selectedCategory = "CLOUD" },
+                                        label = { Text("قوالبي السحابية (${state.customTemplates.size})", fontSize = 11.sp) }
+                                    )
+                                }
+                                item {
+                                    FilterChip(
+                                        selected = selectedCategory == "FAVORITES",
+                                        onClick = { selectedCategory = "FAVORITES" },
+                                        label = { Text("المفضلة (${state.favoriteTemplateIds.size})", fontSize = 11.sp) }
+                                    )
+                                }
+                                items(DesignStudioCatalog.templateCategories10) { (code, label) ->
+                                    FilterChip(
+                                        selected = selectedCategory == code,
+                                        onClick = { selectedCategory = code },
+                                        label = { Text(label, fontSize = 11.sp) }
+                                    )
+                                }
+                                item {
+                                    FilterChip(
+                                        selected = selectedCategory == "ALL",
+                                        onClick = { selectedCategory = "ALL" },
+                                        label = { Text("الكل (${allBuiltInTemplates.size})", fontSize = 11.sp) }
+                                    )
+                                }
+                            }
+                        }
+
+                        if (selectedCategory == "CLOUD") {
+                            if (state.customTemplates.isEmpty()) {
+                                item {
+                                    GameCard3D(accent = RoyalBlue, modifier = Modifier.fillMaxWidth()) {
+                                        Text("لا توجد قوالب مرفوعة من هاتفك بعد", fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                                        Spacer(Modifier.height(4.dp))
+                                        Text(
+                                            "اضغط «رفع قالب جديد من معرض الهاتف» بالأعلى لإضافة خلفيات أو شعارات أو بطاقات مخصصة، والتحكم بنشرها أو إخفائها أو تعديلها وحذفها ومتابعة عدد استخداماتها.",
+                                            fontSize = 12.sp,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                    }
+                                }
+                            } else {
+                                items(state.customTemplates, key = { it.id }) { tpl ->
+                                    GameCard3D(accent = if (tpl.isPublished) RoyalEmerald else RoyalCrimson, modifier = Modifier.fillMaxWidth()) {
+                                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                            Box(
+                                                modifier = Modifier
+                                                    .size(72.dp)
+                                                    .clip(RoundedCornerShape(14.dp))
+                                                    .border(1.dp, RoyalGold.copy(alpha = 0.5f), RoundedCornerShape(14.dp))
+                                            ) {
+                                                SmartImage(source = tpl.thumbDataUri.ifBlank { tpl.imageDataUri }, contentDescription = null, modifier = Modifier.fillMaxSize())
+                                            }
+                                            Column(Modifier.weight(1f)) {
+                                                Text(tpl.name, fontWeight = FontWeight.ExtraBold, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                                Text("${categoryArabicLabel(tpl.category)} • ${if (tpl.isPublished) "منشور" else "مخفي"} • استخدام: ${tpl.usageCount}", fontSize = 11.sp, color = RoyalGold)
+                                                if (tpl.description.isNotBlank()) {
+                                                    Text(tpl.description, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2)
+                                                }
+                                            }
+                                        }
+                                        Spacer(Modifier.height(8.dp))
+                                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
+                                            Button(
+                                                onClick = { vm.applyCustomTemplate(tpl) },
+                                                colors = ButtonDefaults.buttonColors(containerColor = RoyalEmerald),
+                                                modifier = Modifier.weight(1f)
+                                            ) { Text("تطبيق", fontSize = 11.sp, color = Color.White, fontWeight = FontWeight.Bold) }
+                                            OutlinedButton(
+                                                onClick = { managingCustomTemplate = tpl },
+                                                modifier = Modifier.weight(1f)
+                                            ) { Text("تعديل/معاينة", fontSize = 11.sp) }
+                                            OutlinedButton(
+                                                onClick = { vm.adminToggleCustomTemplatePublished(tpl) },
+                                                modifier = Modifier.weight(0.9f)
+                                            ) { Text(if (tpl.isPublished) "إخفاء" else "نشر", fontSize = 11.sp) }
+                                        }
+                                    }
+                                }
+                            }
+                        } else {
+                            if (rows.isEmpty()) {
+                                item {
+                                    GameCard3D(accent = RoyalPurple, modifier = Modifier.fillMaxWidth()) {
+                                        Text("لا توجد قوالب في هذا الفلتر حالياً", fontWeight = FontWeight.Bold)
+                                        Text("اضغط رمز القلب على أي قالب لإضافته إلى المفضلة.", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    }
+                                }
+                            } else {
+                                items(rows) { pair ->
+                                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                        pair.forEach { item ->
+                                            VisualTemplateGridCard(
+                                                item = item,
+                                                isSelected = isTemplateSelected(item),
+                                                isFavorite = state.favoriteTemplateIds.contains(item.id),
+                                                customLogoUri = state.customLogoUri,
+                                                onToggleFavorite = { vm.toggleFavoriteTemplate(item.id) },
+                                                onPreviewTap = { previewingItem = item },
+                                                modifier = Modifier.weight(1f)
+                                            )
+                                        }
+                                        if (pair.size == 1) Spacer(Modifier.weight(1f))
+                                    }
+                                }
+                            }
+
+                            if (totalPages > 1) {
+                                item {
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.SpaceBetween,
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        OutlinedButton(
+                                            enabled = safePage > 0,
+                                            onClick = { currentPage = (safePage - 1).coerceAtLeast(0) }
+                                        ) { Text("السابق") }
+                                        Text("صفحة ${safePage + 1} من $totalPages", fontWeight = FontWeight.Bold, fontSize = 12.sp, color = RoyalGold)
+                                        OutlinedButton(
+                                            enabled = safePage < totalPages - 1,
+                                            onClick = { currentPage = (safePage + 1).coerceAtMost(totalPages - 1) }
+                                        ) { Text("التالي") }
+                                    }
+                                }
+                            }
+                        }
+
+                        // Preset Mixer (#1 - #5000 combinations) + Reset All
+                        item {
+                            GameCard3D(accent = RoyalPurple, modifier = Modifier.fillMaxWidth()) {
+                                Text("مولّد توليفات التصميم المتكاملة (#1–#5000)", fontWeight = FontWeight.ExtraBold, fontSize = 14.sp, color = RoyalGold)
+                                Text(
+                                    "يمزج القوالب الحقيقية الجاهزة في توليفة كاملة متناسقة (ألوان + خلفية + أزرار + بطاقات + خط + حركة):",
+                                    fontSize = 11.sp,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                                Spacer(Modifier.height(8.dp))
+                                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    OutlinedTextField(
+                                        value = presetInput,
+                                        onValueChange = { presetInput = it.filter { c -> c.isDigit() }.take(4) },
+                                        label = { Text("رقم التوليفة") },
+                                        singleLine = true,
+                                        modifier = Modifier.weight(1f)
+                                    )
+                                    Button(onClick = {
+                                        val n = (presetInput.toIntOrNull() ?: 1).coerceIn(1, 5000)
+                                        presetInput = n.toString()
+                                        vm.adminApplyPresetNumber(n)
+                                    }) { Text("تطبيق") }
+                                    OutlinedButton(onClick = {
+                                        val rnd = Random.nextInt(1, 5001)
+                                        presetInput = rnd.toString()
+                                        vm.adminApplyPresetNumber(rnd)
+                                    }) { Text("عشوائي") }
+                                }
+                                Spacer(Modifier.height(8.dp))
+                                OutlinedButton(
+                                    onClick = {
+                                        vm.adminClearMedia(clearLogo = false, clearBg = true)
+                                        vm.adminApplyPresetNumber(2)
+                                    },
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    Text("استعادة التصميم الملكي الافتراضي", color = RoyalGold, fontWeight = FontWeight.Bold)
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // TAB 2: الإحصائيات و OTA
+                2 -> LazyColumn(
+                    modifier = Modifier.fillMaxSize().padding(horizontal = 14.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                    contentPadding = PaddingValues(vertical = 12.dp)
+                ) {
                     item {
                         GameCard3D(accent = RoyalGold, modifier = Modifier.fillMaxWidth()) {
                             Text("إحصائيات المنصة الحية", fontWeight = FontWeight.ExtraBold, color = RoyalGold, fontSize = 15.sp)
@@ -159,7 +709,6 @@ fun AdminStudioScreen(
                         }
                     }
 
-                    // OTA Adoption & Quality Diagnostics Card
                     item {
                         GameCard3D(accent = RoyalEmerald, modifier = Modifier.fillMaxWidth()) {
                             Text("إحصائيات التحديثات والإصدارات (OTA)", fontWeight = FontWeight.ExtraBold, color = RoyalEmerald, fontSize = 15.sp)
@@ -187,7 +736,6 @@ fun AdminStudioScreen(
                         }
                     }
 
-                    // Full OTA Release Control Center
                     item {
                         GameCard3D(accent = RoyalGold, modifier = Modifier.fillMaxWidth()) {
                             Text("مركز التحكم بالتحديثات (OTA)", fontWeight = FontWeight.ExtraBold, fontSize = 15.sp, color = RoyalGold)
@@ -252,7 +800,6 @@ fun AdminStudioScreen(
                         }
                     }
 
-                    // Maintenance Lock & Branding
                     item {
                         GameCard3D(accent = if (maintenanceOn) RoyalCrimson else RoyalBlue, modifier = Modifier.fillMaxWidth()) {
                             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
@@ -262,12 +809,10 @@ fun AdminStudioScreen(
                             Spacer(Modifier.height(6.dp))
                             OutlinedTextField(value = maintenanceMsg, onValueChange = { maintenanceMsg = it }, label = { Text("رسالة الصيانة") }, modifier = Modifier.fillMaxWidth())
                             Spacer(Modifier.height(8.dp))
-                            OutlinedTextField(value = appTitleAr, onValueChange = { appTitleAr = it }, label = { Text("اسم التطبيق") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-                            Spacer(Modifier.height(8.dp))
                             OutlinedTextField(value = announcementAr, onValueChange = { announcementAr = it }, label = { Text("شريط الإعلان الحي (فارغ للإخفاء)") }, modifier = Modifier.fillMaxWidth())
                             Spacer(Modifier.height(10.dp))
                             GameButton3D(
-                                text = "حفظ إعدادات النظام والهوية",
+                                text = "حفظ إعدادات الصيانة والإعلان",
                                 icon = Icons.Default.Save,
                                 topColor = RoyalBlue,
                                 bottomColor = Color(0xFF1D4ED8),
@@ -279,7 +824,6 @@ fun AdminStudioScreen(
                                             "maintenanceMode" to maintenanceOn.toString(),
                                             "maintenanceMessageAr" to maintenanceMsg.trim(),
                                             "maintenanceMessageEn" to maintenanceMsg.trim(),
-                                            "appTitleAr" to appTitleAr.trim(),
                                             "liveAnnouncementAr" to announcementAr.trim(),
                                             "liveAnnouncementEn" to announcementAr.trim()
                                         ),
@@ -292,166 +836,8 @@ fun AdminStudioScreen(
                     }
                 }
 
-                // Tab 1: REAL VISUAL PREVIEW TEMPLATE GALLERY (No Emoji-Only Chips!)
-                1 -> LazyColumn(
-                    modifier = Modifier.fillMaxSize().padding(horizontal = 14.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                    contentPadding = PaddingValues(vertical = 12.dp)
-                ) {
-                    if (state.previousDesignBackup != null) {
-                        item {
-                            GameButton3D(
-                                text = "استعادة التصميم السابق (تراجع فوري)",
-                                icon = Icons.Default.Undo,
-                                topColor = Color(0xFFFBBF24),
-                                bottomColor = Color(0xFFD97706),
-                                lipColor = Color(0xFF92400E),
-                                textColor = Color(0xFF111827),
-                                onClick = { vm.adminUndoLastDesign() },
-                                modifier = Modifier.fillMaxWidth()
-                            )
-                        }
-                    }
-
-                    // 1. Visual Game Color Themes Gallery
-                    item {
-                        VisualGallerySection(
-                            title = "قوالب ألوان وهوية اللعبة (معاينة حقيقية)",
-                            subtitle = "اضغط أي تصميم لعرض معاينة كبيرة وتطبيقه فوراً",
-                            items = DesignStudioCatalog.palettes.map { (k, label, c) ->
-                                VisualTemplatePreviewItem("PALETTE", k, label, c)
-                            },
-                            selectedKey = design.paletteKey,
-                            onPreviewTap = { previewingItem = it }
-                        )
-                    }
-
-                    // 2. Visual Backgrounds Gallery
-                    item {
-                        VisualGallerySection(
-                            title = "قوالب الخلفيات المصوّرة",
-                            subtitle = "خلفيات ألعاب احترافية مصممة مع معاينة حية",
-                            items = DesignStudioCatalog.animatedBgs.map { (k, label) ->
-                                VisualTemplatePreviewItem("BG", k, label, RoyalBlue)
-                            },
-                            selectedKey = design.animatedBg,
-                            onPreviewTap = { previewingItem = it }
-                        )
-                    }
-
-                    // 3. Visual Question Card Styles Gallery
-                    item {
-                        VisualGallerySection(
-                            title = "قوالب بطاقات الأسئلة",
-                            subtitle = "معاينة بطاقة السؤال وأزرار الخيارات لكل تصميم",
-                            items = DesignStudioCatalog.questionStyles.map { (k, label) ->
-                                VisualTemplatePreviewItem("QUESTION", k, label, RoyalGold)
-                            },
-                            selectedKey = design.questionStyle,
-                            onPreviewTap = { previewingItem = it }
-                        )
-                    }
-
-                    // 4. Visual Profile Card Styles Gallery
-                    item {
-                        VisualGallerySection(
-                            title = "قوالب تصميم الملف الشخصي",
-                            subtitle = "معاينة بانر وإطار ملف اللاعب",
-                            items = DesignStudioCatalog.profileStyles.map { (k, label) ->
-                                VisualTemplatePreviewItem("PROFILE", k, label, RoyalPurple)
-                            },
-                            selectedKey = design.profileStyle,
-                            onPreviewTap = { previewingItem = it }
-                        )
-                    }
-
-                    // 5. Visual Button Styles Gallery
-                    item {
-                        VisualGallerySection(
-                            title = "قوالب أشكال الأزرار التفاعلية",
-                            subtitle = "معاينة شكل الأزرار واستجابتها داخل اللعبة",
-                            items = DesignStudioCatalog.buttonStyles.map { (k, label) ->
-                                VisualTemplatePreviewItem("BUTTON", k, label, RoyalEmerald)
-                            },
-                            selectedKey = design.buttonStyle,
-                            onPreviewTap = { previewingItem = it }
-                        )
-                    }
-
-                    // 6. Visual Typography Fonts Gallery
-                    item {
-                        VisualGallerySection(
-                            title = "قوالب الخطوط العربية",
-                            subtitle = "مثال حقيقي مكتوب بنفس الخط قبل التطبيق",
-                            items = DesignStudioCatalog.fontStyles.map { (k, label) ->
-                                VisualTemplatePreviewItem("FONT", k, label, RoyalGold)
-                            },
-                            selectedKey = design.fontStyle,
-                            onPreviewTap = { previewingItem = it }
-                        )
-                    }
-
-                    // Custom Gallery Logo / Wallpaper + Dynamic Launcher Icons + 1000 Presets
-                    item {
-                        GameCard3D(accent = RoyalGold, modifier = Modifier.fillMaxWidth()) {
-                            Text("الشعار والخلفية وأيقونة الهاتف + قوالب #1–#5000", fontWeight = FontWeight.ExtraBold, fontSize = 14.sp, color = RoyalGold)
-                            Spacer(Modifier.height(8.dp))
-                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-                                AppLogo3D(size = 54.dp, customLogoUri = state.customLogoUri)
-                                Box(Modifier.weight(1f).height(54.dp).clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surface)) {
-                                    if (!state.customBgUri.isNullOrBlank()) {
-                                        SmartImage(source = state.customBgUri, contentDescription = null, modifier = Modifier.fillMaxSize())
-                                    } else {
-                                        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                                            Text("خلفية القالب النشط", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                        }
-                                    }
-                                }
-                            }
-                            Spacer(Modifier.height(8.dp))
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Button(onClick = onPickHeroLogo, enabled = !state.loading, modifier = Modifier.weight(1f)) { Text("رفع شعار", fontSize = 12.sp) }
-                                Button(onClick = onPickBackgroundImage, enabled = !state.loading, colors = ButtonDefaults.buttonColors(containerColor = RoyalEmerald), modifier = Modifier.weight(1f)) { Text("رفع خلفية", fontSize = 12.sp) }
-                                OutlinedButton(onClick = { vm.adminClearMedia(clearLogo = true, clearBg = true) }) { Text("افتراضي", fontSize = 11.sp) }
-                            }
-                            Spacer(Modifier.height(10.dp))
-                            Text("أيقونة التطبيق على شاشة الهاتف (Activity Aliases أصلية):", fontWeight = FontWeight.Bold, fontSize = 12.sp)
-                            Spacer(Modifier.height(6.dp))
-                            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                items(DesignStudioCatalog.launcherIcons) { (key, label, _) ->
-                                    FilterChip(
-                                        selected = design.launcherIcon == key,
-                                        onClick = { vm.adminSaveRemoteConfig(mapOf("launcherIcon" to key), "تم تغيير أيقونة التطبيق!") },
-                                        label = { Text(label, fontSize = 11.sp) }
-                                    )
-                                }
-                            }
-                            Spacer(Modifier.height(10.dp))
-                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                OutlinedTextField(
-                                    value = presetInput,
-                                    onValueChange = { presetInput = it.filter { c -> c.isDigit() }.take(4) },
-                                    label = { Text("توليفة قالب (1-5000)") },
-                                    singleLine = true,
-                                    modifier = Modifier.weight(1f)
-                                )
-                                Button(onClick = {
-                                    val n = (presetInput.toIntOrNull() ?: 1).coerceIn(1, 5000)
-                                    presetInput = n.toString()
-                                    vm.adminApplyPresetNumber(n)
-                                }) { Text("تطبيق") }
-                                OutlinedButton(onClick = {
-                                    val rnd = Random.nextInt(1, 5001)
-                                    presetInput = rnd.toString()
-                                    vm.adminApplyPresetNumber(rnd)
-                                }) { Text("عشوائي") }
-                            }
-                        }
-                    }
-                }
-
-                // Tab 2: Users, Outdated Devices & Reports Queue
-                2 -> LazyColumn(
+                // TAB 3: اللاعبون والبلاغات
+                3 -> LazyColumn(
                     modifier = Modifier.fillMaxSize().padding(horizontal = 14.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                     contentPadding = PaddingValues(vertical = 12.dp)
@@ -525,20 +911,18 @@ fun AdminStudioScreen(
                     items(filteredUsers, key = { it.uid }) { u ->
                         val isOutdated = u.appVersionCode < targetCode
                         GameCard3D(accent = if (u.isBanned) RoyalCrimson else if (isOutdated) RoyalGold else RoyalEmerald, modifier = Modifier.fillMaxWidth()) {
-                            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                                Column(Modifier.weight(1f)) {
-                                    Text(u.displayName, fontWeight = FontWeight.ExtraBold, fontSize = 15.sp)
-                                    Text("@${u.username ?: "..."} • Lv.${u.level} • ${u.wins} فوز / ${u.losses} خسارة", fontSize = 12.sp, color = RoyalGold)
-                                    if (u.email.isNotBlank()) Text("البريد: ${u.email}", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                    if (u.lastIp.isNotBlank()) Text("IP: ${u.lastIp}", fontSize = 11.sp, color = RoyalBlue)
-                                    Text(
-                                        "الإصدار: ${if (u.appVersionName.isNotBlank()) "v${u.appVersionName} (${u.appVersionCode})" else "قديم/غير مسجل"} • الجهاز: ${u.deviceModel.ifBlank { "Android" }}",
-                                        fontSize = 11.sp,
-                                        color = if (isOutdated) RoyalCrimson else RoyalEmerald,
-                                        fontWeight = FontWeight.Bold
-                                    )
-                                    if (u.birthDate.isNotBlank()) Text("الميلاد: ${u.birthDate} • تحذيرات: ${u.warningsCount}", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                }
+                            Column(Modifier.fillMaxWidth()) {
+                                Text(u.displayName, fontWeight = FontWeight.ExtraBold, fontSize = 15.sp)
+                                Text("@${u.username ?: "..."} • Lv.${u.level} • ${u.wins} فوز / ${u.losses} خسارة", fontSize = 12.sp, color = RoyalGold)
+                                if (u.email.isNotBlank()) Text("البريد: ${u.email}", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                if (u.lastIp.isNotBlank()) Text("IP: ${u.lastIp}", fontSize = 11.sp, color = RoyalBlue)
+                                Text(
+                                    "الإصدار: ${if (u.appVersionName.isNotBlank()) "v${u.appVersionName} (${u.appVersionCode})" else "قديم/غير مسجل"} • الجهاز: ${u.deviceModel.ifBlank { "Android" }}",
+                                    fontSize = 11.sp,
+                                    color = if (isOutdated) RoyalCrimson else RoyalEmerald,
+                                    fontWeight = FontWeight.Bold
+                                )
+                                if (u.birthDate.isNotBlank()) Text("الميلاد: ${u.birthDate} • تحذيرات: ${u.warningsCount}", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                             Spacer(Modifier.height(8.dp))
                             Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
@@ -560,8 +944,8 @@ fun AdminStudioScreen(
                     }
                 }
 
-                // Tab 3: Broadcast, Questions & Active Rooms
-                3 -> LazyColumn(
+                // TAB 4: الغرف والأسئلة والإشعارات
+                4 -> LazyColumn(
                     modifier = Modifier.fillMaxSize().padding(horizontal = 14.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                     contentPadding = PaddingValues(vertical = 12.dp)
@@ -646,18 +1030,78 @@ fun AdminStudioScreen(
         }
     }
 
-    // Large Visual Template Preview Dialog
+    // Interactive Icon Crop / Zoom / Position Editor Dialog
+    state.pendingIconCropUri?.let { uri ->
+        IconCropEditorDialog(
+            sourceUri = uri,
+            appTitle = state.customAppTitle ?: "تحدّي العقول",
+            onApprove = { cropped -> vm.adminApproveCroppedIcon(cropped, notifyPlayers = notifyOnIconChange) },
+            onCancel = { vm.dismissIconCropEditor() }
+        )
+    }
+
+    // Current Icon Full Preview Dialog
+    if (showCurrentIconPreview) {
+        AlertDialog(
+            onDismissRequest = { showCurrentIconPreview = false },
+            title = { Text("معاينة الهوية والأيقونة الحالية", fontWeight = FontWeight.ExtraBold) },
+            text = {
+                Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    AppLogo3D(size = 128.dp, customLogoUri = state.customLogoUri)
+                    Text(state.customAppTitle ?: "تحدّي العقول", fontWeight = FontWeight.ExtraBold, fontSize = 20.sp, color = RoyalGold)
+                    Text("إصدار الهوية السحابية: #${state.identityVersion}", fontSize = 12.sp, color = RoyalEmerald)
+                }
+            },
+            confirmButton = {
+                Button(onClick = { showCurrentIconPreview = false }) { Text("إغلاق") }
+            }
+        )
+    }
+
+    // New Cloud Custom Template Upload Dialog (from phone gallery)
+    state.pendingTemplatePhotoUri?.let { uri ->
+        CustomTemplateUploadDialog(
+            photoUri = uri,
+            loading = state.loading,
+            onSubmit = { name, desc, cat ->
+                vm.adminCreateCustomTemplate(uri, name, desc, cat)
+            },
+            onDismiss = { vm.dismissNewTemplateDraft() }
+        )
+    }
+
+    // Manage / Edit / Preview / Apply Cloud Custom Template Dialog
+    managingCustomTemplate?.let { item ->
+        CustomTemplateManageDialog(
+            item = item,
+            onApply = { vm.applyCustomTemplate(item) },
+            onSaveEdit = { n, d, ord, pub -> vm.adminEditCustomTemplate(item.id, n, d, ord, pub) },
+            onDelete = { vm.adminDeleteCustomTemplate(item.id) },
+            onDismiss = { managingCustomTemplate = null }
+        )
+    }
+
+    // Large Visual Built-In Template Preview Dialog
     previewingItem?.let { item ->
         VisualTemplatePreviewDialog(
             item = item,
+            isFavorite = state.favoriteTemplateIds.contains(item.id),
             canUndo = state.previousDesignBackup != null,
+            customLogoUri = state.customLogoUri,
+            onToggleFavorite = { vm.toggleFavoriteTemplate(item.id) },
             onApply = {
                 val updates: Map<String, Any> = when (item.category) {
-                    "PALETTE" -> mapOf("uiTemplate" to item.key, "iosMode" to (item.key == "IOS_IPHONE").toString())
                     "BG" -> mapOf("animatedBg" to item.key)
-                    "QUESTION" -> mapOf("questionTemplate" to item.key)
-                    "PROFILE" -> mapOf("profileTemplate" to item.key)
+                    "LOGO" -> mapOf("logoStyle" to item.key)
                     "BUTTON" -> mapOf("buttonStyle" to item.key)
+                    "PROFILE" -> mapOf("profileTemplate" to item.key)
+                    "LOGIN" -> mapOf("loginStyle" to item.key)
+                    "HOME" -> mapOf("homeStyle" to item.key)
+                    "QUESTION" -> mapOf("questionTemplate" to item.key)
+                    "RESULT" -> mapOf("resultStyle" to item.key)
+                    "ROOM" -> mapOf("roomTemplate" to item.key)
+                    "TRANSITION" -> mapOf("transitionStyle" to item.key)
+                    "PALETTE" -> mapOf("uiTemplate" to item.key, "iosMode" to (item.key == "IOS_IPHONE").toString())
                     "FONT" -> mapOf("fontStyle" to item.key)
                     else -> emptyMap()
                 }
@@ -703,12 +1147,21 @@ fun AdminStudioScreen(
     }
 }
 
+private fun launcherIconResFor(key: String): Int = when (key) {
+    "IOS_MINIMAL" -> R.drawable.ic_launcher_ios
+    "ESPORTS_FIRE" -> R.drawable.ic_launcher_esports
+    "CYBER_NEON" -> R.drawable.ic_launcher_cyber
+    "EMERALD_PRO" -> R.drawable.ic_launcher_emerald
+    "OBSIDIAN_VIP" -> R.drawable.ic_launcher_obsidian
+    else -> R.drawable.ic_launcher_foreground
+}
+
 @Composable
 private fun AdminKpiChip(label: String, value: String, color: Color, modifier: Modifier = Modifier) {
     Surface(
         shape = RoundedCornerShape(14.dp),
         color = color.copy(alpha = 0.14f),
-        border = androidx.compose.foundation.BorderStroke(1.dp, color.copy(alpha = 0.45f)),
+        border = BorderStroke(1.dp, color.copy(alpha = 0.45f)),
         modifier = modifier
     ) {
         Column(modifier = Modifier.padding(vertical = 8.dp, horizontal = 6.dp), horizontalAlignment = Alignment.CenterHorizontally) {

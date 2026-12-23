@@ -82,6 +82,22 @@ fun SplashScreen(language: String, customLogoUri: String? = null, customTitle: S
 fun LoginScreen(state: UiState, vm: GameViewModel, onOpenInstantLocal: () -> Unit = {}) {
     val context = LocalContext.current
     val lang = state.language
+    val loginStyle = state.designConfig.loginStyle
+    val loginAccent = when (loginStyle) {
+        "CYBER_PORTAL" -> Color(0xFF22D3EE)
+        "IOS_MINIMAL" -> IosBlue
+        "ESPORTS_GATE" -> Color(0xFFF43F5E)
+        "COSMIC_WELCOME" -> Color(0xFFA855F7)
+        else -> RoyalGold
+    }
+    val loginBannerRes = when (loginStyle) {
+        "CYBER_PORTAL" -> R.drawable.tpl_bg_cyber
+        "IOS_MINIMAL" -> R.drawable.tpl_bg_arctic_glass
+        "ESPORTS_GATE" -> R.drawable.tpl_bg_crimson_duel
+        "COSMIC_WELCOME" -> R.drawable.tpl_bg_space
+        "GOLD_VIP" -> R.drawable.tpl_bg_golden_arena
+        else -> R.drawable.tpl_bg_royal_palace
+    }
 
     Box(
         modifier = Modifier
@@ -89,13 +105,29 @@ fun LoginScreen(state: UiState, vm: GameViewModel, onOpenInstantLocal: () -> Uni
             .padding(24.dp),
         contentAlignment = Alignment.Center
     ) {
-        GameCard3D(accent = RoyalGold, modifier = Modifier.fillMaxWidth()) {
+        GameCard3D(accent = loginAccent, modifier = Modifier.fillMaxWidth()) {
             Column(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                AppLogo3D(size = 114.dp, customLogoUri = state.customLogoUri)
-                Spacer(Modifier.height(18.dp))
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(132.dp)
+                        .clip(RoundedCornerShape(18.dp))
+                        .border(1.2.dp, loginAccent.copy(alpha = 0.6f), RoundedCornerShape(18.dp)),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Image(
+                        painter = painterResource(loginBannerRes),
+                        contentDescription = null,
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier.fillMaxSize()
+                    )
+                    Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.35f)))
+                    AppLogo3D(size = 96.dp, customLogoUri = state.customLogoUri)
+                }
+                Spacer(Modifier.height(16.dp))
                 Text(
                     text = state.customAppTitle ?: tr(lang, "تحدّي العقول", "Mind Challenge"),
                     fontSize = 30.sp,

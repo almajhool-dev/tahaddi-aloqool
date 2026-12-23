@@ -81,15 +81,19 @@ class FirebaseGameService(
         }
     }
 
-    fun observeThemeMedia(onUpdate: (logoDataUri: String?, bgDataUri: String?) -> Unit): ListenerRegistration {
+    fun observeThemeMedia(
+        onUpdate: (logoDataUri: String?, previousLogoUri: String?, bgDataUri: String?, identityVersion: Int) -> Unit
+    ): ListenerRegistration {
         return db.collection("config").document("theme").addSnapshotListener { snap, _ ->
             if (snap != null && snap.exists()) {
                 onUpdate(
                     snap.getString("customLogoUri")?.takeIf { it.isNotBlank() },
-                    snap.getString("customBgUri")?.takeIf { it.isNotBlank() }
+                    snap.getString("previousLogoUri")?.takeIf { it.isNotBlank() },
+                    snap.getString("customBgUri")?.takeIf { it.isNotBlank() },
+                    (snap.getLong("identityVersion") ?: 1L).toInt()
                 )
             } else {
-                onUpdate(null, null)
+                onUpdate(null, null, null, 1)
             }
         }
     }
@@ -1469,14 +1473,159 @@ class FirebaseGameService(
         adminLogAction("CONFIG_UPDATE", updates.keys.joinToString(","))
     }
 
-    suspend fun adminSaveThemeMedia(logoDataUri: String? = null, bgDataUri: String? = null, clearLogo: Boolean = false, clearBg: Boolean = false) {
+    suspend fun adminSaveThemeMedia(
+        logoDataUri: String? = null,
+        bgDataUri: String? = null,
+        clearLogo: Boolean = false,
+        clearBg: Boolean = false,
+        notifyPlayersOnBrandChange: Boolean = false
+    ) {
         if (!isCurrentUserAdmin()) throw SecurityException("صلاحية المدير فقط")
+        val themeRef = db.collection("config").document("theme")
+        val existing = runCatching { themeRef.get().await() }.getOrNull()
+        val currentLogo = existing?.getString("customLogoUri").orEmpty()
+        val currentVersion = (existing?.getLong("identityVersion") ?: 1L).toInt()
+
         val payload = mutableMapOf<String, Any>("updatedAt" to nowIso())
-        if (clearLogo) payload["customLogoUri"] = ""
-        else if (logoDataUri != null) payload["customLogoUri"] = logoDataUri
+        if (clearLogo) {
+            if (currentLogo.isNotBlank()) payload["previousLogoUri"] = currentLogo
+            payload["customLogoUri"] = ""
+            payload["identityVersion"] = currentVersion + 1
+        } else if (logoDataUri != null) {
+            if (currentLogo.isNotBlank() && currentLogo != logoDataUri) {
+                payload["previousLogoUri"] = currentLogo
+            }
+            payload["customLogoUri"] = logoDataUri
+            payload["identityVersion"] = currentVersion + 1
+        }
         if (clearBg) payload["customBgUri"] = ""
         else if (bgDataUri != null) payload["customBgUri"] = bgDataUri
-        db.collection("config").document("theme").set(payload, SetOptions.merge()).await()
+        themeRef.set(payload, SetOptions.merge()).await()
+        adminLogAction("BRAND_MEDIA_UPDATE", "logo=${logoDataUri != null || clearLogo}, bg=${bgDataUri != null || clearBg}, ver=${currentVersion + 1}")
+        if (notifyPlayersOnBrandChange) {
+            runCatching {
+                adminBroadcastNotification(
+                    "تحديث هوية اللعبة",
+                    "تم تحديث أيقونة وهوية اللعبة الجديدة — استمتع بالمظهر المحدّث!"
+                )
+            }
+        }
+    }
+
+    suspend fun adminRestorePreviousLogo(): String? {
+        if (!isCurrentUserAdmin()) throw SecurityException("صلاحية المدير فقط")
+        val themeRef = db.collection("config").document("theme")
+        val snap = themeRef.get().await()
+        val prev = snap.getString("previousLogoUri")?.takeIf { it.isNotBlank() }
+            ?: return null
+        val cur = snap.getString("customLogoUri").orEmpty()
+        val ver = (snap.getLong("identityVersion") ?: 1L).toInt()
+        themeRef.set(
+            mapOf(
+                "customLogoUri" to prev,
+                "previousLogoUri" to cur,
+                "identityVersion" to (ver + 1),
+                "updatedAt" to nowIso()
+            ),
+            SetOptions.merge()
+        ).await()
+        adminLogAction("BRAND_LOGO_RESTORE", "Restored previous icon v${ver + 1}")
+        return prev
+    }
+
+    // --- 6C. Owner Cloud Custom Templates Library (/custom_templates) ---
+    suspend fun listCustomTemplates(includeHidden: Boolean = false): List<CustomTemplateItem> {
+        val snap = runCatching {
+            db.collection("custom_templates").limit(200).get().await()
+        }.getOrNull() ?: return emptyList()
+        return snap.documents.mapNotNull { d ->
+            val published = d.getBoolean("isPublished") != false
+            if (!includeHidden && !published) return@mapNotNull null
+            CustomTemplateItem(
+                id = d.id,
+                name = d.getString("name").orEmpty(),
+                description = d.getString("description").orEmpty(),
+                category = d.getString("category") ?: "BG",
+                imageDataUri = d.getString("imageDataUri").orEmpty(),
+                thumbDataUri = d.getString("thumbDataUri").orEmpty().ifBlank { d.getString("imageDataUri").orEmpty() },
+                isPublished = published,
+                sortOrder = (d.getLong("sortOrder") ?: 0L).toInt(),
+                usageCount = (d.getLong("usageCount") ?: 0L).toInt(),
+                createdAt = d.getString("createdAt").orEmpty()
+            )
+        }.sortedWith(compareBy<CustomTemplateItem> { it.sortOrder }.thenByDescending { it.createdAt })
+    }
+
+    suspend fun adminCreateCustomTemplate(
+        name: String,
+        description: String,
+        category: String,
+        imageDataUri: String,
+        thumbDataUri: String
+    ): CustomTemplateItem {
+        if (!isCurrentUserAdmin()) throw SecurityException("صلاحية المدير فقط")
+        val now = nowIso()
+        val docRef = db.collection("custom_templates").document()
+        val item = CustomTemplateItem(
+            id = docRef.id,
+            name = name.trim().ifBlank { "قالب جديد" },
+            description = description.trim(),
+            category = category.uppercase(),
+            imageDataUri = imageDataUri,
+            thumbDataUri = thumbDataUri,
+            isPublished = true,
+            sortOrder = 0,
+            usageCount = 0,
+            createdAt = now
+        )
+        docRef.set(
+            mapOf(
+                "name" to item.name,
+                "description" to item.description,
+                "category" to item.category,
+                "imageDataUri" to item.imageDataUri,
+                "thumbDataUri" to item.thumbDataUri,
+                "isPublished" to item.isPublished,
+                "sortOrder" to item.sortOrder,
+                "usageCount" to 0,
+                "createdAt" to now,
+                "updatedAt" to now
+            )
+        ).await()
+        adminLogAction("TEMPLATE_CREATE", "${item.category}:${item.name}")
+        return item
+    }
+
+    suspend fun adminUpdateCustomTemplate(
+        id: String,
+        name: String,
+        description: String,
+        isPublished: Boolean,
+        sortOrder: Int
+    ) {
+        if (!isCurrentUserAdmin()) throw SecurityException("صلاحية المدير فقط")
+        db.collection("custom_templates").document(id).update(
+            mapOf(
+                "name" to name.trim(),
+                "description" to description.trim(),
+                "isPublished" to isPublished,
+                "sortOrder" to sortOrder,
+                "updatedAt" to nowIso()
+            )
+        ).await()
+    }
+
+    suspend fun adminDeleteCustomTemplate(id: String) {
+        if (!isCurrentUserAdmin()) throw SecurityException("صلاحية المدير فقط")
+        db.collection("custom_templates").document(id).delete().await()
+        adminLogAction("TEMPLATE_DELETE", id)
+    }
+
+    suspend fun incrementTemplateUsage(id: String) {
+        runCatching {
+            db.collection("custom_templates").document(id)
+                .update("usageCount", FieldValue.increment(1)).await()
+        }
     }
 
     suspend fun adminListUsers(): List<AdminUserItem> = coroutineScope {

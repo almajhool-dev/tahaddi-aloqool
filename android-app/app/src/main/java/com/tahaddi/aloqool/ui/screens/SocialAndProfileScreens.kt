@@ -325,25 +325,62 @@ fun ProfileScreen(state: UiState, vm: GameViewModel, onPickAvatar: () -> Unit) {
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         item {
-            Card(shape = RoundedCornerShape(24.dp), modifier = Modifier.fillMaxWidth()) {
-                Column(
-                    modifier = Modifier.padding(20.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    Box(contentAlignment = Alignment.BottomEnd) {
-                        PlayerAvatar(user.photoUrl, user.displayName, 88)
-                        SmallFloatingActionButton(
-                            onClick = onPickAvatar,
-                            containerColor = RoyalGold,
-                            contentColor = Color(0xFF111827),
-                            modifier = Modifier.size(32.dp)
-                        ) {
-                            Icon(Icons.Default.PhotoCamera, contentDescription = null, modifier = Modifier.size(16.dp))
+            val profStyle = state.designConfig.profileStyle
+            val profAccent = when (profStyle) {
+                "ESPORTS_CARD" -> Color(0xFFF43F5E)
+                "NEON_GAMER" -> Color(0xFF22D3EE)
+                "IOS_CONTACT" -> IosBlue
+                "GLASS_HERO" -> RoyalPurple
+                else -> RoyalGold
+            }
+            val profBannerRes = when (profStyle) {
+                "GOLD_VIP" -> com.tahaddi.aloqool.R.drawable.tpl_bg_golden_arena
+                "ESPORTS_CARD" -> com.tahaddi.aloqool.R.drawable.tpl_bg_crimson_duel
+                "NEON_GAMER" -> com.tahaddi.aloqool.R.drawable.tpl_bg_cyber
+                "IOS_CONTACT" -> com.tahaddi.aloqool.R.drawable.tpl_bg_arctic_glass
+                "ROYAL_BANNER" -> com.tahaddi.aloqool.R.drawable.tpl_bg_royal_palace
+                else -> com.tahaddi.aloqool.R.drawable.tpl_bg_space
+            }
+            Card(
+                shape = RoundedCornerShape(24.dp),
+                border = androidx.compose.foundation.BorderStroke(1.5.dp, profAccent.copy(alpha = 0.55f)),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Box(modifier = Modifier.fillMaxWidth()) {
+                    androidx.compose.foundation.Image(
+                        painter = androidx.compose.ui.res.painterResource(profBannerRes),
+                        contentDescription = null,
+                        contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                        modifier = Modifier.fillMaxWidth().height(118.dp)
+                    )
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(118.dp)
+                            .background(
+                                androidx.compose.ui.graphics.Brush.verticalGradient(
+                                    listOf(Color.Black.copy(alpha = 0.25f), MaterialTheme.colorScheme.surface)
+                                )
+                            )
+                    )
+                    Column(
+                        modifier = Modifier.padding(20.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        Box(contentAlignment = Alignment.BottomEnd) {
+                            PlayerAvatar(user.photoUrl, user.displayName, 88)
+                            SmallFloatingActionButton(
+                                onClick = onPickAvatar,
+                                containerColor = profAccent,
+                                contentColor = Color(0xFF111827),
+                                modifier = Modifier.size(32.dp)
+                            ) {
+                                Icon(Icons.Default.PhotoCamera, contentDescription = null, modifier = Modifier.size(16.dp))
+                            }
                         }
-                    }
-                    Spacer(Modifier.height(10.dp))
-                    Text(user.displayName, fontWeight = FontWeight.ExtraBold, fontSize = 22.sp)
-                    Text("@${user.username ?: "..."}", fontSize = 13.sp, color = RoyalGold, fontWeight = FontWeight.Bold)
+                        Spacer(Modifier.height(10.dp))
+                        Text(user.displayName, fontWeight = FontWeight.ExtraBold, fontSize = 22.sp)
+                        Text("@${user.username ?: "..."}", fontSize = 13.sp, color = profAccent, fontWeight = FontWeight.Bold)
                     if (!user.email.isNullOrBlank()) {
                         Surface(
                             shape = RoundedCornerShape(10.dp),
@@ -394,6 +431,7 @@ fun ProfileScreen(state: UiState, vm: GameViewModel, onPickAvatar: () -> Unit) {
                         Icon(Icons.Default.Edit, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(Modifier.width(6.dp))
                         Text(tr(lang, if (editing) "إغلاق التعديل" else "تعديل الملف الشخصي", if (editing) "Close Editor" else "Edit Profile"))
+                    }
                     }
                 }
             }

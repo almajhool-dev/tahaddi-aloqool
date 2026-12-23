@@ -170,4 +170,58 @@ class CorePlatformUnitTests {
         assertTrue(iqPack.correctPhrases.any { it.contains("عاشت إيدك") })
         assertTrue(iqPack.wrongPhrases.any { it.contains("جوابك خطأ") })
     }
+
+    @Test
+    fun iconCropMathAlwaysProducesValidInBoundsSquare() {
+        val cases = listOf(
+            Triple(1920, 1080, 1.0f),
+            Triple(1080, 1920, 2.5f),
+            Triple(512, 512, 3.0f),
+            Triple(300, 900, 1.8f)
+        )
+        for ((w, h, zoom) in cases) {
+            for (px in listOf(-1f, 0f, 1f)) {
+                for (py in listOf(-1f, 0f, 1f)) {
+                    val b = com.tahaddi.aloqool.ui.theme.IconCropMath.computeSquareCrop(w, h, zoom, px, py)
+                    assertTrue(b.left >= 0)
+                    assertTrue(b.top >= 0)
+                    assertTrue(b.size >= 1)
+                    assertTrue(b.left + b.size <= w)
+                    assertTrue(b.top + b.size <= h)
+                }
+            }
+        }
+    }
+
+    @Test
+    fun builtInVisualTemplateLibraryHas10CategoriesAndUniqueIds() {
+        val items = com.tahaddi.aloqool.ui.theme.buildAllBuiltInTemplateItems()
+        assertEquals(DesignStudioCatalog.realBuiltInTemplateCount(), items.size)
+        assertTrue("Expected >= 80 distinct built-in templates, got ${items.size}", items.size >= 80)
+        assertEquals(items.size, items.map { it.id }.distinct().size)
+        val cats = items.map { it.category }.toSet()
+        for (req in listOf("BG", "LOGO", "BUTTON", "PROFILE", "LOGIN", "HOME", "QUESTION", "RESULT", "ROOM", "TRANSITION")) {
+            assertTrue("Missing category $req", cats.contains(req))
+        }
+    }
+
+    @Test
+    fun designStudioConfigResolvesAllNewTemplateDimensions() {
+        val resolved = DesignStudioCatalog.resolveFromConfig(
+            mapOf(
+                "animatedBg" to "ART_CYBER",
+                "loginStyle" to "CYBER_PORTAL",
+                "resultStyle" to "NEON_VICTORY",
+                "transitionStyle" to "ZOOM_FADE",
+                "logoStyle" to "NEON_HEX_GLOW",
+                "buttonStyle" to "NEON_OUTLINE"
+            )
+        )
+        assertEquals("ART_CYBER", resolved.animatedBg)
+        assertEquals("CYBER_PORTAL", resolved.loginStyle)
+        assertEquals("NEON_VICTORY", resolved.resultStyle)
+        assertEquals("ZOOM_FADE", resolved.transitionStyle)
+        assertEquals("NEON_HEX_GLOW", resolved.logoStyle)
+        assertEquals("NEON_OUTLINE", resolved.buttonStyle)
+    }
 }

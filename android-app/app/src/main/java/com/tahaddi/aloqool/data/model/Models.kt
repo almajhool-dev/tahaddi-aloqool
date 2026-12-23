@@ -256,6 +256,19 @@ data class AdminQuestionItem(
     val correctIndex: Int = 0
 )
 
+data class CustomTemplateItem(
+    val id: String = "",
+    val name: String = "",
+    val description: String = "",
+    val category: String = "BG", // BG, LOGO, BUTTON, PROFILE, LOGIN, HOME, QUESTION, RESULT, ROOM, TRANSITION
+    val imageDataUri: String = "",
+    val thumbDataUri: String = "",
+    val isPublished: Boolean = true,
+    val sortOrder: Int = 0,
+    val usageCount: Int = 0,
+    val createdAt: String = ""
+)
+
 data class RoomChatMessage(
     val id: String = "",
     val roomId: String = "",

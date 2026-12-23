@@ -117,6 +117,16 @@ class SessionStore(context: Context) {
         prefs.edit().putStringSet(KEY_SEEN_LOCAL_QS, current).apply()
     }
 
+    fun getFavoriteTemplateIds(): Set<String> =
+        (prefs.getStringSet(KEY_FAVORITE_TEMPLATES, emptySet()) ?: emptySet()).toSet()
+
+    fun toggleFavoriteTemplateId(templateId: String): Set<String> {
+        val current = getFavoriteTemplateIds().toMutableSet()
+        if (!current.add(templateId)) current.remove(templateId)
+        prefs.edit().putStringSet(KEY_FAVORITE_TEMPLATES, current).apply()
+        return current
+    }
+
     fun saveUser(user: UserProfile) {
         prefs.edit().putString(KEY_CACHED_USER, encrypt(gson.toJson(user))).apply()
     }
@@ -146,5 +156,6 @@ class SessionStore(context: Context) {
         private const val KEY_FCM_TOKEN = "fcm_token"
         private const val KEY_CACHED_USER = "enc_cached_user"
         private const val KEY_SEEN_LOCAL_QS = "seen_local_questions"
+        private const val KEY_FAVORITE_TEMPLATES = "favorite_templates"
     }
 }

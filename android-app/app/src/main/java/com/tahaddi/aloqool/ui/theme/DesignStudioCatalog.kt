@@ -26,8 +26,12 @@ data class DesignThemeConfig(
     val homeStyle: String = "ROYAL_GRID",
     val buttonStyle: String = "3D_BEVEL",
     val fontStyle: String = "MODERN_SANS",
-    val animatedBg: String = "NONE",
+    val animatedBg: String = "ART_ROYAL_PALACE",
     val launcherIcon: String = "ROYAL_CROWN",
+    val loginStyle: String = "ROYAL_ENTRANCE",
+    val resultStyle: String = "TROPHY_GOLD",
+    val transitionStyle: String = "SMOOTH_SLIDE",
+    val logoStyle: String = "ROYAL_GOLD_RING",
     val cardCornerDp: Dp = 22.dp,
     val isIosMode: Boolean = false
 )
@@ -51,6 +55,21 @@ data class CosmeticTitle(
 
 object DesignStudioCatalog {
 
+    val templateCategories10 = listOf(
+        "BG" to "الخلفيات المصوّرة",
+        "LOGO" to "شعارات اللعبة",
+        "BUTTON" to "الأزرار التفاعلية",
+        "PROFILE" to "الملفات الشخصية",
+        "LOGIN" to "صفحات تسجيل الدخول",
+        "HOME" to "الصفحة الرئيسية",
+        "QUESTION" to "بطاقات الأسئلة",
+        "RESULT" to "صفحات النتائج",
+        "ROOM" to "الغرف الصوتية",
+        "TRANSITION" to "الانتقالات والحركات",
+        "PALETTE" to "ألوان الهوية",
+        "FONT" to "الخطوط العربية"
+    )
+
     val palettes = listOf(
         Triple("IOS_IPHONE", "نظام الآيفون iOS 18 Pro", Color(0xFF007AFF)),
         Triple("ROYAL_3D", "الملكي 3D الفاخر", Color(0xFFF59E0B)),
@@ -67,58 +86,90 @@ object DesignStudioCatalog {
     )
 
     val buttonStyles = listOf(
-        "3D_BEVEL" to "أزرار ألعاب 3D بارزة",
-        "IOS_GLASS" to "أزرار iOS ناعمة زجاجية",
-        "NEON_OUTLINE" to "أزرار نيون بإطار متوهج",
-        "PILL_GRADIENT" to "أزرار كبسولة بتدرج عصري",
+        "3D_BEVEL" to "أزرار ألعاب 3D بارزة بعمق",
+        "NEON_OUTLINE" to "أزرار نيون متوهجة بإطار حاد",
+        "PILL_GRADIENT" to "أزرار كبسولة دائرية متدرجة",
+        "IOS_GLASS" to "أزرار آيفون iOS زجاجية",
         "ESPORTS_SHARP" to "أزرار بطولات حادة Esports",
-        "SOFT_FLAT" to "أزرار مريحة مسطحة"
+        "SOFT_FLAT" to "أزرار عصرية مسطحة هادئة"
     )
 
     val questionStyles = listOf(
-        "IOS_GLASS" to "بطاقة iOS زجاجية نظيفة",
         "MILLIONAIRE_STAGE" to "منصة من سيربح المليون",
         "CLASSIC_3D" to "بطاقة 3D ملكية بارزة",
-        "NEON_BORDER" to "إطار نيون حديث",
+        "NEON_BORDER" to "إطار نيون سايبر متوهج",
         "ESPORTS_HUD" to "واجهة بطولات Esports",
-        "ROYAL_FRAME" to "إطار ذهبي فاخر",
-        "GRADIENT_POP" to "تدرج لوني عصري",
-        "MINIMAL_CARD" to "بسيط فائق الوضوح",
-        "GOLD_ELEGANT" to "أنيق بلمسة ذهبية",
-        "CLEAN_FOCUS" to "تركيز كامل على السؤال"
+        "IOS_GLASS" to "بطاقة iOS زجاجية نظيفة",
+        "ROYAL_FRAME" to "إطار ذهبي ملكي فاخر",
+        "GRADIENT_POP" to "تدرج لوني شبابي حديث",
+        "MINIMAL_CARD" to "بسيط فائق الوضوح"
     )
 
     val profileStyles = listOf(
-        "IOS_CONTACT" to "ملف iOS العصري",
-        "ROYAL_BANNER" to "بانر ملكي فاخر",
-        "ESPORTS_CARD" to "بطاقة لاعب Esports",
+        "ROYAL_BANNER" to "بانر ملكي فاخر بلمعة ذهب",
+        "GOLD_VIP" to "بطاقة VIP الذهبية المميزة",
+        "ESPORTS_CARD" to "بطاقة محترف Esports",
+        "NEON_GAMER" to "نيون سايبر للاعبين",
+        "IOS_CONTACT" to "ملف iOS العصري النظيف",
         "GLASS_HERO" to "زجاج شفاف فخم",
-        "MINIMAL_PRO" to "احترافي هادئ",
-        "NEON_GAMER" to "نيون اللاعبين",
-        "GOLD_VIP" to "بطاقة VIP الذهبية",
+        "MINIMAL_PRO" to "احترافي داكن هادئ",
         "COMPACT_CLEAN" to "مدمج وسريع"
     )
 
     val roomStyles = listOf(
-        "IOS_SHEET" to "غرف بنظام iOS",
-        "LUDO_ROYAL" to "غرف الساحة الملكية",
-        "ESPORTS_LOBBY" to "لوبي البطولات",
+        "LUDO_ROYAL" to "غرف الساحة الملكية 3D",
+        "ESPORTS_LOBBY" to "لوبي البطولات الحماسي",
         "NEON_ARENA" to "ساحة النيون الحية",
         "MAJLIS_GOLD" to "مجلس الأصدقاء الذهبي",
-        "CLEAN_MODERN" to "حديث ومرتب جداً",
-        "CYBER_DOCK" to "سايبر صوتي متطور",
-        "GLASS_LOUNGE" to "صالة زجاجية راقية"
+        "IOS_SHEET" to "غرف بنظام آيفون iOS",
+        "CYBER_DOCK" to "محطة صوتية سايبر",
+        "GLASS_LOUNGE" to "صالة زجاجية راقية",
+        "CLEAN_MODERN" to "حديث ومرتب"
     )
 
     val homeStyles = listOf(
-        "IOS_CLEAN" to "واجهة iOS المرتبة",
-        "ROYAL_GRID" to "شبكة 3D الملكية",
-        "ESPORTS_DECK" to "لوحة البطولات",
-        "COMPACT_FAST" to "مدمج فائق السرعة",
+        "ROYAL_GRID" to "شبكة 3D الملكية المصوّرة",
+        "ESPORTS_DECK" to "لوحة البطولات Esports",
+        "IOS_CLEAN" to "واجهة آيفون iOS المرتبة",
+        "LUXURY_GOLD" to "فخامة القصر الذهبي",
         "GLASS_CARDS" to "بطاقات زجاجية عصرية",
-        "LUXURY_GOLD" to "فخامة ذهبية",
-        "MINIMAL_FEED" to "تصميم عصري هادئ",
-        "STORY_TOP" to "شريط انسيابي حديث"
+        "COMPACT_FAST" to "مدمج فائق السرعة"
+    )
+
+    val loginStyles = listOf(
+        "ROYAL_ENTRANCE" to "بوابة القصر الملكي",
+        "CYBER_PORTAL" to "بوابة سايبر المستقبلية",
+        "IOS_MINIMAL" to "تسجيل دخول iOS أنيق",
+        "ESPORTS_GATE" to "مدخل حلبة البطولات",
+        "COSMIC_WELCOME" to "ترحيب المجرة الكونية",
+        "GOLD_VIP" to "بوابة VIP الذهبية"
+    )
+
+    val resultStyles = listOf(
+        "TROPHY_GOLD" to "منصة الكأس الذهبي",
+        "ESPORTS_PODIUM" to "منصة تتويج البطولات",
+        "NEON_VICTORY" to "احتفال نيون متوهج",
+        "IOS_CLEAN" to "بطاقة نتائج iOS نظيفة",
+        "ROYAL_CROWN" to "تتويج التاج الملكي",
+        "MINIMAL_SCORE" to "ملخص نقاط احترافي"
+    )
+
+    val transitionStyles = listOf(
+        "SMOOTH_SLIDE" to "انزلاق ألعاب سلس 60fps",
+        "IOS_SPRING" to "حركة آيفون iOS الانسيابية",
+        "ZOOM_FADE" to "تكبير وتلاشي سينمائي",
+        "VERTICAL_RISE" to "صعود ناعم للبطاقات",
+        "CROSSFADE_PURE" to "تلاشي هادئ فائق النعومة",
+        "INSTANT_FAST" to "انتقال فوري 0ms للأجهزة الضعيفة"
+    )
+
+    val logoStyles = listOf(
+        "ROYAL_GOLD_RING" to "إطار التاج الذهبي الدائري",
+        "NEON_HEX_GLOW" to "إطار سايبر نيون متوهج",
+        "IOS_SQUIRCLE" to "مربع مستدير iOS فاخر",
+        "ESPORTS_SHIELD" to "درع البطولات الناري",
+        "EMERALD_CREST" to "شعار الزمرد الملكي",
+        "MINIMAL_CLEAN" to "بسيط بإطار أبيض أنيق"
     )
 
     val fontStyles = listOf(
@@ -127,22 +178,21 @@ object DesignStudioCatalog {
         "ROYAL_SERIF" to "خط ملكي كلاسيكي (Serif)",
         "BOLD_GAMING" to "خط ألعاب قوي وعريض",
         "COMPACT_TECH" to "خط تقني دقيق (Mono)",
-        "ELEGANT_THIN" to "خط أنيق وخفيف",
-        "ROUNDED_SOFT" to "خط دائري مريح للعين",
-        "CLASSIC_ARABIC" to "خط عربي متوازن"
+        "ELEGANT_THIN" to "خط أنيق وخفيف"
     )
 
+    // Real Illustrated High-Art WebP Wallpapers + Hardware-Accelerated Animated Backdrops
     val animatedBgs = listOf(
-        "NONE" to "ثابت فائق السرعة (0% بطارية)",
-        "IOS_MESH" to "تموّج آيفون iOS الزجاجي",
-        "ROYAL_AURORA" to "شفق ملكي متحرك",
-        "COSMIC_STARS" to "نجوم ومجرة ثلاثية الأبعاد",
-        "GOLDEN_PARTICLES" to "جزيئات ذهبية فاخرة",
-        "CYBER_NEON" to "شبكة نيون سايبر",
-        "EMERALD_WAVES" to "أمواج زمردية متوهجة",
-        "CRIMSON_PULSE" to "نبض الحلبة الناري",
-        "SUNSET_GLOW" to "وهج الغروب العصري",
-        "ARCTIC_MIST" to "ضباب قطبي هادئ"
+        "ART_CYBER" to "خلفية سايبر هولوجرام 3D",
+        "ART_SPACE" to "خلفية المجرة والكواكب",
+        "ART_ROYAL_PALACE" to "خلفية القصر الملكي الذهبي",
+        "ART_GOLDEN_ARENA" to "خلفية حلبة البطولات الذهبية",
+        "ART_NEON_CITY" to "خلفية مدينة النيون المستقبلية",
+        "ART_CRIMSON_DUEL" to "خلفية مواجهة النار والجليد",
+        "ART_ARCTIC_GLASS" to "خلفية آيفون القطبية الزجاجية",
+        "NONE" to "داكن فائق السرعة (0% بطارية)",
+        "COSMIC_STARS" to "نجوم متحركة خفيفة",
+        "GOLDEN_PARTICLES" to "جزيئات ذهبية متحركة"
     )
 
     val launcherIcons = listOf(
@@ -170,14 +220,19 @@ object DesignStudioCatalog {
         CosmeticTitle("legend", "أسطورة تحدّي العقول", "Mind Legend", 50, Color(0xFFF43F5E))
     )
 
+    fun realBuiltInTemplateCount(): Int =
+        animatedBgs.size + logoStyles.size + buttonStyles.size + profileStyles.size +
+            loginStyles.size + homeStyles.size + questionStyles.size + resultStyles.size +
+            roomStyles.size + transitionStyles.size + palettes.size + fontStyles.size
+
     fun templateByNumber(num: Int): DesignThemeConfig {
         val n = num.coerceIn(1, 5000)
         return when (n) {
-            1 -> DesignThemeConfig(1, "IOS_IPHONE", "IOS_GLASS", "IOS_CONTACT", "IOS_SHEET", "IOS_CLEAN", "IOS_GLASS", "IOS_SF_CLEAN", "NONE", "IOS_MINIMAL", 20.dp, true)
-            2 -> DesignThemeConfig(2, "ROYAL_3D", "CLASSIC_3D", "ROYAL_BANNER", "LUDO_ROYAL", "ROYAL_GRID", "3D_BEVEL", "MODERN_SANS", "NONE", "ROYAL_CROWN", 24.dp, false)
-            3 -> DesignThemeConfig(3, "ESPORTS_PRO", "ESPORTS_HUD", "ESPORTS_CARD", "ESPORTS_LOBBY", "ESPORTS_DECK", "ESPORTS_SHARP", "BOLD_GAMING", "CRIMSON_PULSE", "ESPORTS_FIRE", 18.dp, false)
-            4 -> DesignThemeConfig(4, "CYBER_VIOLET", "NEON_BORDER", "NEON_GAMER", "CYBER_DOCK", "GLASS_CARDS", "NEON_OUTLINE", "COMPACT_TECH", "CYBER_NEON", "CYBER_NEON", 20.dp, false)
-            5 -> DesignThemeConfig(5, "GOLD_MAJLIS", "ROYAL_FRAME", "GOLD_VIP", "MAJLIS_GOLD", "LUXURY_GOLD", "PILL_GRADIENT", "ROYAL_SERIF", "GOLDEN_PARTICLES", "EMERALD_PRO", 24.dp, false)
+            1 -> DesignThemeConfig(1, "IOS_IPHONE", "IOS_GLASS", "IOS_CONTACT", "IOS_SHEET", "IOS_CLEAN", "IOS_GLASS", "IOS_SF_CLEAN", "ART_ARCTIC_GLASS", "IOS_MINIMAL", "IOS_MINIMAL", "IOS_CLEAN", "IOS_SPRING", "IOS_SQUIRCLE", 20.dp, true)
+            2 -> DesignThemeConfig(2, "ROYAL_3D", "CLASSIC_3D", "ROYAL_BANNER", "LUDO_ROYAL", "ROYAL_GRID", "3D_BEVEL", "MODERN_SANS", "ART_ROYAL_PALACE", "ROYAL_CROWN", "ROYAL_ENTRANCE", "TROPHY_GOLD", "SMOOTH_SLIDE", "ROYAL_GOLD_RING", 24.dp, false)
+            3 -> DesignThemeConfig(3, "ESPORTS_PRO", "ESPORTS_HUD", "ESPORTS_CARD", "ESPORTS_LOBBY", "ESPORTS_DECK", "ESPORTS_SHARP", "BOLD_GAMING", "ART_CRIMSON_DUEL", "ESPORTS_FIRE", "ESPORTS_GATE", "ESPORTS_PODIUM", "ZOOM_FADE", "ESPORTS_SHIELD", 18.dp, false)
+            4 -> DesignThemeConfig(4, "CYBER_VIOLET", "NEON_BORDER", "NEON_GAMER", "CYBER_DOCK", "GLASS_CARDS", "NEON_OUTLINE", "COMPACT_TECH", "ART_CYBER", "CYBER_NEON", "CYBER_PORTAL", "NEON_VICTORY", "SMOOTH_SLIDE", "NEON_HEX_GLOW", 20.dp, false)
+            5 -> DesignThemeConfig(5, "GOLD_MAJLIS", "ROYAL_FRAME", "GOLD_VIP", "MAJLIS_GOLD", "LUXURY_GOLD", "PILL_GRADIENT", "ROYAL_SERIF", "ART_GOLDEN_ARENA", "EMERALD_PRO", "GOLD_VIP", "ROYAL_CROWN", "VERTICAL_RISE", "EMERALD_CREST", 24.dp, false)
             else -> {
                 val p = palettes[(n - 1) % palettes.size].first
                 val q = questionStyles[((n * 3) + 1) % questionStyles.size].first
@@ -186,8 +241,12 @@ object DesignStudioCatalog {
                 val hm = homeStyles[((n * 11) + 4) % homeStyles.size].first
                 val bt = buttonStyles[((n * 5) + 1) % buttonStyles.size].first
                 val fn = fontStyles[((n * 13) + 5) % fontStyles.size].first
-                val bg = if (n % 3 == 0) "NONE" else animatedBgs[(n * 2) % animatedBgs.size].first
+                val bg = animatedBgs[(n * 2) % animatedBgs.size].first
                 val ic = launcherIcons[n % launcherIcons.size].first
+                val lg = loginStyles[(n * 3) % loginStyles.size].first
+                val rs = resultStyles[(n * 7) % resultStyles.size].first
+                val tr = transitionStyles[n % transitionStyles.size].first
+                val ls = logoStyles[(n * 2) % logoStyles.size].first
                 val isIos = p == "IOS_IPHONE" || hm == "IOS_CLEAN"
                 DesignThemeConfig(
                     templateNumber = n,
@@ -200,6 +259,10 @@ object DesignStudioCatalog {
                     fontStyle = fn,
                     animatedBg = bg,
                     launcherIcon = ic,
+                    loginStyle = lg,
+                    resultStyle = rs,
+                    transitionStyle = tr,
+                    logoStyle = ls,
                     cardCornerDp = if (isIos) 20.dp else (16 + (n % 5) * 2).dp,
                     isIosMode = isIos
                 )
@@ -223,6 +286,10 @@ object DesignStudioCatalog {
             fontStyle = cfg["fontStyle"]?.takeIf { it.isNotBlank() } ?: base.fontStyle,
             animatedBg = cfg["animatedBg"]?.takeIf { it.isNotBlank() } ?: base.animatedBg,
             launcherIcon = cfg["launcherIcon"]?.takeIf { it.isNotBlank() } ?: base.launcherIcon,
+            loginStyle = cfg["loginStyle"]?.takeIf { it.isNotBlank() } ?: base.loginStyle,
+            resultStyle = cfg["resultStyle"]?.takeIf { it.isNotBlank() } ?: base.resultStyle,
+            transitionStyle = cfg["transitionStyle"]?.takeIf { it.isNotBlank() } ?: base.transitionStyle,
+            logoStyle = cfg["logoStyle"]?.takeIf { it.isNotBlank() } ?: base.logoStyle,
             cardCornerDp = if (isIos) 20.dp else base.cardCornerDp,
             isIosMode = isIos
         )

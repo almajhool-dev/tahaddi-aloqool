@@ -124,13 +124,19 @@ class MainActivity : ComponentActivity() {
             val adminLogoPicker = rememberLauncherForActivityResult(
                 ActivityResultContracts.PickVisualMedia()
             ) { uri ->
-                if (uri != null) vm.adminUploadImageFromUri(uri, "logo")
+                if (uri != null) vm.openIconCropEditor(uri)
             }
 
             val adminBgPicker = rememberLauncherForActivityResult(
                 ActivityResultContracts.PickVisualMedia()
             ) { uri ->
                 if (uri != null) vm.adminUploadImageFromUri(uri, "bg")
+            }
+
+            val adminTemplatePhotoPicker = rememberLauncherForActivityResult(
+                ActivityResultContracts.PickVisualMedia()
+            ) { uri ->
+                if (uri != null) vm.openNewTemplatePickerResult(uri)
             }
 
             LaunchedEffect(Unit) {
@@ -272,23 +278,36 @@ class MainActivity : ComponentActivity() {
                                 .fillMaxSize()
                                 .padding(innerPadding)
                         ) {
+                            val trStyle = state.designConfig.transitionStyle
+                            val enterMs = when (trStyle) {
+                                "INSTANT_FAST" -> 0
+                                "IOS_SPRING" -> 190
+                                "CROSSFADE_PURE" -> 130
+                                else -> 150
+                            }
                             NavHost(
                                 navController = navController,
                                 startDestination = "splash",
                                 enterTransition = {
-                                    fadeIn(animationSpec = tween(150, easing = FastOutSlowInEasing)) +
-                                        slideInHorizontally(animationSpec = tween(170, easing = FastOutSlowInEasing)) { it / 12 }
+                                    when (trStyle) {
+                                        "INSTANT_FAST" -> fadeIn(tween(1))
+                                        "CROSSFADE_PURE" -> fadeIn(tween(enterMs))
+                                        "ZOOM_FADE" -> fadeIn(tween(160)) + androidx.compose.animation.scaleIn(tween(160), initialScale = 0.94f)
+                                        "VERTICAL_RISE" -> fadeIn(tween(150)) + androidx.compose.animation.slideInVertically(tween(170)) { it / 10 }
+                                        else -> fadeIn(animationSpec = tween(enterMs, easing = FastOutSlowInEasing)) +
+                                            slideInHorizontally(animationSpec = tween(enterMs + 20, easing = FastOutSlowInEasing)) { it / 12 }
+                                    }
                                 },
                                 exitTransition = {
-                                    fadeOut(animationSpec = tween(110))
+                                    fadeOut(animationSpec = tween(if (trStyle == "INSTANT_FAST") 1 else 110))
                                 },
                                 popEnterTransition = {
-                                    fadeIn(animationSpec = tween(140, easing = FastOutSlowInEasing)) +
-                                        slideInHorizontally(animationSpec = tween(160, easing = FastOutSlowInEasing)) { -it / 14 }
+                                    fadeIn(animationSpec = tween(if (trStyle == "INSTANT_FAST") 1 else 140, easing = FastOutSlowInEasing)) +
+                                        slideInHorizontally(animationSpec = tween(if (trStyle == "INSTANT_FAST") 1 else 160, easing = FastOutSlowInEasing)) { -it / 14 }
                                 },
                                 popExitTransition = {
-                                    fadeOut(animationSpec = tween(110)) +
-                                        slideOutHorizontally(animationSpec = tween(140)) { it / 14 }
+                                    fadeOut(animationSpec = tween(if (trStyle == "INSTANT_FAST") 1 else 110)) +
+                                        slideOutHorizontally(animationSpec = tween(if (trStyle == "INSTANT_FAST") 1 else 140)) { it / 14 }
                                 }
                             ) {
                                 composable("splash") {
@@ -374,11 +393,14 @@ class MainActivity : ComponentActivity() {
                                         state = state,
                                         vm = vm,
                                         onBack = { navController.popBackStack() },
-                                        onPickHeroLogo = {
+                                        onPickHeroLogoForCrop = {
                                             adminLogoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
                                         },
                                         onPickBackgroundImage = {
                                             adminBgPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                                        },
+                                        onPickNewTemplatePhoto = {
+                                            adminTemplatePhotoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
                                         }
                                     )
                                 }

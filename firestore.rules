@@ -175,6 +175,17 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    // Owner-uploaded Cloud Visual Templates (10 categories, pagination, usage counter)
+    match /custom_templates/{tid} {
+      allow read: if isSignedIn();
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() || (
+        isSignedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['usageCount'])
+        && request.resource.data.usageCount == resource.data.usageCount + 1
+      );
+    }
+
     // Notifications
     match /notifications/{notifId} {
       allow get: if isSignedIn() && (resource == null || resource.data.userId == request.auth.uid || isAdmin());
