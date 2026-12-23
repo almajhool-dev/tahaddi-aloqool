@@ -1,0 +1,1848 @@
+[
+  {
+    "id": "history_very_easy_001",
+    "categoryId": "history",
+    "difficulty": "very_easy",
+    "questionType": "objective",
+    "textAr": "من هو الخليفة العباسي الذي أسّس مدينة بغداد (مدينة السلام) عام 762م؟",
+    "textEn": "Which Abbasid Caliph founded the Round City of Baghdad in 762 CE?",
+    "optionsAr": [
+      "أبو جعفر المنصور",
+      "هارون الرشيد",
+      "المأمون",
+      "أبو العباس السفاح"
+    ],
+    "optionsEn": [
+      "Al-Mansur",
+      "Harun al-Rashid",
+      "Al-Ma'mun",
+      "Al-Saffah"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "اختار الخليفة أبو جعفر المنصور موقع بغداد عام 145 هـ (762م) وبناها على شكل دائري لتكون عاصمة للخلافة العباسية.",
+    "explanationEn": "Caliph Abu Ja'far al-Mansur founded Baghdad in 762 CE with a circular plan as the capital of the Abbasid Caliphate.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_very_easy_002",
+    "categoryId": "history",
+    "difficulty": "very_easy",
+    "questionType": "objective",
+    "textAr": "في أي دولة في أمريكا الجنوبية تقع قلعة «ماتشو بيتشو» الأثرية التابعة لحضارة الإنكا؟",
+    "textEn": "In which South American country is the ancient Incan citadel of Machu Picchu located?",
+    "optionsAr": [
+      "تشيلي",
+      "بيرو",
+      "كولومبيا",
+      "بوليفيا"
+    ],
+    "optionsEn": [
+      "Chile",
+      "Peru",
+      "Colombia",
+      "Bolivia"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "تقع ماتشو بيتشو في جبال الأنديز بدولة بيرو، وقد شُيّدت في القرن الخامس عشر خلال عصر إمبراطورية الإنكا.",
+    "explanationEn": "Machu Picchu stands high in the Andes Mountains of Peru and was built by the Inca Empire in the 15th century.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_very_easy_003",
+    "categoryId": "history",
+    "difficulty": "very_easy",
+    "questionType": "objective",
+    "textAr": "في أي عام سقط جدار برلين الذي كان يفصل بين شطري المدينة؟",
+    "textEn": "In which year did the Berlin Wall fall?",
+    "optionsAr": [
+      "1985",
+      "1991",
+      "1989",
+      "1987"
+    ],
+    "optionsEn": [
+      "1985",
+      "1991",
+      "1989",
+      "1987"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "سقط جدار برلين في 9 نوفمبر 1989، مما مهّد لإعادة توحيد ألمانيا في العام التالي.",
+    "explanationEn": "The Berlin Wall fell on November 9, 1989, paving the way for German reunification in October 1990.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_very_easy_004",
+    "categoryId": "history",
+    "difficulty": "very_easy",
+    "questionType": "objective",
+    "textAr": "أي دولة تاريخية حكمها السلطان سليمان القانوني في القرن السادس عشر؟",
+    "textEn": "Which empire was ruled by Sultan Suleiman the Magnificent during the 16th century?",
+    "optionsAr": [
+      "الدولة الصفوية",
+      "سلطنة المماليك",
+      "الدولة المغولية",
+      "الدولة العثمانية"
+    ],
+    "optionsEn": [
+      "Safavid Empire",
+      "Mamluk Sultanate",
+      "Mughal Empire",
+      "Ottoman Empire"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "حكم سليمان القانوني الدولة العثمانية من 1520 إلى 1566م، وبلغت في عهده أوج اتساعها وتنظيمها التشريعي والمعماري.",
+    "explanationEn": "Suleiman ruled the Ottoman Empire from 1520 to 1566 CE, presiding over the apex of its military, legal, and cultural power.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_very_easy_005",
+    "categoryId": "history",
+    "difficulty": "very_easy",
+    "questionType": "objective",
+    "textAr": "ما اسم المدينة الرومانية القديمة التي طمرها رماد بركان فيزوف عام 79 ميلادية؟",
+    "textEn": "Which ancient Roman city was buried beneath volcanic ash by the eruption of Mount Vesuvius in 79 CE?",
+    "optionsAr": [
+      "بومبي",
+      "قرطاج",
+      "أثينا",
+      "الإسكندرية"
+    ],
+    "optionsEn": [
+      "Pompeii",
+      "Carthage",
+      "Athens",
+      "Alexandria"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "حفظ الرماد البركاني مباني وآثار مدينة بومبي الإيطالية بشكل فريد، مما قدم نافذة دقيقة على الحياة الرومانية اليومية.",
+    "explanationEn": "Volcanic ash from Mount Vesuvius preserved Pompeii's streets and buildings, offering an extraordinary snapshot of Roman life.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_very_easy_006",
+    "categoryId": "history",
+    "difficulty": "very_easy",
+    "questionType": "objective",
+    "textAr": "من هو القائد الذي انتصر في معركة حطين وحرر القدس عام 1187 ميلادية؟",
+    "textEn": "Which military leader won the Battle of Hattin and recaptured Jerusalem in 1187 CE?",
+    "optionsAr": [
+      "نور الدين زنكي",
+      "صلاح الدين الأيوبي",
+      "الظاهر بيبرس",
+      "طارق بن زياد"
+    ],
+    "optionsEn": [
+      "Nur ad-Din Zangi",
+      "Saladin (Salah ad-Din)",
+      "Baibars",
+      "Tariq ibn Ziyad"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "قاد صلاح الدين الأيوبي الجيوش الإسلامية إلى النصر في حطين في يوليو 1187 ثم دخل القدس في أكتوبر من العام نفسه.",
+    "explanationEn": "Saladin defeated the Crusader army at Hattin in July 1187 and entered Jerusalem in October of that year.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_easy_001",
+    "categoryId": "history",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "من هو الملك البابلي القديم الذي اشتُهر بإصدار واحدة من أقدم مدونات القوانين المكتوبة في التاريخ؟",
+    "textEn": "Which ancient Babylonian king is famed for promulgating one of the earliest comprehensive written legal codes?",
+    "optionsAr": [
+      "نبوخذ نصر الثاني",
+      "سرجون الأكدي",
+      "حمورابي",
+      "آشور بانيبال"
+    ],
+    "optionsEn": [
+      "Nebuchadnezzar II",
+      "Sargon of Akkad",
+      "Hammurabi",
+      "Ashurbanipal"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "نُقشت شريعة حمورابي بالخط المسماري على مسلة من حجر الديوريت الأسود نحو عام 1750 ق.م وتضم 282 مادة قانونية.",
+    "explanationEn": "Inscribed on a basalt stele around 1750 BCE, the Code of Hammurabi contains 282 laws governing Babylonian society.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_easy_002",
+    "categoryId": "history",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "في أي عام فُتحت مدينة القسطنطينية على يد السلطان العثماني محمد الفاتح؟",
+    "textEn": "In which year did Ottoman Sultan Mehmed II conquer Constantinople?",
+    "optionsAr": [
+      "1492",
+      "1389",
+      "1517",
+      "1453"
+    ],
+    "optionsEn": [
+      "1492",
+      "1389",
+      "1517",
+      "1453"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "فُتحت القسطنطينية في 29 مايو 1453م، وهو الحدث الذي أنهى الإمبراطورية البيزنطية واعتبره كثير من المؤرخين نهاية العصور الوسطى.",
+    "explanationEn": "Constantinople fell on May 29, 1453, ending the Byzantine Empire and marking a watershed transition into the early modern era.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_easy_003",
+    "categoryId": "history",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "ما هي الدولة الأفريقية التي كانت تُعرف تاريخياً باسم «الحبشة»؟",
+    "textEn": "Which modern African country was historically known as Abyssinia?",
+    "optionsAr": [
+      "إثيوبيا",
+      "السودان",
+      "كينيا",
+      "الصومال"
+    ],
+    "optionsEn": [
+      "Ethiopia",
+      "Sudan",
+      "Kenya",
+      "Somalia"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "ارتبط اسم الحبشة تاريخياً بإمبراطورية إثيوبيا، وهي من أقدم الدول المستقلة في أفريقيا.",
+    "explanationEn": "Abyssinia was the historical name for Ethiopia, one of the oldest continuous polities in Africa.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_easy_004",
+    "categoryId": "history",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "ما اسم المؤسسة العلمية والمكتبة الكبرى التي ازدهرت في بغداد العباسية وبلغت ذروتها في عهد الخليفة المأمون بوصفها مركزاً عالمياً للترجمة والفلك والرياضيات؟",
+    "textEn": "What was the name of the famed Abbasid academy and library in Baghdad that reached its zenith under Caliph al-Ma'mun as a global center of translation, astronomy, and mathematics?",
+    "optionsAr": [
+      "المدرسة المستنصرية",
+      "بيت الحكمة",
+      "دار الحكمة الفاطمية",
+      "المدرسة النظامية"
+    ],
+    "optionsEn": [
+      "Mustansiriya Madrasa",
+      "House of Wisdom (Bayt al-Hikma)",
+      "Fatimid Dar al-Hikma",
+      "Nizamiyya Madrasa"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "احتضن بيت الحكمة في بغداد أعلاماً مثل الخوارزمي وبني موسى وحنين بن إسحاق، وأسهم في حفظ وتطوير علوم الإغريق والهند والفرس وإنتاج معارف جديدة.",
+    "explanationEn": "Baghdad's House of Wisdom gathered polymaths such as al-Khwarizmi, the Banu Musa brothers, and Hunayn ibn Ishaq, translating and advancing Greek, Indian, and Persian sciences.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_easy_005",
+    "categoryId": "history",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "من هو الملك الآشوري الذي أسّس في القرن السابع قبل الميلاد مكتبة «نينوى» الشهيرة التي ضمّت عشرات الآلاف من الألواح المسمارية وحفظت للبشرية ملحمة جلجامش؟",
+    "textEn": "Which 7th-century BCE Assyrian king assembled the famed Royal Library at Nineveh, preserving tens of thousands of cuneiform tablets including the Epic of Gilgamesh?",
+    "optionsAr": [
+      "سرجون الثاني",
+      "سنحاريب",
+      "آشوربانيبال",
+      "شلمنصر الثالث"
+    ],
+    "optionsEn": [
+      "Sargon II",
+      "Sennacherib",
+      "Ashurbanipal",
+      "Shalmaneser III"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "كان آشوربانيبال (حكم 668–627 ق.م) ملكاً مثقفاً يجيد القراءة والكتابة المسمارية، وأرسل كتّابه لجمع ونسخ النصوص الأدبية والطبية والفلكية من أنحاء بلاد الرافدين.",
+    "explanationEn": "Ashurbanipal (reigned 668–627 BCE) was famously literate in cuneiform and dispatched scribes across Mesopotamia to collect and copy literary, medical, and astronomical texts.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_easy_006",
+    "categoryId": "history",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "في أي دولة عربية معاصرة تقع أطلال مدينة «قرطاج» الفينيقية التاريخية التي أسستها الملكة أليسا (ديدو) وتحدّت هيمنة روما في المتوسط؟",
+    "textEn": "In which modern-day country are the ruins of ancient Carthage—the Phoenician maritime power that rivaled Rome across the Mediterranean—located?",
+    "optionsAr": [
+      "لبنان",
+      "الجزائر",
+      "ليبيا",
+      "تونس"
+    ],
+    "optionsEn": [
+      "Lebanon",
+      "Algeria",
+      "Libya",
+      "Tunisia"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "تقع قرطاج الأثرية اليوم على الساحل الشمالي لتونس قرب العاصمة تونس، وقد تأسست أواخر القرن التاسع قبل الميلاد على يد مهاجرين فينيقيين من مدينة صور.",
+    "explanationEn": "Located on the Gulf of Tunis near modern Tunisia's capital, Carthage was founded by Phoenician settlers from Tyre in the late 9th century BCE.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_easy_007",
+    "categoryId": "history",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "أي سلالة سومرية أسسها «أور نمو» في الألفية الثالثة قبل الميلاد وأصدرت أقدم شريعة قانونية مكتوبة وصلتنا قبل شريعة حمورابي بنحو ثلاثة قرون؟",
+    "textEn": "Which Sumerian dynasty founded by Ur-Nammu in the 3rd millennium BCE produced the oldest known surviving law code, predating Hammurabi by ~3 centuries?",
+    "optionsAr": [
+      "سلالة أور الثالثة",
+      "السلالة الكاشية",
+      "سلالة إيسن الأولى",
+      "السلالة الأكادية"
+    ],
+    "optionsEn": [
+      "Third Dynasty of Ur (Ur III)",
+      "Kassite Dynasty",
+      "First Dynasty of Isin",
+      "Akkadian Dynasty"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "أصدر أور نمو مؤسس سلالة أور الثالثة (نحو 2100 ق.م) شريعة قانونية سومرية سبقت شريعة حمورابي بثلاثة قرون.",
+    "explanationEn": "Ur-Nammu of Ur III (~2100 BCE) enacted the oldest known surviving law code, three centuries before Hammurabi.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_easy_008",
+    "categoryId": "history",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "أي معاهدة أوروبية عام 1648 أنهت حرب الثلاثين عاماً وأرست مبدأ «السيادة الوطنية للدول» في القانون الدولي الحديث؟",
+    "textEn": "Which 1648 European peace settlement ended the Thirty Years' War and established the principle of state sovereignty?",
+    "optionsAr": [
+      "معاهدة أوترخت",
+      "صلح وستفاليا",
+      "مؤتمر فيينا",
+      "صلح أوغسبورغ"
+    ],
+    "optionsEn": [
+      "Treaty of Utrecht",
+      "Peace of Westphalia",
+      "Congress of Vienna",
+      "Peace of Augsburg"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "أرسى صلح وستفاليا عام 1648 مفهوم الدولة القومية ذات السيادة وعدم التدخل في الشؤون الداخلية.",
+    "explanationEn": "The 1648 Peace of Westphalia established Westphalian sovereignty in modern international relations.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_easy_009",
+    "categoryId": "history",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "ما اسم المملكة العربية القديمة في شمال العراق التي اشتهرت بأسوارها الدائرية المزدوجة وصمدت في وجه حملات الإمبراطورين الرومانيين تراجان وسبتيموس سيفيروس؟",
+    "textEn": "Which ancient Arab kingdom in northern Iraq, famed for its concentric circular walls, resisted sieges by Roman Emperors Trajan and Septimius Severus?",
+    "optionsAr": [
+      "مملكة المناذرة",
+      "مملكة تدمر",
+      "مملكة الحضر",
+      "مملكة ميسان"
+    ],
+    "optionsEn": [
+      "Lakhmid Kingdom",
+      "Palmyrene Empire",
+      "Kingdom of Hatra",
+      "Kingdom of Characene"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "صمدت مدينة الحضر المحصنة بأسوارها الدائرية أمام الحصار الروماني في القرن الثاني الميلادي قبل أن يسقطها الساسانيون عام 241م.",
+    "explanationEn": "Hatra withstood Trajan and Septimius Severus before falling to the Sasanians in 241 CE.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_easy_010",
+    "categoryId": "history",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "من هو القائد المغولي الذي سقطت على يده بغداد عام 1258م منهياً الخلافة العباسية فيها، وهو حفيد جنكيز خان؟",
+    "textEn": "Which Mongol commander, grandson of Genghis Khan, sacked Baghdad in 1258 CE, ending the Abbasid Caliphate there?",
+    "optionsAr": [
+      "باتو خان",
+      "قوبلاي خان",
+      "بركة خان",
+      "هولاكو خان"
+    ],
+    "optionsEn": [
+      "Batu Khan",
+      "Kublai Khan",
+      "Berke Khan",
+      "Hulagu Khan"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "قاد هولاكو خان الحملة المغولية على غرب آسيا وأسقط بغداد في شباط 1258م ثم أسس الدولة الإلخانية.",
+    "explanationEn": "Hulagu Khan captured Baghdad in February 1258 CE and founded the Ilkhanate.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_easy_011",
+    "categoryId": "history",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "ما اسم الحضارة القديمة في أمريكا الجنوبية التي استخدمت نظام الحبال المعقودة المسمى «الكيبو» (Quipu) لتدوين الحسابات والإحصاءات بدلاً من الكتابة الأبجدية؟",
+    "textEn": "Which ancient South American civilization used knotted cords called Quipu to record censuses and accounts instead of alphabetical writing?",
+    "optionsAr": [
+      "حضارة الإنكا",
+      "حضارة المايا",
+      "حضارة الأزتك",
+      "حضارة الأولمك"
+    ],
+    "optionsEn": [
+      "Inca Civilization",
+      "Maya Civilization",
+      "Aztec Civilization",
+      "Olmec Civilization"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "اعتمدت إمبراطورية الإنكا على «الكيبو» لتسجيل الضرائب والمخزونات والأرقام عبر نظام عشري من العقد والألوان.",
+    "explanationEn": "The Inca Empire used knotted Quipu strings for decimal record-keeping and administration.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_easy_012",
+    "categoryId": "history",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "ما اسم المعاهدة التي قسّمت بها إسبانيا والبرتغال الأراضي المكتشفة حديثاً خارج أوروبا عام 1494م برعاية بابوية؟",
+    "textEn": "Which 1494 treaty divided newly discovered non-European lands between Spain and Portugal along a meridian?",
+    "optionsAr": [
+      "معاهدة سرقسطة",
+      "معاهدة تورديسياس",
+      "معاهدة ألكاسوفاس",
+      "معاهدة فرساي"
+    ],
+    "optionsEn": [
+      "Treaty of Zaragoza",
+      "Treaty of Tordesillas",
+      "Treaty of Alcáçovas",
+      "Treaty of Versailles"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "رسمت معاهدة تورديسياس خطاً طولياً في الأطلسي منح البرتغال البرازيل وإسبانيا معظم باقي الأمريكتين.",
+    "explanationEn": "The Treaty of Tordesillas (1494) drew a meridian awarding Brazil to Portugal and most of the Americas to Spain.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_easy_013",
+    "categoryId": "history",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "من هو الخليفة العباسي الذي بنى مدينة «سامراء» عام 836م لتكون عاصمة جديدة للدولة ومقراً لجيشه؟",
+    "textEn": "Which Abbasid Caliph founded Samarra in 836 CE as the new imperial capital and military headquarters?",
+    "optionsAr": [
+      "المأمون",
+      "المتوكل على الله",
+      "المعتصم بالله",
+      "الواثق بالله"
+    ],
+    "optionsEn": [
+      "Al-Ma'mun",
+      "Al-Mutawakkil",
+      "Al-Mu'tasim",
+      "Al-Wathiq"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "أسس الخليفة المعتصم بالله مدينة سامراء (سُرّ من رأى) عام 221هـ/836م وبقيت عاصمة للخلافة أكثر من نصف قرن.",
+    "explanationEn": "Caliph Al-Mu'tasim built Samarra in 836 CE; it served as Abbasid capital for over 50 years.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_easy_014",
+    "categoryId": "history",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "أي مؤتمر دولي عُقد عام 1944م في نيو هامبشير وأسس صندوق النقد الدولي والبنك الدولي وربط العملات العالمية بالدولار والذهب؟",
+    "textEn": "Which 1944 New Hampshire conference created the IMF and World Bank and pegged global currencies to the US dollar and gold?",
+    "optionsAr": [
+      "مؤتمر يالطا",
+      "مؤتمر بوتسدام",
+      "مؤتمر سان فرانسيسكو",
+      "مؤتمر بريتون وودز"
+    ],
+    "optionsEn": [
+      "Yalta Conference",
+      "Potsdam Conference",
+      "San Francisco Conference",
+      "Bretton Woods Conference"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "أرسى مؤتمر بريتون وودز النظام النقدي الدولي بعد الحرب العالمية الثانية حتى تعليق تحويل الدولار للذهب عام 1971.",
+    "explanationEn": "The 1944 Bretton Woods Conference established the IMF, World Bank, and dollar-gold peg.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_easy_015",
+    "categoryId": "history",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "في أي عام سقطت القسطنطينية بيد السلطان العثماني محمد الفاتح، وهو الحدث الذي يعده كثير من المؤرخين نهاية العصور الوسطى؟",
+    "textEn": "In what year did Ottoman Sultan Mehmed II conquer Constantinople, widely marking the end of the Middle Ages?",
+    "optionsAr": [
+      "1453م",
+      "1492م",
+      "1389م",
+      "1517م"
+    ],
+    "optionsEn": [
+      "1453 CE",
+      "1492 CE",
+      "1389 CE",
+      "1517 CE"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "فُتحت القسطنطينية في 29 أيار 1453م بعد حصار دام 53 يوماً استُخدمت فيه مدافع الحصار الضخمة.",
+    "explanationEn": "Constantinople fell on May 29, 1453 CE after a 53-day Ottoman siege.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_easy_016",
+    "categoryId": "history",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "ما الدولة الأفريقية الوحيدة التي لم تخضع للاستعمار الأوروبي المباشر باستثناء احتلال إيطالي قصير (1936–1941) بعد انتصارها الشهير في معركة عدوة؟",
+    "textEn": "Which African nation resisted European colonization after its 1896 victory at Adwa, facing only a brief Italian occupation (1936–1941)?",
+    "optionsAr": [
+      "غانا",
+      "إثيوبيا",
+      "السنغال",
+      "كينيا"
+    ],
+    "optionsEn": [
+      "Ghana",
+      "Ethiopia",
+      "Senegal",
+      "Kenya"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "هزمت إثيوبيا بقيادة الإمبراطور منليك الثاني الجيش الإيطالي في معركة عدوة عام 1896م محافظةً على استقلالها.",
+    "explanationEn": "Under Menelik II, Ethiopia defeated Italy at Adwa in 1896, preserving its sovereignty.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_easy_017",
+    "categoryId": "history",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "ما اسم المسلة أو النصب الحجري الشهير الذي اكتُشف في مصر عام 1799م ومكّن شامبليون من فك رموز اللغة الهيروغليفية لتضمنه النص نفسه بثلاث كتابات؟",
+    "textEn": "Which stele discovered in 1799 carried the same decree in three scripts, enabling Champollion to decipher Egyptian hieroglyphs?",
+    "optionsAr": [
+      "مسلة ميشع",
+      "لوح نارمر",
+      "حجر رشيد",
+      "نقش بيستون"
+    ],
+    "optionsEn": [
+      "Mesha Stele",
+      "Narmer Palette",
+      "Rosetta Stone",
+      "Behistun Inscription"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "نُقش مرسوم ممفيس على حجر رشيد بالهيروغليفية والديموطيقية واليونانية القديمة عام 196 ق.م.",
+    "explanationEn": "The Rosetta Stone bore a 196 BCE decree in Hieroglyphic, Demotic, and Ancient Greek.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_easy_018",
+    "categoryId": "history",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "أي مدينة أندلسية اتخذها عبد الرحمن الداخل عاصمة للإمارة الأموية في الأندلس ثم أصبحت في القرن العاشر أكبر وأثرى حواضر أوروبا؟",
+    "textEn": "Which Andalusian city became the capital of the Umayyad Emirate under Abd al-Rahman I and Europe's largest metropolis in the 10th century?",
+    "optionsAr": [
+      "غرناطة",
+      "إشبيلية",
+      "طليطلة",
+      "قرطبة"
+    ],
+    "optionsEn": [
+      "Granada",
+      "Seville",
+      "Toledo",
+      "Córdoba"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "بلغت قرطبة أوج ازدهارها العلمي والعمراني في عهد الخليفة عبد الرحمن الناصر وابنه الحكم المستنصر.",
+    "explanationEn": "Córdoba flourished under Abd al-Rahman III and Al-Hakam II as Europe's preeminent intellectual center.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_medium_001",
+    "categoryId": "history",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "من هو القائد القرطاجي الشهير الذي عبر جبال الألب بجيشه وفيلة الحرب لغزو إيطاليا في الحرب البونيقية الثانية؟",
+    "textEn": "Which Carthaginian general famously crossed the Alps with war elephants to invade Italy during the Second Punic War?",
+    "optionsAr": [
+      "حنبعل برقة",
+      "سكيبيو الإفريقي",
+      "بيروس الإبيري",
+      "يوليوس قيصر"
+    ],
+    "optionsEn": [
+      "Hannibal Barca",
+      "Scipio Africanus",
+      "Pyrrhus of Epirus",
+      "Julius Caesar"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "قاد حنبعل برقة جيشه عبر جبال الألب عام 218 ق.م وحقق انتصارات تكتيكية بارزة ضد روما أبرزها معركة كاناي.",
+    "explanationEn": "Hannibal Barca led his army across the Alps in 218 BCE and inflicted crushing defeats on Rome, notably at the Battle of Cannae.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_medium_002",
+    "categoryId": "history",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "ما اسم المعاهدة التي أنهت حرب الثلاثين عاماً في أوروبا عام 1648 وأرست المفهوم الحديث لسيادة الدول؟",
+    "textEn": "Which 1648 treaty ended the Thirty Years' War in Europe and laid the groundwork for modern state sovereignty?",
+    "optionsAr": [
+      "معاهدة فرساي",
+      "صلح وستفاليا",
+      "مؤتمر فيينا",
+      "معاهدة أوترخت"
+    ],
+    "optionsEn": [
+      "Treaty of Versailles",
+      "Peace of Westphalia",
+      "Congress of Vienna",
+      "Treaty of Utrecht"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "أنهى صلح وستفاليا (1648) الصراعات الدينية الطاحنة في وسط أوروبا وكرّس مبدأ السيادة الإقليمية للدول القومية.",
+    "explanationEn": "The Peace of Westphalia (1648) concluded the Thirty Years' War and established the principle of territorial state sovereignty.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_medium_003",
+    "categoryId": "history",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "في أي معركة حاسمة عام 1071م هزم السلطان السلجوقي ألب أرسلان الإمبراطور البيزنطي رومانوس الرابع ديوجينيس وأسره، مما فتح هضبة الأناضول أمام الأتراك السلاجقة؟",
+    "textEn": "In which decisive 1071 battle did Seljuk Sultan Alp Arslan defeat and capture Byzantine Emperor Romanos IV Diogenes, opening Anatolia to Turkic settlement?",
+    "optionsAr": [
+      "معركة ميروكيفالون",
+      "معركة دندنقان",
+      "معركة ملاذكرد",
+      "معركة دوريليوم"
+    ],
+    "optionsEn": [
+      "Battle of Myriokephalon",
+      "Battle of Dandanaqan",
+      "Battle of Manzikert",
+      "Battle of Dorylaeum"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "عدّ المؤرخون معركة ملاذكرد (26 آب 1071م) نقطة التحول الكبرى التي أنهت الهيمنة البيزنطية في شرق ووسط الأناضول.",
+    "explanationEn": "The Battle of Manzikert (Aug 26, 1071) broke Byzantine control over central and eastern Anatolia.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_medium_004",
+    "categoryId": "history",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "ما هي الكتابة القديمة التي نجح العالم الفرنسي جان فرانسوا شامبليون في فك رموزها عام 1822 بالاعتماد على حجر رشيد؟",
+    "textEn": "Which ancient writing system did French scholar Jean-François Champollion decipher in 1822 using the Rosetta Stone?",
+    "optionsAr": [
+      "الكتابة المسمارية",
+      "الأبجدية الفينيقية",
+      "الخط المسند",
+      "الهيروغليفية المصرية"
+    ],
+    "optionsEn": [
+      "Cuneiform script",
+      "Phoenician alphabet",
+      "Ancient South Arabian script",
+      "Egyptian hieroglyphs"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "أتاحت مقارنة النصوص الثلاثة المنقوشة على حجر رشيد لشامبليون كشف أسرار اللغة الهيروغليفية وفتح باب علم المصريات الحديث.",
+    "explanationEn": "Comparing the trilingual inscriptions on the Rosetta Stone enabled Champollion to unlock Egyptian hieroglyphs in 1822.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_medium_005",
+    "categoryId": "history",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "ما الاسم الإغريقي القديم للمدينة التي أعاد الإمبراطور قسطنطين تأسيسها باسم القسطنطينية عام 330م؟",
+    "textEn": "What was the ancient Greek name of the city refounded as Constantinople by Emperor Constantine in 330 CE?",
+    "optionsAr": [
+      "بيزنطة",
+      "نيقية",
+      "أنطاكية",
+      "أفسس"
+    ],
+    "optionsEn": [
+      "Byzantium",
+      "Nicaea",
+      "Antioch",
+      "Ephesus"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "تأسست بيزنطة مستوطنةً إغريقية على مضيق البوسفور، ثم جعلها قسطنطين «روما الجديدة» وعُرفت بالقسطنطينية ثم إسطنبول.",
+    "explanationEn": "Originally a Greek colony named Byzantium on the Bosphorus, it became Constantinople in 330 CE and is modern-day Istanbul.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_medium_006",
+    "categoryId": "history",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "ما اسم أعمق بحيرة مياه عذبة في العالم وتقع في إقليم سيبيريا بروسيا؟",
+    "textEn": "Which lake in Siberia, Russia is the deepest freshwater lake in the world?",
+    "optionsAr": [
+      "بحيرة سوبيريور",
+      "بحيرة بايكال",
+      "بحيرة تنجانيقا",
+      "بحيرة فيكتوريا"
+    ],
+    "optionsEn": [
+      "Lake Superior",
+      "Lake Baikal",
+      "Lake Tanganyika",
+      "Lake Victoria"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "يبلغ عمق بحيرة بايكال نحو 1,642 متراً وتحتوي وحدها على نحو 20% من المياه العذبة السطحية غير المتجمدة في العالم.",
+    "explanationEn": "Lake Baikal reaches a depth of 1,642 meters and holds roughly 20% of the world's unfrozen surface freshwater.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_medium_007",
+    "categoryId": "history",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "من هو الرحالة المغربي في القرن الرابع عشر الذي قطع نحو 117 ألف كيلومتر عبر ثلاث قارات ودوّن مشاهداته في كتاب «الرحلة»؟",
+    "textEn": "Which 14th-century Moroccan traveler covered roughly 117,000 km across Africa, Asia, and Europe and recorded his journeys in the 'Rihla'?",
+    "optionsAr": [
+      "الإدريسي",
+      "ابن جبير",
+      "ابن بطوطة",
+      "أحمد بن ماجد"
+    ],
+    "optionsEn": [
+      "Al-Idrisi",
+      "Ibn Jubayr",
+      "Ibn Battuta",
+      "Ahmad ibn Majid"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "انطلق محمد بن بطوطة من طنجة عام 1325م في رحلة استمرت نحو 29 عاماً، متجاوزاً المسافة التي قطعها ماركو بولو بنحو ثلاثة أضعاف.",
+    "explanationEn": "Departing Tangier in 1325 CE, Ibn Battuta traveled for 29 years, covering roughly three times the distance of Marco Polo.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_medium_008",
+    "categoryId": "history",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "ما اسم شبكة الطرق التجارية التاريخية التي ربطت الصين بآسيا الوسطى والعالم المتوسطي منذ عهد سلالة هان؟",
+    "textEn": "What was the historic network of trade routes linking China to Central Asia and the Mediterranean world from the Han Dynasty onward?",
+    "optionsAr": [
+      "طريق البخور",
+      "الطريق الملكي الفارسي",
+      "طريق الكهرمان",
+      "طريق الحرير"
+    ],
+    "optionsEn": [
+      "The Incense Route",
+      "The Royal Road",
+      "The Amber Road",
+      "The Silk Road"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "لم يقتصر طريق الحرير على تجارة الحرير والتوابل، بل كان جسراً حيوياً لتبادل العلوم والورق والطباعة والثقافات بين الشرق والغرب.",
+    "explanationEn": "Beyond silk and spices, the Silk Road facilitated the exchange of papermaking, science, art, and ideas across Eurasia.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_medium_009",
+    "categoryId": "history",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "ما اسم المدينة التاريخية في دولة مالي التي ازدهرت في القرنين الخامس عشر والسادس عشر كمركز عالمي للعلم والمخطوطات الإسلامية وجامعة سانكوري؟",
+    "textEn": "Which historic city in present-day Mali flourished in the 15th and 16th centuries as a renowned center of Islamic scholarship and the Sankore Madrasah?",
+    "optionsAr": [
+      "تمبكتو",
+      "غاو",
+      "كانو",
+      "مراكش"
+    ],
+    "optionsEn": [
+      "Timbuktu",
+      "Gao",
+      "Kano",
+      "Marrakech"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "ضمت تمبكتو خلال عهدي إمبراطوريتي مالي وصنغاي مئات الآلاف من المخطوطات العلمية والدينية وكانت مقصداً لطلبة العلم من أنحاء أفريقيا.",
+    "explanationEn": "Under the Mali and Songhai empires, Timbuktu housed hundreds of thousands of manuscripts and drew scholars from across West and North Africa.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_medium_010",
+    "categoryId": "history",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "ما اسم الوثيقة الإنجليزية التاريخية التي وُقّعت عام 1215م وقيّدت سلطات الملك جون ووضعت لبنات مبكرة للقانون الدستوري؟",
+    "textEn": "What is the name of the 1215 English royal charter that limited King John's authority and became a cornerstone of constitutional law?",
+    "optionsAr": [
+      "إعلان حقوق الإنسان",
+      "الماغنا كارتا (الميثاق الأعظم)",
+      "معاهدة تورديسياس",
+      "مرسوم نانت"
+    ],
+    "optionsEn": [
+      "Declaration of the Rights of Man",
+      "Magna Carta",
+      "Treaty of Tordesillas",
+      "Edict of Nantes"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "أقرّت وثيقة الماغنا كارتا عام 1215م مبدأ خضوع الحاكم للقانون وحماية حقوق الأفراد من الاعتقال التعسفي.",
+    "explanationEn": "Sealed at Runnymede in 1215, Magna Carta established the foundational principle that even the monarch is subject to the law.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_medium_011",
+    "categoryId": "history",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "ما اسم المئذنة الحلزونية الأيقونية التي شُيّدت في القرن التاسع الميلادي في مدينة سامراء العراقية بأمر الخليفة العباسي المتوكل على الله؟",
+    "textEn": "What is the name of the iconic 9th-century spiral-ramped minaret built in Samarra, Iraq, under the Abbasid Caliph al-Mutawakkil?",
+    "optionsAr": [
+      "المنارة الحدباء",
+      "مئذنة الكتبية",
+      "المئذنة الملوية",
+      "مئذنة جام"
+    ],
+    "optionsEn": [
+      "Al-Hadba Minaret",
+      "Koutoubia Minaret",
+      "The Malwiya Minaret",
+      "Minaret of Jam"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "ترتفع المئذنة الملوية نحو 52 متراً إلى الشمال من الجامع الكبير في سامراء (بُنيت بين 848 و851م)، وتستلهم بتصميمها المخروطي الحلزوني إرث الزقورات الرافدينية القديمة.",
+    "explanationEn": "Standing 52 meters tall beside the Great Mosque of Samarra (built 848–851 CE), the Malwiya Minaret's unique ascending spiral ramp echoes ancient Mesopotamian ziggurats.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_hard_001",
+    "categoryId": "history",
+    "difficulty": "hard",
+    "questionType": "objective",
+    "textAr": "أي معركة شهيرة دارت نحو عام 1274 ق.م بين الملك المصري رمسيس الثاني والإمبراطورية الحيثية ومهّدت لاحقاً لتوقيع أقدم معاهدة سلام مكتوبة باقية في التاريخ؟",
+    "textEn": "Which famous battle fought around 1274 BCE between Pharaoh Ramesses II of Egypt and the Hittite Empire later paved the way for the oldest surviving written peace treaty in history?",
+    "optionsAr": [
+      "معركة مجدو",
+      "معركة قرقر",
+      "معركة كركميش",
+      "معركة قادش"
+    ],
+    "optionsEn": [
+      "Battle of Megiddo",
+      "Battle of Qarqar",
+      "Battle of Carchemish",
+      "Battle of Kadesh"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "دارت معركة قادش قرب نهر العاصي بين رمسيس الثاني ومواتالي الثاني الحيثي وكانت من أضخم معارك العربات الحربية، ثم أعقبها نحو عام 1259 ق.م توقيع معاهدة السلام المصرية–الحيثية بين رمسيس الثاني وخاتوشيلي الثالث.",
+    "explanationEn": "Fought near the Orontes River between Ramesses II and Muwatalli II, the massive chariot Battle of Kadesh led about 15 years later (c. 1259 BCE) to the historic Egyptian–Hittite Peace Treaty with Hattusili III.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_hard_002",
+    "categoryId": "history",
+    "difficulty": "hard",
+    "questionType": "objective",
+    "textAr": "من هو القائد والملك الرافديني القديم الذي وحّد نحو عام 2334 ق.م دويلات المدن السومرية وأسّس «الإمبراطورية الأكدية»، التي يراها المؤرخون أول إمبراطورية موحّدة معروفة في التاريخ؟",
+    "textEn": "Which ancient Mesopotamian ruler united the Sumerian city-states around 2334 BCE to establish the Akkadian Empire, widely considered the world's first known empire?",
+    "optionsAr": [
+      "سرجون الأكدي",
+      "نارام سين",
+      "أور نمو",
+      "كورش الكبير"
+    ],
+    "optionsEn": [
+      "Sargon of Akkad",
+      "Naram-Sin",
+      "Ur-Nammu",
+      "Cyrus the Great"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "بسط سرجون الأكدي (شاروم كين) سلطانه من الخليج العربي حتى البحر المتوسط، وعيّن ابنته الشاعرة الكاهنة «إنخيدوانا» — أقدم مؤلفة معروفة الاسم في التاريخ — في مدينة أور.",
+    "explanationEn": "Sargon of Akkad extended his rule from the Persian Gulf toward the Mediterranean and appointed his daughter Enheduanna—the earliest named author in history—as high priestess at Ur.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_hard_003",
+    "categoryId": "history",
+    "difficulty": "hard",
+    "questionType": "objective",
+    "textAr": "ما اسم المعاهدة التي وُقّعت عام 1494 بين إسبانيا والبرتغال لتقسيم مناطق النفوذ والأراضي المكتشفة حديثاً خارج أوروبا على طول خط طول محدد في المحيط الأطلسي؟",
+    "textEn": "What was the name of the 1494 treaty signed between Spain and Portugal dividing newly discovered lands outside Europe along a meridian in the Atlantic Ocean?",
+    "optionsAr": [
+      "معاهدة أوترخت",
+      "معاهدة تورديسياس (Treaty of Tordesillas)",
+      "معاهدة فيرساي",
+      "معاهدة برست ليتوفسك"
+    ],
+    "optionsEn": [
+      "Treaty of Utrecht",
+      "Treaty of Tordesillas",
+      "Treaty of Versailles",
+      "Treaty of Brest-Litovsk"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "منحت معاهدة تورديسياس معظم الأمريكتين لإسبانيا، بينما أدى وقوع الطرف الشرقي لأمريكا الجنوبية شرق خط التقسيم إلى خضوع البرازيل للنفوذ البرتغالي وتحدثها البرتغالية حتى اليوم.",
+    "explanationEn": "The Treaty of Tordesillas awarded most of the Americas to Spain while placing eastern South America on Portugal's side of the meridian—explaining why Brazil became Portuguese-speaking.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_hard_004",
+    "categoryId": "history",
+    "difficulty": "hard",
+    "questionType": "objective",
+    "textAr": "ما الاسم الذي أُطلق على المعاهدة التي أنهت الحرب العالمية الأولى رسمياً على الجبهة الشرقية بين روسيا البلشفية ودول المركز عام 1918م؟",
+    "textEn": "Which 1918 treaty ended Bolshevik Russia's participation in World War I with the Central Powers?",
+    "optionsAr": [
+      "معاهدة تريانون",
+      "معاهدة سيفر",
+      "معاهدة بريست ليتوفسك",
+      "معاهدة رابالو"
+    ],
+    "optionsEn": [
+      "Treaty of Trianon",
+      "Treaty of Sèvres",
+      "Treaty of Brest-Litovsk",
+      "Treaty of Rapallo"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "وقّعت الحكومة البلشفية معاهدة بريست ليتوفسك في آذار 1918م وتنازلت بموجبها مؤقتاً عن مساحات شاسعة في أوروبا الشرقية.",
+    "explanationEn": "Signed in March 1918, Brest-Litovsk pulled Soviet Russia out of WWI at vast territorial cost.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_hard_005",
+    "categoryId": "history",
+    "difficulty": "hard",
+    "questionType": "objective",
+    "textAr": "أي سلالة غير سامية حكمت بابل قرابة أربعة قرون متصلة (نحو 1595–1155 ق.م) وهي أطول سلالة حكماً في تاريخ بابل القديم؟",
+    "textEn": "Which non-Semitic dynasty ruled Babylon for nearly four centuries (~1595–1155 BCE), the longest-reigning dynasty in Babylonian history?",
+    "optionsAr": [
+      "السلالة الكلدانية",
+      "السلالة الميتانية",
+      "السلالة الأمورية",
+      "السلالة الكاشية"
+    ],
+    "optionsEn": [
+      "Chaldean Dynasty",
+      "Mitanni Dynasty",
+      "Amorite Dynasty",
+      "Kassite Dynasty"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "استولى الكاشيون على بابل بعد الغارة الحيثية عام 1595 ق.م، وأنشأوا عاصمة جديدة هي «دور كوريغالزو» قرب بغداد.",
+    "explanationEn": "The Kassites ruled Babylonia for ~400 years and built Dur-Kurigalzu near modern Baghdad.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_hard_006",
+    "categoryId": "history",
+    "difficulty": "hard",
+    "questionType": "objective",
+    "textAr": "في أي معركة حاسمة عام 751م اشتبك الجيش العباسي مع جيش أسرة تانغ الصينية في آسيا الوسطى، وارتبطت تاريخياً بانتقال صناعة الورق إلى العالم الإسلامي؟",
+    "textEn": "In which 751 CE battle in Central Asia did Abbasid forces defeat Tang China, famously linked to the spread of papermaking to the Islamic world?",
+    "optionsAr": [
+      "معركة نهر طلاس",
+      "معركة بيكند",
+      "معركة دندنقان",
+      "معركة ملاذكرد"
+    ],
+    "optionsEn": [
+      "Battle of Talas",
+      "Battle of Paykand",
+      "Battle of Dandanaqan",
+      "Battle of Manzikert"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "وقعت معركة طلاس في قرغيزستان الحالية وأسهمت في ترسيخ الإسلام في بلاد ما وراء النهر وانتشار ورش الورق في سمرقند ثم بغداد.",
+    "explanationEn": "The Battle of Talas (751 CE) cemented Abbasid influence in Transoxiana and accelerated papermaking in Samarkand.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_hard_007",
+    "categoryId": "history",
+    "difficulty": "hard",
+    "questionType": "objective",
+    "textAr": "من هو الملك الآشوري الذي جمع في نينوى أضخم مكتبة ملكية منظمة ومفهرسة في العالم القديم من عشرات الآلاف من الألواح الطينية، وبفضلها حفظت ملحمة جلجامش؟",
+    "textEn": "Which Assyrian king assembled the vast cataloged Royal Library of Nineveh, preserving the Epic of Gilgamesh on clay tablets?",
+    "optionsAr": [
+      "سنحاريب",
+      "آشوربانيبال",
+      "تغلث فلاسر الثالث",
+      "سرجون الثاني"
+    ],
+    "optionsEn": [
+      "Sennacherib",
+      "Ashurbanipal",
+      "Tiglath-Pileser III",
+      "Sargon II"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "حكم آشوربانيبال (668–631 ق.م) وكان يتقن القراءة والكتابة المسمارية وأرسل نساخاً لجمع علوم بابل وسومر في نينوى.",
+    "explanationEn": "Ashurbanipal (668–631 BCE) was uniquely literate among Assyrian kings and curated Nineveh's royal library.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_hard_008",
+    "categoryId": "history",
+    "difficulty": "hard",
+    "questionType": "objective",
+    "textAr": "ما الاسم التاريخي لنظام تقاسم السلطة الرباعي الذي أنشأه الإمبراطور الروماني دقلديانوس عام 293م لتقسيم إدارة الإمبراطورية بين إمبراطورين كبيرين ونائبين؟",
+    "textEn": "What was the four-ruler administrative system created by Roman Emperor Diocletian in 293 CE to govern the empire?",
+    "optionsAr": [
+      "الحكومة الثلاثية (التريومفيرات)",
+      "البريينسيبات",
+      "الحكم الرباعي (التتراركية)",
+      "الدومينات"
+    ],
+    "optionsEn": [
+      "Triumvirate",
+      "Principate",
+      "Tetrarchy",
+      "Dominate"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "قسّم دقلديانوس الإمبراطورية إلى شطرين شرقي وغربي يدير كل منهما «أغسطس» ومعه خليفة بلقب «قيصر».",
+    "explanationEn": "Diocletian's Tetrarchy split the empire between two senior Augusti and two junior Caesares.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_hard_009",
+    "categoryId": "history",
+    "difficulty": "hard",
+    "questionType": "objective",
+    "textAr": "أي معاهدة عام 1923م ألغت معاهدة سيفر وحددت الحدود الدولية للجمهورية التركية الحديثة وأرجأت حسم مصير ولاية الموصل إلى عصبة الأمم؟",
+    "textEn": "Which 1923 treaty superseded Sèvres, defined modern Turkey's borders, and referred the Mosul Vilayet dispute to the League of Nations?",
+    "optionsAr": [
+      "معاهدة مونترو",
+      "معاهدة مودروس",
+      "معاهدة أنقرة",
+      "معاهدة لوزان"
+    ],
+    "optionsEn": [
+      "Montreux Convention",
+      "Armistice of Mudros",
+      "Treaty of Ankara",
+      "Treaty of Lausanne"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "وُقعت معاهدة لوزان في تموز 1923م ثم حسمت عصبة الأمم عام 1925–1926 بقاء ولاية الموصل ضمن المملكة العراقية.",
+    "explanationEn": "The 1923 Treaty of Lausanne recognized the Republic of Turkey and sent the Mosul question to the League of Nations.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_hard_010",
+    "categoryId": "history",
+    "difficulty": "hard",
+    "questionType": "objective",
+    "textAr": "أي إمبراطورية غرب أفريقية من القرن الرابع عشر اشتهرت بجامعة «سانكوري» في تمبكتو وبحج ملكها «مانسا موسى» الذي تسبب إنفاقه للذهب في تضخم الأسعار بالقاهرة لسنوات؟",
+    "textEn": "Which 14th-century West African empire housed Timbuktu's Sankore University and saw Mansa Musa's pilgrimage depress gold prices in Cairo?",
+    "optionsAr": [
+      "إمبراطورية مالي",
+      "إمبراطورية سونغاي",
+      "إمبراطورية كانم برنو",
+      "مملكة غانا القديمة"
+    ],
+    "optionsEn": [
+      "Mali Empire",
+      "Songhai Empire",
+      "Kanem–Bornu Empire",
+      "Ghana Empire"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "خلال حج مانسا موسى عام 1324م وزّع أطناناً من الذهب في مصر والحجاز مما أدى لهبوط قيمة الذهب في أسواق القاهرة نحو عقد.",
+    "explanationEn": "Mansa Musa's 1324 hajj injected so much gold into Cairo that it depressed metal prices for years.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_hard_011",
+    "categoryId": "history",
+    "difficulty": "hard",
+    "questionType": "objective",
+    "textAr": "ما هي المدينة التاريخية الواقعة جنوب بابل في العراق التي أسسها الحجاج بن يوسف الثقفي عام 702م لتكون معسكراً وحاضرة إدارية تتوسط البصرة والكوفة؟",
+    "textEn": "Which Iraqi garrison city was founded by Al-Hajjaj ibn Yusuf in 702 CE midway between Basra and Kufa?",
+    "optionsAr": [
+      "القصر الأخضر",
+      "واسط",
+      "المدائن",
+      "القادسية"
+    ],
+    "optionsEn": [
+      "Al-Qasr al-Akhdar",
+      "Wasit",
+      "Ctesiphon",
+      "Al-Qadisiyyah"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "سُميت «واسط» لتوسطها المسافة بين الكوفة والبصرة والأهواز والمدائن، وضُربت فيها أشهر نقود العصر الأموي.",
+    "explanationEn": "Wasit ('middle') was built midway between Kufa and Basra and served as a major Umayyad mint.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_hard_012",
+    "categoryId": "history",
+    "difficulty": "hard",
+    "questionType": "objective",
+    "textAr": "في أي معركة عام 1187م حاصر صلاح الدين الأيوبي جيش مملكة بيت المقدس بعد قطعه عن موارد المياه قرب بحيرة طبريا فمهدت لفتح القدس؟",
+    "textEn": "In which 1187 battle did Saladin cut off the Kingdom of Jerusalem's army from water near Lake Tiberias, paving the way to recapture Jerusalem?",
+    "optionsAr": [
+      "معركة أرسوف",
+      "معركة عين جالوت",
+      "معركة حطين",
+      "معركة مرج عيون"
+    ],
+    "optionsEn": [
+      "Battle of Arsuf",
+      "Battle of Ain Jalut",
+      "Battle of Hattin",
+      "Battle of Marj Ayyun"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "أباد جيش صلاح الدين القوة القتالية الرئيسية للصليبيين في حطين في تموز 1187م واستعاد القدس بعد أقل من ثلاثة أشهر.",
+    "explanationEn": "Saladin's decisive victory at Hattin in July 1187 led directly to Jerusalem's surrender in October.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_hard_013",
+    "categoryId": "history",
+    "difficulty": "hard",
+    "questionType": "objective",
+    "textAr": "أي ملك بابلي أعاد بناء إمبراطورية بابل الحديثة وأسقط نينوى عام 612 ق.م بالتحالف مع الميديين، وهو والد نبوخذ نصر الثاني؟",
+    "textEn": "Which founder of the Neo-Babylonian Empire allied with the Medes to destroy Nineveh in 612 BCE and fathered Nebuchadnezzar II?",
+    "optionsAr": [
+      "نبونيد",
+      "بلشاصر",
+      "مردوخ أبلا إيدينا",
+      "نبوبولاصر"
+    ],
+    "optionsEn": [
+      "Nabonidus",
+      "Belshazzar",
+      "Marduk-apla-iddina II",
+      "Nabopolassar"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "قاد نبوبولاصر الثورة البابلية ضد الهيمنة الآشورية وأسس السلالة الكلدانية عام 626 ق.م.",
+    "explanationEn": "Nabopolassar founded the Neo-Babylonian (Chaldean) dynasty in 626 BCE and toppled Assyria.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_hard_014",
+    "categoryId": "history",
+    "difficulty": "hard",
+    "questionType": "objective",
+    "textAr": "ما اسم الريح الجافة الحارة التي تهب على سفوح جبال الألب وتؤدي إلى ارتفاع مفاجئ وسريع في درجات الحرارة وذوبان الثلوج؟",
+    "textEn": "What is the name of the warm, dry downslope wind in the Alps caused by adiabatic compression on the leeward side?",
+    "optionsAr": [
+      "رياح الفوهن (Foehn)",
+      "رياح الميسترال",
+      "رياح السيروكو",
+      "رياح البورا"
+    ],
+    "optionsEn": [
+      "Foehn wind",
+      "Mistral",
+      "Sirocco",
+      "Bora"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "تنشأ رياح الفوهن نتيجة تكثف الرطوبة على السفح المواجه للريح ثم هبوط الهواء الجاف وانضغاطه حرارياً على السفح المقابل.",
+    "explanationEn": "Foehn winds warm adiabatically as dry air descends the leeward slope of the Alps.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_hard_015",
+    "categoryId": "history",
+    "difficulty": "hard",
+    "questionType": "objective",
+    "textAr": "في التاريخ الأندلسي، ما اسم المعركة التي قاد فيها يوسف بن تاشفين المرابطين عام 1086م وهزم جيش ألفونسو السادس فأخّر سقوط الأندلس لقرون؟",
+    "textEn": "In which 1086 battle did Almoravid leader Yusuf ibn Tashfin defeat Alfonso VI of Castile, halting the Reconquista for over a century?",
+    "optionsAr": [
+      "معركة الأرك",
+      "معركة الزلاقة",
+      "معركة العقاب",
+      "معركة بلاط الشهداء"
+    ],
+    "optionsEn": [
+      "Battle of Alarcos",
+      "Battle of Sagrajas (Al-Zallaqah)",
+      "Battle of Las Navas de Tolosa",
+      "Battle of Tours"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "استنجد ملوك الطوائف بيوسف بن تاشفين بعد سقوط طليطلة (1085م) فانتصر المسلمون انتصاراً ساحقاً في الزلاقة.",
+    "explanationEn": "Summoned by the Taifa kings after Toledo fell in 1085, Yusuf ibn Tashfin crushed Castile at Al-Zallaqah.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_very_hard_001",
+    "categoryId": "history",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "أي معاهدة سلام وُقّعت نحو عام 1259 ق.م بين رمسيس الثاني المصري وحاتوسيلي الثالث الحيثي بعد معركة قادش، وتُعد أقدم معاهدة سلام دولية متكافئة وصلت نصوصها كاملة باللغتين؟",
+    "textEn": "Which ~1259 BCE treaty between Ramesses II of Egypt and Hattusili III of the Hittites is the oldest surviving parity peace treaty in both languages?",
+    "optionsAr": [
+      "معاهدة أمارنا",
+      "معاهدة مجدو",
+      "معاهدة قادش (المصرية–الحيثية)",
+      "معاهدة ألالاخ"
+    ],
+    "optionsEn": [
+      "Amarna Treaty",
+      "Megiddo Pact",
+      "Egyptian–Hittite Peace Treaty (Kadesh)",
+      "Alalakh Compact"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "نُقشت النسخة الحيثية بالأكادية على ألواح طينية في حاتوسا والنسخة المصرية بالهيروغليفية في الكرنك وتُعرض نسخة منها في مقر الأمم المتحدة.",
+    "explanationEn": "Surviving in both Akkadian cuneiform and Egyptian hieroglyphs, a replica hangs at UN Headquarters.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_very_hard_002",
+    "categoryId": "history",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "ما اسم الثورة الاجتماعية والعسكرية الكبرى التي اندلعت في جنوب العراق (البصرة والأهواز وواسط) بين عامي 869 و883م وأنهكت الخلافة العباسية لأربعة عشر عاماً قبل أن يقمعها الموفق بالله؟",
+    "textEn": "Which 14-year rebellion in southern Iraq (869–883 CE) captured Basra and Wasit before Abbasid regent Al-Muwaffaq crushed it?",
+    "optionsAr": [
+      "ثورة بابك الخرمي",
+      "ثورة القرامطة الأولى",
+      "ثورة المختار الثقفي",
+      "ثورة الزنج"
+    ],
+    "optionsEn": [
+      "Khurramite Revolt of Babak",
+      "First Qarmatian Revolt",
+      "Revolt of al-Mukhtar",
+      "Zanj Rebellion"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "قادها علي بن محمد في سبخات جنوب العراق واستعادت بغداد السيطرة بعد حصار طويل لعاصمتهم «المختارة» عام 883م.",
+    "explanationEn": "Led by Ali ibn Muhammad in the marshes of southern Iraq, the Zanj held Basra and Wasit until 883 CE.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_very_hard_003",
+    "categoryId": "history",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "ما المصطلح الجغرافي الدقيق لقطعة أرض تابعة لدولة تقع بالكامل داخل أراضي دولة أخرى (مثل «بارلي هيرتوغ» البلجيكية داخل هولندا) من منظور الدولة المحيطة بها؟",
+    "textEn": "From the perspective of the surrounding host country, what is the precise geopolitical term for a foreign territory completely enclosed within its borders?",
+    "optionsAr": [
+      "جيب داخلي (Enclave)",
+      "شبه جيب (Pene-enclave)",
+      "إقليم خارجي (Exclave)",
+      "منطقة محايدة (Condominium)"
+    ],
+    "optionsEn": [
+      "Enclave",
+      "Pene-enclave",
+      "Exclave",
+      "Condominium"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "الإقليم هو «Enclave» بالنسبة للدولة التي تحيط به، وهو «Exclave» بالنسبة للدولة الأم التي يتبعها سيادياً.",
+    "explanationEn": "A territory is an enclave relative to the surrounding state and an exclave relative to its home state.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_very_hard_004",
+    "categoryId": "history",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "أي قائد عسكري قرطاجي — ليس حنبعل — هزم القنصل الروماني ريجولوس في معركة تونس (باغراداس) عام 255 ق.م مستخدماً تكتيك الفيلة والفرسان بتنظيم إسبارطي؟",
+    "textEn": "Which Spartan mercenary general hired by Carthage defeated Roman consul Regulus at the Battle of the Bagradas River (Tunis) in 255 BCE?",
+    "optionsAr": [
+      "هاميلكار برقا",
+      "زانثيبوس الإسبرطي",
+      "صدربعل الوسيم",
+      "ماغو برقا"
+    ],
+    "optionsEn": [
+      "Hamilcar Barca",
+      "Xanthippus of Sparta",
+      "Hasdrubal the Fair",
+      "Mago Barca"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "أعاد زانثيبوس تدريب الجيش القرطاجي وأقنعهم بالقتال في السهول المفتوحة لاستغلال الفيلة والفرسان فسحق الجحافل الرومانية.",
+    "explanationEn": "Xanthippus reorganized Carthaginian tactics onto flat terrain to unleash elephants and cavalry against Rome.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_very_hard_005",
+    "categoryId": "history",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "ما اسم الانهيار الاقتصادي والمالي المتسلسل الذي أصاب أوروبا عام 1637م ويُعد أول فقاعة مضاربة مسجلة في التاريخ الاقتصادي الحديث؟",
+    "textEn": "Which 1637 Dutch speculative crash is widely recorded as the first major financial bubble in modern economic history?",
+    "optionsAr": [
+      "فقاعة بحر الجنوب",
+      "انهيار شركة المسيسيبي",
+      "جنون التوليب (Tulip Mania)",
+      "أزمة كوبر 1763"
+    ],
+    "optionsEn": [
+      "South Sea Bubble",
+      "Mississippi Bubble",
+      "Tulip Mania",
+      "Crisis of 1763"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "بلغت أسعار عقود بصيلات التوليب النادرة في هولندا ثمن منزل فخم في أمستردام قبل انهيارها المفاجئ في شباط 1637م.",
+    "explanationEn": "Dutch tulip bulb futures briefly surpassed the price of luxury canal houses before collapsing in February 1637.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_very_hard_006",
+    "categoryId": "history",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "من هو الوزير السلجوقي الفذ الذي أسس شبكة «المدارس النظامية» في بغداد ونيسابور وبلخ وألف كتاب «سياست نامه» في فن إدارة الدولة؟",
+    "textEn": "Which Seljuk vizier founded the Nizamiyya university network in Baghdad and Nishapur and authored the statecraft treatise 'Siyasatnama'?",
+    "optionsAr": [
+      "عميد الملك الكندري",
+      "الصاحب بن عباد",
+      "ابن الفرات",
+      "نظام الملك الطوسي"
+    ],
+    "optionsEn": [
+      "Al-Kunduri",
+      "Al-Sahib ibn Abbad",
+      "Ibn al-Furat",
+      "Nizam al-Mulk"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "افتتحت المدرسة النظامية في بغداد عام 459هـ/1067م ودرّس فيها الإمام أبو حامد الغزالي، واغتيل نظام الملك عام 1092م.",
+    "explanationEn": "Nizam al-Mulk opened Baghdad's Nizamiyya in 1067 CE (where Al-Ghazali taught) and was assassinated in 1092.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_very_hard_007",
+    "categoryId": "history",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "أي معركة عام 1402م قرب أنقرة أسَر فيها تيمورلنك السلطان العثماني بايزيد الأول وأدخلت الدولة العثمانية في حرب أهلية امتدت 11 عاماً عُرفت بعهد الفترة؟",
+    "textEn": "In which 1402 battle did Timur capture Ottoman Sultan Bayezid I, triggering the 11-year Ottoman Interregnum?",
+    "optionsAr": [
+      "معركة أنقرة",
+      "معركة نيقوبوليس",
+      "معركة فارنا",
+      "معركة جالديران"
+    ],
+    "optionsEn": [
+      "Battle of Ankara",
+      "Battle of Nicopolis",
+      "Battle of Varna",
+      "Battle of Chaldiran"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "أوقفت هزيمة أنقرة عام 1402م التوسع العثماني مؤقتاً وأخّرت سقوط القسطنطينية نصف قرن كامل.",
+    "explanationEn": "Timur's 1402 victory at Ankara plunged the Ottomans into civil war and delayed Constantinople's fall by 50 years.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_very_hard_008",
+    "categoryId": "history",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "أي اتفاقية عام 1916م سبقتها مراسلات «حسين–مكماهون» وقسمت سراً مناطق النفوذ في المشرق العربي العثماني بين بريطانيا وفرنسا بموافقة روسيا القيصرية؟",
+    "textEn": "Which secret 1916 accord—negotiated alongside the Hussein–McMahon correspondence—carved Ottoman Arab provinces into British and French spheres with Russian assent?",
+    "optionsAr": [
+      "اتفاقية سان ريمو",
+      "اتفاقية سايكس–بيكو–سازونوف",
+      "تصريح بلفور",
+      "اتفاقية قصر شيرين"
+    ],
+    "optionsEn": [
+      "San Remo Resolution",
+      "Sykes–Picot–Sazonov Agreement",
+      "Balfour Declaration",
+      "Treaty of Zuhab"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "صاغها مارك سايكس وفرانسوا جورج بيكو بمشاركة وزير الخارجية الروسي سيرغي سازونوف وكشفها البلاشفة في تشرين الثاني 1917م.",
+    "explanationEn": "Drafted by Sykes, Picot, and Russian FM Sazonov in May 1916, it was exposed by the Bolsheviks in November 1917.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_very_hard_009",
+    "categoryId": "history",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "ما اسم الدولة العثمانية–الصفوية التي حُسمت بموجبها الحدود العراقية–الإيرانية التاريخية لأول مرة بوضوح عام 1639م بعد استعادة السلطان مراد الرابع لبغداد؟",
+    "textEn": "Which 1639 treaty between the Ottoman and Safavid empires established the lasting historical frontier between Iraq and Iran after Murad IV retook Baghdad?",
+    "optionsAr": [
+      "معاهدة أماسيا",
+      "معاهدة أرضروم الأولى",
+      "معاهدة زهاب (قصر شيرين)",
+      "معاهدة كوردان"
+    ],
+    "optionsEn": [
+      "Peace of Amasya",
+      "First Treaty of Erzurum",
+      "Treaty of Zuhab (Qasr-e Shirin)",
+      "Treaty of Kerden"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "رسّخت معاهدة زهاب عام 1639م تبعية بلاد الرافدين للدولة العثمانية وشكلت الأساس للحدود الحديثة بين العراق وإيران.",
+    "explanationEn": "The 1639 Treaty of Zuhab confirmed Mesopotamia under Ottoman rule and formed the basis of the modern Iraq–Iran border.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_genius_001",
+    "categoryId": "history",
+    "difficulty": "genius",
+    "questionType": "objective",
+    "textAr": "أي معاهدة عام 1815م أعادت رسم خريطة أوروبا بعد هزيمة نابليون وأرست نظام «الوفاق الأوروبي» الذي منع اندلاع حرب قارية شاملة قرابة قرن كامل؟",
+    "textEn": "Which 1815 diplomatic congress redrew Europe after Napoleon's defeat and created the Concert of Europe, preventing general continental war for a century?",
+    "optionsAr": [
+      "مؤتمر برلين",
+      "مؤتمر إيكس لا شابيل",
+      "معاهدة تيلسيت",
+      "مؤتمر فيينا"
+    ],
+    "optionsEn": [
+      "Congress of Berlin",
+      "Congress of Aix-la-Chapelle",
+      "Treaties of Tilsit",
+      "Congress of Vienna"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "أدار كليمنس فون مترنيخ مؤتمر فيينا (1814–1815) لتحقيق توازن القوى بين النمسا وبروسيا وروسيا وبريطانيا وفرنسا.",
+    "explanationEn": "Chaired by Metternich, the Congress of Vienna balanced Europe's Great Powers until 1914.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_genius_002",
+    "categoryId": "history",
+    "difficulty": "genius",
+    "questionType": "objective",
+    "textAr": "في تاريخ بلاد الرافدين، ما اسم الملك السومري لمدينة «لغش» (نحو 2350 ق.م) الذي أجرى أقدم إصلاح اجتماعي موثق ضد جباية الضرائب الجائرة واستغلّت نصوصه أول كلمة مسجلة للحرية «أمارغي» (Amargi)؟",
+    "textEn": "Which Sumerian ruler of Lagash (~2350 BCE) enacted the earliest documented social reforms against corruption, recording the first known word for freedom ('amargi')?",
+    "optionsAr": [
+      "أوروكاجينا (أوروينيمغينا)",
+      "غوديا",
+      "إياناتوم",
+      "لوغال زاغيسي"
+    ],
+    "optionsEn": [
+      "Urukagina (Uruinimgina)",
+      "Gudea",
+      "Eannatum",
+      "Lugal-zage-si"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "تعني كلمة «أمارغي» السومرية حرفياً «العودة إلى الأم»، واستخدمها أوروكاجينا لوصف إلغاء الديون وإعتاق المظلومين.",
+    "explanationEn": "Sumerian 'amargi' ('return to the mother') first appeared in Urukagina's debt-remission reforms in Lagash.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_genius_003",
+    "categoryId": "history",
+    "difficulty": "genius",
+    "questionType": "objective",
+    "textAr": "من هو المؤرخ والجغرافي البغدادي في القرن العاشر الميلادي صاحب موسوعة «مروج الذهب ومعادن الجوهر» الذي جال في الهند والصين وشرق أفريقيا ووصفه ابن خلدون بـ«إمام المؤرخين»؟",
+    "textEn": "Which 10th-century Baghdad-born historian and traveler authored 'Meadows of Gold' (Muruj al-Dhahab) and was hailed by Ibn Khaldun as 'Imam of Historians'?",
+    "optionsAr": [
+      "ابن حوقل",
+      "أبو الحسن المسعودي",
+      "المقدسي البشاري",
+      "الإدريسي"
+    ],
+    "optionsEn": [
+      "Ibn Hawqal",
+      "Al-Mas'udi",
+      "Al-Muqaddasi",
+      "Al-Idrisi"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "مزج المسعودي (ت 956م) بين التاريخ والجغرافيا وعلم الاجتماع والمقارنة بين الحضارات بروح نقدية متقدمة.",
+    "explanationEn": "Al-Mas'udi (d. 956 CE) combined universal history with empirical geography across Asia, Africa, and Europe.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_genius_004",
+    "categoryId": "history",
+    "difficulty": "genius",
+    "questionType": "objective",
+    "textAr": "ما اسم الدولة الفارسية–الهلنستية التي حكمت بلاد الرافدين وإيران أربعة قرون ونصف (247 ق.م–224م) وهزمت القائد الروماني كراسوس هزيمة ساحقة في معركة حران (كارهاي) عام 53 ق.م؟",
+    "textEn": "Which Iranian empire ruled Mesopotamia for 470 years (247 BCE–224 CE) and annihilated Roman general Crassus at the Battle of Carrhae in 53 BCE?",
+    "optionsAr": [
+      "الإمبراطورية الساسانية",
+      "الإمبراطورية السلوقية",
+      "الإمبراطورية الفرثية (الأشكانية)",
+      "الإمبراطورية الأخمينية"
+    ],
+    "optionsEn": [
+      "Sasanian Empire",
+      "Seleucid Empire",
+      "Parthian (Arsacid) Empire",
+      "Achaemenid Empire"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "اعتمد الفرثيون في حران على تكتيك «الرمية الفرثية» للرماة الفرسان مع الفرسان المدرعين (الكاتافراكت) وشيدوا طيسفون (المدائن).",
+    "explanationEn": "Using mounted archers ('Parthian shot') and cataphracts, Parthia crushed Crassus at Carrhae and built Ctesiphon.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_genius_005",
+    "categoryId": "history",
+    "difficulty": "genius",
+    "questionType": "objective",
+    "textAr": "في التاريخ القانوني القديم، ما اسم المجموعة القانونية الأكادية التي سبقت شريعة حمورابي بنحو نصف قرن واكتشفت في تل حرمل (شادوبوم) شرق بغداد؟",
+    "textEn": "Which Akkadian law code predating Hammurabi by ~50 years was excavated at Tell Harmal (Shaduppum) in eastern Baghdad?",
+    "optionsAr": [
+      "قوانين لبت عشتار",
+      "القوانين الآشورية الوسطى",
+      "قوانين نوزي",
+      "قوانين إشنونا"
+    ],
+    "optionsEn": [
+      "Code of Lipit-Ishtar",
+      "Middle Assyrian Laws",
+      "Nuzi Tablets",
+      "Laws of Eshnunna"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "دُوّنت قوانين إشنونا باللغة الأكادية في عهد الملك دادوشا نحو 1770 ق.م وعُثر على ألواحها في حي بغداد الجديدة (تل حرمل).",
+    "explanationEn": "Written in Akkadian (~1770 BCE), the Laws of Eshnunna were discovered at Tell Harmal inside modern Baghdad.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_genius_006",
+    "categoryId": "history",
+    "difficulty": "genius",
+    "questionType": "objective",
+    "textAr": "ما اسم الحدث الديموغرافي والسياسي الذي أسفر عن نقل نحو 1.5 مليون شخص بين اليونان وتركيا عام 1923م بموجب اتفاقية دولية ملزمة كأول «تبادل سكاني قسري» مقنّن في القرن العشرين؟",
+    "textEn": "Which 1923 bilateral convention mandated the first legally codified mass population exchange (~1.5 million people) of the 20th century?",
+    "optionsAr": [
+      "اتفاقية تبادل السكان اليوناني–التركي (ملحق لوزان)",
+      "اتفاقية نويي",
+      "اتفاقية رابالو",
+      "اتفاقية بوتسدام"
+    ],
+    "optionsEn": [
+      "Greco-Turkish Population Exchange (Lausanne Convention)",
+      "Treaty of Neuilly",
+      "Treaty of Rapallo",
+      "Potsdam Agreement"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "اعتمد التبادل المعيار الديني وليس اللغوي، فنُقل الروم الأرثوذكس من الأناضول والمسلمون من اليونان باستثناء إسطنبول وتراقيا الغربية.",
+    "explanationEn": "Defined strictly by religion rather than language, the 1923 exchange resettled ~1.2M Orthodox Christians and ~400k Muslims.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_genius_007",
+    "categoryId": "history",
+    "difficulty": "genius",
+    "questionType": "objective",
+    "textAr": "من هو الخليفة الأموي الذي استكمل تعريب الدواوين في جميع الأقاليم وضرب أول دينار ذهبي إسلامي خالص منقوش بالخط العربي عام 77هـ/696م منهياً الاعتماد على السكة البيزنطية؟",
+    "textEn": "Which Umayyad Caliph Arabized imperial administration and minted the first purely epigraphic Islamic gold dinar in 696 CE (77 AH)?",
+    "optionsAr": [
+      "الوليد بن عبد الملك",
+      "عبد الملك بن مروان",
+      "عمر بن عبد العزيز",
+      "معاوية بن أبي سفيان"
+    ],
+    "optionsEn": [
+      "Al-Walid I",
+      "Abd al-Malik ibn Marwan",
+      "Umar ibn Abd al-Aziz",
+      "Mu'awiya I"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "أحدث إصلاح عبد الملك بن مروان النقدي استقلالاً اقتصادياً كاملاً للدولة الإسلامية عن الإمبراطورية البيزنطية.",
+    "explanationEn": "Abd al-Malik's 696 CE monetary reform ended reliance on Byzantine solidi and unified Islamic coinage.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_genius_008",
+    "categoryId": "history",
+    "difficulty": "genius",
+    "questionType": "objective",
+    "textAr": "في تاريخ العراق المعاصر، ما اسم الثورة الوطنية العراقية الكبرى التي اندلعت في 30 حزيران 1920م من الرميثة ضد الانتداب البريطاني ومهدت لتأسيس الدولة العراقية الحديثة عام 1921م؟",
+    "textEn": "Which nationwide 1920 Iraqi uprising sparked in Al-Rumaitha against British rule and led directly to the establishment of the modern Iraqi state in 1921?",
+    "optionsAr": [
+      "انتفاضة النجف 1918",
+      "ثورة رشيد عالي الكيلاني",
+      "ثورة العشرين",
+      "وثبة كانون الثاني 1948"
+    ],
+    "optionsEn": [
+      "Najaf Uprising of 1918",
+      "1941 Rashid Ali Movement",
+      "The Great Iraqi Revolution of 1920",
+      "Al-Wathbah Uprising of 1948"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "وحدت ثورة العشرين العشائر والعلماء والمدن العراقية وأجبرت بريطانيا على التخلي عن الحكم المباشر وتشكيل حكومة وطنية.",
+    "explanationEn": "The 1920 Iraqi Revolution forced Britain to abandon direct colonial administration and establish an Iraqi government.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_genius_009",
+    "categoryId": "history",
+    "difficulty": "genius",
+    "questionType": "objective",
+    "textAr": "في تاريخ الفكر العسكري والسياسي، أي مدينة إغريقية ديمقراطية أطلقت عام 415 ق.م «الحملة الصقلية» الكارثية على سرقوسة مما أدى إلى قلب موازين الحرب البيلوبونيسية لصالح إسبرطة؟",
+    "textEn": "Which Greek city-state launched the disastrous 415–413 BCE Sicilian Expedition against Syracuse, fatally tipping the Peloponnesian War toward Sparta?",
+    "optionsAr": [
+      "كورنثوس",
+      "طيبة",
+      "أرغوس",
+      "أثينا"
+    ],
+    "optionsEn": [
+      "Corinth",
+      "Thebes",
+      "Argos",
+      "Athens"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "خسرت أثينا في صقلية معظم أسطولها وخيرة جنودها ووثّق المؤرخ ثوقيديدس تفاصيل الكارثة كدرس في غطرسة القوة.",
+    "explanationEn": "Athens lost its fleet and army at Syracuse, immortalized by Thucydides as a classic tragedy of imperial hubris.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_genius_010",
+    "categoryId": "history",
+    "difficulty": "genius",
+    "questionType": "objective",
+    "textAr": "أي دولة حديثة في أوروبا تتبع نظام «إمارة مشتركة» (Co-principality) يتقاسم رئاسة الدولة فيها رئيس الجمهورية الفرنسية وأسقف أورغل الكتالوني؟",
+    "textEn": "Which European microstate is a co-principality jointly headed by the President of France and the Bishop of Urgell in Catalonia?",
+    "optionsAr": [
+      "أندورا",
+      "سان مارينو",
+      "موناكو",
+      "ليختنشتاين"
+    ],
+    "optionsEn": [
+      "Andorra",
+      "San Marino",
+      "Monaco",
+      "Liechtenstein"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "تأسس نظام الحكم الثنائي في أندورا بموجب ميثاق عام 1278م وما زال قائماً حتى اليوم بموجب دستورها الحديث.",
+    "explanationEn": "Andorra's unique diarchy dates back to the 1278 Paréage and continues under its modern constitution.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_genius_011",
+    "categoryId": "history",
+    "difficulty": "genius",
+    "questionType": "objective",
+    "textAr": "في علم الجيولوجيا التاريخية، ما اسم القارة العظمى القديمة التي سبقت تفككها إلى القارات الحالية قبل نحو 200 مليون سنة، والتي صاغ اسمها ألفريد فيغنر؟",
+    "textEn": "What was the supercontinent that existed ~300–200 million years ago before breaking into Laurasia and Gondwana, named by Alfred Wegener?",
+    "optionsAr": [
+      "رودينيا",
+      "بانجيا (Pangaea)",
+      "غوندوانا",
+      "لوراسيا"
+    ],
+    "optionsEn": [
+      "Rodinia",
+      "Pangaea",
+      "Gondwana",
+      "Laurasia"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "اقترح فيغنر نظرية الانجراف القاري عام 1912م وأثبتت لاحقاً بنظرية الصفائح التكتونية وتطابق المستحاثات بين أفريقيا وأمريكا الجنوبية.",
+    "explanationEn": "Wegener named Pangaea in 1912; plate tectonics later confirmed its breakup into Laurasia and Gondwana.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "history_genius_012",
+    "categoryId": "history",
+    "difficulty": "genius",
+    "questionType": "objective",
+    "textAr": "أي مدينة تجارية صحراوية في الأردن كانت عاصمة مملكة الأنباط العربية التي سيطرت على طرق البخور والتوابل وبنت شبكة قنوات وسدود هيدروليكية متطورة في الصخر الوردي؟",
+    "textEn": "Which rock-carved desert metropolis in Jordan was the capital of the Arab Nabataean Kingdom, famed for its advanced desert hydraulic engineering?",
+    "optionsAr": [
+      "جرش",
+      "بصرى الشام",
+      "البتراء (الرقيم)",
+      "مأدبا"
+    ],
+    "optionsEn": [
+      "Jerash",
+      "Bosra",
+      "Petra (Raqmu)",
+      "Madaba"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "صمّم الأنباط سدوداً وصهاريج وقنوات فخارية مالت بدقة هندسية لنقل المياه لمسافات طويلة وسط بيئة قاحلة.",
+    "explanationEn": "Nabataean engineers built dams, cisterns, and pressurized terracotta conduits to sustain Petra in arid canyons.",
+    "source": "الموسوعات التاريخية والأكاديمية المحكّمة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  }
+]

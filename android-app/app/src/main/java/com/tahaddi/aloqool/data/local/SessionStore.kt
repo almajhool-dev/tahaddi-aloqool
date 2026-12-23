@@ -6,6 +6,7 @@ import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 import android.util.Base64
 import com.google.gson.Gson
+import com.google.gson.reflect.TypeToken
 import com.tahaddi.aloqool.BuildConfig
 import com.tahaddi.aloqool.data.model.UserProfile
 import java.security.KeyStore
@@ -15,8 +16,8 @@ import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 
 /**
- * Hardware-backed Android Keystore AES-256-GCM Encrypted Session Store.
- * Protects JWT access & refresh tokens at rest across Android 6.0 (API 23) to Android 15 (API 35).
+ * Hardware-backed Android Keystore AES-256-GCM Encrypted Session Store +
+ * Account-Scoped Persistent Question History (never wiped on logout/re-login and synced with Cloud Firestore!).
  */
 class SessionStore(context: Context) {
     private val prefs: SharedPreferences =
@@ -75,9 +76,12 @@ class SessionStore(context: Context) {
         get() = decrypt(prefs.getString(KEY_REFRESH_TOKEN, "") ?: "")
         set(value) = prefs.edit().putString(KEY_REFRESH_TOKEN, encrypt(value)).apply()
 
-    // Always locked to the compiled HTTPS production backend (prevents tampering / MITM redirect)
     val serverUrl: String
         get() = BuildConfig.DEFAULT_SERVER_URL.trimEnd('/')
+
+    var activeUserId: String
+        get() = prefs.getString(KEY_ACTIVE_UID, "guest") ?: "guest"
+        set(value) = prefs.edit().putString(KEY_ACTIVE_UID, value.ifBlank { "guest" }).apply()
 
     var language: String
         get() = prefs.getString(KEY_LANGUAGE, "ar") ?: "ar"
@@ -99,90 +103,102 @@ class SessionStore(context: Context) {
         get() = prefs.getString("dialect_code", "iq") ?: "iq"
         set(value) = prefs.edit().putString("dialect_code", value).apply()
 
+    var preferredDifficulty: String
+        get() = prefs.getString("pref_difficulty", "medium") ?: "medium"
+        set(value) = prefs.edit().putString("pref_difficulty", value).apply()
+
+    var phoneticName: String
+        get() = prefs.getString("phonetic_name", "") ?: ""
+        set(value) = prefs.edit().putString("phonetic_name", value).apply()
+
     var fcmToken: String
         get() = prefs.getString(KEY_FCM_TOKEN, "") ?: ""
         set(value) = prefs.edit().putString(KEY_FCM_TOKEN, value).apply()
 
-    private fun ensureBankVersionFresh() {
-        val ver = prefs.getInt(KEY_QBANK_VERSION, 0)
-        if (ver < CURRENT_QBANK_VERSION) {
-            prefs.edit()
-                .remove(KEY_SEEN_LOCAL_QS)
-                .remove(KEY_SEEN_ORDER_JSON)
-                .remove(KEY_SEEN_FINGERPRINTS)
-                .putInt(KEY_QBANK_VERSION, CURRENT_QBANK_VERSION)
-                .apply()
+    // --- Account-Scoped Persistent Question History (Survives App Restart, Logout/Login & Phone Switch!) ---
+    private fun historyKeyFor(uid: String = activeUserId): String = "q_history_v4_${uid.ifBlank { "guest" }}"
+
+    private fun loadHistoryMap(uid: String = activeUserId): MutableMap<String, QuestionHistoryRecord> {
+        val raw = prefs.getString(historyKeyFor(uid), null) ?: return linkedMapOf()
+        val type = object : TypeToken<LinkedHashMap<String, QuestionHistoryRecord>>() {}.type
+        return runCatching {
+            gson.fromJson<LinkedHashMap<String, QuestionHistoryRecord>>(raw, type) ?: linkedMapOf()
+        }.getOrDefault(linkedMapOf())
+    }
+
+    private fun saveHistoryMap(map: Map<String, QuestionHistoryRecord>, uid: String = activeUserId) {
+        prefs.edit().putString(historyKeyFor(uid), gson.toJson(map)).apply()
+    }
+
+    fun getAllQuestionHistory(uid: String = activeUserId): List<QuestionHistoryRecord> =
+        loadHistoryMap(uid).values.toList()
+
+    fun getSeenLocalQuestionIds(uid: String = activeUserId): MutableSet<String> =
+        loadHistoryMap(uid).keys.toMutableSet()
+
+    fun getSeenQuestionFingerprints(uid: String = activeUserId): MutableSet<String> =
+        loadHistoryMap(uid).values.mapNotNull { it.textFingerprint.takeIf(String::isNotBlank) }.toMutableSet()
+
+    fun getSeenSemanticTokenSets(uid: String = activeUserId): List<Set<String>> =
+        loadHistoryMap(uid).values.mapNotNull { rec ->
+            rec.semanticSignature.takeIf { it.isNotEmpty() }?.toSet()
         }
-    }
 
-    fun getSeenLocalQuestionIds(): MutableSet<String> {
-        ensureBankVersionFresh()
-        return getSeenQuestionOrder().toMutableSet()
-    }
-
-    fun getSeenQuestionOrder(): MutableList<String> {
-        ensureBankVersionFresh()
-        val raw = prefs.getString(KEY_SEEN_ORDER_JSON, null)
-        if (!raw.isNullOrBlank()) {
-            val parsed = runCatching {
-                gson.fromJson(raw, Array<String>::class.java)?.toMutableList()
-            }.getOrNull()
-            if (parsed != null) return parsed
+    fun recordQuestionSeen(record: QuestionHistoryRecord) {
+        val uid = record.userId.ifBlank { activeUserId }
+        val map = loadHistoryMap(uid)
+        val prev = map[record.questionId]
+        val merged = if (prev != null) {
+            prev.copy(
+                seenAt = record.seenAt.ifBlank { prev.seenAt },
+                wasCorrect = record.wasCorrect ?: prev.wasCorrect,
+                seenCount = prev.seenCount + 1,
+                textFingerprint = record.textFingerprint.ifBlank { prev.textFingerprint },
+                semanticSignature = record.semanticSignature.ifEmpty { prev.semanticSignature }
+            )
+        } else {
+            record.copy(userId = uid)
         }
-        return (prefs.getStringSet(KEY_SEEN_LOCAL_QS, emptySet()) ?: emptySet()).toMutableList()
-    }
-
-    fun getSeenQuestionFingerprints(): MutableSet<String> {
-        ensureBankVersionFresh()
-        return (prefs.getStringSet(KEY_SEEN_FINGERPRINTS, emptySet()) ?: emptySet()).toMutableSet()
-    }
-
-    fun markLocalQuestionSeen(id: String, textFingerprint: String = "") {
-        ensureBankVersionFresh()
-        val order = getSeenQuestionOrder()
-        order.remove(id)
-        order.add(id)
-        val trimmedOrder = if (order.size > MAX_SEEN_HISTORY) order.takeLast(MAX_SEEN_HISTORY) else order
-        val fps = getSeenQuestionFingerprints()
-        if (textFingerprint.isNotBlank()) {
-            fps.add(textFingerprint)
-        }
-        val trimmedFps = if (fps.size > MAX_SEEN_HISTORY) fps.toList().takeLast(MAX_SEEN_HISTORY).toSet() else fps
-        prefs.edit()
-            .putString(KEY_SEEN_ORDER_JSON, gson.toJson(trimmedOrder))
-            .putStringSet(KEY_SEEN_FINGERPRINTS, trimmedFps)
-            .apply()
+        map[record.questionId] = merged
+        saveHistoryMap(map, uid)
     }
 
     /**
-     * When a player has completed every single unique question in a specialty (105–150+ questions),
-     * release ONLY the oldest 50% of that category so the most recently played half remains locked out!
+     * Merges Cloud Firestore question history fetched on sign-in into the local account vault
+     * so switching to a brand-new phone restores 100% of previously seen questions!
      */
-    fun rotateOldestHalfForCategory(categoryPrefix: String, categoryIdToFp: Map<String, String>) {
-        ensureBankVersionFresh()
-        val order = getSeenQuestionOrder()
-        val catIndices = order.mapIndexedNotNull { idx, id ->
-            if (id.startsWith(categoryPrefix) || categoryIdToFp.containsKey(id)) idx else null
+    fun mergeCloudQuestionHistory(uid: String, cloudRecords: List<QuestionHistoryRecord>) {
+        if (uid.isBlank() || cloudRecords.isEmpty()) return
+        val map = loadHistoryMap(uid)
+        for (rec in cloudRecords) {
+            if (rec.questionId.isBlank()) continue
+            val existing = map[rec.questionId]
+            if (existing == null || rec.seenCount >= existing.seenCount) {
+                map[rec.questionId] = rec.copy(userId = uid)
+            }
         }
-        if (catIndices.isEmpty()) return
-        val dropCount = (catIndices.size / 2).coerceAtLeast(1)
-        val dropIdxSet = catIndices.take(dropCount).toSet()
-        val droppedIds = dropIdxSet.map { order[it] }.toSet()
-        val remainingOrder = order.filterIndexed { idx, _ -> idx !in dropIdxSet }
-        val droppedFps = droppedIds.mapNotNull { categoryIdToFp[it] }.toSet()
-        val remainingFps = getSeenQuestionFingerprints().filterNot { it in droppedFps }.toSet()
-        prefs.edit()
-            .putString(KEY_SEEN_ORDER_JSON, gson.toJson(remainingOrder))
-            .putStringSet(KEY_SEEN_FINGERPRINTS, remainingFps)
-            .apply()
+        saveHistoryMap(map, uid)
     }
 
-    fun clearSeenLocalQuestionsForCategory(prefix: String) {
-        ensureBankVersionFresh()
-        val remaining = getSeenQuestionOrder().filterNot { it.startsWith(prefix) }
-        prefs.edit()
-            .putString(KEY_SEEN_ORDER_JSON, gson.toJson(remaining))
-            .apply()
+    // --- User Preferences: Favorite Categories & Favorite Questions ---
+    fun getFavoriteCategoryIds(): Set<String> =
+        (prefs.getStringSet("fav_cats_$activeUserId", emptySet()) ?: emptySet()).toSet()
+
+    fun toggleFavoriteCategory(categoryId: String): Set<String> {
+        val cur = getFavoriteCategoryIds().toMutableSet()
+        if (!cur.add(categoryId)) cur.remove(categoryId)
+        prefs.edit().putStringSet("fav_cats_$activeUserId", cur).apply()
+        return cur
+    }
+
+    fun getFavoriteQuestionIds(): Set<String> =
+        (prefs.getStringSet("fav_qs_$activeUserId", emptySet()) ?: emptySet()).toSet()
+
+    fun toggleFavoriteQuestion(questionId: String): Set<String> {
+        val cur = getFavoriteQuestionIds().toMutableSet()
+        if (!cur.add(questionId)) cur.remove(questionId)
+        prefs.edit().putStringSet("fav_qs_$activeUserId", cur).apply()
+        return cur
     }
 
     fun getFavoriteTemplateIds(): Set<String> =
@@ -195,7 +211,30 @@ class SessionStore(context: Context) {
         return current
     }
 
+    fun getFavoriteAudioIds(): Set<String> =
+        (prefs.getStringSet("fav_audio_$activeUserId", emptySet()) ?: emptySet()).toSet()
+
+    fun toggleFavoriteAudio(trackId: String): Set<String> {
+        val cur = getFavoriteAudioIds().toMutableSet()
+        if (!cur.add(trackId)) cur.remove(trackId)
+        prefs.edit().putStringSet("fav_audio_$activeUserId", cur).apply()
+        return cur
+    }
+
+    fun getRecentAudioHistory(): List<String> {
+        val raw = prefs.getString("recent_audio_$activeUserId", null) ?: return emptyList()
+        return runCatching { gson.fromJson(raw, Array<String>::class.java)?.toList() ?: emptyList() }.getOrDefault(emptyList())
+    }
+
+    fun recordAudioPlayed(trackId: String) {
+        val list = getRecentAudioHistory().toMutableList()
+        list.remove(trackId)
+        list.add(0, trackId)
+        prefs.edit().putString("recent_audio_$activeUserId", gson.toJson(list.take(30))).apply()
+    }
+
     fun saveUser(user: UserProfile) {
+        activeUserId = user.id
         prefs.edit().putString(KEY_CACHED_USER, encrypt(gson.toJson(user))).apply()
     }
 
@@ -205,6 +244,9 @@ class SessionStore(context: Context) {
         return runCatching { gson.fromJson(raw, UserProfile::class.java) }.getOrNull()
     }
 
+    /**
+     * Logging out clears ONLY auth tokens & cached profile — NEVER deletes the account's Question History!
+     */
     fun clearSession() {
         prefs.edit()
             .remove(KEY_ACCESS_TOKEN)
@@ -218,17 +260,12 @@ class SessionStore(context: Context) {
         private const val KEY_ALIAS = "tahaddi_aes256_vault_key"
         private const val KEY_ACCESS_TOKEN = "enc_access_token"
         private const val KEY_REFRESH_TOKEN = "enc_refresh_token"
+        private const val KEY_ACTIVE_UID = "active_uid"
         private const val KEY_LANGUAGE = "language"
         private const val KEY_DARK_THEME = "dark_theme"
         private const val KEY_SOUND_ENABLED = "sound_enabled"
         private const val KEY_FCM_TOKEN = "fcm_token"
         private const val KEY_CACHED_USER = "enc_cached_user"
-        private const val KEY_SEEN_LOCAL_QS = "seen_local_questions"
-        private const val KEY_SEEN_ORDER_JSON = "seen_local_order_v3"
-        private const val KEY_SEEN_FINGERPRINTS = "seen_text_fps_v3"
-        private const val KEY_QBANK_VERSION = "qbank_version"
-        private const val CURRENT_QBANK_VERSION = 3
-        private const val MAX_SEEN_HISTORY = 6000
         private const val KEY_FAVORITE_TEMPLATES = "favorite_templates"
     }
 }

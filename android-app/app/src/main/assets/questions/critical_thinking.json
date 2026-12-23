@@ -1,0 +1,626 @@
+[
+  {
+    "id": "critical_thinking_very_easy_001",
+    "categoryId": "critical_thinking",
+    "difficulty": "very_easy",
+    "questionType": "objective",
+    "textAr": "إذا لاحظتَ أن مبيعات المثلجات وحالات الغرق في المسابح ترتفعان معاً في شهر تموز، ما الخطأ المنطقي في استنتاج أن «أكل المثلجات يسبب الغرق»؟",
+    "textEn": "Ice cream sales and swimming drownings both surge in July. What critical-thinking fallacy is concluding that 'eating ice cream causes drowning'?",
+    "optionsAr": [
+      "الخلط بين الارتباط الإحصائي والسببية (إغفال العامل الثالث المشترك: حرارة الصيف)",
+      "مغالطة التعميم المتسرع",
+      "مغالطة رجل القش",
+      "مغالطة الشخصنة"
+    ],
+    "optionsEn": [
+      "Confusing correlation with causation (ignoring the confounding variable: summer heat)",
+      "Hasty generalization",
+      "Straw man fallacy",
+      "Ad hominem"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "الارتباط لا يثبت السببية أبداً؛ فكلاهما ناتج عن متغير مربك ثالث هو ارتفاع درجات الحرارة صيفاً.",
+    "explanationEn": "Correlation never proves causation; hot weather drives both ice-cream consumption and swimming.",
+    "source": "مراجع التفكير النقدي والمنطق التطبيقي والمغالطات والمنهج العلمي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "critical_thinking_very_easy_002",
+    "categoryId": "critical_thinking",
+    "difficulty": "very_easy",
+    "questionType": "objective",
+    "textAr": "ما اسم المغالطة المنطقية التي يرتكبها محاور يرفض فكرة علمية أو اقتصادية ليس بتفنيد أدلتها، بل بالهجوم على شخصية قائلها أو مظهره أو ماضيه؟",
+    "textEn": "What logical fallacy occurs when a debater rejects an argument by attacking the speaker's character or background instead of addressing the evidence?",
+    "optionsAr": [
+      "مغالطة الاحتكام للسلطة",
+      "مغالطة الشخصنة (Ad Hominem)",
+      "مغالطة القسمة الزائفة",
+      "مغالطة التكافؤ الكاذب"
+    ],
+    "optionsEn": [
+      "Appeal to Authority",
+      "Ad Hominem",
+      "False Dilemma",
+      "False Equivalence"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "الحجة تُقاس بصحة مقدماتها وتماسك استدلالها بغض النظر عن قائلها.",
+    "explanationEn": "An argument's validity stands independently of the personal flaws of its presenter.",
+    "source": "مراجع التفكير النقدي والمنطق التطبيقي والمغالطات والمنهج العلمي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "critical_thinking_very_easy_003",
+    "categoryId": "critical_thinking",
+    "difficulty": "very_easy",
+    "questionType": "objective",
+    "textAr": "عندما يقول شخص: «إما أن توافق على مشروعي بالكامل دون تعديل، وإما أنك عدو للتطور والنجاح!»؛ ما المغالطة المنطقية المستخدمة هنا؟",
+    "textEn": "When someone says 'Either accept my entire proposal unchanged, or you are an enemy of progress!', which fallacy are they committing?",
+    "optionsAr": [
+      "مغالطة المنحدر الزلق",
+      "مغالطة الدليل القصصي",
+      "مغالطة الإحراج الزائف / الأبيض والأسود (False Dilemma)",
+      "مغالطة المصادرة على المطلوب"
+    ],
+    "optionsEn": [
+      "Slippery Slope",
+      "Anecdotal Fallacy",
+      "False Dilemma (Black-and-White Fallacy)",
+      "Begging the Question"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "تخفي مغالطة الإحراج الزائف وجود خيارات وسطية ثالثة ورابعة (مثل تعديل المشروع وتحسينه).",
+    "explanationEn": "False dilemmas artificially narrow complex choices down to two extreme poles.",
+    "source": "مراجع التفكير النقدي والمنطق التطبيقي والمغالطات والمنهج العلمي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "critical_thinking_very_easy_004",
+    "categoryId": "critical_thinking",
+    "difficulty": "very_easy",
+    "questionType": "objective",
+    "textAr": "ما المغالطة التي يقع فيها من يقول: «جدّي عاش 95 عاماً وكان يدخن علبتين يومياً، إذن التدخين لا يضر بالصحة!»؟",
+    "textEn": "What reasoning error is committed by arguing 'My grandfather smoked two packs a day and lived to 95, so smoking isn't harmful!'?",
+    "optionsAr": [
+      "مغالطة المصادرة على المطلوب",
+      "مغالطة الاحتكام للأغلبية",
+      "مغالطة التكلفة الغارقة",
+      "مغالطة الدليل القصصي الفردي (Anecdotal Fallacy) وتجاهل الإحصاء"
+    ],
+    "optionsEn": [
+      "Begging the Question",
+      "Bandwagon Fallacy",
+      "Sunk Cost Fallacy",
+      "Anecdotal Fallacy (using an outlier to dismiss population statistics)"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "الحالات الفردية الشاذة لا تُبطل القواعد الإحصائية والوبائية المثبتة على ملايين البشر.",
+    "explanationEn": "Isolated personal outliers cannot overturn large-scale epidemiological evidence.",
+    "source": "مراجع التفكير النقدي والمنطق التطبيقي والمغالطات والمنهج العلمي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "critical_thinking_easy_001",
+    "categoryId": "critical_thinking",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "ما المغالطة المسماة «الاحتكام إلى الجهل» (Appeal to Ignorance / Argumentum ad Ignorantiam)؟",
+    "textEn": "What reasoning fallacy is 'Appeal to Ignorance' (Argumentum ad Ignorantiam)?",
+    "optionsAr": [
+      "ادّعاء أن قضية ما «صحيحة حتماً» لمجرد أن أحداً لم يثبت خطأها بعد (أو العكس)",
+      "الاعتراف بجهلك في موضوع معقد",
+      "استخدام مصادر علمية قديمة",
+      "تغيير موضوع النقاش فجأة"
+    ],
+    "optionsEn": [
+      "Claiming a proposition MUST be true simply because it has not been proven false (or vice versa)",
+      "Admitting you don't know",
+      "Citing outdated textbooks",
+      "Changing the topic suddenly"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "غياب الدليل ليس دائماً دليلاً على الغياب، وعبء الإثبات يقع على صاحب الادّعاء لا على من يطلب البرهان.",
+    "explanationEn": "Burden of proof rests on the claimant; inability to disprove a claim does not verify it.",
+    "source": "مراجع التفكير النقدي والمنطق التطبيقي والمغالطات والمنهج العلمي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "critical_thinking_easy_002",
+    "categoryId": "critical_thinking",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "ما اسم المغالطة التي يدّعي فيها شخص أن خطوة صغيرة معقولة ستؤدي حتماً وبلا دليل إلى سلسلة كوارث متلاحقة تنتهي بدمار شامل؟",
+    "textEn": "Which fallacy asserts without causal evidence that a single modest step will inevitably trigger a chain reaction ending in disaster?",
+    "optionsAr": [
+      "مغالطة التسميم المسبق للبئر",
+      "مغالطة المنحدر الزلق (Slippery Slope)",
+      "مغالطة الرنجة الحمراء",
+      "مغالطة التوسل بالشفقة"
+    ],
+    "optionsEn": [
+      "Poisoning the Well",
+      "Slippery Slope Fallacy",
+      "Red Herring",
+      "Appeal to Pity"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "يكون التحذير من التبعات سليماً فقط إذا قدّم أدلة سببية واضحة لكل حلقة في السلسلة، وإلا كان منحدراً زلقاً.",
+    "explanationEn": "Warning of consequences is valid only when each causal link is backed by evidence, not mere fear.",
+    "source": "مراجع التفكير النقدي والمنطق التطبيقي والمغالطات والمنهج العلمي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "critical_thinking_easy_003",
+    "categoryId": "critical_thinking",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "ماذا يُقصد بمغالطة «الرنجة الحمراء» (Red Herring) في المناظرات والتحقيقات؟",
+    "textEn": "What rhetorical tactic is known as a 'Red Herring' in debates and investigations?",
+    "optionsAr": [
+      "تقديم إحصاءات مزورة بالكامل",
+      "تكرار الجملة نفسها بصوت أعلى",
+      "إدخال موضوع جانبي مثير وعاطفي لصرف الانتباه عمداً عن السؤال الأصلي المحرج",
+      "الاعتذار المبالغ فيه لتجنب النقد"
+    ],
+    "optionsEn": [
+      "Fabricating fake statistics",
+      "Repeating the same claim louder",
+      "Introducing an irrelevant emotional distraction to divert attention away from the actual issue",
+      "Over-apologizing to avoid scrutiny"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "يكشف المحاور الذكي الرنجة الحمراء بالقول الهادئ: «هذه نقطة مثيرة، لنناقشها لاحقاً بعد أن تجيب عن السؤال الأصلي».",
+    "explanationEn": "Skilled debaters neutralize red herrings by acknowledging the tangent and immediately returning to the core question.",
+    "source": "مراجع التفكير النقدي والمنطق التطبيقي والمغالطات والمنهج العلمي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "critical_thinking_easy_004",
+    "categoryId": "critical_thinking",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "ما المغالطة التي يرتكبها من يقول: «جميع من جربوا هذا الدواء الطبيعي أجمعوا على أنه رائع، لذا فهو صحيح وعلمي حتماً»؟",
+    "textEn": "Which fallacy assumes an idea must be true or right purely because a large crowd or majority believes it?",
+    "optionsAr": [
+      "مغالطة التوسل بالطبيعة",
+      "مغالطة التركيب",
+      "مغالطة التقسيم",
+      "مغالطة الاحتكام إلى الأغلبية / القطيع (Bandwagon / Ad Populum)"
+    ],
+    "optionsEn": [
+      "Appeal to Nature",
+      "Fallacy of Composition",
+      "Fallacy of Division",
+      "Bandwagon Fallacy (Argumentum ad Populum)"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "الشعبية تقيس الانتشار لا الحقيقة؛ فقد أجمعت أغلبية البشر قروناً على أن الشمس تدور حول الأرض!",
+    "explanationEn": "Popularity measures consensus, not truth—majorities have historically been completely wrong about science.",
+    "source": "مراجع التفكير النقدي والمنطق التطبيقي والمغالطات والمنهج العلمي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "critical_thinking_medium_001",
+    "categoryId": "critical_thinking",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "ما «مغالطة لا اسكتلندي حقيقي» (No True Scotsman) التي صاغها الفيلسوف أنتوني فلو؟",
+    "textEn": "What is the 'No True Scotsman' fallacy coined by philosopher Antony Flew?",
+    "optionsAr": [
+      "تغيير تعريف مجموعة ما بأثر رجعي واستبعاد أي مثال مضاد بقول «هذا لا ينتمي حقاً للمجموعة» لحماية تعميم خاطئ من الدحض",
+      "الحكم على شعب كامل من تصرف فرد واحد",
+      "الخلط بين الجنسية والعرق",
+      "الادّعاء بأن التقاليد القديمة أفضل دائماً"
+    ],
+    "optionsEn": [
+      "Ad-hoc redefining a group to exclude counterexamples ('no TRUE member would do that') to shield a generalization from refutation",
+      "Stereotyping a whole nation from one person",
+      "Confusing nationality with ethnicity",
+      "Claiming ancient traditions are superior"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "مثاله: «لا يوجد مبرمج يكتب أخطاء! — لكن فلاناً كتب خطأً — حسناً، إذن هو ليس مبرمجاً حقيقياً!».",
+    "explanationEn": "It immunizes generalizations against evidence via circular moving of the goalposts.",
+    "source": "مراجع التفكير النقدي والمنطق التطبيقي والمغالطات والمنهج العلمي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "critical_thinking_medium_002",
+    "categoryId": "critical_thinking",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "في تحليل الحجج، ما الفرق الدقيق بين «مغالطة التركيب» (Fallacy of Composition) و«مغالطة التقسيم» (Fallacy of Division)؟",
+    "textEn": "In critical reasoning, how do the Fallacy of Composition and Fallacy of Division differ?",
+    "optionsAr": [
+      "التركيب يخص الرياضيات والتقسيم يخص التاريخ",
+      "التركيب يفترض أن ما يصدق على الجزء يصدق حتماً على الكل (كل لاعب ممتاز ← الفريق ممتاز)، والتقسيم يعكسها فيفترض أن صفة الكل تنطبق حتماً على كل جزء",
+      "كلاهما يشير للخلط بين السبب والنتيجة",
+      "التقسيم يعني طرح خيارين زائفين فقط"
+    ],
+    "optionsEn": [
+      "Composition is for math, Division for history",
+      "Composition assumes what holds for parts must hold for the whole; Division assumes what holds for the whole must hold for every individual part",
+      "Both mean confusing cause and effect",
+      "Division is another name for False Dilemma"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "مثال التركيب: إذا وقف مشجع واحد في الملعب يرى أفضل، لكن إذا وقف الجميع لا يرى أحد أفضل!",
+    "explanationEn": "Standing up gives one stadium fan a better view, yet if everyone stands nobody sees better (Composition).",
+    "source": "مراجع التفكير النقدي والمنطق التطبيقي والمغالطات والمنهج العلمي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "critical_thinking_medium_003",
+    "categoryId": "critical_thinking",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "ما «قانون غودهارت» (Goodhart's Law) الذي يعد من أهم أدوات التفكير المنظومي في الإدارة والتعليم والاقتصاد؟",
+    "textEn": "What vital systems-thinking principle is expressed by Goodhart's Law?",
+    "optionsAr": [
+      "كلما زادت البيانات زادت دقة التنبؤ تلقائياً",
+      "المشروع يتأخر دائماً بقدر الميزانية المضافة",
+      "«عندما يتحول مقياس معين إلى هدف يُحاسَب عليه الناس، يتوقف عن كونه مقياساً جيداً» (لأن الجميع سيتلاعب بالمؤشر على حساب الجوهر!)",
+      "الأفكار الجيدة تنتصر دائماً في السوق الحر"
+    ],
+    "optionsEn": [
+      "More data always increases forecast accuracy",
+      "Projects expand to match added budgets",
+      "'When a measure becomes a target, it ceases to be a good measure' (because people game the metric at the expense of real value)",
+      "Good ideas always win in free markets"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "مثاله: لو حُسب راتب المبرمجين بعدد أسطر الكود فقط لكتبوا كوداً طويلاً ورديئاً؛ ولو قِيس التعليم بحفظ نماذج الامتحان فقط لمات الفهم!",
+    "explanationEn": "Paying programmers per line of code rewards bloated code; grading schools purely on test drills kills real learning.",
+    "source": "مراجع التفكير النقدي والمنطق التطبيقي والمغالطات والمنهج العلمي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "critical_thinking_medium_004",
+    "categoryId": "critical_thinking",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "ما «نصل هانلون» (Hanlon's Razor) المستخدم كأداة تفكير نقدي لتفادي نظريات المؤامرة المبالغ فيها في تحليل أخطاء المؤسسات والبشر؟",
+    "textEn": "What analytical heuristic known as 'Hanlon's Razor' guards against jumping prematurely to conspiracy theories?",
+    "optionsAr": [
+      "التفسير الأكثر تعقيداً هو الأرجح دائماً",
+      "إذا وُجد مستفيد واحد من الحدث فهو الفاعل قطعاً",
+      "تجاهل كل الأخطاء البشرية في التحقيقات",
+      "«لا تنسب أبداً إلى الخبث والمؤامرة المتعمدة ما يمكن تفسيره بوضوح بالإهمال أو الخطأ البشري أو سوء التنظيم»"
+    ],
+    "optionsEn": [
+      "The most complex explanation is usually right",
+      "Whoever benefits from an event definitely caused it",
+      "Ignore human mistakes in investigations",
+      "'Never attribute to malice that which is adequately explained by incompetence, error, or poor coordination'"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "يدعو نصل هانلون لعدم افتراض نوايا شريرة معقدة ما لم توجد أدلة ملموسة تتجاوز أخطاء البيروقراطية والإهمال الشائع.",
+    "explanationEn": "Hanlon's Razor prioritizes verifiable bureaucratic/human error over unproven conspiracies until malice is evidenced.",
+    "source": "مراجع التفكير النقدي والمنطق التطبيقي والمغالطات والمنهج العلمي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "critical_thinking_hard_001",
+    "categoryId": "critical_thinking",
+    "difficulty": "hard",
+    "questionType": "objective",
+    "textAr": "في التفكير الاحتمالي والتحليل الاستخباري، ما «مغالطة المدّعي العام» (Prosecutor's Fallacy) التي تسببت تاريخياً في إدانة أبرياء في المحاكم؟",
+    "textEn": "What devastating statistical error known as the 'Prosecutor's Fallacy' has historically caused wrongful convictions in DNA and forensic trials?",
+    "optionsAr": [
+      "الخلط بين احتمال ظهور الدليل لو كان المتهم بريئاً P(E|I) وبين احتمال أن يكون المتهم بريئاً في ظل وجود الدليل P(I|E)!",
+      "تقديم شاهدين متناقضين أمام هيئة المحلفين",
+      "إهمال التحقيق مع الشهود العيان",
+      "استخدام تقنية الحمض النووي بعد مرور عام"
+    ],
+    "optionsEn": [
+      "Conflating P(Evidence | Innocent) with P(Innocent | Evidence)—ignoring the size of the suspect population!",
+      "Calling two conflicting witnesses",
+      "Ignoring eyewitness testimony",
+      "Running DNA tests too late"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "إذا كان تطابق DNA عشوائياً هو 1 في المليون في مدينة بها 10 ملايين نسمة، فسيوجد ~10 أبرياء متطابقين! إذن احتمال براءة شخص عُثر عليه ببحث عشوائي في قاعدة البيانات هو 90% وليس 0.0001%!",
+    "explanationEn": "A 1-in-1M random DNA match in a city of 10M yields ~10 innocent matches; ignoring prior odds turns 90% innocence into a false '99.9999% guilt'!",
+    "source": "مراجع التفكير النقدي والمنطق التطبيقي والمغالطات والمنهج العلمي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "critical_thinking_hard_002",
+    "categoryId": "critical_thinking",
+    "difficulty": "hard",
+    "questionType": "objective",
+    "textAr": "في المنهج العلمي وتحليل البيانات، ما المقصود بـ«صيد الأهمية الإحصائية / الاختراق بالـ p-value» (p-Hacking)؟",
+    "textEn": "In scientific data analysis, what methodological sin is called 'p-hacking' (data dredging)?",
+    "optionsAr": [
+      "تزوير الأرقام يدوياً في جدول إكسل",
+      "اختبار عشرات الفرضيات أو تقطيع البيانات بطرق مختلفة حتى يظهر ارتباط عشوائي بمستوى دلالة p < 0.05 ثم نشره وحده كاكتشاف علمي وإخفاء التجارب الفاشلة!",
+      "استخدام عينة كبيرة جداً تزيد على مليون شخص",
+      "نشر البحث قبل مراجعة الأقران"
+    ],
+    "optionsEn": [
+      "Typing fake numbers into Excel",
+      "Running dozens of undisclosed statistical slices until random noise hits p < 0.05, then reporting only the 'significant' slice as a discovery!",
+      "Using an overly large sample size",
+      "Publishing a preprint"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "أحد أبرز أسباب «أزمة التكرار» في بعض العلوم، وعلاجه «التسجيل المسبق للفرضية» (Preregistration) وتصحيح بونفيروني.",
+    "explanationEn": "Combated via study preregistration and multiple-comparisons corrections (e.g., Bonferroni).",
+    "source": "مراجع التفكير النقدي والمنطق التطبيقي والمغالطات والمنهج العلمي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "critical_thinking_hard_003",
+    "categoryId": "critical_thinking",
+    "difficulty": "hard",
+    "questionType": "objective",
+    "textAr": "في التفكير الاستراتيجي، ما «تأثير الكوبرا» (Cobra Effect) الذي يوضح كيف تنقلب الحوافز سيئة التصميم ضد واضعيها؟",
+    "textEn": "What classic policy-analysis lesson is known as the 'Cobra Effect'?",
+    "optionsAr": [
+      "تأخر استجابة الحكومات للأزمات البيئية",
+      "ارتفاع الأسعار فور تقليل الضرائب",
+      "عندما تؤدي مكافأة مقترحة لحل مشكلة إلى «تفاقم المشكلة عمداً» لأن الناس يستغلون الحافز (كمكافأة قتل الأفاعي في دلهي الاستعمارية التي دفعت الناس لتربيتها بيعاً للحكومة!)",
+      "نجاح العقوبات الصارمة دائماً في الردع"
+    ],
+    "optionsEn": [
+      "Delayed government response to disasters",
+      "Prices rising after tax cuts",
+      "When a perverse incentive makes a problem WORSE—like British colonial bounties for dead cobras in Delhi prompting people to breed cobras for profit!",
+      "Strict punishments always deterring crime"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "وحين ألغت السلطات المكافأة أطلق المربّون الأفاعي التي لا قيمة لها في الشوارع فتضاعف عدد الكوبرا عما كان عليه أصلاً!",
+    "explanationEn": "When the bounty was canceled, breeders released their worthless snakes, leaving Delhi with MORE cobras than before!",
+    "source": "مراجع التفكير النقدي والمنطق التطبيقي والمغالطات والمنهج العلمي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "critical_thinking_hard_004",
+    "categoryId": "critical_thinking",
+    "difficulty": "hard",
+    "questionType": "objective",
+    "textAr": "ما «الارتداد نحو المتوسط» (Regression to the Mean) وكيف يخدع المدربين والمديرين للاعتقاد الخاطئ بأن «التوبيخ» أنجح من «التشجيع» (كما لاحظ كانيمان مع مدربي الطيران)؟",
+    "textEn": "How does 'Regression to the Mean' trick managers and flight instructors into falsely believing harsh criticism works better than praise?",
+    "optionsAr": [
+      "لأن التوبيخ يرفع الأدرينالين دائماً والمديح يسبب الغرور",
+      "لأن المتوسط الحسابي ينخفض بمرور الوقت",
+      "لأن الطلاب يتعمدون الخطأ بعد المديح",
+      "الأداء الاستثنائي (الممتاز جداً أو السيئ جداً) يتضمن عنصر حظ، لذا يميل الأداء التالي تلقائياً للعودة نحو المتوسط؛ فيبدو وكأن المديح أفسد الممتاز والتوبيخ أصلح السيئ!"
+    ],
+    "optionsEn": [
+      "Scolding boosts adrenaline while praise always breeds arrogance",
+      "Averages decline monotonically over time",
+      "Trainees deliberately fail after praise",
+      "Extreme outliers (extraordinary highs or lows) naturally bounce back toward average due to chance, making praise look harmful after peaks and scolding look effective after slumps!"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "شرح دانيال كانيمان هذه الظاهرة لمدربي الطيران فأدركوا أنهم كانوا يعاقبون الحظ الجيد ويكافئون الحظ السيئ إحصائياً!",
+    "explanationEn": "Kahneman famously explained this statistical illusion to flight instructors who swore yelling outperformed praise.",
+    "source": "مراجع التفكير النقدي والمنطق التطبيقي والمغالطات والمنهج العلمي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "critical_thinking_very_hard_001",
+    "categoryId": "critical_thinking",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "في التفكير المنظومي والنقدي، ما «سياج تشيسترتون» (Chesterton's Fence) الذي يضعه الخبراء قاعدةً ذهبية قبل إصلاح أو هدم أي قانون أو مؤسسة أو شيفرة قديمة؟",
+    "textEn": "What critical-thinking principle known as 'Chesterton's Fence' warns reformers before dismantling an old rule, tradition, or legacy code block?",
+    "optionsAr": [
+      "لا تهدم سياجاً أو قاعدة قديمة تبدو لك بلا فائدة حتى تفهم بدقة «لماذا بُنيت أصلاً» وما المشكلة الخفية التي كانت تمنعها!",
+      "يجب الحفاظ على كل القوانين القديمة دون تغيير أبداً",
+      "هدم القديم أولاً هو الطريقة الوحيدة لمعرفة فائدته",
+      "المؤسسات الكبيرة لا يمكن إصلاحها من الداخل"
+    ],
+    "optionsEn": [
+      "Never tear down a fence or seemingly pointless rule until you fully understand WHY it was originally erected and what hidden failure it prevents!",
+      "Old laws must never be amended",
+      "Breaking something first is the best way to learn its purpose",
+      "Large institutions cannot be reformed"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "إذا لم تفهم سبب وجود القاعدة القديمة فمن المرجح أنك لا تدرك العواقب الكارثية التي ستعود فور إزالتها.",
+    "explanationEn": "Reforming systems without diagnosing original constraints routinely resurrects the exact disasters those constraints solved.",
+    "source": "مراجع التفكير النقدي والمنطق التطبيقي والمغالطات والمنهج العلمي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "critical_thinking_very_hard_002",
+    "categoryId": "critical_thinking",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "في تحليل القرارات المعقدة، ما الفرق الجوهري بين «التفكير من المبادئ الأولى» (First Principles Thinking) و«التفكير بالمماثلة» (Reasoning by Analogy)؟",
+    "textEn": "In problem-solving, how does 'First Principles Thinking' fundamentally differ from 'Reasoning by Analogy'?",
+    "optionsAr": [
+      "المماثلة تستخدم في الفيزياء والمبادئ الأولى في الأدب",
+      "المماثلة تنسخ حلول الآخرين مع تعديلات طفيفة، بينما المبادئ الأولى تفكّك المشكلة إلى حقائقها الفيزيائية والاقتصادية الأولية غير القابلة للاختزال وتعيد بناء الحل من الصفر",
+      "المبادئ الأولى تعني رفض جميع القوانين العلمية السابقة",
+      "لا فرق بينهما سوى في السرعة"
+    ],
+    "optionsEn": [
+      "Analogy is for physics, First Principles for literature",
+      "Analogy copies existing templates with tweaks; First Principles strips a problem down to irreducible physical/economic truths and builds up from scratch",
+      "First Principles rejects prior science",
+      "They differ only in speed"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "استخدم أرسطو المبادئ الأولى في «الفيزياء» وطُبّقت حديثاً لخفض تكلفة الصواريخ والبطاريات بمقارنة أسعار المواد الخام بتكلفة التصنيع التقليدي.",
+    "explanationEn": "Rooted in Aristotle, First Principles reveals massive breakthroughs hidden by inherited industry assumptions.",
+    "source": "مراجع التفكير النقدي والمنطق التطبيقي والمغالطات والمنهج العلمي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "critical_thinking_very_hard_003",
+    "categoryId": "critical_thinking",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "ما «تأثير موتي وبيلي» (Motte-and-Bailey Fallacy) في الخطاب الإيديولوجي والإعلامي المعاصر؟",
+    "textEn": "What sophisticated rhetorical maneuver is the 'Motte-and-Bailey Fallacy'?",
+    "optionsAr": [
+      "مهاجمة الطرفين المتنازعين في وقت واحد",
+      "استخدام ألفاظ لاتينية لإرباك المستمع",
+      "الترويج لادّعاء جريء ومثير للجدل يصعب الدفاع عنه (الـ Bailey)، ثم التراجع فوراً عند النقد إلى عبارة بديهية مائعة يتفق معها الجميع (الـ Motte) والادّعاء أنه لم يقل سواها!",
+      "تأجيل الرد حتى ينسى الجمهور السؤال"
+    ],
+    "optionsEn": [
+      "Attacking both sides simultaneously",
+      "Using obscure jargon to intimidate",
+      "Advancing a bold, controversial claim (the Bailey), retreating under scrutiny to a trivial platitude nobody denies (the Motte), then returning to the bold claim once pressure fades!",
+      "Stalling until the audience forgets"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "استعير الاسم من قلاع العصور الوسطى: الفناء الواسع الخصب (Bailey) يصعب الدفاع عنه، والبرج الحصين الصغير (Motte) يُلجأ إليه وقت الهجوم فقط!",
+    "explanationEn": "Named after medieval castles: live in the expansive Bailey, retreat to the defensible Motte only when challenged.",
+    "source": "مراجع التفكير النقدي والمنطق التطبيقي والمغالطات والمنهج العلمي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "critical_thinking_very_hard_004",
+    "categoryId": "critical_thinking",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "في نظرية الاستدلال، ما «تحيز الدليل الصامت» مقابل «إهمال المقام» (Denominator Neglect) في قراءة أخبار الجرائم واللقاحات والطيران؟",
+    "textEn": "What statistical blind spot is 'Denominator Neglect' when evaluating news headlines about accidents, crime, or medicine?",
+    "optionsAr": [
+      "إغفال القسمة على الصفر في المعادلات",
+      "تفضيل النسب المئوية على الأعداد المطلقة دائماً",
+      "الخلط بين الوسيط والمنوال",
+      "التركيز الانفعالي على عدد الحالات الصادم في البسط (مثلاً 50 حادثاً) مع تجاهل حجم «المقام» الإجمالي (مثلاً 50 مليون رحلة — أي نسبة 0.0001% فقط!)"
+    ],
+    "optionsEn": [
+      "Dividing by zero in algebra",
+      "Always preferring percentages over counts",
+      "Confusing median with mode",
+      "Fixating emotionally on a vivid numerator (e.g., 50 incidents) while ignoring the massive denominator (e.g., 50 million safe trips = 0.0001%)"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "عند قراءة أي رقم صادم في الأخبار، أول سؤال للتفكير النقدي هو: «مقارنةً بكم؟ وما هو المقام؟».",
+    "explanationEn": "The first question of quantitative literacy for any alarming headline is always: 'Out of how many?'",
+    "source": "مراجع التفكير النقدي والمنطق التطبيقي والمغالطات والمنهج العلمي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "critical_thinking_genius_001",
+    "categoryId": "critical_thinking",
+    "difficulty": "genius",
+    "questionType": "objective",
+    "textAr": "في التفكير الاستراتيجي والتحليل، ما «مفارقة المهارة» (Paradox of Skill) التي صاغها مايكل موبوسين لتفسير لماذا يصبح دور «الحظ» أكبر تحديداً عندما يرتفع مستوى المهارة للجميع؟",
+    "textEn": "What counterintuitive insight does Michael Mauboussin's 'Paradox of Skill' reveal about elite sports, finance, and science?",
+    "optionsAr": [
+      "عندما يرتفع مستوى المهارة المطلقة لدى جميع المنافسين ويصبحون قريبين جداً من القمة، يتقلص «التباين في المهارة» بينهم فيصبح «الحظ» النسبي هو المرجّح الأكبر لنتيجة المباراة الواحدة!",
+      "كلما زادت المهارة اختفى الحظ نهائياً بنسبة 100%",
+      "الهواة يعتمدون على الحظ أقل من المحترفين",
+      "لا علاقة بين التباين التنافسي والنتائج"
+    ],
+    "optionsEn": [
+      "As absolute skill rises across all elite competitors, the GAP between them narrows—so luck plays a larger relative role in deciding any single close contest!",
+      "Higher skill eliminates luck 100%",
+      "Amateurs rely less on luck than pros",
+      "Skill variance has no impact on outcomes"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "في دوري أبطال أوروبا أو أسواق المال الاحترافية، لأن كل المنافسين عباقرة مدربون، تصبح كرة مرتدة من القائم أكثر حسماً من الفارق الهائل بين محترف وهاوٍ!",
+    "explanationEn": "When every player is world-class, tiny random deflections decide matches more often than in amateur lopsided games.",
+    "source": "مراجع التفكير النقدي والمنطق التطبيقي والمغالطات والمنهج العلمي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "critical_thinking_genius_002",
+    "categoryId": "critical_thinking",
+    "difficulty": "genius",
+    "questionType": "objective",
+    "textAr": "في الفلسفة والمنطق التطبيقي، ما «قانون براندوليني / مبدأ عدم تماثل الهراء» (Brandolini's Law) الذي يشرح أزمة التضليل الرقمي الحديث؟",
+    "textEn": "What harsh informational asymmetry does Brandolini's Law ('Bullshit Asymmetry Principle') state?",
+    "optionsAr": [
+      "المعلومات الصحيحة تنتشر أسرع عشر مرات من الشائعات",
+      "كمية الجهد والوقت والأدلة اللازمة لتفنيد معلومة مضللة واحدة أكبر بـ«رتبة عشرية كاملة» (عشرة أضعاف فأكثر) من الجهد اللازم لاختلاقها ونشرها!",
+      "الشائعات تختفي تلقائياً خلال 48 ساعة",
+      "كل معلومة مكررة ثلاث مرات تصبح موثوقة"
+    ],
+    "optionsEn": [
+      "Truth spreads 10x faster than rumors",
+      "The energy needed to refute falsehoods is an order of magnitude larger than the energy required to produce them!",
+      "Misinformation decays naturally in 48 hours",
+      "Claims repeated thrice gain reliability"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "لذا يقتضي التفكير النقدي نقل «عبء الإثبات» للمُدّعي والمطالبة بالمصدر الأولي بدل الاستنزاف في تفنيد سيل لا ينتهي من الادعاءات المجانية.",
+    "explanationEn": "Brandolini's Law highlights why demanding primary sources and enforcing burden of proof is vital.",
+    "source": "مراجع التفكير النقدي والمنطق التطبيقي والمغالطات والمنهج العلمي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "critical_thinking_genius_003",
+    "categoryId": "critical_thinking",
+    "difficulty": "genius",
+    "questionType": "objective",
+    "textAr": "في المنهج التحليلي والاحتمالات، ما «تحديث بايز المعرفي» (Bayesian Updating) الذي يميز «المتنبئين الخارقين» (Superforecasters) في أبحاث فيليب تيتلوك؟",
+    "textEn": "According to Philip Tetlock's 'Superforecasting' research, what disciplined mental habit most strongly separates elite forecasters from famous TV pundits?",
+    "optionsAr": [
+      "التمسك بأول حدس جريء وعدم تغييره أبداً",
+      "الاعتماد على نظرية شاملة واحدة (القنفذ) لتفسير كل شيء",
+      "البدء بمعدل الأساس (النظرة الخارجية) ثم تحديث الاحتمالات «تدريجياً بجرعات متناسبة» كلما ظهر دليل جديد، وتجنّب اليقين المطلق (0% أو 100%) واختلاف الهوية عن التوقع",
+      "إعطاء توقعات قطعية بنسبة 100% لإظهار الثقة"
+    ],
+    "optionsEn": [
+      "Sticking fiercely to one's first gut instinct",
+      "Relying on one grand ideological theory ('Hedgehog')",
+      "Anchoring on outside-view base rates, updating probabilities incrementally as new evidence arrives, and avoiding dogmatic 0%/100% certainties ('Fox' mindset)",
+      "Giving 100% confident verdicts to sound authoritative"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "أظهر تيتلوك أن «الثعالب» (الذين يدمجون وجهات نظر متعددة ويحدّثون تقديراتهم بهدوء) يتفوقون باستمرار على «القنافذ» ذوي الأيديولوجيا الواحدة.",
+    "explanationEn": "Tetlock showed humble, evidence-updating 'Foxes' systematically beat dogmatic celebrity 'Hedgehogs'.",
+    "source": "مراجع التفكير النقدي والمنطق التطبيقي والمغالطات والمنهج العلمي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "critical_thinking_genius_004",
+    "categoryId": "critical_thinking",
+    "difficulty": "genius",
+    "questionType": "objective",
+    "textAr": "في تحليل النظم المعقدة، ما «المعرفة الضمنية / مشكلة الحساب الاقتصادي» أو «أثر الشارع المضاء» (Streetlight Effect) الذي يضلّل الباحثين وصناع القرار؟",
+    "textEn": "What observational bias is known as the 'Streetlight Effect' (Drunkard's Search) in scientific research and analytics?",
+    "optionsAr": [
+      "إضاءة الشوارع تزيد معدل الجريمة ليلاً",
+      "الإكثار من الرسوم البيانية يخفي الأخطاء",
+      "البيانات الضخمة تغني دائماً عن الفرضيات",
+      "البحث عن الإجابة فقط حيث يسهل القياس وتتوفر البيانات (تحت عمود الإنارة) بدلاً من البحث حيث تقع الحقيقة والمشكلة فعلياً في الظلام!"
+    ],
+    "optionsEn": [
+      "Streetlights increase nighttime crime",
+      "Charts obscure statistical errors",
+      "Big data makes hypotheses obsolete",
+      "Searching only where data is easy to measure ('under the streetlight') rather than where the true cause actually resides!"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "استعير الاسم من النكتة الشهيرة عن رجل أضاع مفاتيحه في الزقاق المظلم فراح يبحث عنها تحت مصباح الشارع «لأن الضوء هنا أفضل»!",
+    "explanationEn": "Like looking for lost keys under a lamppost solely because 'the light is better here', metrics bias pulls inquiry away from reality.",
+    "source": "مراجع التفكير النقدي والمنطق التطبيقي والمغالطات والمنهج العلمي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  }
+]

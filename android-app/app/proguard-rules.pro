@@ -4,9 +4,13 @@
 -optimizationpasses 5
 -renamesourcefileattribute SourceFile
 
-# Keep Gson / Firestore data models & local question deserialization
+# Keep Gson / Firestore data models & local vault deserialization
 -keep class com.tahaddi.aloqool.data.model.** { *; }
 -keep class com.tahaddi.aloqool.data.local.LocalQuestion { *; }
+-keep class com.tahaddi.aloqool.data.local.QuestionHistoryRecord { *; }
+-keep class com.tahaddi.aloqool.data.local.PlayLearnCardProgress { *; }
+-keep class com.tahaddi.aloqool.data.local.SavedStudentLesson { *; }
+-keep class com.tahaddi.aloqool.data.local.LessonMetadata { *; }
 -keepattributes Signature
 -keepattributes *Annotation*
 
@@ -17,6 +21,19 @@
 # Keep WebRTC native JNI bindings
 -keep class org.webrtc.** { *; }
 -dontwarn org.webrtc.**
+
+# Keep Tesseract 5 LSTM & Leptonica native JNI bindings
+-keep class com.googlecode.tesseract.** { *; }
+-keep class com.googlecode.leptonica.** { *; }
+-dontwarn com.googlecode.tesseract.**
+-dontwarn com.googlecode.leptonica.**
+
+# Keep PDFBox-Android text extraction
+-keep class com.tom_roush.pdfbox.** { *; }
+-dontwarn com.tom_roush.**
+-dontwarn org.bouncycastle.**
+-dontwarn java.awt.**
+-dontwarn javax.imageio.**
 
 # Strip ALL Android Log calls in Release builds (zero telemetry/debug leakage)
 -assumenosideeffects class android.util.Log {

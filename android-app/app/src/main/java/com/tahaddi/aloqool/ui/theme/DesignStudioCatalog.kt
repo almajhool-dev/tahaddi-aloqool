@@ -329,24 +329,37 @@ object DesignStudioCatalog {
         else -> FontFamily.SansSerif
     }
 
-    fun arabicCategoryName(catId: String?): String = when (catId) {
-        "general_culture" -> "ثقافة عامة"
-        "religious_islamic" -> "دينية وإسلامية"
-        "sports_football" -> "الرياضة وكرة القدم"
-        "philosophy_deep" -> "الفلسفة والتفكير"
+    fun arabicCategoryName(catId: String?): String = when (catId?.lowercase()) {
+        "football", "sports_football" -> "كرة القدم"
+        "world_sports" -> "الرياضة العالمية"
+        "religious_islamic" -> "الدين"
+        "philosophy_deep" -> "الفلسفة"
         "psychology" -> "علم النفس"
-        "personal_life" -> "الحياة والتجارب"
+        "personal_life" -> "الأسئلة الشخصية"
+        "open_ended" -> "الأسئلة الحرة"
+        "general_culture" -> "الثقافة العامة"
+        "history", "history_geo" -> "التاريخ"
+        "geography" -> "الجغرافيا"
+        "science", "science_tech" -> "العلوم"
+        "technology" -> "التكنولوجيا"
         "logic_puzzles" -> "الذكاء والألغاز"
-        "science_tech" -> "العلوم والتكنولوجيا"
-        "history_geo" -> "التاريخ والجغرافيا"
-        "open_ended" -> "أسئلة مفتوحة"
-        "embarrassing_debate" -> "نقاش وأسئلة جريئة"
-        else -> "عامة"
+        "mathematics" -> "الرياضيات"
+        "literature" -> "الأدب"
+        "art" -> "الفن"
+        "historical_figures" -> "الشخصيات التاريخية"
+        "countries_peoples" -> "الدول والشعوب"
+        "social_questions", "embarrassing_debate" -> "الأسئلة الاجتماعية"
+        "critical_thinking" -> "التفكير والتحليل"
+        else -> "الثقافة العامة"
     }
 
-    fun arabicDifficultyName(diff: String?): String = when (diff) {
-        "easy" -> "متقدّم"
-        "very_hard" -> "نخبة العباقرة"
-        else -> "عميق"
+    fun arabicDifficultyName(diff: String?): String = when (diff?.lowercase()) {
+        "very_easy" -> "سهل جداً"
+        "easy" -> "سهل"
+        "medium" -> "متوسط"
+        "hard" -> "صعب"
+        "very_hard" -> "صعب جداً"
+        "genius" -> "مستوى العباقرة"
+        else -> "متوسط"
     }
 }

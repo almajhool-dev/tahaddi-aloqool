@@ -1,5 +1,6 @@
 package com.tahaddi.aloqool.ui.screens
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -25,6 +26,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.tahaddi.aloqool.data.model.LeaderboardLogic
 import com.tahaddi.aloqool.service.Totp2FAHelper
 import com.tahaddi.aloqool.ui.GameViewModel
 import com.tahaddi.aloqool.ui.UiState
@@ -152,6 +154,11 @@ fun FriendsScreen(state: UiState, vm: GameViewModel) {
                                 }
                             }
                             IconButton(
+                                onClick = { vm.openListenTogether() }
+                            ) {
+                                Icon(Icons.Default.Headphones, contentDescription = "استمع مع صديقك", tint = RoyalPurple)
+                            }
+                            IconButton(
                                 onClick = { vm.openDirectChat(friend) }
                             ) {
                                 Icon(Icons.Default.Chat, contentDescription = "محادثة ومكالمة", tint = RoyalEmerald)
@@ -176,7 +183,11 @@ fun FriendsScreen(state: UiState, vm: GameViewModel) {
 @Composable
 fun ChallengesScreen(state: UiState, vm: GameViewModel, onNavigate: (String) -> Unit) {
     val lang = state.language
-    LaunchedEffect(Unit) { vm.refreshChallenges() }
+    var tabIndex by remember { mutableIntStateOf(0) } // 0 = 1v1 Challenges, 1 = Tournaments
+    LaunchedEffect(Unit) {
+        vm.refreshChallenges()
+        vm.refreshTournaments()
+    }
 
     Column(
         modifier = Modifier
@@ -184,14 +195,83 @@ fun ChallengesScreen(state: UiState, vm: GameViewModel, onNavigate: (String) -> 
             .padding(16.dp)
     ) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-            Text(tr(lang, "التحديات", "Challenges"), fontSize = 22.sp, fontWeight = FontWeight.ExtraBold)
-            IconButton(onClick = { vm.refreshChallenges() }) {
+            Text(tr(lang, "التحديات والبطولات", "Challenges & Tournaments"), fontSize = 21.sp, fontWeight = FontWeight.ExtraBold)
+            IconButton(onClick = { vm.refreshChallenges(); vm.refreshTournaments() }) {
                 Icon(Icons.Default.Refresh, contentDescription = null)
             }
         }
+        Spacer(Modifier.height(8.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+            FilterChip(
+                selected = tabIndex == 0,
+                onClick = { tabIndex = 0 },
+                label = { Text(tr(lang, "تحدّيات الأصدقاء (${state.challenges.size})", "1v1 Duels (${state.challenges.size})"), fontWeight = FontWeight.Bold) },
+                modifier = Modifier.weight(1f)
+            )
+            FilterChip(
+                selected = tabIndex == 1,
+                onClick = { tabIndex = 1 },
+                label = { Text(tr(lang, "البطولات (${state.tournaments.size})", "Tournaments (${state.tournaments.size})"), fontWeight = FontWeight.Bold) },
+                modifier = Modifier.weight(1f)
+            )
+        }
         Spacer(Modifier.height(10.dp))
 
-        if (state.challenges.isEmpty()) {
+        if (tabIndex == 1) {
+            val myUid = state.user?.id.orEmpty()
+            LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                items(state.tournaments, key = { it.id }) { t ->
+                    val joined = myUid in t.participantIds
+                    val full = t.participantIds.size >= t.maxParticipants
+                    val typeLabel = when (t.type) {
+                        "DAILY" -> "بطولة يومية"
+                        "WEEKLY" -> "بطولة أسبوعية"
+                        "GLOBAL" -> "بطولة عالمية"
+                        "CATEGORY" -> "بطولة تصنيف"
+                        "DIFFICULTY" -> "بطولة مستوى"
+                        else -> t.type
+                    }
+                    GameCard3D(accent = if (joined) RoyalEmerald else RoyalGold, modifier = Modifier.fillMaxWidth()) {
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                            Text(if (lang == "en") t.titleEn else t.titleAr, fontWeight = FontWeight.ExtraBold, fontSize = 15.sp, color = RoyalGold, modifier = Modifier.weight(1f))
+                            Surface(shape = RoundedCornerShape(8.dp), color = RoyalBlue.copy(alpha = 0.22f)) {
+                                Text(typeLabel, fontSize = 10.sp, fontWeight = FontWeight.Bold, color = RoyalGold, modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp))
+                            }
+                        }
+                        Spacer(Modifier.height(4.dp))
+                        Text(
+                            "${DesignStudioCatalog.arabicCategoryName(t.categoryId)} • ${DesignStudioCatalog.arabicDifficultyName(t.difficulty)} • ${t.scheduleLabelAr}",
+                            fontSize = 11.sp,
+                            color = RoyalEmerald,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Spacer(Modifier.height(4.dp))
+                        Text("القواعد: ${t.rulesAr}", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text("الجائزة: ${t.prizeAr}", fontSize = 11.sp, color = RoyalGold, fontWeight = FontWeight.Bold)
+                        Spacer(Modifier.height(8.dp))
+                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+                            Text("المشاركون: ${t.participantIds.size}/${t.maxParticipants}", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                            Button(
+                                onClick = { vm.joinTournament(t.id) },
+                                enabled = !joined && !full,
+                                colors = ButtonDefaults.buttonColors(containerColor = if (joined) RoyalEmerald else RoyalGold, contentColor = Color(0xFF111827)),
+                                shape = RoundedCornerShape(12.dp)
+                            ) {
+                                Text(
+                                    when {
+                                        joined -> "مسجّل في البطولة ✓"
+                                        full -> "اكتمل العدد"
+                                        else -> "انضمام للبطولة"
+                                    },
+                                    fontWeight = FontWeight.ExtraBold,
+                                    fontSize = 12.sp
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        } else if (state.challenges.isEmpty()) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Icon(Icons.Default.EmojiEvents, contentDescription = null, tint = RoyalGold, modifier = Modifier.size(56.dp))
@@ -745,64 +825,166 @@ fun PublicPlayerProfileDialog(
 @Composable
 fun LeaderboardScreen(state: UiState, vm: GameViewModel) {
     val lang = state.language
-    LaunchedEffect(Unit) { vm.refreshLeaderboard(state.leaderboardScope) }
+    LaunchedEffect(Unit) { vm.refreshLeaderboard(state.leaderboardScope, force = true) }
 
-    Column(
+    val sliced = remember(state.leaderboard, state.leaderboardTopLimit) {
+        LeaderboardLogic.sliceTop(state.leaderboard, state.leaderboardTopLimit)
+    }
+
+    val scopes = listOf(
+        "global" to tr(lang, "العالم", "World"),
+        "country" to tr(lang, "دولتي", "My Country"),
+        "friends" to tr(lang, "الأصدقاء", "Friends"),
+        "weekly" to tr(lang, "الأسبوع", "Weekly"),
+        "monthly" to tr(lang, "الشهر", "Monthly"),
+        "category" to tr(lang, "التصنيف", "Category")
+    )
+
+    LazyColumn(
         modifier = Modifier
             .fillMaxSize()
-            .padding(16.dp)
+            .padding(horizontal = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+        contentPadding = PaddingValues(vertical = 14.dp)
     ) {
-        Text(tr(lang, "لوحة ترتيب اللاعبين", "Leaderboard"), fontSize = 22.sp, fontWeight = FontWeight.ExtraBold)
-        Spacer(Modifier.height(10.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            FilterChip(
-                selected = state.leaderboardScope == "global",
-                onClick = { vm.refreshLeaderboard("global", force = true) },
-                label = { Text(tr(lang, "الترتيب العالمي", "Global")) }
-            )
-            FilterChip(
-                selected = state.leaderboardScope == "friends",
-                onClick = { vm.refreshLeaderboard("friends", force = true) },
-                label = { Text(tr(lang, "بين الأصدقاء", "Friends")) }
-            )
+        item {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+                Column {
+                    Text(tr(lang, "التصنيفات العالمية — TOP 100", "Global Rankings — TOP 100"), fontSize = 21.sp, fontWeight = FontWeight.ExtraBold)
+                    Text("منافسة عادلة حسب النقاط، الانتصارات، ومعدل الفوز", fontSize = 11.sp, color = RoyalGold)
+                }
+                IconButton(onClick = { vm.refreshLeaderboard(state.leaderboardScope, force = true) }) {
+                    Icon(Icons.Default.Refresh, contentDescription = null)
+                }
+            }
         }
-        Spacer(Modifier.height(12.dp))
-        LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            items(state.leaderboard, key = { it.userId }) { entry ->
-                Card(
-                    shape = RoundedCornerShape(16.dp),
-                    colors = CardDefaults.cardColors(
-                        containerColor = if (entry.isCurrentUser) RoyalGold.copy(alpha = 0.2f) else MaterialTheme.colorScheme.surfaceVariant
-                    ),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable { vm.inspectPlayer(entry.userId) }
-                ) {
-                    Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Text(
-                            "#${entry.rank}",
-                            fontWeight = FontWeight.ExtraBold,
-                            fontSize = 18.sp,
-                            color = when (entry.rank) {
-                                1 -> RoyalGold
-                                2 -> Color(0xFFE2E8F0)
-                                3 -> Color(0xFFCD7F32)
-                                else -> MaterialTheme.colorScheme.onSurfaceVariant
-                            },
-                            modifier = Modifier.width(42.dp)
+
+        // 6 Scopes Selector
+        item {
+            LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                items(scopes) { (key, lbl) ->
+                    FilterChip(
+                        selected = state.leaderboardScope == key,
+                        onClick = { vm.refreshLeaderboard(key, force = true) },
+                        label = { Text(lbl, fontSize = 11.sp, fontWeight = FontWeight.Bold) }
+                    )
+                }
+            }
+        }
+
+        // Category sub-filter when "category" scope is active
+        if (state.leaderboardScope == "category") {
+            item {
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    items(vm.firebase.questionEngine.categories.map { it.id }) { catId ->
+                        FilterChip(
+                            selected = state.leaderboardCategory == catId,
+                            onClick = { vm.refreshLeaderboard("category", categoryId = catId, force = true) },
+                            label = { Text(DesignStudioCatalog.arabicCategoryName(catId), fontSize = 10.sp) }
                         )
-                        PlayerAvatar(entry.photoUrl, entry.displayName, 40)
-                        Spacer(Modifier.width(10.dp))
-                        Column(Modifier.weight(1f)) {
-                            Text(entry.displayName, fontWeight = FontWeight.Bold)
+                    }
+                }
+            }
+        }
+
+        // Dedicated TOP 1 / TOP 3 / TOP 4 / TOP 10 / TOP 100 Tabs
+        item {
+            LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                items(LeaderboardLogic.TOP_TIERS) { tierN ->
+                    FilterChip(
+                        selected = state.leaderboardTopLimit == tierN,
+                        onClick = { vm.setLeaderboardTopLimit(tierN) },
+                        label = {
                             Text(
-                                "@${entry.username ?: "..."} • Lv.${entry.level} • ${entry.wins}W / ${entry.losses}L",
-                                fontSize = 12.sp,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                                "TOP $tierN",
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.ExtraBold,
+                                color = if (state.leaderboardTopLimit == tierN) RoyalGold else MaterialTheme.colorScheme.onSurface
                             )
                         }
-                        Text("${entry.rankScore}", fontWeight = FontWeight.ExtraBold, color = RoyalGold)
+                    )
+                }
+            }
+        }
+
+        // Champion Spotlight Card for TOP 1 when entries exist
+        val top1 = sliced.firstOrNull()
+        if (top1 != null) {
+            item {
+                val cInfo = com.tahaddi.aloqool.data.local.GlobalCountriesCatalog.byIso(top1.countryIso)
+                GameCard3D(accent = RoyalGold, modifier = Modifier.fillMaxWidth().clickable { vm.inspectPlayer(top1.userId) }) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        PlayerAvatar(top1.photoUrl, top1.displayName, 58, borderColor = RoyalGold)
+                        Column(Modifier.weight(1f)) {
+                            Text("TOP 1 • بطل الصدارة", fontSize = 11.sp, fontWeight = FontWeight.ExtraBold, color = RoyalGold)
+                            Text("${cInfo.flag} ${top1.displayName}", fontWeight = FontWeight.ExtraBold, fontSize = 17.sp)
+                            Text(
+                                "المستوى ${top1.level} • ${top1.wins} فوز • نسبة الفوز ${top1.winRate}%",
+                                fontSize = 11.sp,
+                                color = RoyalEmerald,
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
+                        Column(horizontalAlignment = Alignment.End) {
+                            val scoreVal = when (state.leaderboardScope) {
+                                "weekly" -> top1.weeklyScore
+                                "monthly" -> top1.monthlyScore
+                                "category" -> top1.categoryScore
+                                else -> top1.rankScore
+                            }
+                            Text("$scoreVal", fontWeight = FontWeight.ExtraBold, fontSize = 20.sp, color = RoyalGold)
+                            Text("نقطة", fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
                     }
+                }
+            }
+        }
+
+        // Ranked Players List (TOP 1 / TOP 3 / TOP 4 / TOP 10 / TOP 100)
+        items(sliced, key = { it.userId }) { entry ->
+            val cInfo = com.tahaddi.aloqool.data.local.GlobalCountriesCatalog.byIso(entry.countryIso)
+            val displayPoints = when (state.leaderboardScope) {
+                "weekly" -> entry.weeklyScore
+                "monthly" -> entry.monthlyScore
+                "category" -> entry.categoryScore
+                else -> entry.rankScore
+            }
+            val rankBadgeColor = when (entry.rank) {
+                1 -> RoyalGold
+                2 -> Color(0xFFE2E8F0)
+                3 -> Color(0xFFCD7F32)
+                4 -> RoyalEmerald
+                else -> MaterialTheme.colorScheme.onSurfaceVariant
+            }
+            Card(
+                shape = RoundedCornerShape(16.dp),
+                border = if (entry.rank <= 4) BorderStroke(1.2.dp, rankBadgeColor.copy(alpha = 0.7f)) else null,
+                colors = CardDefaults.cardColors(
+                    containerColor = if (entry.isCurrentUser) RoyalGold.copy(alpha = 0.2f) else MaterialTheme.colorScheme.surfaceVariant
+                ),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { vm.inspectPlayer(entry.userId) }
+            ) {
+                Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        "#${entry.rank}",
+                        fontWeight = FontWeight.ExtraBold,
+                        fontSize = 17.sp,
+                        color = rankBadgeColor,
+                        modifier = Modifier.width(42.dp)
+                    )
+                    PlayerAvatar(entry.photoUrl, entry.displayName, 42, borderColor = rankBadgeColor)
+                    Spacer(Modifier.width(10.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text("${cInfo.flag} ${entry.displayName}", fontWeight = FontWeight.Bold, maxLines = 1)
+                        Text(
+                            "@${entry.username ?: "..."} • Lv.${entry.level} • ${entry.wins}W/${entry.losses}L • ${entry.winRate}%",
+                            fontSize = 11.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    Text("$displayPoints", fontWeight = FontWeight.ExtraBold, color = RoyalGold, fontSize = 15.sp)
                 }
             }
         }
@@ -921,15 +1103,56 @@ fun SettingsScreen(
                             )
                         }
                     }
-                    Text(activeDialect.nativeHumanPackNoteAr, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    OutlinedButton(
-                        onClick = { vm.speakDialectFeedback("correct") },
-                        shape = RoundedCornerShape(12.dp),
+                    Surface(
+                        shape = RoundedCornerShape(10.dp),
+                        color = if (vm.dialectVoice.hasAuthenticHumanPack(state.dialectCode)) RoyalEmerald.copy(alpha = 0.16f) else RoyalGold.copy(alpha = 0.12f),
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Icon(Icons.Default.VolumeUp, contentDescription = null, modifier = Modifier.size(18.dp))
-                        Spacer(Modifier.width(6.dp))
-                        Text("تجربة صوت اللهجة المختارة الآن", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                        Text(
+                            vm.dialectVoice.honestStatusBadgeAr(state.dialectCode),
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = if (vm.dialectVoice.hasAuthenticHumanPack(state.dialectCode)) RoyalEmerald else RoyalGold,
+                            modifier = Modifier.padding(10.dp)
+                        )
+                    }
+                    var phoneticInput by remember { mutableStateOf(vm.session.phoneticName) }
+                    OutlinedTextField(
+                        value = phoneticInput,
+                        onValueChange = {
+                            phoneticInput = it.take(30)
+                            vm.session.phoneticName = phoneticInput
+                        },
+                        label = { Text("النطق الصوتي لاسمك عند الفوز (اختياري للأسماء المزخرفة)", fontSize = 11.sp) },
+                        placeholder = { Text("مثال: محمد أو سارة") },
+                        singleLine = true,
+                        shape = RoundedCornerShape(12.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        val samples = listOf(
+                            "correct" to "صحيح",
+                            "wrong" to "خطأ",
+                            "win" to "فوز + اسمي",
+                            "loss" to "خسارة",
+                            "match_start" to "بداية",
+                            "level_up" to "مستوى جديد"
+                        )
+                        items(samples) { (evKey, lbl) ->
+                            OutlinedButton(
+                                onClick = {
+                                    if (evKey == "win") {
+                                        vm.speakWinnerName(user?.displayName ?: "البطل")
+                                    } else {
+                                        vm.speakDialectFeedback(evKey)
+                                    }
+                                },
+                                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
+                                shape = RoundedCornerShape(10.dp)
+                            ) {
+                                Text("▶ $lbl", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                            }
+                        }
                     }
 
                     HorizontalDivider()

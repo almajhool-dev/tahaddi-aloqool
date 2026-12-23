@@ -1,0 +1,626 @@
+[
+  {
+    "id": "mathematics_very_easy_001",
+    "categoryId": "mathematics",
+    "difficulty": "very_easy",
+    "questionType": "objective",
+    "textAr": "ما مجموع قياسات الزوايا الداخلية لأي مثلث في الهندسة الإقليدية المسطّحة؟",
+    "textEn": "What is the sum of interior angles of any triangle in flat Euclidean geometry?",
+    "optionsAr": [
+      "180 درجة",
+      "90 درجة",
+      "270 درجة",
+      "360 درجة"
+    ],
+    "optionsEn": [
+      "180 degrees",
+      "90 degrees",
+      "270 degrees",
+      "360 degrees"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "في المستوى الإقليدي يساوي مجموع زوايا أي مثلث 180°، بينما يزيد عنها على سطح الكرة.",
+    "explanationEn": "In Euclidean space triangle angles sum to 180° (more on a sphere, less on a hyperbolic surface).",
+    "source": "مراجع الرياضيات البحتة ونظرية الأعداد والتحليل الرياضي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "mathematics_very_easy_002",
+    "categoryId": "mathematics",
+    "difficulty": "very_easy",
+    "questionType": "objective",
+    "textAr": "ما العدد الأولي الزوجي الوحيد في مجموعة الأعداد الطبيعية؟",
+    "textEn": "What is the ONLY even prime number?",
+    "optionsAr": [
+      "0",
+      "2",
+      "4",
+      "1"
+    ],
+    "optionsEn": [
+      "0",
+      "2",
+      "4",
+      "1"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "كل عدد زوجي أكبر من 2 يقبل القسمة على 2، لذا يبقى 2 العدد الأولي الزوجي الوحيد.",
+    "explanationEn": "Every even integer > 2 is divisible by 2, leaving 2 as the unique even prime.",
+    "source": "مراجع الرياضيات البحتة ونظرية الأعداد والتحليل الرياضي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "mathematics_very_easy_003",
+    "categoryId": "mathematics",
+    "difficulty": "very_easy",
+    "questionType": "objective",
+    "textAr": "ما قيمة العدد 0! (مضروب الصفر) بالتعريف الرياضي القياسي في التوافقيات؟",
+    "textEn": "What is the value of 0! (zero factorial) by standard combinatorial definition?",
+    "optionsAr": [
+      "0",
+      "غير معرّف",
+      "1",
+      "−1"
+    ],
+    "optionsEn": [
+      "0",
+      "Undefined",
+      "1",
+      "-1"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "يوجد طريقة واحدة بالضبط لترتيب مجموعة فارغة (الترتيب الفارغ)، وتجعل صيغ التوافيق C(n,n)=1 متسقة.",
+    "explanationEn": "There is exactly 1 way to permute zero objects, keeping n! = n·(n−1)! consistent.",
+    "source": "مراجع الرياضيات البحتة ونظرية الأعداد والتحليل الرياضي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "mathematics_very_easy_004",
+    "categoryId": "mathematics",
+    "difficulty": "very_easy",
+    "questionType": "objective",
+    "textAr": "في مثلث قائم الزاوية طولا ضلعيه القائمين 6 سم و8 سم، كم يبلغ طول الوتر وفق مبرهنة فيثاغورس؟",
+    "textEn": "In a right triangle with legs 6 cm and 8 cm, what is the exact hypotenuse length by the Pythagorean theorem?",
+    "optionsAr": [
+      "12 سم",
+      "14 سم",
+      "9 سم",
+      "10 سم"
+    ],
+    "optionsEn": [
+      "12 cm",
+      "14 cm",
+      "9 cm",
+      "10 cm"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "√(6² + 8²) = √(36 + 64) = √100 = 10 سم.",
+    "explanationEn": "√(36 + 64) = √100 = 10 cm.",
+    "source": "مراجع الرياضيات البحتة ونظرية الأعداد والتحليل الرياضي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "mathematics_easy_001",
+    "categoryId": "mathematics",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "ما النسبة الثابتة التقريبية لـ«النسبة الذهبية» (φ) الناتجة عن (1 + √5) / 2 والتي تقترب منها نسبة كل حدين متتاليين في متتالية فيبوناتشي؟",
+    "textEn": "What is the approximate value of the Golden Ratio φ = (1 + √5)/2 approached by consecutive Fibonacci ratios?",
+    "optionsAr": [
+      "1.618",
+      "1.414",
+      "2.718",
+      "3.141"
+    ],
+    "optionsEn": [
+      "1.618",
+      "1.414",
+      "2.718",
+      "3.141"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "تحقق النسبة الذهبية المعادلة φ² = φ + 1 وتساوي تقريباً 1.6180339.",
+    "explanationEn": "φ satisfies φ² = φ + 1 ≈ 1.6180339.",
+    "source": "مراجع الرياضيات البحتة ونظرية الأعداد والتحليل الرياضي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "mathematics_easy_002",
+    "categoryId": "mathematics",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "ما مجموع الأعداد الصحيحة المتتالية من 1 إلى 100 باستخدام صيغة غاوس n(n+1)/2؟",
+    "textEn": "What is the exact sum of all integers from 1 to 100 using Gauss's formula n(n+1)/2?",
+    "optionsAr": [
+      "5,000",
+      "5,050",
+      "4,950",
+      "5,100"
+    ],
+    "optionsEn": [
+      "5,000",
+      "5,050",
+      "4,950",
+      "5,100"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "100 × 101 / 2 = 5,050؛ وقد حسبها كارل فريدريش غاوس طفلاً بجمع الأزواج (1+100=101 × 50 زوجاً).",
+    "explanationEn": "100 × 101 / 2 = 5,050 (50 pairs summing to 101).",
+    "source": "مراجع الرياضيات البحتة ونظرية الأعداد والتحليل الرياضي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "mathematics_easy_003",
+    "categoryId": "mathematics",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "أي عدد من الأعداد التالية يُعد عدداً «تاماً» (Perfect Number) يساوي مجموع قواسمه الموجبة الفعلية؟",
+    "textEn": "Which of the following is a 'Perfect Number' equal to the sum of its proper positive divisors?",
+    "optionsAr": [
+      "24",
+      "36",
+      "28 (1 + 2 + 4 + 7 + 14)",
+      "18"
+    ],
+    "optionsEn": [
+      "24",
+      "36",
+      "28 (1 + 2 + 4 + 7 + 14)",
+      "18"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "الأعداد التامة الأولى هي 6 و28 و496 و8128 وجميعها مرتبطة بأعداد ميرسين الأولية.",
+    "explanationEn": "The first perfect numbers are 6, 28, 496, and 8128.",
+    "source": "مراجع الرياضيات البحتة ونظرية الأعداد والتحليل الرياضي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "mathematics_easy_004",
+    "categoryId": "mathematics",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "في حساب المثلثات، ما قيمة sin²(θ) + cos²(θ) لأي زاوية حقيقية θ؟",
+    "textEn": "In trigonometry, what is the value of sin²(θ) + cos²(θ) for ANY real angle θ?",
+    "optionsAr": [
+      "0 دائماً",
+      "tan(θ)",
+      "2",
+      "1 دائماً"
+    ],
+    "optionsEn": [
+      "Always 0",
+      "tan(θ)",
+      "2",
+      "Always 1"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "تُعرف هذه المتطابقة بمتطابقة فيثاغورس المثلثية وتنطبق على دائرة الوحدة لكل زاوية حقيقية.",
+    "explanationEn": "The Pythagorean trigonometric identity equals 1 for all real θ.",
+    "source": "مراجع الرياضيات البحتة ونظرية الأعداد والتحليل الرياضي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "mathematics_medium_001",
+    "categoryId": "mathematics",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "ما القيمة الدقيقة لمجموع المتسلسلة الهندسية اللانهائية: 1/2 + 1/4 + 1/8 + 1/16 + ...؟",
+    "textEn": "What is the exact sum of the infinite geometric series 1/2 + 1/4 + 1/8 + 1/16 + ...?",
+    "optionsAr": [
+      "1",
+      "2",
+      "∞ (تتباعد)",
+      "0.75"
+    ],
+    "optionsEn": [
+      "1",
+      "2",
+      "∞ (diverges)",
+      "0.75"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "وفق صيغة a / (1 − r) حيث a=1/2 وr=1/2 يكون المجموع (1/2)/(1/2) = 1.",
+    "explanationEn": "Using a / (1 − r) with a = r = 1/2 gives exactly 1.",
+    "source": "مراجع الرياضيات البحتة ونظرية الأعداد والتحليل الرياضي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "mathematics_medium_002",
+    "categoryId": "mathematics",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "في نظرية الأعداد، ما قيمة log₂(1024) (اللوغاريتم للأساس 2 للعدد 1024)؟",
+    "textEn": "What is the exact value of log₂(1024)?",
+    "optionsAr": [
+      "8",
+      "10",
+      "12",
+      "16"
+    ],
+    "optionsEn": [
+      "8",
+      "10",
+      "12",
+      "16"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "لأن 2^10 = 1024، وهو الأساس الرقمي للـ Kibibyte في علوم الحاسوب.",
+    "explanationEn": "Since 2^10 = 1024, log₂(1024) = 10.",
+    "source": "مراجع الرياضيات البحتة ونظرية الأعداد والتحليل الرياضي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "mathematics_medium_003",
+    "categoryId": "mathematics",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "ما مشتقة الدالة f(x) = e^x بالنسبة للمتغير x في التفاضل والتكامل؟",
+    "textEn": "What is the derivative of f(x) = e^x with respect to x?",
+    "optionsAr": [
+      "x · e^(x−1)",
+      "ln(x)",
+      "e^x نفسها",
+      "1 / e^x"
+    ],
+    "optionsEn": [
+      "x · e^(x−1)",
+      "ln(x)",
+      "e^x itself",
+      "1 / e^x"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "العدد النيبيري e هو الأساس الوحيد الذي تساوي فيه دالته الأسية معدل تغيرها (مشتقتها) عند كل نقطة.",
+    "explanationEn": "The natural exponential e^x is uniquely its own derivative.",
+    "source": "مراجع الرياضيات البحتة ونظرية الأعداد والتحليل الرياضي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "mathematics_medium_004",
+    "categoryId": "mathematics",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "كم عدد التبديلات الممكنة لترتيب حروف كلمة «مصر» (3 حروف مختلفة) مقابل كلمة «باب» (3 حروف منها حرف مكرر مرتين)؟",
+    "textEn": "How many distinct permutations exist for 3 distinct letters vs. 3 letters where one repeats twice?",
+    "optionsAr": [
+      "6 مقابل 6",
+      "9 مقابل 3",
+      "3 مقابل 2",
+      "6 مقابل 3"
+    ],
+    "optionsEn": [
+      "6 vs. 6",
+      "9 vs. 3",
+      "3 vs. 2",
+      "6 vs. 3"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "للمختلفة 3! = 6، وللمتكررة 3!/2! = 3 تبديلات مميزة.",
+    "explanationEn": "3! = 6 for distinct letters, and 3!/2! = 3 with one pair repeated.",
+    "source": "مراجع الرياضيات البحتة ونظرية الأعداد والتحليل الرياضي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "mathematics_hard_001",
+    "categoryId": "mathematics",
+    "difficulty": "hard",
+    "questionType": "objective",
+    "textAr": "ما النتيجة التي أثبتها إقليدس في كتاب «الأصول» (نحو 300 ق.م) ببرهان الخُلف الأنيق حول عدد الأعداد الأولية؟",
+    "textEn": "What foundational theorem did Euclid prove by contradiction in 'Elements' (~300 BCE) about prime numbers?",
+    "optionsAr": [
+      "أن عدد الأعداد الأولية لا نهائي (لأن N = p₁p₂...pₖ + 1 يملك عاملاً أولياً خارج أي قائمة منتهية)",
+      "أن كل عدد أولي أكبر من 2 يقبل القسمة على 3",
+      "أن المسافة بين الأعداد الأولية ثابتة دائماً",
+      "أن جميع أعداد ميرسين أولية"
+    ],
+    "optionsEn": [
+      "There are infinitely many primes (since p₁p₂...pₖ + 1 has a prime factor outside any finite list)",
+      "Every prime > 2 is divisible by 3",
+      "Prime gaps stay constant",
+      "All Mersenne numbers are prime"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "يظل برهان إقليدس على لانهائية الأعداد الأولية أحد أبدع البراهين في تاريخ الرياضيات.",
+    "explanationEn": "Euclid's constructive proof remains a timeless jewel of number theory.",
+    "source": "مراجع الرياضيات البحتة ونظرية الأعداد والتحليل الرياضي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "mathematics_hard_002",
+    "categoryId": "mathematics",
+    "difficulty": "hard",
+    "questionType": "objective",
+    "textAr": "ما القيمة الشهيرة التي تربط الثوابت الرياضية الخمسة الكبرى (e و i و π و 1 و 0) في «متطابقة أويلر»؟",
+    "textEn": "What famous equation unites the five fundamental mathematical constants e, i, π, 1, and 0 in Euler's Identity?",
+    "optionsAr": [
+      "e^(iπ) − 1 = 0",
+      "e^(iπ) + 1 = 0",
+      "π^(ie) + 1 = 0",
+      "e^(π) + i = 0"
+    ],
+    "optionsEn": [
+      "e^(iπ) − 1 = 0",
+      "e^(iπ) + 1 = 0",
+      "π^(ie) + 1 = 0",
+      "e^(π) + i = 0"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "تنبثق من صيغة أويلر e^(iθ) = cos(θ) + i·sin(θ) عند θ = π حيث cos(π) = −1 وsin(π) = 0.",
+    "explanationEn": "From e^(iθ) = cos θ + i sin θ at θ = π: e^(iπ) = −1, so e^(iπ) + 1 = 0.",
+    "source": "مراجع الرياضيات البحتة ونظرية الأعداد والتحليل الرياضي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "mathematics_hard_003",
+    "categoryId": "mathematics",
+    "difficulty": "hard",
+    "questionType": "objective",
+    "textAr": "هل تتقارب أم تتباعد «المتسلسلة التوافقية» (Harmonic Series): 1 + 1/2 + 1/3 + 1/4 + 1/5 + ...؟",
+    "textEn": "Does the Harmonic Series 1 + 1/2 + 1/3 + 1/4 + ... converge to a finite sum or diverge to infinity?",
+    "optionsAr": [
+      "تتقارب إلى e ≈ 2.718",
+      "تتقارب إلى π²/6",
+      "تتباعد إلى ما لا نهاية رغم أن حدودها تؤول إلى الصفر (برهنها نيكول أوريم في القرن 14)",
+      "تتقارب إلى 2"
+    ],
+    "optionsEn": [
+      "Converges to e",
+      "Converges to π²/6",
+      "It diverges to ∞ despite terms approaching 0 (proved by Nicole Oresme in the 14th century)",
+      "Converges to 2"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "بتجميع الحدود في كتل (1/3+1/4 > 1/2) و(1/5+...+1/8 > 1/2) نضيف أنصافاً لا نهائية فتتباعد ببطء شديد (كنمو ln n).",
+    "explanationEn": "Grouping blocks of 2^k terms shows each block exceeds 1/2, forcing divergence.",
+    "source": "مراجع الرياضيات البحتة ونظرية الأعداد والتحليل الرياضي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "mathematics_hard_004",
+    "categoryId": "mathematics",
+    "difficulty": "hard",
+    "questionType": "objective",
+    "textAr": "في الجبر الخطي، متى تكون مصفوفة مربعة A قابلة للانعكاس (Invertible / Non-singular)؟",
+    "textEn": "In linear algebra, what exact determinant condition guarantees a square matrix A is invertible?",
+    "optionsAr": [
+      "فقط عندما يكون مُحدِّدها يساوي صفراً",
+      "فقط عندما تكون جميع عناصرها موجبة",
+      "فقط عندما تكون متماثلة",
+      "فقط عندما يكون مُحدِّدها لا يساوي صفراً (det(A) ≠ 0)"
+    ],
+    "optionsEn": [
+      "If and only if det(A) = 0",
+      "Only when all entries are positive",
+      "Only when the matrix is symmetric",
+      "If and only if its determinant is non-zero (det(A) ≠ 0)"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "عندما det(A) = 0 تنهار المصفوفة بُعداً واحداً على الأقل فيستحيل عكس التحويل الخطي.",
+    "explanationEn": "A zero determinant collapses space into a lower dimension, making the transformation non-invertible.",
+    "source": "مراجع الرياضيات البحتة ونظرية الأعداد والتحليل الرياضي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "mathematics_very_hard_001",
+    "categoryId": "mathematics",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "ما القيمة الدقيقة التي حلّ بها ليونهارد أويلر «مسألة بازل» الشهيرة عام 1734م لمجموع مقلوب مربعات الأعداد الطبيعية: 1 + 1/4 + 1/9 + 1/16 + ...؟",
+    "textEn": "What exact value did Leonhard Euler prove in 1734 for the Basel Problem sum Σ(1/n²) = 1 + 1/4 + 1/9 + 1/16 + ...?",
+    "optionsAr": [
+      "π² / 6",
+      "π / 2",
+      "e / 2",
+      "2"
+    ],
+    "optionsEn": [
+      "π² / 6",
+      "π / 2",
+      "e / 2",
+      "2"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "ربط أويلر مجموع مقلوب المربعات بالثابت الهندسي π²/6 ≈ 1.64493، وهو قيمة دالة زيتا لريمان عند s=2.",
+    "explanationEn": "Euler linked Σ(1/n²) to π²/6 = ζ(2) ≈ 1.64493, astonishing European mathematicians.",
+    "source": "مراجع الرياضيات البحتة ونظرية الأعداد والتحليل الرياضي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "mathematics_very_hard_002",
+    "categoryId": "mathematics",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "في نظرية المجموعات، ماذا أثبت «جورج كانتور» ببرهانه القطري الشهير عام 1891م حول حجم مجموعة الأعداد الحقيقية ℝ مقارنة بمجموعة الأعداد الطبيعية ℕ؟",
+    "textEn": "What revolutionary fact did Georg Cantor's 1891 Diagonalization Argument prove about the real numbers ℝ versus natural numbers ℕ?",
+    "optionsAr": [
+      "أن جميع المجموعات اللانهائية متساوية الحجم تماماً",
+      "أن اللانهاية ليست حجماً واحداً: فمجموعة الأعداد الحقيقية «غير قابلة للعد» وأكبر قطعاً من لانهاية الأعداد الطبيعية",
+      "أن الأعداد النسبية غير قابلة للعد",
+      "أن عدد الأعداد الحقيقية بين 0 و1 أقل من عدد الأعداد الصحيحة"
+    ],
+    "optionsEn": [
+      "All infinite sets share the exact same cardinality",
+      "Not all infinities are equal: ℝ is strictly uncountable and larger in cardinality than ℕ",
+      "Rational numbers are uncountable",
+      "There are fewer reals in (0,1) than integers"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "أثبت كانتور أن الأعداد النسبية ℚ قابلة للعد (مساوية لـ ℕ)، بينما الحقيقية ℝ لانهاية أكبر (c = 2^ℵ₀).",
+    "explanationEn": "Cantor showed ℚ is countable like ℕ, whereas ℝ forms a strictly larger uncountable infinity.",
+    "source": "مراجع الرياضيات البحتة ونظرية الأعداد والتحليل الرياضي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "mathematics_very_hard_003",
+    "categoryId": "mathematics",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "في الجبر المجرد، ما المبرهنة التي أثبتها «إيفاريست غالوا» ونيلز أبيل في القرن التاسع عشر وأنهت بحثاً دام 300 عام حول معادلات الدرجة الخامسة؟",
+    "textEn": "What did the Abel–Ruffini Theorem and Galois Theory prove about general polynomial equations of degree 5 and higher?",
+    "optionsAr": [
+      "أن معادلات الدرجة الخامسة ليس لها جذور عقدية أصلاً",
+      "أن كل معادلة من الدرجة الخامسة لها صيغة مشابهة للقانون العام للدرجة الثانية",
+      "استحالة وجود «صيغة جذرية عامة» (باستخدام الجمع والضرب والجذور فقط) لحل المعادلات من الدرجة الخامسة فأعلى لأن زمرة التبديلات S₅ غير قابلة للحل",
+      "أن الجذور الحقيقية تنعدم بعد الدرجة الرابعة"
+    ],
+    "optionsEn": [
+      "Degree-5 polynomials have no complex roots",
+      "Every quintic has a quadratic-style radical formula",
+      "No general formula using radicals exists for degree ≥ 5 polynomials because the symmetric group S₅ is not solvable",
+      "Real roots cease to exist above degree 4"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "ابتكر غالوا نظرية الزمر وكتب رسالته الشهيرة ليلة المبارزة التي قُتل فيها عن عمر 20 عاماً!",
+    "explanationEn": "Galois invented group theory to classify polynomial solvability before dying in a duel at age 20.",
+    "source": "مراجع الرياضيات البحتة ونظرية الأعداد والتحليل الرياضي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "mathematics_very_hard_004",
+    "categoryId": "mathematics",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "في الطوبولوجيا ونظرية الرسوم البيانية، ما «مبرهنة الألوان الأربعة» التي أُثبتت لأول مرة عام 1976م بمساعدة الحاسوب (آبل وهاكن)؟",
+    "textEn": "What does the Four Color Theorem—famously the first major theorem proved with computer assistance (Appel & Haken, 1976)—guarantee?",
+    "optionsAr": [
+      "أن 3 ألوان تكفي لكل خريطة مستوية",
+      "أن أي خريطة على شكل طوق (Torus) تحتاج 4 ألوان فقط",
+      "أن كل رسم بياني يقبل التلوين بلونين",
+      "أن 4 ألوان فقط تكفي لتلوين أي خريطة مستوية بحيث لا تشترك منطقتان متجاورتان بحد طولي في اللون نفسه"
+    ],
+    "optionsEn": [
+      "3 colors suffice for any planar map",
+      "A torus map also needs only 4 colors",
+      "Every graph is 2-colorable",
+      "At most 4 colors suffice to color any planar map so no two border-sharing regions have the same color"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "على سطح الكعكة/الطوق (Torus) يلزم حتى 7 ألوان، أما على المستوى أو الكرة فيكفي 4 ألوان دائماً.",
+    "explanationEn": "While a torus can require up to 7 colors, every planar or spherical map is 4-colorable.",
+    "source": "مراجع الرياضيات البحتة ونظرية الأعداد والتحليل الرياضي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "mathematics_genius_001",
+    "categoryId": "mathematics",
+    "difficulty": "genius",
+    "questionType": "objective",
+    "textAr": "ما «فرضية ريمان» (1859) التي تُعد أعظم مسألة مفتوحة في الرياضيات وجائزتها مليون دولار، وأين تقع الأصفار غير التافهة لدالة زيتا ζ(s) وفقها؟",
+    "textEn": "According to the $1M unsolved Riemann Hypothesis (1859), where do ALL non-trivial zeros of the Riemann zeta function ζ(s) lie in the complex plane?",
+    "optionsAr": [
+      "جميعها تقع على الخط الحرج حيث الجزء الحقيقي Re(s) = 1/2، مما يضبط أدق توزيع ممكن للأعداد الأولية",
+      "على المحور الحقيقي السالب فقط",
+      "على الدائرة |s| = 1",
+      "على الخط Re(s) = 1"
+    ],
+    "optionsEn": [
+      "All lie on the critical line Re(s) = 1/2, governing the tightest possible distribution of prime numbers",
+      "Strictly on the negative real axis",
+      "On the unit circle |s| = 1",
+      "On the line Re(s) = 1"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "تم التحقق حاسوبياً من أول 10 تريليونات صفر غير تافه فكانت كلها على Re(s)=1/2، لكن البرهان العام ما زال مستعصياً.",
+    "explanationEn": "Over 10 trillion zeros have been verified on Re(s) = 1/2, yet a general proof remains elusive.",
+    "source": "مراجع الرياضيات البحتة ونظرية الأعداد والتحليل الرياضي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "mathematics_genius_002",
+    "categoryId": "mathematics",
+    "difficulty": "genius",
+    "questionType": "objective",
+    "textAr": "في الطوبولوجيا والهندسة ثلاثية الأبعاد، من هو العالم الروسي المنعزل الذي أثبت عام 2002–2003 «حدسية بوانكاريه» (المسألة الوحيدة المحلولة من مسائل الألفية السبع) ثم رفض وسام فيلدز وجائزة المليون دولار؟",
+    "textEn": "Which reclusive Russian mathematician proved the Poincaré Conjecture (2002–2003)—the ONLY solved Millennium Prize Problem—using Ricci flow with surgery, and declined both the Fields Medal and $1M prize?",
+    "optionsAr": [
+      "تيرينس تاو",
+      "غريغوري بيرلمان (Grigori Perelman)",
+      "أندرو وايلز",
+      "ألكسندر غروتينديك"
+    ],
+    "optionsEn": [
+      "Terence Tao",
+      "Grigori Perelman",
+      "Andrew Wiles",
+      "Alexander Grothendieck"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "استكمل بيرلمان برنامج ريتشارد هاملتون في تدفق ريتشي ليبرهن أن كل مشعب ثلاثي مغلق وبسيط الترابط متكافئ طوبولوجياً مع الكرة ثلاثية الأبعاد S³.",
+    "explanationEn": "Perelman completed Hamilton's Ricci-flow program to prove Thurston's Geometrization and Poincaré Conjectures.",
+    "source": "مراجع الرياضيات البحتة ونظرية الأعداد والتحليل الرياضي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "mathematics_genius_003",
+    "categoryId": "mathematics",
+    "difficulty": "genius",
+    "questionType": "objective",
+    "textAr": "في نظرية القياس والهندسة، ما «مفارقة باناخ–تارسكي» (Banach–Tarski Paradox, 1924) التي تعتمد على «مسلّمة الاختيار» (Axiom of Choice)؟",
+    "textEn": "What mind-bending theorem (Banach–Tarski Paradox, 1924) follows from the Axiom of Choice in 3D space?",
+    "optionsAr": [
+      "أن مساحة الدائرة تساوي مساحة المربع بدقة هندسية بالفرجار",
+      "أن المجموعات غير القابلة للقياس مستحيلة في 3 أبعاد",
+      "يمكن تقطيع كرة مصمتة رياضياً إلى عدد منتهٍ (5 قطع غير قابلة للقياس) ثم إعادة تجميعها بالدوران والإزاحة فقط لتشكيل «كرتين» مطابقتين تماماً لحجم الكرة الأصلية!",
+      "أن أي كرة يمكن تقسيمها إلى 3 مكعبات متساوية"
+    ],
+    "optionsEn": [
+      "A circle can be squared with compass and straightedge",
+      "Non-measurable sets cannot exist in 3D",
+      "A solid 3D ball can be partitioned into finitely many (5) non-measurable pieces and reassembled via rigid rotations/translations into TWO solid balls identical to the original!",
+      "Any sphere splits into 3 equal cubes"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "لا تخرق المفارقة الفيزياء لأن القطع «غير قابلة للقياس» بمعنى لوبيغ ولا يمكن قصّها مادياً من ذرات حقيقية.",
+    "explanationEn": "It does not violate physics because the 5 pieces are infinitely jagged non-measurable sets impossible to construct from atoms.",
+    "source": "مراجع الرياضيات البحتة ونظرية الأعداد والتحليل الرياضي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "mathematics_genius_004",
+    "categoryId": "mathematics",
+    "difficulty": "genius",
+    "questionType": "objective",
+    "textAr": "ما «مبرهنة فيرما الأخيرة» التي بقيت دون برهان 358 عاماً حتى أثبتها «أندرو وايلز» عام 1994م عبر ربط المنحنيات الإهليلجية بالأشكال المعيارية (حدسية تانياما–شيمورا)؟",
+    "textEn": "What did Andrew Wiles finally prove in 1994—solving Fermat's Last Theorem after 358 years—by proving the Modularity Theorem for semistable elliptic curves?",
+    "optionsAr": [
+      "لا توجد ثلاثيات فيثاغورس للأعداد الزوجية",
+      "كل عدد زوجي أكبر من 2 هو مجموع عددين أوليين",
+      "لا توجد حلول صحيحة لـ x² + y² = z²",
+      "لا توجد أعداد صحيحة موجبة (x, y, z) تحقق المعادلة xⁿ + yⁿ = zⁿ لأي أس صحيح n > 2"
+    ],
+    "optionsEn": [
+      "No even Pythagorean triples exist",
+      "Every even integer > 2 is the sum of two primes",
+      "No integer solutions exist for x² + y² = z²",
+      "No three positive integers (x, y, z) satisfy xⁿ + yⁿ = zⁿ for any integer n > 2"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "برهان وايلز مع ريتشارد تايلور وحّد مجالات عميقة من نظرية الأعداد والهندسة الجبرية في أحد أعظم إنجازات القرن العشرين.",
+    "explanationEn": "Wiles and Taylor proved the semistable case of Taniyama–Shimura, closing Fermat's 1637 margin note.",
+    "source": "مراجع الرياضيات البحتة ونظرية الأعداد والتحليل الرياضي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  }
+]

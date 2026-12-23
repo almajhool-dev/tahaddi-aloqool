@@ -1,0 +1,860 @@
+[
+  {
+    "id": "literature_very_easy_001",
+    "categoryId": "literature",
+    "difficulty": "very_easy",
+    "questionType": "objective",
+    "textAr": "من هو الشاعر العباسي الملقب بـ«مالئ الدنيا وشاغل الناس» صاحب البيت الشهير «على قدر أهل العزم تأتي العزائم» والذي عاش في بلاط سيف الدولة الحمداني بحلب؟",
+    "textEn": "Which 10th-century Abbasid poet—renowned across the Arab world for 'Al-Khayl wal-Layl wal-Bayda'—lived at the court of Sayf al-Dawla in Aleppo?",
+    "optionsAr": [
+      "أبو الطيب المتنبي",
+      "أبو تمام",
+      "البحتري",
+      "أبو فراس الحمداني"
+    ],
+    "optionsEn": [
+      "Al-Mutanabbi",
+      "Abu Tammam",
+      "Al-Buhturi",
+      "Abu Firas al-Hamdani"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "وُلد المتنبي في الكوفة بالعراق عام 915م وتُعد قصائده ذروة الحكمة والفخر في الشعر العربي.",
+    "explanationEn": "Born in Kufa, Iraq (915 CE), Al-Mutanabbi is hailed as one of Arabic literature's supreme poets.",
+    "source": "تاريخ الأدب العربي",
+    "countryScope": "IQ",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "literature_very_easy_002",
+    "categoryId": "literature",
+    "difficulty": "very_easy",
+    "questionType": "objective",
+    "textAr": "من هو الأديب المصري الذي أصبح عام 1988م أول كاتب عربي يفوز بجائزة نوبل للآداب عن أعماله ومنها «الثلاثية» و«أولاد حارتنا»؟",
+    "textEn": "Who became the first Arabic-language writer to win the Nobel Prize in Literature (1988) for works including 'The Cairo Trilogy'?",
+    "optionsAr": [
+      "طه حسين",
+      "نجيب محفوظ",
+      "توفيق الحكيم",
+      "الطيب صالح"
+    ],
+    "optionsEn": [
+      "Taha Hussein",
+      "Naguib Mahfouz",
+      "Tawfiq al-Hakim",
+      "Tayeb Salih"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "وثّق نجيب محفوظ التحولات الاجتماعية والسياسية في القاهرة بأسلوب واقعي ورمزي فريد.",
+    "explanationEn": "Mahfouz chronicled 20th-century Cairo in over 30 novels and won the 1988 Nobel Prize.",
+    "source": "الأكاديمية السويدية نوبل 1988",
+    "countryScope": "EG",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "literature_very_easy_003",
+    "categoryId": "literature",
+    "difficulty": "very_easy",
+    "questionType": "objective",
+    "textAr": "ما اسم أقدم ملحمة أدبية مكتوبة وصلت للبشرية من بلاد الرافدين وتروي رحلة ملك أوروك في بحثه عن الخلود بعد موت صديقه إنكيدو؟",
+    "textEn": "What is the oldest surviving great work of literature, written in Mesopotamian cuneiform, following the King of Uruk's quest for immortality after Enkidu's death?",
+    "optionsAr": [
+      "ملحمة الإلياذة",
+      "ملحمة الأوديسة",
+      "ملحمة جلجامش",
+      "ملحمة إنوما إليش"
+    ],
+    "optionsEn": [
+      "The Iliad",
+      "The Odyssey",
+      "The Epic of Gilgamesh",
+      "Enuma Elish"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "دُوّنت النسخة البابلية القياسية لملحمة جلجامش على 12 لوحاً طينياً محفوظة في مكتبة آشوربانيبال بنينوى.",
+    "explanationEn": "Preserved on 12 clay tablets in Nineveh, Gilgamesh predates Homer by over a millennium.",
+    "source": "متحف العراق والموسوعة المسمارية",
+    "countryScope": "IQ",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "literature_very_easy_004",
+    "categoryId": "literature",
+    "difficulty": "very_easy",
+    "questionType": "objective",
+    "textAr": "من هو أول كاتب عربي يفوز بجائزة نوبل في الأدب؟",
+    "textEn": "Who was the first Arab writer to win the Nobel Prize in Literature?",
+    "optionsAr": [
+      "طه حسين",
+      "توفيق الحكيم",
+      "جبران خليل جبران",
+      "نجيب محفوظ"
+    ],
+    "optionsEn": [
+      "Taha Hussein",
+      "Tawfiq al-Hakim",
+      "Kahlil Gibran",
+      "Naguib Mahfouz"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "فاز الأديب المصري نجيب محفوظ بجائزة نوبل في الأدب عام 1988 تقديراً لأعماله الروائية مثل الثلاثية.",
+    "explanationEn": "Egyptian novelist Naguib Mahfouz won the Nobel Prize in Literature in 1988 for his rich body of Arabic narrative art.",
+    "source": "موسوعة الأدب العربي والعالمي والنقد اللغوي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "literature_very_easy_005",
+    "categoryId": "literature",
+    "difficulty": "very_easy",
+    "questionType": "objective",
+    "textAr": "من هو مؤلف الرواية الروسية الملحمية «الحرب والسلام»؟",
+    "textEn": "Who authored the epic Russian novel 'War and Peace'?",
+    "optionsAr": [
+      "ليو تولستوي",
+      "فيودور دوستويفسكي",
+      "أنطون تشيخوف",
+      "ألكسندر بوشكين"
+    ],
+    "optionsEn": [
+      "Leo Tolstoy",
+      "Fyodor Dostoevsky",
+      "Anton Chekhov",
+      "Alexander Pushkin"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "نشر الكاتب الروسي ليو تولستوي رواية «الحرب والسلام» كاملة عام 1869 متناولاً المجتمع الروسي خلال الحروب النابليونية.",
+    "explanationEn": "Leo Tolstoy published 'War and Peace' in full in 1869, chronicling Russian society during the Napoleonic era.",
+    "source": "موسوعة الأدب العربي والعالمي والنقد اللغوي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "literature_very_easy_006",
+    "categoryId": "literature",
+    "difficulty": "very_easy",
+    "questionType": "objective",
+    "textAr": "من هو الشاعر العباسي الكبير صاحب البيت الذائع الصيت: «الخَيْلُ وَاللّيْلُ وَالبَيْداءُ تَعرِفُني / وَالسّيفُ وَالرّمحُ وَالقرْطاسُ وَالقَلَمُ»؟",
+    "textEn": "Which celebrated Abbasid-era Arab poet authored the iconic verse 'The horses, the night, and the desert know me / As do the sword, the spear, the parchment, and the pen'?",
+    "optionsAr": [
+      "أبو تمام",
+      "أبو الطيب المتنبي",
+      "البحتري",
+      "امرؤ القيس"
+    ],
+    "optionsEn": [
+      "Abu Tammam",
+      "Abu al-Tayyib al-Mutanabbi",
+      "Al-Buhturi",
+      "Imru' al-Qais"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "وُلد أبو الطيب المتنبي في الكوفة بالعراق عام 915م، وبلغ شعره في الفخر والحكمة والبطولة منزلة فريدة في تاريخ الأدب العربي.",
+    "explanationEn": "Born in Kufa, Iraq in 915 CE, Abu al-Tayyib al-Mutanabbi is widely regarded as one of the greatest poets of the Arabic language, famed for his aphorisms and heroic verse.",
+    "source": "موسوعة الأدب العربي والعالمي والنقد اللغوي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "literature_easy_001",
+    "categoryId": "literature",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "من هو العالم البصري الذي وضع أسس علم «العَروض» (أوزان الشعر العربي) وحصرها في خمسة عشر بحراً وألّف أول معجم عربي «كتاب العين»؟",
+    "textEn": "Which 8th-century Basra scholar founded Arabic prosody (Al-Arud), codified 15 poetic meters, and authored the first Arabic dictionary (Kitab al-Ayn)?",
+    "optionsAr": [
+      "سيبويه",
+      "أبو الأسود الدؤلي",
+      "الخليل بن أحمد الفراهيدي",
+      "الأخفش الأوسط"
+    ],
+    "optionsEn": [
+      "Sibawayh",
+      "Abu al-Aswad al-Du'ali",
+      "Al-Khalil ibn Ahmad al-Farahidi",
+      "Al-Akhfash al-Awsat"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "استلهم الفراهيدي أوزان الشعر من إيقاع مطارق الصفّارين في سوق البصرة، وتخرج على يديه إمام النحو سيبويه.",
+    "explanationEn": "Al-Farahidi codified Arabic poetic meters in Basra and mentored the great grammarian Sibawayh.",
+    "source": "موسوعة الأدب العربي والعالمي والنقد اللغوي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "literature_easy_002",
+    "categoryId": "literature",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "في الأدب الروسي، ما الرواية التي استكشف فيها فيودور دوستويفسكي فكرة «الإنسان المتفوق» وتأنيب الضمير عبر شخصية الطالب راسكولنيكوف الذي يرتكب جريمة قتل مبرراً إياها فلسفياً؟",
+    "textEn": "In which Dostoevsky novel does impoverished student Raskolnikov commit murder to test his 'extraordinary man' theory before descending into guilt?",
+    "optionsAr": [
+      "الإخوة كارامازوف",
+      "الأبله",
+      "الشياطين",
+      "الجريمة والعقاب"
+    ],
+    "optionsEn": [
+      "The Brothers Karamazov",
+      "The Idiot",
+      "Demons",
+      "Crime and Punishment"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "نُشرت «الجريمة والعقاب» عام 1866م وتُعد من أعظم التحليلات النفسية والأخلاقية للجريمة والعدالة في الأدب العالمي.",
+    "explanationEn": "Published in 1866, Crime and Punishment dissects moral rationalism and psychological guilt.",
+    "source": "موسوعة الأدب العربي والعالمي والنقد اللغوي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "literature_easy_003",
+    "categoryId": "literature",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "ما اسم الأسلوب الأدبي الذي اشتهر به الكولومبي غابرييل غارسيا ماركيز في «مئة عام من العزلة»، حيث تُسرد الوقائع الخارقة والأسطورية بنبرة يومية عادية تماماً؟",
+    "textEn": "What literary genre exemplified by Gabriel García Márquez's 'One Hundred Years of Solitude' blends fantastical events seamlessly into everyday realism?",
+    "optionsAr": [
+      "الواقعية السحرية (Magical Realism)",
+      "السريالية الرمزية",
+      "العبثية الوجودية",
+      "الطبيعية الأدبية"
+    ],
+    "optionsEn": [
+      "Magical Realism",
+      "Symbolic Surrealism",
+      "Existential Absurdism",
+      "Literary Naturalism"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "حصل ماركيز على نوبل للآداب عام 1982م وجعل بلدة «ماكوندو» الخيالية رمزاً لتاريخ أمريكا اللاتينية.",
+    "explanationEn": "Magical realism presents supernatural occurrences as matter-of-fact reality, famously in Márquez's Macondo.",
+    "source": "موسوعة الأدب العربي والعالمي والنقد اللغوي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "literature_easy_004",
+    "categoryId": "literature",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "ما اسم الكتاب الفلسفي–الأدبي الشهير الذي ألفه الشاعر الأعمى أبو العلاء المعري وتخيّل فيه رحلة في الآخرة يحاور فيها الشعراء واللغويين في الجنة والنار قبل «كوميديا» دانتي بقرون؟",
+    "textEn": "Which satirical literary masterpiece by blind poet Al-Ma'arri imagined an afterlife journey interviewing poets in Heaven and Hell centuries before Dante?",
+    "optionsAr": [
+      "اللزوميات",
+      "رسالة الغفران",
+      "سقط الزند",
+      "حي بن يقظان"
+    ],
+    "optionsEn": [
+      "Al-Luzumiyyat",
+      "Risalat al-Ghufran (Epistle of Forgiveness)",
+      "Saqt al-Zand",
+      "Hayy ibn Yaqdhan"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "كتب المعري رسالة الغفران نحو 1033م رداً على ابن القارح، وقارنها المستشرقون بالكوميديا الإلهية لدانتي.",
+    "explanationEn": "Written around 1033 CE, Al-Ma'arri's Epistle of Forgiveness predated Dante's Divine Comedy by nearly 300 years.",
+    "source": "موسوعة الأدب العربي والعالمي والنقد اللغوي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "literature_easy_005",
+    "categoryId": "literature",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "ما اسم المسرحية التراجيدية للشاعر الإغريقي سوفوكليس التي يكتشف فيها ملك طيبة أنه قتل أباه وتزوج أمه دون علمه، واستعار منها فرويد مصطلحاً نفسياً شهيراً؟",
+    "textEn": "Which tragedy by Sophocles depicts the King of Thebes uncovering his unwitting patricide and incest, inspiring a famous Freudian concept?",
+    "optionsAr": [
+      "أنتيغون",
+      "ميديا",
+      "أوديب ملكاً",
+      "أغاممنون"
+    ],
+    "optionsEn": [
+      "Antigone",
+      "Medea",
+      "Oedipus Rex",
+      "Agamemnon"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "عدّ أرسطو «أوديب ملكاً» النموذج الأكمل للتراجيديا في كتابه «فن الشعر» لتكامل عناصر التحول والتعرّف فيها.",
+    "explanationEn": "Aristotle praised Oedipus Rex in his Poetics as the supreme model of tragic plot construction.",
+    "source": "موسوعة الأدب العربي والعالمي والنقد اللغوي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "literature_easy_006",
+    "categoryId": "literature",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "في التراث القصصي العربي، من هو الأديب الذي ابتكر فن «المقامات» في القرن الرابع الهجري ببطليها عيسى بن هشام وأبي الفتح الإسكندري قبل أن يطوره الحريري؟",
+    "textEn": "Which 10th-century Arabic author invented the 'Maqama' literary genre featuring the trickster Abu al-Fath al-Iskandari, later perfected by Al-Hariri?",
+    "optionsAr": [
+      "أبو القاسم الحريري",
+      "ابن المقفع",
+      "التنوخي",
+      "بديع الزمان الهمذاني"
+    ],
+    "optionsEn": [
+      "Al-Hariri of Basra",
+      "Ibn al-Muqaffa",
+      "Al-Tanukhi",
+      "Badi' al-Zaman al-Hamadhani"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "يمزج فن المقامة بين النثر المسجوع والشعر والنقد الاجتماعي الساخر، وقد ترك الهمذاني 52 مقامة باقية.",
+    "explanationEn": "Al-Hamadhani pioneered the rhymed-prose Maqama genre, later elevated to linguistic perfection by Al-Hariri of Basra.",
+    "source": "موسوعة الأدب العربي والعالمي والنقد اللغوي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "literature_easy_007",
+    "categoryId": "literature",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "ما اسم الروائي التشيكي الذي كتب بالألمانية «المسخ» (التحول) و«المحاكمة»، وأصبحت صفته «كافكاوي» تعبّر عن العبث البيروقراطي الخانق؟",
+    "textEn": "Which Prague-born German-language novelist wrote 'The Metamorphosis' and 'The Trial', inspiring the term 'Kafkaesque'?",
+    "optionsAr": [
+      "فرانز كافكا",
+      "ميلان كونديرا",
+      "توماس مان",
+      "هيرمان هيسه"
+    ],
+    "optionsEn": [
+      "Franz Kafka",
+      "Milan Kundera",
+      "Thomas Mann",
+      "Hermann Hesse"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "أوصى كافكا صديقه ماكس برود بإحراق مخطوطاته غير المنشورة بعد وفاته، لكن برود خالف وصيته فنشر «المحاكمة» و«القلعة».",
+    "explanationEn": "Kafka's friend Max Brod defied his wish to burn his manuscripts, publishing The Trial and The Castle posthumously.",
+    "source": "موسوعة الأدب العربي والعالمي والنقد اللغوي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "literature_medium_001",
+    "categoryId": "literature",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "من هو الروائي الكولومبي الذي ألّف رائعة الواقعية السحرية «مئة عام من العزلة»؟",
+    "textEn": "Which Colombian novelist wrote the magical realist masterpiece 'One Hundred Years of Solitude'?",
+    "optionsAr": [
+      "خورخي لويس بورخيس",
+      "غابرييل غارسيا ماركيز",
+      "ماريو فارغاس يوسا",
+      "بابلو نيرودا"
+    ],
+    "optionsEn": [
+      "Jorge Luis Borges",
+      "Gabriel García Márquez",
+      "Mario Vargas Llosa",
+      "Pablo Neruda"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "أصدر غابرييل غارسيا ماركيز الرواية عام 1967 وحصل على جائزة نوبل في الأدب عام 1982.",
+    "explanationEn": "Gabriel García Márquez published the novel in 1967 and received the Nobel Prize in Literature in 1982.",
+    "source": "موسوعة الأدب العربي والعالمي والنقد اللغوي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "literature_medium_002",
+    "categoryId": "literature",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "ما هو العمل الأدبي الرافديني القديم الذي يُعد من أقدم الملاحم الشعرية الباقية في تاريخ البشرية؟",
+    "textEn": "Which ancient Mesopotamian literary work is considered one of the oldest surviving epic poems in history?",
+    "optionsAr": [
+      "الإلياذة",
+      "المهابهاراتا",
+      "ملحمة جلجامش",
+      "الإنيادة"
+    ],
+    "optionsEn": [
+      "The Iliad",
+      "The Mahabharata",
+      "The Epic of Gilgamesh",
+      "The Aeneid"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "دُوّنت ملحمة جلجامش بالخط المسماري على ألواح طينية في بلاد الرافدين وتتناول رحلة ملك أوروك بحثاً عن الخلود.",
+    "explanationEn": "Written in cuneiform on clay tablets in Mesopotamia, the Epic of Gilgamesh recounts the king of Uruk's quest for immortality.",
+    "source": "موسوعة الأدب العربي والعالمي والنقد اللغوي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "literature_medium_003",
+    "categoryId": "literature",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "من هو العالم اللغوي الذي ألّف «كتاب العين»، أول معجم شامل في اللغة العربية؟",
+    "textEn": "Which classical Arab philologist compiled 'Kitab al-Ayn', the first comprehensive Arabic dictionary?",
+    "optionsAr": [
+      "سيبويه",
+      "ابن منظور",
+      "الفيروزآبادي",
+      "الخليل بن أحمد الفراهيدي"
+    ],
+    "optionsEn": [
+      "Sibawayh",
+      "Ibn Manzur",
+      "Al-Firuzabadi",
+      "Al-Khalil ibn Ahmad al-Farahidi"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "رتّب الخليل بن أحمد الفراهيدي معجمه وفق مخارج الحروف بدءاً بحرف العين، كما يُعد مؤسس علم العروض.",
+    "explanationEn": "Al-Khalil ibn Ahmad al-Farahidi arranged 'Kitab al-Ayn' phonetically starting from the throat letter 'Ayn; he also founded Arabic prosody.",
+    "source": "موسوعة الأدب العربي والعالمي والنقد اللغوي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "literature_medium_004",
+    "categoryId": "literature",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "من هو الأديب والشاعر الفيلسوف الذي ألّف «رسالة الغفران» في القرن الحادي عشر الميلادي، متخيلاً فيها رحلة أدبية نقدية عبر الجنة والنار قبل «الكوميديا الإلهية» لدانتي بنحو ثلاثة قرون؟",
+    "textEn": "Which 11th-century classical Arabic poet and thinker wrote 'Risalat al-Ghufran' (The Epistle of Forgiveness), imagining a literary journey through Paradise and Hell nearly three centuries before Dante's 'Divine Comedy'?",
+    "optionsAr": [
+      "أبو العلاء المعري",
+      "الجاحظ",
+      "بديع الزمان الهمذاني",
+      "ابن المقفع"
+    ],
+    "optionsEn": [
+      "Abu al-Ala al-Ma'arri",
+      "Al-Jahiz",
+      "Badi' al-Zaman al-Hamadhani",
+      "Ibn al-Muqaffa'"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "كتب أبو العلاء المعري «رسالة الغفران» نحو عام 1033م ردّاً على رسالة ابن القارح، وحشد فيها سعة لغوية ونقدية مذهلة مع حوارات ساخرة مع شعراء الجاهلية والإسلام.",
+    "explanationEn": "Composed around 1033 CE by the blind poet-philosopher Abu al-Ala al-Ma'arri, 'Risalat al-Ghufran' stages witty literary dialogues with classical Arab poets in the afterlife.",
+    "source": "موسوعة الأدب العربي والعالمي والنقد اللغوي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "literature_medium_005",
+    "categoryId": "literature",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "من هو الأديب والمؤرخ الموسيقي في القرن العاشر الميلادي الذي ألّف الموسوعة الأدبية والتاريخية الضخمة «كتاب الأغاني»، وقيل إنه استغرق في جمعها وتأليفها قرابة خمسين عاماً؟",
+    "textEn": "Which 10th-century Arabic scholar and music historian authored the monumental literary and cultural encyclopedia 'Kitab al-Aghani' (The Book of Songs), reportedly spending nearly fifty years compiling it?",
+    "optionsAr": [
+      "ابن عبد ربه الأندلسي",
+      "أبو الفرج الأصفهاني",
+      "أبو حيان التوحيدي",
+      "ياقوت الحموي"
+    ],
+    "optionsEn": [
+      "Ibn Abd Rabbih",
+      "Abu al-Faraj al-Isfahani",
+      "Abu Hayyan al-Tawhidi",
+      "Yaqut al-Hamawi"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "يُعدّ «كتاب الأغاني» لأبي الفرج الأصفهاني ديواناً حياً لتاريخ الشعر والغناء والمجتمع العربي منذ الجاهلية حتى العصر العباسي، وأهدى سيف الدولة الحمداني مؤلفه ألف دينار تقديراً له.",
+    "explanationEn": "Abu al-Faraj al-Isfahani's 'Kitab al-Aghani' preserves an unmatched treasury of Arabic poetry, musical traditions, and biographies from pre-Islamic times through the Abbasid era.",
+    "source": "موسوعة الأدب العربي والعالمي والنقد اللغوي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "literature_hard_001",
+    "categoryId": "literature",
+    "difficulty": "hard",
+    "questionType": "objective",
+    "textAr": "في علم العروض العربي، من هو تلميذ الخليل بن أحمد الفراهيدي الذي استدرك على أستاذه البحر السادس عشر (المتدارك أو الخَبَب) بعد أن كان الخليل قد حصر البحور في خمسة عشر بحراً؟",
+    "textEn": "Which student of Al-Khalil al-Farahidi added the 16th Arabic poetic meter (Al-Mutadarik / Al-Khabab) to his teacher's original 15?",
+    "optionsAr": [
+      "سيبويه",
+      "المبرد",
+      "الأخفش الأوسط (سعيد بن مسعدة)",
+      "الأصمعي"
+    ],
+    "optionsEn": [
+      "Sibawayh",
+      "Al-Mubarrad",
+      "Al-Akhfash al-Awsat",
+      "Al-Asma'i"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "يُعرف البحر السادس عشر أيضاً بـ«المُحدَث» و«الخبب» و«ركض الخيل»، وقد أضافه الأخفش الأوسط في القرن الثاني الهجري.",
+    "explanationEn": "Al-Akhfash al-Awsat documented the 16th meter (Al-Mutadarik) missed in Al-Farahidi's original classification.",
+    "source": "موسوعة الأدب العربي والعالمي والنقد اللغوي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "literature_hard_002",
+    "categoryId": "literature",
+    "difficulty": "hard",
+    "questionType": "objective",
+    "textAr": "في الأدب الأرجنتيني والعالمي، من هو الكاتب الكفيف صاحب القصص الفلسفية القصيرة «مكتبة بابل» و«الألف» و«حديقة السبل المتشعبة» التي تنبأت بفكرة النص التشعبي والكون المتعدد؟",
+    "textEn": "Which blind Argentine writer authored 'The Library of Babel', 'The Aleph', and 'The Garden of Forking Paths', anticipating hypertext and the multiverse?",
+    "optionsAr": [
+      "خوليو كورتاثر",
+      "ماريو فارغاس يوسا",
+      "أوكتافيو باث",
+      "خورخي لويس بورخيس"
+    ],
+    "optionsEn": [
+      "Julio Cortázar",
+      "Mario Vargas Llosa",
+      "Octavio Paz",
+      "Jorge Luis Borges"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "تخيل بورخيس في «مكتبة بابل» (1941) مكتبة سداسية لا نهائية تحوي كل تركيبة ممكنة من الحروف وكل كتاب كُتب أو سيُكتب.",
+    "explanationEn": "Borges's labyrinths and infinite libraries profoundly influenced postmodern literature and computer science.",
+    "source": "موسوعة الأدب العربي والعالمي والنقد اللغوي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "literature_hard_003",
+    "categoryId": "literature",
+    "difficulty": "hard",
+    "questionType": "objective",
+    "textAr": "في الأدب العربي الحديث، من هما الشاعران العراقيان اللذان قادا ثورة «الشعر الحر» (شعر التفعيلة) عام 1947م بقصيدتي «الكوليرا» و«هل كان حباً»؟",
+    "textEn": "Which two Iraqi poets pioneered modern Arabic free verse ('Shi'r al-Taf'ilah') in 1947 with 'Cholera' and 'Was It Love?'?",
+    "optionsAr": [
+      "نازك الملائكة وبدر شاكر السياب",
+      "عبد الوهاب البياتي وبلند الحيدري",
+      "محمد مهدي الجواهري ومعروف الرصافي",
+      "مظفر النواب وسعدي يوسف"
+    ],
+    "optionsEn": [
+      "Nazik al-Malaika and Badr Shakir al-Sayyab",
+      "Abd al-Wahhab al-Bayati and Buland al-Haydari",
+      "Al-Jawahiri and Al-Rusafi",
+      "Muzaffar al-Nawab and Saadi Youssef"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "كسر السياب والملائكة في بغداد نظام الشطرين العمودي لصالح وحدة التفعيلة المتحررة فأطلقا أهم تحول شعري عربي منذ ألف عام.",
+    "explanationEn": "In 1947 Baghdad, Al-Malaika and Al-Sayyab broke the classical two-hemistich structure, inaugurating modern Arabic poetry.",
+    "source": "موسوعة الأدب العربي والعالمي والنقد اللغوي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "literature_hard_004",
+    "categoryId": "literature",
+    "difficulty": "hard",
+    "questionType": "objective",
+    "textAr": "في علم النقد الأدبي واللغة، ما الاسم الذي يُطلق على الخطاب أو النص الذي يحتوي على كل حروف الأبجدية (مثل جملة «أبجد هوز...» أو The quick brown fox)؟",
+    "textEn": "In linguistics and typography, what is a sentence that uses every single letter of an alphabet at least once called?",
+    "optionsAr": [
+      "باليندروم (Palindrome)",
+      "بانغرام (Pangram)",
+      "أناغرام (Anagram)",
+      "أوكسيمورون (Oxymoron)"
+    ],
+    "optionsEn": [
+      "Palindrome",
+      "Pangram",
+      "Anagram",
+      "Oxymoron"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "تُستخدم جمل البانغرام في اختبار الخطوط والآلات الكاتبة، بينما الباليندروم هو ما يُقرأ طرداً وعكساً (مثل: ربك فكبر).",
+    "explanationEn": "Pangrams test typefaces using every letter, whereas palindromes read identically forward and backward.",
+    "source": "موسوعة الأدب العربي والعالمي والنقد اللغوي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "literature_hard_005",
+    "categoryId": "literature",
+    "difficulty": "hard",
+    "questionType": "objective",
+    "textAr": "في الأدب الإنجليزي والعالمي، ما اسم الرواية التحذيرية التي كتبها «ألدوس هكسلي» عام 1932م وتصور مجتمعاً شمولياً يسيطر على البشر بالمتعة والمخدرات والهندسة الوراثية بدل القمع البوليسي؟",
+    "textEn": "Which 1932 dystopian novel by Aldous Huxley depicts totalitarian control achieved through pleasure, genetic engineering, and 'soma' rather than overt terror?",
+    "optionsAr": [
+      "1984",
+      "فهرنهايت 451",
+      "عالم جديد شجاع (Brave New World)",
+      "نحن (We)"
+    ],
+    "optionsEn": [
+      "Nineteen Eighty-Four",
+      "Fahrenheit 451",
+      "Brave New World",
+      "We"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "على عكس «1984» لأورويل القائمة على الرعب والرقابة، حذّر هكسلي من استعباد البشر عبر تسطيح عقولهم وإغراقهم بالترفيه.",
+    "explanationEn": "Unlike Orwell's fear-driven 1984, Huxley warned of tyranny through engineered distraction and superficial pleasure.",
+    "source": "موسوعة الأدب العربي والعالمي والنقد اللغوي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "literature_hard_006",
+    "categoryId": "literature",
+    "difficulty": "hard",
+    "questionType": "objective",
+    "textAr": "في الأدب الفارسي–العالمي، ما اسم الملحمة الشعرية الكبرى التي نظمها «أبو القاسم الفردوسي» في نحو 50,000 بيت على مدى ثلاثين عاماً لتوثيق أساطير وتاريخ ملوك إيران؟",
+    "textEn": "What ~50,000-couplet Persian epic poem took Ferdowsi thirty years to compose, preserving Iranian myth and pre-Islamic royal history?",
+    "optionsAr": [
+      "المثنوي المعنوي",
+      "منطق الطير",
+      "بستان سعدي",
+      "الشاهنامه (كتاب الملوك)"
+    ],
+    "optionsEn": [
+      "Masnavi",
+      "Conference of the Birds",
+      "Bustan",
+      "Shahnameh (Book of Kings)"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "تُعد الشاهنامه أطول ملحمة شعرية كتبها شاعر واحد في العالم وقد أسهمت في إحياء اللغة الفارسية الحديثة.",
+    "explanationEn": "Completed around 1010 CE, the Shahnameh is the world's longest epic poem written by a single poet.",
+    "source": "موسوعة الأدب العربي والعالمي والنقد اللغوي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "literature_hard_007",
+    "categoryId": "literature",
+    "difficulty": "hard",
+    "questionType": "objective",
+    "textAr": "في فنون المسرح والسينما، ماذا يُقصد بـ«كسر الجدار الرابع» (Breaking the Fourth Wall)؟",
+    "textEn": "In theater, cinema, and literature, what does 'breaking the fourth wall' mean?",
+    "optionsAr": [
+      "توجيه الممثل خطابه مباشرة إلى الجمهور وكسر الوهم بأن الشخصيات لا تدرك أنها داخل عمل فني",
+      "إزالة الديكور الخلفي للمسرح تماماً",
+      "تصوير مشهد كامل بلقطة واحدة متصلة",
+      "استخدام راوٍ خفي خارج المشهد"
+    ],
+    "optionsEn": [
+      "A character directly addressing the audience, acknowledging they are in a fictional work",
+      "Removing the rear stage backdrop entirely",
+      "Filming an entire scene in one continuous take",
+      "Using an unseen omniscient narrator"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "ينسب المصطلح النظري للناقد الفرنسي دنيس ديدرو، حيث تُعد الجدران الثلاثة حدود المسرح والجدار الرابع هو الحاجز الوهمي الفاصل عن الجمهور.",
+    "explanationEn": "Originating in Denis Diderot's theater theory, the 'fourth wall' is the imaginary barrier between actors and audience.",
+    "source": "موسوعة الأدب العربي والعالمي والنقد اللغوي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "literature_hard_008",
+    "categoryId": "literature",
+    "difficulty": "hard",
+    "questionType": "objective",
+    "textAr": "في التراث النحوي العربي، ما اسم الكتاب التأسيسي الذي ألفه «سيبويه» ولم يضع له عنواناً فسمّاه العلماء ببساطة «الكتاب» ولقّبوه بـ«قرآن النحو»؟",
+    "textEn": "Which foundational 8th-century Arabic grammar treatise by Sibawayh was left untitled and became revered simply as 'Al-Kitab' (The Book)?",
+    "optionsAr": [
+      "الخصائص",
+      "كتاب سيبويه («الكتاب»)",
+      "المقتضب",
+      "ألفية ابن مالك"
+    ],
+    "optionsEn": [
+      "Al-Khasa'is",
+      "Al-Kitab (The Book of Sibawayh)",
+      "Al-Muqtadab",
+      "Alfiyya of Ibn Malik"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "رغم أن سيبويه كان فارسي الأصل، فقد استوعب كلام العرب وقعّد نحوها وصرفها وأصواتها في عمل لم يُسبق إليه.",
+    "explanationEn": "Sibawayh's Al-Kitab remains the foundational reference for Arabic syntax, morphology, and phonetics.",
+    "source": "موسوعة الأدب العربي والعالمي والنقد اللغوي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "literature_very_hard_001",
+    "categoryId": "literature",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "في الأدب العربي الكلاسيكي، ما اسم النوع الشعري العبقري الذي التزم فيه أبو العلاء المعري في ديوانه «اللزوميات» بقافيتين (حرفين قبل الروي أو حرف قبله) معاً في كل بيت عبر جميع حروف الهجاء؟",
+    "textEn": "What demanding Arabic poetic device did Al-Ma'arri enforce throughout his philosophical collection 'Al-Luzumiyyat', binding an extra consonant before the rhyme letter?",
+    "optionsAr": [
+      "التورية المزدوجة",
+      "المشجر والمربع",
+      "لزوم ما لا يلزم",
+      "التصريع المقلوب"
+    ],
+    "optionsEn": [
+      "Double Tawriya",
+      "Acrostic verse",
+      "Luzum ma la yalzam (Double-consonant rhyme constraint)",
+      "Inverted Tasri'"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "فرض المعري على نفسه قيد «لزوم ما لا يلزم» ليتأمل في العبث والموت والعدالة والنقد الاجتماعي بأعلى درجة من الصنعة اللغوية.",
+    "explanationEn": "Al-Ma'arri voluntarily doubled the rhyme constraint across the entire alphabet in Al-Luzumiyyat.",
+    "source": "موسوعة الأدب العربي والعالمي والنقد اللغوي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "literature_very_hard_002",
+    "categoryId": "literature",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "في الأدب الكلاسيكي العالمي، أي ملحمة إيطالية من القرن الرابع عشر قسّمها مؤلفها إلى 100 نشيد (مقدمة + 33 للجحيم + 33 للمطهر + 33 للفردوس) وكتبها باللهجة التوسكانية بدلاً من اللاتينية فأسست اللغة الإيطالية الحديثة؟",
+    "textEn": "Which 14th-century epic of 100 cantos (1 + 33 + 33 + 33) was written in Tuscan vernacular rather than Latin, standardizing the modern Italian language?",
+    "optionsAr": [
+      "الديكاميرون لبوكاتشيو",
+      "أورلاندو غاضباً لأريوستو",
+      "القدس المحررة لتاسو",
+      "الكوميديا الإلهية لدانتي أليغييري"
+    ],
+    "optionsEn": [
+      "Boccaccio's Decameron",
+      "Ariosto's Orlando Furioso",
+      "Tasso's Jerusalem Delivered",
+      "Dante's Divine Comedy"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "استخدم دانتي قافية «التيرزا ريما» (ABA BCB CDC) المتشابكة، وجعل الشاعر الروماني فيرجيل مرشده في الجحيم والمطهر.",
+    "explanationEn": "Composed in interlocking terza rima, Dante's Tuscan vernacular became the bedrock of standard Italian.",
+    "source": "موسوعة الأدب العربي والعالمي والنقد اللغوي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "literature_genius_001",
+    "categoryId": "literature",
+    "difficulty": "genius",
+    "questionType": "objective",
+    "textAr": "في الأدب العربي المعاصر، ما اسم الرواية السودانية القصيرة (1966) للكاتب «الطيب صالح» التي اختارها المجمع الأدبي العربي بدمشق ونقاد دوليون كأهم رواية عربية في القرن العشرين وحلّلت صدام الهوية بين الشمال والجنوب عبر شخصية مصطفى سعيد؟",
+    "textEn": "Which 1966 Sudanese novel by Tayeb Salih—named the most important Arabic novel of the 20th century—reverses Conrad's 'Heart of Darkness' through Mustafa Sa'eed?",
+    "optionsAr": [
+      "موسم الهجرة إلى الشمال",
+      "عرس الزين",
+      "ثلاثية غرناطة",
+      "مدن الملح"
+    ],
+    "optionsEn": [
+      "Season of Migration to the North",
+      "The Wedding of Zein",
+      "Granada Trilogy",
+      "Cities of Salt"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "ردّت رواية «موسم الهجرة إلى الشمال» أدبياً على «قلب الظلام» لجوزيف كونراد بقلب مسار الرحلة الاستعمارية نحو لندن.",
+    "explanationEn": "Salih's masterpiece inverted colonial literary tropes and is taught globally as a pillar of world literature.",
+    "source": "الأكاديمية العربية للنقد الأدبي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "literature_genius_002",
+    "categoryId": "literature",
+    "difficulty": "genius",
+    "questionType": "objective",
+    "textAr": "في النقد الثقافي والأدبي، من هو المفكر الفلسطيني–الأمريكي صاحب كتاب «الاستشراق» (1978) الذي حلّل كيف شكّل الخطاب الأدبي والأكاديمي الغربي صورة نمطية عن الشرق لتبرير الهيمنة الاستعمارية؟",
+    "textEn": "Which Palestinian-American literary theorist authored 'Orientalism' (1978), founding postcolonial cultural criticism?",
+    "optionsAr": [
+      "فرانز فانون",
+      "إدوارد سعيد",
+      "هومي بابا",
+      "غياتري سبيفاك"
+    ],
+    "optionsEn": [
+      "Frantz Fanon",
+      "Edward Said",
+      "Homi Bhabha",
+      "Gayatri Spivak"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "استلهم إدوارد سعيد منهجية ميشيل فوكو في تحليل الخطاب والسلطة ليصبح كتاب «الاستشراق» من أكثر الكتب تأثيراً في العلوم الإنسانية.",
+    "explanationEn": "Drawing on Foucault's discourse analysis, Edward Said's Orientalism transformed postcolonial studies worldwide.",
+    "source": "موسوعة الأدب العربي والعالمي والنقد اللغوي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "literature_genius_003",
+    "categoryId": "literature",
+    "difficulty": "genius",
+    "questionType": "objective",
+    "textAr": "في نظرية البلاغة العربية، من هو الإمام في القرن الخامس الهجري صاحب «دلائل الإعجاز» و«أسرار البلاغة» ومؤسس «نظرية النظم» التي ربطت الجمال اللغوي بالعلاقات النحوية بين الكلمات لا بمفرداتها المعزولة؟",
+    "textEn": "Which 11th-century scholar founded 'Nazm Theory' in 'Dala'il al-I'jaz', arguing literary beauty arises from syntactic relations rather than isolated words?",
+    "optionsAr": [
+      "أبو هلال العسكري",
+      "السكاكي",
+      "عبد القاهر الجرجاني",
+      "ابن رشيق القيرواني"
+    ],
+    "optionsEn": [
+      "Abu Hilal al-Askari",
+      "Al-Sakkaki",
+      "Abd al-Qahir al-Jurjani",
+      "Ibn Rashiq"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "يرى اللسانيون المعاصرون أن نظرية النظم للجرجاني سبقت مفاهيم البنيوية والتوليدية في اللسانيات الحديثة بتسعة قرون.",
+    "explanationEn": "Modern linguists recognize Al-Jurjani's Nazm Theory as anticipating structuralist and generative syntax by 900 years.",
+    "source": "موسوعة الأدب العربي والعالمي والنقد اللغوي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "literature_genius_004",
+    "categoryId": "literature",
+    "difficulty": "genius",
+    "questionType": "objective",
+    "textAr": "في الأدب الإسباني الكلاسيكي، ما الرواية التي نُشرت بجزأين (1605 و1615) وتُعد أول رواية أوروبية حديثة وأول عمل أدبي يوظّف «ما وراء القص» (Metafiction) حيث يقرأ البطل في الجزء الثاني الكتاب الذي كُتب عنه في الجزء الأول؟",
+    "textEn": "Which 1605/1615 Spanish masterpiece is hailed as the first modern European novel and pioneers metafiction when its hero reads Part One of his own book in Part Two?",
+    "optionsAr": [
+      "لازاريو دي تورميس",
+      "لا ثيليستينا",
+      "الحياة حلم لكالديرون",
+      "دون كيخوتي دي لا مانشا لميغيل دي ثيربانتس"
+    ],
+    "optionsEn": [
+      "Lazarillo de Tormes",
+      "La Celestina",
+      "Life Is a Dream",
+      "Don Quixote by Miguel de Cervantes"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "تأثر ثيربانتس بتقاليد القص العربي في الأندلس حتى أنه نسب روايته تخييلياً إلى مؤرخ عربي خيالي أسماه «سيدي حامد بن الأيلي»!",
+    "explanationEn": "Cervantes humorously framed Don Quixote as a translation from a fictional Arab historian named Cide Hamete Benengeli.",
+    "source": "موسوعة الأدب العربي والعالمي والنقد اللغوي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "literature_genius_005",
+    "categoryId": "literature",
+    "difficulty": "genius",
+    "questionType": "objective",
+    "textAr": "في المسرح العبثي (Theatre of the Absurd)، من هو الكاتب الأيرلندي الذي كتب بالفرنسية مسرحية «في انتظار غودو» (1953) ونال جائزة نوبل عام 1969م؟",
+    "textEn": "Which Irish playwright wrote the landmark Theatre of the Absurd play 'Waiting for Godot' originally in French and won the 1969 Nobel Prize?",
+    "optionsAr": [
+      "صامويل بيكيت",
+      "أوجين يونسكو",
+      "هارولد بنتر",
+      "جان جينيه"
+    ],
+    "optionsEn": [
+      "Samuel Beckett",
+      "Eugène Ionesco",
+      "Harold Pinter",
+      "Jean Genet"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "اختار بيكيت الكتابة بالفرنسية عمداً ليجرّد لغته من الزخرف الإنجليزي ويكثف عبثية الانتظار الإنساني.",
+    "explanationEn": "Beckett wrote En attendant Godot in French to strip away stylistic ornament before translating it into English himself.",
+    "source": "موسوعة الأدب العربي والعالمي والنقد اللغوي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  }
+]

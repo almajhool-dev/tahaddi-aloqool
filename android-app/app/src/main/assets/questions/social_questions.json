@@ -1,8 +1,8 @@
 [
   {
-    "id": "embarrassing_debate_easy_001",
-    "categoryId": "embarrassing_debate",
-    "difficulty": "easy",
+    "id": "social_questions_very_easy_001",
+    "categoryId": "social_questions",
+    "difficulty": "very_easy",
     "questionType": "open",
     "textAr": "لو أقرضت صديقاً مقرباً مبلغاً من المال ولم يعده في الموعد المتفق عليه ثم رأيته ينشر صوراً لرحلة فاخرة أو مشتريات باهظة؛ هل تواجهه مباشرة أم تبتلع غضبك وتغير نظرتك له بصمت؟",
     "textEn": "If you lend a close friend money, they miss the payback date, and then you see them posting photos of a luxury trip or pricey shopping: do you confront them directly or stay silent and quietly downgrade the friendship?",
@@ -27,12 +27,15 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على الجرأة والواقعية في إدارة المال داخل الصداقات دون فقدان الكرامة أو الحكمة.",
-    "explanationEn": "Evaluated on candid realism in handling money, respect, and confrontation inside close friendships."
+    "explanationEn": "Evaluated on candid realism in handling money, respect, and confrontation inside close friendships.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_easy_002",
-    "categoryId": "embarrassing_debate",
-    "difficulty": "easy",
+    "id": "social_questions_very_easy_002",
+    "categoryId": "social_questions",
+    "difficulty": "very_easy",
     "questionType": "open",
     "textAr": "بكل صدق: هل «الاختفاء المفاجئ» (Ghosting) مقبول أخلاقياً في بعض العلاقات أو المعارف القصيرة لتجنب الجدال المؤلم، أم أنه دائماً جبن عاطفي وقلة احترام؟",
     "textEn": "Honestly: is 'ghosting' ever ethically acceptable in short-term connections to avoid painful drama, or is it always emotional cowardice and disrespect?",
@@ -57,12 +60,15 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على وضوح الموقف وتحديد الفارق بين حماية السلامة النفسية وبين التهرب الجبان من المواجهة.",
-    "explanationEn": "Evaluated on nuanced moral clarity separating genuine safety boundaries from cowardly avoidance."
+    "explanationEn": "Evaluated on nuanced moral clarity separating genuine safety boundaries from cowardly avoidance.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_easy_003",
-    "categoryId": "embarrassing_debate",
-    "difficulty": "easy",
+    "id": "social_questions_very_easy_003",
+    "categoryId": "social_questions",
+    "difficulty": "very_easy",
     "questionType": "open",
     "textAr": "لو علمتَ أن صديقاً مقرباً على وشك اتخاذ قرار كبير في حياته (وظيفة أو شراكة أو زواج) تراه أنت كارثياً بكل وضوح، لكنه متحمس جداً: هل تصارحه وتخاطر بخسارته أم تصمت وتحترم قراره؟",
     "textEn": "If a close friend is wildly excited about a major life decision (a job, business partner, or relationship) that you clearly see heading for disaster, do you speak up and risk losing them, or stay quiet?",
@@ -87,12 +93,15 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على النضج في تحديد حدود النصيحة ومسؤولية الصديق الصادق مقابل احترام استقلالية الآخر.",
-    "explanationEn": "Evaluated on wisdom in balancing a true friend's duty of candor against respecting adult autonomy."
+    "explanationEn": "Evaluated on wisdom in balancing a true friend's duty of candor against respecting adult autonomy.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_easy_004",
-    "categoryId": "embarrassing_debate",
-    "difficulty": "easy",
+    "id": "social_questions_very_easy_004",
+    "categoryId": "social_questions",
+    "difficulty": "very_easy",
     "questionType": "open",
     "textAr": "اعترف بصراحة: هل سبق أن شعرتَ بغيرة صامتة من نجاح صديق قريب لك رغم أنك تبتسم وتبارك له؟ كيف تفرّق بين الغيرة البشرية العابرة وبين الحسد السام؟",
     "textEn": "Confess honestly: have you ever felt a quiet pang of jealousy at a close friend's success while smiling and congratulating them? How do you distinguish passing human envy from toxic resentment?",
@@ -117,12 +126,15 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على الشجاعة في الاعتراف بمشاعر طبيعية غير مثالية وكيفية التعامل معها بنضج.",
-    "explanationEn": "Evaluated on disarming honesty about an uncomfortable human emotion and mature emotional processing."
+    "explanationEn": "Evaluated on disarming honesty about an uncomfortable human emotion and mature emotional processing.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_easy_005",
-    "categoryId": "embarrassing_debate",
-    "difficulty": "easy",
+    "id": "social_questions_very_easy_005",
+    "categoryId": "social_questions",
+    "difficulty": "very_easy",
     "questionType": "open",
     "textAr": "هل يجب على الصديق الحقيقي أن يدافع عنك أمام الناس دائماً حتى لو كنت مخطئاً ثم يعاتبك على انفراد، أم أن الحق فوق الصداقة ويجب أن يخالفك علناً إذا أخطأت؟",
     "textEn": "Should a loyal friend always back you up in public—even when you're wrong—and correct you in private later, or should truth come above loyalty even in front of others?",
@@ -147,12 +159,15 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على الحجاج الدقيق حول حدود الولاء الاجتماعي وحالات الخطأ البسيط مقابل الظلم الجسيم.",
-    "explanationEn": "Evaluated on nuanced argumentation around public loyalty, integrity, and where to draw the line."
+    "explanationEn": "Evaluated on nuanced argumentation around public loyalty, integrity, and where to draw the line.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_easy_006",
-    "categoryId": "embarrassing_debate",
-    "difficulty": "easy",
+    "id": "social_questions_very_easy_006",
+    "categoryId": "social_questions",
+    "difficulty": "very_easy",
     "questionType": "open",
     "textAr": "في رأيك، ما أكبر «نفاق اجتماعي» يمارسه الجميع على وسائل التواصل الاجتماعي — يكتبون عنه شعارات مثالية بينما يفعلون عكسه تماماً في الواقع؟",
     "textEn": "What is the biggest everyday hypocrisy people preach passionately about on social media while doing the exact opposite in real life?",
@@ -177,11 +192,14 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على دقة الملاحظة الاجتماعية والجرأة الراقية دون التعميم الفج أو السخرية الجارحة.",
-    "explanationEn": "Evaluated on sharp, tasteful social commentary that hits home without cynicism or cheap shots."
+    "explanationEn": "Evaluated on sharp, tasteful social commentary that hits home without cynicism or cheap shots.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_easy_007",
-    "categoryId": "embarrassing_debate",
+    "id": "social_questions_easy_001",
+    "categoryId": "social_questions",
     "difficulty": "easy",
     "questionType": "open",
     "textAr": "لو عرفتَ أن صديقاً لك يتحدث عنك بسوء خلف ظهرك لكنه يعاملك بلطف بالغ في وجهك، هل تواجهه وتنهي العلاقة فوراً أم تكتفي بإبعاده تدريجياً دون منحه «لحظة الدراما»؟",
@@ -207,11 +225,14 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على الذكاء العاطفي وتوضيح منطق اختيار المواجهة الصريحة أو الانسحاب الهادئ.",
-    "explanationEn": "Evaluated on emotional intelligence and justifying direct confrontation versus quiet disengagement."
+    "explanationEn": "Evaluated on emotional intelligence and justifying direct confrontation versus quiet disengagement.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_easy_008",
-    "categoryId": "embarrassing_debate",
+    "id": "social_questions_easy_002",
+    "categoryId": "social_questions",
     "difficulty": "easy",
     "questionType": "open",
     "textAr": "بكل صراحة: هل تختار أحياناً أن تطلب نصيحة شخص معين ليس لأنه الأحكم، بل لأنك تعرف مسبقاً أنه سيقول لك ما تريد سماعه؟",
@@ -237,11 +258,14 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على الصدق الذاتي والتفريق بين الحاجة إلى التعاطف والحاجة إلى نصيحة حقيقية.",
-    "explanationEn": "Evaluated on refreshing self-honesty and distinguishing between seeking empathy versus real counsel."
+    "explanationEn": "Evaluated on refreshing self-honesty and distinguishing between seeking empathy versus real counsel.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_easy_009",
-    "categoryId": "embarrassing_debate",
+    "id": "social_questions_easy_003",
+    "categoryId": "social_questions",
     "difficulty": "easy",
     "questionType": "open",
     "textAr": "هل يجوز لشريك الحياة أو الصديق المقرب أن يطلب معرفة كلمة سر هاتفك كدليل على الثقة والشفافية، أم أن هذا الطلب بحد ذاته دليل على انعدام الثقة؟",
@@ -267,11 +291,14 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على التمييز المقنع بين «الخصوصية» و«السرية/الإخفاء» داخل العلاقات القريبة.",
-    "explanationEn": "Evaluated on drawing a crisp, persuasive line between healthy privacy and secrecy in close bonds."
+    "explanationEn": "Evaluated on drawing a crisp, persuasive line between healthy privacy and secrecy in close bonds.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_easy_010",
-    "categoryId": "embarrassing_debate",
+    "id": "social_questions_easy_004",
+    "categoryId": "social_questions",
     "difficulty": "easy",
     "questionType": "open",
     "textAr": "ما «المعيار المزدوج» الذي تعترف بصدق أنك تقع فيه أحياناً — أي صفة تسامح نفسك عليها سريعاً لكنك تنتقدها بقسوة حين يفعلها غيرك؟",
@@ -297,11 +324,14 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على الشفافية والقدرة على نقد الذات بذكاء ودون دفاعية.",
-    "explanationEn": "Evaluated on rare self-honesty and non-defensive awareness of personal hypocrisy."
+    "explanationEn": "Evaluated on rare self-honesty and non-defensive awareness of personal hypocrisy.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_easy_011",
-    "categoryId": "embarrassing_debate",
+    "id": "social_questions_easy_005",
+    "categoryId": "social_questions",
     "difficulty": "easy",
     "questionType": "open",
     "textAr": "هل تصدّق حقاً أن «المال لا يشتري السعادة»، أم أن هذه العبارة مجرد عزاء لطيف بينما يحل المال فعلياً 90% من هموم الإنسان اليومية؟ دافع عن موقفك بوضوح!",
@@ -327,11 +357,14 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على الواقعية والتمييز بين «إزالة الشقاء وتوفير الأمان» وبين «صناعة المعنى».",
-    "explanationEn": "Evaluated on sharp realism separating the removal of hardship from deeper emotional fulfillment."
+    "explanationEn": "Evaluated on sharp realism separating the removal of hardship from deeper emotional fulfillment.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_easy_012",
-    "categoryId": "embarrassing_debate",
+    "id": "social_questions_easy_006",
+    "categoryId": "social_questions",
     "difficulty": "easy",
     "questionType": "open",
     "textAr": "عندما يشاركك شخص مشكلة شخصية متكررة للمرة العاشرة دون أن يغير أي شيء في سلوكه، هل تواصل المواساة اللطيفة أم تصارحه بأن المشكلة أصبحت في اختياراته هو؟",
@@ -357,11 +390,14 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على التوازن بين التعاطف والشفافية وتحديد متى تصبح المواساة تشجيعاً على السلبية.",
-    "explanationEn": "Evaluated on balancing compassion with tough love and spotting when comfort becomes enabling."
+    "explanationEn": "Evaluated on balancing compassion with tough love and spotting when comfort becomes enabling.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_easy_013",
-    "categoryId": "embarrassing_debate",
+    "id": "social_questions_easy_007",
+    "categoryId": "social_questions",
     "difficulty": "easy",
     "questionType": "open",
     "textAr": "لو عرفتَ سراً خطيراً عن شخص يخصّ صديقك المقرب، لكن من أخبرك به استأمنك ألا تبوح به لأحد: لمن يكون ولاؤك — للوعد الذي قطعته أم لصديقك الذي قد يتضرر؟",
@@ -387,11 +423,14 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على معالجة المعضلة الأخلاقية بشفافية وتقديم معيار واضح لتغليب أحد الالتزامين.",
-    "explanationEn": "Evaluated on principled ethical reasoning when two genuine loyalties collide."
+    "explanationEn": "Evaluated on principled ethical reasoning when two genuine loyalties collide.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_easy_014",
-    "categoryId": "embarrassing_debate",
+    "id": "social_questions_easy_008",
+    "categoryId": "social_questions",
     "difficulty": "easy",
     "questionType": "open",
     "textAr": "بكل صراحة: هل تفضل أن يكون حولك أصدقاء «يشبهونك جداً» وتنسجم معهم بلا احتكاك، أم أصدقاء «يخالفونك الرأي» ويستفزون تفكيرك باستمرار؟ وهل تطبق فعلاً ما تدّعيه؟",
@@ -417,11 +456,14 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على الصدق التام بين ما يبدو مثالياً نظرياً وبين ما نختاره فعلياً في دوائرنا الاجتماعية.",
-    "explanationEn": "Evaluated on candor about the gap between what sounds intellectually noble and who we actually hang out with."
+    "explanationEn": "Evaluated on candor about the gap between what sounds intellectually noble and who we actually hang out with.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_easy_015",
-    "categoryId": "embarrassing_debate",
+    "id": "social_questions_easy_009",
+    "categoryId": "social_questions",
     "difficulty": "easy",
     "questionType": "open",
     "textAr": "هل «تصفية الحسابات» أو «إعادة تدوير الخلافات القديمة» في أثناء أي شجار جديد تصرف مفهوم لأن الجروح لم تُغلق، أم أنه سلاح غير عادل يجب منعه في أي نقاش؟",
@@ -447,11 +489,14 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على فهم ديناميكيات الخلاف الصحي والتمييز بين «الأنماط المتكررة» وبين «التصيد للانتصار».",
-    "explanationEn": "Evaluated on fair-fighting insight, separating genuine recurring patterns from score-keeping."
+    "explanationEn": "Evaluated on fair-fighting insight, separating genuine recurring patterns from score-keeping.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_easy_016",
-    "categoryId": "embarrassing_debate",
+    "id": "social_questions_easy_010",
+    "categoryId": "social_questions",
     "difficulty": "easy",
     "questionType": "open",
     "textAr": "بكل صراحة: ما «الخطأ الفكري أو الموقف الاجتماعي» الذي كنت تسخر ممن يفعله، ثم وجدت نفسك بعد سنوات تفعله تماماً وتبرره لنفسك؟",
@@ -477,11 +522,14 @@
       }
     ],
     "explanationAr": "تُقيّم بجرأة الاعتراف والوعي بازدواجية المعايير البشرية.",
-    "explanationEn": "Evaluated on candid self-awareness and humor."
+    "explanationEn": "Evaluated on candid self-awareness and humor.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_easy_017",
-    "categoryId": "embarrassing_debate",
+    "id": "social_questions_easy_011",
+    "categoryId": "social_questions",
     "difficulty": "easy",
     "questionType": "open",
     "textAr": "هل تفضّل أن يكون لديك صديق «صادق لدرجة الجرح» يواجهك بعيوبك أمام نفسك، أم صديق «حنون مجامل» يقف في صفك حتى عندما تكون مخطئاً بالكامل؟ أجب دون شعارات مثالية!",
@@ -507,11 +555,14 @@
       }
     ],
     "explanationAr": "تُقيّم بالصدق الواقعي وتفسير ما يحتاجه الإنسان فعلاً مقابل ما يدّعيه.",
-    "explanationEn": "Evaluated on raw honesty rather than socially desirable platitudes."
+    "explanationEn": "Evaluated on raw honesty rather than socially desirable platitudes.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_easy_018",
-    "categoryId": "embarrassing_debate",
+    "id": "social_questions_easy_012",
+    "categoryId": "social_questions",
     "difficulty": "easy",
     "questionType": "open",
     "textAr": "ما «المجاملة الاجتماعية» التي يمارسها مجتمعنا يومياً وتراها أنت نفاقاً صريحاً لكنك تضطر لممارستها حتى لا تُوصم بالفظاظة؟",
@@ -537,11 +588,14 @@
       }
     ],
     "explanationAr": "تُقيّم بنباهة الملاحظة الاجتماعية والتمييز بين اللباقة والنفاق.",
-    "explanationEn": "Evaluated on sharp social observation distinguishing tact from hypocrisy."
+    "explanationEn": "Evaluated on sharp social observation distinguishing tact from hypocrisy.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_easy_019",
-    "categoryId": "embarrassing_debate",
+    "id": "social_questions_easy_013",
+    "categoryId": "social_questions",
     "difficulty": "easy",
     "questionType": "open",
     "textAr": "اعترف بجرأة: هل سبق أن أنهيتَ علاقة أو ابتعدت عن شخص ليس لأنه سيئ، بل لأنه «ناضج أو صريح أكثر مما تتحمل» في تلك المرحلة من حياتك؟",
@@ -567,11 +621,14 @@
       }
     ],
     "explanationAr": "تُقيّم بالشجاعة النفسية والقدرة على رؤية الذات بمرآة صافية.",
-    "explanationEn": "Evaluated on psychological bravery and unfiltered introspection."
+    "explanationEn": "Evaluated on psychological bravery and unfiltered introspection.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_easy_020",
-    "categoryId": "embarrassing_debate",
+    "id": "social_questions_easy_014",
+    "categoryId": "social_questions",
     "difficulty": "easy",
     "questionType": "open",
     "textAr": "في نقاش حاد مع صديق، حين تكتشف في منتصف الجدال أنك «مخطئ فعلاً»؛ هل تعترف فوراً أم تستمر في المناورة لحفظ ماء الوجه ثم تغير الموضوع؟",
@@ -597,11 +654,14 @@
       }
     ],
     "explanationAr": "تُقيّم بصدق الاعتراف بآليات الدفاع عن الأنا أثناء النقاش.",
-    "explanationEn": "Evaluated on honest reflection on ego defense during arguments."
+    "explanationEn": "Evaluated on honest reflection on ego defense during arguments.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_easy_021",
-    "categoryId": "embarrassing_debate",
+    "id": "social_questions_easy_015",
+    "categoryId": "social_questions",
     "difficulty": "easy",
     "questionType": "open",
     "textAr": "ما أكثر شيء «تحكم به على الناس من النظرة الأولى» رغم أنك تعرف عقلياً أنه حكم سطحي وغير عادل؟",
@@ -627,11 +687,14 @@
       }
     ],
     "explanationAr": "تُقيّم بكشف التحيزات الضمنية بصدق وذكاء.",
-    "explanationEn": "Evaluated on candid recognition of personal snap biases."
+    "explanationEn": "Evaluated on candid recognition of personal snap biases.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_easy_022",
-    "categoryId": "embarrassing_debate",
+    "id": "social_questions_easy_016",
+    "categoryId": "social_questions",
     "difficulty": "easy",
     "questionType": "open",
     "textAr": "لو قيل لك إن جميع رسائلك المحذوفة أو التي كتبتها ثم مسحتها قبل الإرسال ستُعرض أمام شخص واحد فقط، من هو الشخص الذي ستفزع أكثر من قراءته لها ولماذا؟",
@@ -657,11 +720,14 @@
       }
     ],
     "explanationAr": "تُقيّم بالعمق النفسي حول ما نخفيه خلف الرقابة الذاتية.",
-    "explanationEn": "Evaluated on psychological insight into self-censorship."
+    "explanationEn": "Evaluated on psychological insight into self-censorship.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_easy_023",
-    "categoryId": "embarrassing_debate",
+    "id": "social_questions_easy_017",
+    "categoryId": "social_questions",
     "difficulty": "easy",
     "questionType": "open",
     "textAr": "هل تظن أن معظم الناس الذين يتظاهرون بـ«عدم الاكتراث برأي الآخرين» هم في الحقيقة أكثر الناس هوساً بصورتهم أمام الناس؟ دافع عن إجابتك!",
@@ -687,11 +753,14 @@
       }
     ],
     "explanationAr": "تُقيّم بتحليل المفارقة النفسية بين اللامبالاة الحقيقية والاستعراض.",
-    "explanationEn": "Evaluated on dissecting real indifference vs. performative armor."
+    "explanationEn": "Evaluated on dissecting real indifference vs. performative armor.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_easy_024",
-    "categoryId": "embarrassing_debate",
+    "id": "social_questions_easy_018",
+    "categoryId": "social_questions",
     "difficulty": "easy",
     "questionType": "open",
     "textAr": "ما «الكذبة البيضاء» الأكثر تكراراً التي يقولها الأصدقاء لبعضهم البعض للحفاظ على السلام، وهل تراها ضرورية أم أنها تقتل العمق الحقيقي للصداقة؟",
@@ -717,11 +786,14 @@
       }
     ],
     "explanationAr": "تُقيّم بتحليل واقعي لتكلفة الصراحة المطلقة مقابل المجاملة.",
-    "explanationEn": "Evaluated on realistic trade-off analysis of radical honesty."
+    "explanationEn": "Evaluated on realistic trade-off analysis of radical honesty.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_easy_025",
-    "categoryId": "embarrassing_debate",
+    "id": "social_questions_easy_019",
+    "categoryId": "social_questions",
     "difficulty": "easy",
     "questionType": "open",
     "textAr": "لو اكتشفت بالصدفة أن صديقاً مقرباً يمدحك أمامك دائماً لكنه لا يدافع عنك حين تُنتقد في غيابك ويلتزم الصمت «الحيادي»؛ هل تعتبر صمته خيانة أم حكمة اجتماعية؟",
@@ -747,11 +819,14 @@
       }
     ],
     "explanationAr": "تُقيّم بوضوح معايير الولاء وحدود الدفاع عن الغائب.",
-    "explanationEn": "Evaluated on defining loyalty vs. conflict avoidance."
+    "explanationEn": "Evaluated on defining loyalty vs. conflict avoidance.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_medium_001",
-    "categoryId": "embarrassing_debate",
+    "id": "social_questions_medium_001",
+    "categoryId": "social_questions",
     "difficulty": "medium",
     "questionType": "open",
     "textAr": "سؤال صعب وبلا مجاملة: ما السمة السلبية التي يراها بعض الناس فيك — وتغضبك حين يواجهونك بها — لكنك في قرارة نفسك تعرف أن فيها قدراً من الحقيقة؟",
@@ -777,11 +852,14 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على الجرأة العالية والصدق غير المزيّف في مواجهة الدفاعية النفسية.",
-    "explanationEn": "Evaluated on high emotional courage and unfiltered honesty about personal defensiveness."
+    "explanationEn": "Evaluated on high emotional courage and unfiltered honesty about personal defensiveness.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_medium_002",
-    "categoryId": "embarrassing_debate",
+    "id": "social_questions_medium_002",
+    "categoryId": "social_questions",
     "difficulty": "medium",
     "questionType": "open",
     "textAr": "لو عُرضت عليك آلة تكشف لك — بصدق 100% — كل ما يقوله أقرب خمسة أشخاص في حياتك عنك عندما تغادر الغرفة، هل تضغط الزر أم ترفض؟ ولماذا؟",
@@ -807,11 +885,14 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على فهم طبيعة التنفيس البشري وهشاشة الثقة والمفاضلة بين الفضول والسلام الداخلي.",
-    "explanationEn": "Evaluated on deep psychological realism about human venting, trust, and whether total transparency helps or destroys relationships."
+    "explanationEn": "Evaluated on deep psychological realism about human venting, trust, and whether total transparency helps or destroys relationships.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_medium_003",
-    "categoryId": "embarrassing_debate",
+    "id": "social_questions_medium_003",
+    "categoryId": "social_questions",
     "difficulty": "medium",
     "questionType": "open",
     "textAr": "هل تؤمن بوجود «صداقة غير مشروطة» فعلاً بين البالغين، أم أن كل العلاقات — لو كنا صادقين تماماً — قائمة على تبادل ضمني للقيمة أو الدعم أو المكانة، وتذبل حين يتوقف هذا التبادل؟",
@@ -837,11 +918,14 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على التفكيك الجريء لمثالية العلاقات ومناقشة الفرق بين التبادلية الصحية والنفعية الباردة.",
-    "explanationEn": "Evaluated on bold scrutiny of relationship idealism and distinguishing healthy reciprocity from cold transactionalism."
+    "explanationEn": "Evaluated on bold scrutiny of relationship idealism and distinguishing healthy reciprocity from cold transactionalism.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_medium_004",
-    "categoryId": "embarrassing_debate",
+    "id": "social_questions_medium_004",
+    "categoryId": "social_questions",
     "difficulty": "medium",
     "questionType": "open",
     "textAr": "لو كنتَ في موقف يتطلب التضحية إما بـ«فرصة عمرك المهنية» أو بـ«وفائك لصديق قديم» (كأن تتقدم لوظيفة واحدة يتنافس عليها كل منكما وتملك معلومة أو ميزة ترجّح كفتك)، ماذا ستفعل بصدق دون شعارات؟",
@@ -867,11 +951,14 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على الصدق العملي ومناقشة أخلاق التنافس الشريف بين الأصدقاء.",
-    "explanationEn": "Evaluated on honest, realistic ethics around fair competition, ambition, and friendship."
+    "explanationEn": "Evaluated on honest, realistic ethics around fair competition, ambition, and friendship.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_medium_005",
-    "categoryId": "embarrassing_debate",
+    "id": "social_questions_medium_005",
+    "categoryId": "social_questions",
     "difficulty": "medium",
     "questionType": "open",
     "textAr": "بكل صراحة: هل تحكم على الناس في قرارة نفسك بناءً على مستواهم الثقافي أو المادي أو مظهرهم أكثر مما تجرؤ على الاعتراف به علناً؟ وما أصل هذا التحيز الطبقي أو الثقافي فينا؟",
@@ -897,11 +984,14 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على الشجاعة في تفكيك التحيزات الاجتماعية الصامتة داخلنا والوعي بكيفية مقاومتها.",
-    "explanationEn": "Evaluated on courageous honesty about internalized social biases and how we actively counter them."
+    "explanationEn": "Evaluated on courageous honesty about internalized social biases and how we actively counter them.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_medium_006",
-    "categoryId": "embarrassing_debate",
+    "id": "social_questions_medium_006",
+    "categoryId": "social_questions",
     "difficulty": "medium",
     "questionType": "open",
     "textAr": "في العلاقات الإنسانية، هل «الخيانة العاطفية» (المشاركة السرية للمشاعر والتعلق بشخص آخر دون فعل مادي) أشد إيلاماً وأصعب غفراناً من «الزلة العابرة»، أم العكس؟ دافع عن موقفك.",
@@ -927,11 +1017,14 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على الرصانة والعمق العاطفي في تحليل جوهر الثقة والالتزام والإخلاص.",
-    "explanationEn": "Evaluated on thoughtful emotional analysis of trust, intention, intimacy, and betrayal."
+    "explanationEn": "Evaluated on thoughtful emotional analysis of trust, intention, intimacy, and betrayal.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_medium_007",
-    "categoryId": "embarrassing_debate",
+    "id": "social_questions_medium_007",
+    "categoryId": "social_questions",
     "difficulty": "medium",
     "questionType": "open",
     "textAr": "لو اضطررت للاختيار في حياتك بين أن تكون «محبوباً ومقبولاً من الجميع لكن غير محترم بعمق»، أو «محترماً ومُهاباً بشدة لكنك تثير نفور كثيرين ولا يسهل حبّك»؛ أيهما تختار ولماذا؟",
@@ -957,11 +1050,14 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على الصراحة في الكشف عن احتياجك النفسي الأعمق وتحليل تكلفة كل خيار.",
-    "explanationEn": "Evaluated on candid self-revelation and weighing the real human costs of seeking approval versus respect."
+    "explanationEn": "Evaluated on candid self-revelation and weighing the real human costs of seeking approval versus respect.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_medium_008",
-    "categoryId": "embarrassing_debate",
+    "id": "social_questions_medium_008",
+    "categoryId": "social_questions",
     "difficulty": "medium",
     "questionType": "open",
     "textAr": "هل تعتقد أن بعض الناس يتبنّون دور «الضحية» باستمرار لأن الشكوى تمنحهم تعاطفاً مجانياً وتُعفيهم من مسؤولية التغيير؟ كيف تفرّق بحساسية بين «المظلوم فعلاً» و«المدمن على دور الضحية»؟",
@@ -987,11 +1083,14 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على الجرأة المتزنة التي تجمع بين الرحمة بالمآسي الحقيقية والصدق بشأن المسؤولية الشخصية.",
-    "explanationEn": "Evaluated on brave, balanced nuance—honoring real trauma while recognizing agency and accountability."
+    "explanationEn": "Evaluated on brave, balanced nuance—honoring real trauma while recognizing agency and accountability.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_medium_009",
-    "categoryId": "embarrassing_debate",
+    "id": "social_questions_medium_009",
+    "categoryId": "social_questions",
     "difficulty": "medium",
     "questionType": "open",
     "textAr": "اعترف بصدق: هل سبق أن أنهيتَ علاقة أو ابتعدت عن شخص وأقنعت نفسك والآخرين أنه المخطئ الوحيد، بينما كنت تعلم في أعماقك أنك تتحمل نصف الذنب أو أكثر؟",
@@ -1017,11 +1116,14 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على الشجاعة النادرة في مراجعة رواياتنا المنحازة عن أنفسنا وتحمل نصيبنا من الخطأ.",
-    "explanationEn": "Evaluated on rare humility in questioning our self-serving breakup stories and owning our share of fault."
+    "explanationEn": "Evaluated on rare humility in questioning our self-serving breakup stories and owning our share of fault.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_medium_010",
-    "categoryId": "embarrassing_debate",
+    "id": "social_questions_medium_010",
+    "categoryId": "social_questions",
     "difficulty": "medium",
     "questionType": "open",
     "textAr": "هل يجوز للمرء أن يقطع صلته تماماً بقريب من الدرجة الأولى إذا كانت العلاقة سامة ومؤذية نفسياً، أم أن الروابط العائلية تفرض واجب الصبر والوصل مهما كان الثمن؟",
@@ -1047,11 +1149,14 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على العمق الأخلاقي والثقافي في الموازنة بين البر والوفاء وبين حماية الصحة النفسية من الأذى.",
-    "explanationEn": "Evaluated on deep ethical and cultural nuance weighing family duty against psychological self-preservation."
+    "explanationEn": "Evaluated on deep ethical and cultural nuance weighing family duty against psychological self-preservation.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_medium_011",
-    "categoryId": "embarrassing_debate",
+    "id": "social_questions_medium_011",
+    "categoryId": "social_questions",
     "difficulty": "medium",
     "questionType": "open",
     "textAr": "في مجالس الأصدقاء، هل «النميمة الخفيفة» أو الحديث عن غائبين تُعد غريزة اجتماعية لتوطيد الروابط وفهم القواعد الاجتماعية كما يقول بعض علماء الاجتماع، أم أنها علامة ضعف أخلاقي لا مبرر لها؟",
@@ -1077,12 +1182,15 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على الصراحة في الاعتراف بانتشار الظاهرة ووضع معيار أخلاقي واقعي ودقيق للتفريق بين التنفيس والغيبة المؤذية.",
-    "explanationEn": "Evaluated on candid recognition of human social habits paired with a clear, honest ethical boundary."
+    "explanationEn": "Evaluated on candid recognition of human social habits paired with a clear, honest ethical boundary.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_medium_012",
-    "categoryId": "embarrassing_debate",
-    "difficulty": "medium",
+    "id": "social_questions_hard_001",
+    "categoryId": "social_questions",
+    "difficulty": "hard",
     "questionType": "open",
     "textAr": "بكل صراحة: هل تعتقد أن «الاعتذار» بعد خطأ كبير يكفي لعودة الثقة كما كانت، أم أن الثقة إذا انكسرت لا تعود أبداً مثلما كانت وأننا فقط نتظاهر بأننا نسينا؟",
     "textEn": "Be brutally honest: can a sincere apology truly restore broken trust to 100%, or does shattered trust never fully return and we merely agree to pretend we moved past it?",
@@ -1107,12 +1215,15 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على العمق الإنساني في تحليل كيف تُبنى الثقة الجديدة فوق ندبة قديمة أو لماذا يستحيل ذلك أحياناً.",
-    "explanationEn": "Evaluated on mature emotional realism about rebuilding trust after betrayal versus living with permanent scars."
+    "explanationEn": "Evaluated on mature emotional realism about rebuilding trust after betrayal versus living with permanent scars.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_medium_013",
-    "categoryId": "embarrassing_debate",
-    "difficulty": "medium",
+    "id": "social_questions_hard_002",
+    "categoryId": "social_questions",
+    "difficulty": "hard",
     "questionType": "open",
     "textAr": "لو اكتشفت أن أحد أصدقائك الحاضرين (أو المقربين جداً) يمتلك «امتيازاً كبيراً» في الحياة (ثروة عائلية أو علاقات نافذة) وينسب نجاحه كله لاجتهاده الفردي فقط؛ هل تصارحه بحقيقة امتيازه أم تتركه يعيش قصته؟",
     "textEn": "If a very close friend enjoys major inherited privilege (wealth or connections) yet credits 100% of their success solely to personal hustle, do you burst their bubble honestly or let them keep their story?",
@@ -1137,12 +1248,15 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على الذكاء الاجتماعي والجرأة في مناقشة الحظ والامتياز والاجتهاد دون حسد أو مجاملة كاذبة.",
-    "explanationEn": "Evaluated on sharp, tactful honesty about luck, privilege, and effort without bitterness or flattery."
+    "explanationEn": "Evaluated on sharp, tactful honesty about luck, privilege, and effort without bitterness or flattery.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_medium_014",
-    "categoryId": "embarrassing_debate",
-    "difficulty": "medium",
+    "id": "social_questions_hard_003",
+    "categoryId": "social_questions",
+    "difficulty": "hard",
     "questionType": "open",
     "textAr": "ما «الكذبة البيضاء» الكبرى التي تعتقد أن المجتمع بأسره متواطئ على تصديقها وترديدها — ولو اعترف الناس بعكسها فجأة لانقلبت الكثير من العلاقات والقرارات؟",
     "textEn": "What grand 'polite lie' do you think society collectively agrees to repeat—one where if everyone suddenly told the blunt truth, countless relationships and life choices would instantly shake?",
@@ -1167,12 +1281,15 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على الجرأة الفكرية وعمق الملاحظة الاجتماعية وبلاغة تفكيك «الأوهام المتفق عليها».",
-    "explanationEn": "Evaluated on bold, perceptive insight into unspoken social fictions and persuasive articulation."
+    "explanationEn": "Evaluated on bold, perceptive insight into unspoken social fictions and persuasive articulation.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_medium_015",
-    "categoryId": "embarrassing_debate",
-    "difficulty": "medium",
+    "id": "social_questions_hard_004",
+    "categoryId": "social_questions",
+    "difficulty": "hard",
     "questionType": "open",
     "textAr": "سؤال الحقيقة الأخيرة: هل تحب «نفسك الحقيقية» كما هي اليوم بعيوبها وتناقضاتها، أم أنك تحب فقط «النسخة المثالية» التي تتخيل أنك ستصبحها يوماً ما؟",
     "textEn": "Final truth check: do you genuinely like the person you actually are today—flaws, contradictions, and all—or do you only love the idealized future version of yourself you hope to become?",
@@ -1197,12 +1314,15 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على الصدق العاري مع الذات والتوازن بين قبول الحاضر والسعي للتطور.",
-    "explanationEn": "Evaluated on disarming self-honesty and reflection on self-acceptance versus conditional self-worth."
+    "explanationEn": "Evaluated on disarming self-honesty and reflection on self-acceptance versus conditional self-worth.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_medium_016",
-    "categoryId": "embarrassing_debate",
-    "difficulty": "medium",
+    "id": "social_questions_hard_005",
+    "categoryId": "social_questions",
+    "difficulty": "hard",
     "questionType": "open",
     "textAr": "بكل صراحة بلا تجميل: هل سبق أن شعرتَ بـ«ارتياح خفي» أو شماتة عابرة عند فشل شخص منافس كان يغيظك بنجاحه الدائم؟ وكيف تتعامل مع هذا الجانب المظلم في الطبيعة البشرية؟",
     "textEn": "Without sugarcoating: have you ever felt a flicker of secret relief (Schadenfreude) when an irritatingly successful rival stumbled—and how do you reckon with that shadow?",
@@ -1227,12 +1347,15 @@
       }
     ],
     "explanationAr": "تُقيّم بالصدق النفسي وفهم ظاهرة الشماتة البشرية دون إنكار مثالي.",
-    "explanationEn": "Evaluated on honest confrontation with human Schadenfreude."
+    "explanationEn": "Evaluated on honest confrontation with human Schadenfreude.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_medium_017",
-    "categoryId": "embarrassing_debate",
-    "difficulty": "medium",
+    "id": "social_questions_hard_006",
+    "categoryId": "social_questions",
+    "difficulty": "hard",
     "questionType": "open",
     "textAr": "لو اضطررت للاختيار بين صديقين كلاهما قريب منك واختلفا في خصومة حقيقية أحدهما فيها ظالم والآخر مظلوم، لكن الظالم هو الأكثر فائدة وتأثيراً في مستقبلك؛ ماذا تفعل فعلاً في أرض الواقع؟",
     "textEn": "Two close friends fall into a bitter dispute where Friend A is clearly wrong yet holds key influence over your future, while Friend B is right. What do you ACTUALLY do?",
@@ -1257,12 +1380,15 @@
       }
     ],
     "explanationAr": "تُقيّم باختبار المبدأ الأخلاقي تحت ضغط المصلحة الحقيقية.",
-    "explanationEn": "Evaluated on confronting moral cost under real self-interest."
+    "explanationEn": "Evaluated on confronting moral cost under real self-interest.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_medium_018",
-    "categoryId": "embarrassing_debate",
-    "difficulty": "medium",
+    "id": "social_questions_hard_007",
+    "categoryId": "social_questions",
+    "difficulty": "hard",
     "questionType": "open",
     "textAr": "هل تعتقد أن الشخص الذي «لا يغار أبداً» على من يحبهم شخص ناضج وواثق، أم أنه ببساطة لم يعد مهتماً بما يكفي؟ أين يقع الخيط الرفيع بين الغيرة السليمة والتملك المرضي؟",
     "textEn": "Is someone who feels ZERO jealousy toward loved ones supremely secure, or simply detached? Draw the sharp line between healthy protectiveness and toxic possessiveness.",
@@ -1287,12 +1413,15 @@
       }
     ],
     "explanationAr": "تُقيّم بالتحليل النفسي المتزن لطبيعة الغيرة والعلاقات.",
-    "explanationEn": "Evaluated on nuanced distinction between security, apathy, and possessiveness."
+    "explanationEn": "Evaluated on nuanced distinction between security, apathy, and possessiveness.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_medium_019",
-    "categoryId": "embarrassing_debate",
-    "difficulty": "medium",
+    "id": "social_questions_hard_008",
+    "categoryId": "social_questions",
+    "difficulty": "hard",
     "questionType": "open",
     "textAr": "اعترف بجرأة: هل هناك شخص في حياتك ما زلت تلومه سراً على تعثرك في أمر معين، رغم أنك في أعماقك تعلم أن الوقت قد حان لتحمّل المسؤولية الكاملة وحدك؟",
     "textEn": "Be candid: is there someone you still quietly blame for a setback in your life even though a voice inside knows it's long past time to own 100% of the responsibility?",
@@ -1317,12 +1446,15 @@
       }
     ],
     "explanationAr": "تُقيّم بجرأة تفكيك عقلية الضحية وتحمّل المسؤولية الذاتية.",
-    "explanationEn": "Evaluated on dismantling blame-shifting with mature ownership."
+    "explanationEn": "Evaluated on dismantling blame-shifting with mature ownership.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_medium_020",
-    "categoryId": "embarrassing_debate",
-    "difficulty": "medium",
+    "id": "social_questions_hard_009",
+    "categoryId": "social_questions",
+    "difficulty": "hard",
     "questionType": "open",
     "textAr": "في عصر السوشيال ميديا: هل الشخص الذي ينشر تفاصيل سعادته ونجاحاته باستمرار «سعيد فعلاً ويشارك الفرح»، أم أنه في الغالب يعوّض فراغاً داخلياً بحاجة ماسة للتصديق الخارجي؟",
     "textEn": "Are people who constantly broadcast their happiness and achievements online genuinely joyful sharers, or mostly seeking external validation to fill an inner void?",
@@ -1347,12 +1479,15 @@
       }
     ],
     "explanationAr": "تُقيّم بتجنب التعميم الساذج وتحليل الدوافع النفسية المتعددة بدقة.",
-    "explanationEn": "Evaluated on penetrating psychological analysis without lazy stereotyping."
+    "explanationEn": "Evaluated on penetrating psychological analysis without lazy stereotyping.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_medium_021",
-    "categoryId": "embarrassing_debate",
-    "difficulty": "medium",
+    "id": "social_questions_hard_010",
+    "categoryId": "social_questions",
+    "difficulty": "hard",
     "questionType": "open",
     "textAr": "لو اكتشفتَ سراً خطيراً يثبت خيانة شريك حياة «أقرب صديق لك»، مع علمك أن إخباره سيدمر أسرته فوراً وأن صمتك يجعلك شريكاً في الخداع؛ كيف تتصرف ولماذا؟",
     "textEn": "You uncover indisputable proof that your best friend's partner is betraying them: telling shatters their family immediately; staying silent makes you complicit. What do you do?",
@@ -1377,12 +1512,15 @@
       }
     ],
     "explanationAr": "تُقيّم بالاتزان الأخلاقي ومراعاة الدليل والطريقة والنتائج.",
-    "explanationEn": "Evaluated on ethical rigor, evidence standards, and responsibility."
+    "explanationEn": "Evaluated on ethical rigor, evidence standards, and responsibility.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_medium_022",
-    "categoryId": "embarrassing_debate",
-    "difficulty": "medium",
+    "id": "social_questions_hard_011",
+    "categoryId": "social_questions",
+    "difficulty": "hard",
     "questionType": "open",
     "textAr": "ما «ازدواجية المعايير» الأكثر شيوعاً التي نمارسها جميعاً حين نُحاكم أنفسنا بـ«نوايانا الحسنة» بينما نحاكم الآخرين بـ«نتائج أفعالهم القاسية» فقط؟ هات مثالاً واقعياً من تجربتك.",
     "textEn": "We routinely judge ourselves by our noble intentions while judging others purely by their flawed actions. Give a candid example where you caught yourself doing this.",
@@ -1407,12 +1545,15 @@
       }
     ],
     "explanationAr": "تُقيّم بالوعي بـ«تحيز الفاعل والمراقب» والصدق في المثال.",
-    "explanationEn": "Evaluated on self-awareness of actor-observer asymmetry."
+    "explanationEn": "Evaluated on self-awareness of actor-observer asymmetry.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_medium_023",
-    "categoryId": "embarrassing_debate",
-    "difficulty": "medium",
+    "id": "social_questions_hard_012",
+    "categoryId": "social_questions",
+    "difficulty": "hard",
     "questionType": "open",
     "textAr": "هل «الإخلاص في الغياب» سهل حين لا توجد إغراءات، أم أن أخلاق الإنسان الحقيقية لا تُختبر أصلاً إلا عندما تتاح له فرصة الخيانة أو الغش بضمان 100% ألا يكتشفه أحد؟",
     "textEn": "Is integrity easy when temptation is absent, meaning real character is ONLY revealed when you can cheat or betray with a 100% guarantee of never being caught?",
@@ -1437,12 +1578,15 @@
       }
     ],
     "explanationAr": "تُقيّم بالربط الفلسفي (خاتم غيغيس لأفلاطون) والصدق الإنساني.",
-    "explanationEn": "Evaluated on grappling with the Ring of Gyges test of unseen character."
+    "explanationEn": "Evaluated on grappling with the Ring of Gyges test of unseen character.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_medium_024",
-    "categoryId": "embarrassing_debate",
-    "difficulty": "medium",
+    "id": "social_questions_hard_013",
+    "categoryId": "social_questions",
+    "difficulty": "hard",
     "questionType": "open",
     "textAr": "بصراحة تامة: هل تفضل أن يُحبك الناس «بصدق لكن دون هيبة أو احترام كبير»، أم أن «يهابوك ويحترموك جداً حتى لو لم يحبوك عاطفياً»؟ ولماذا؟",
     "textEn": "Honestly: would you rather be warmly loved without commanding deep respect, or deeply respected and taken seriously even without warm affection?",
@@ -1467,12 +1611,15 @@
       }
     ],
     "explanationAr": "تُقيّم بوضوح تحليل الديناميكية بين المحبة والهيبة والاحترام.",
-    "explanationEn": "Evaluated on candid assessment of warmth vs. authority/respect."
+    "explanationEn": "Evaluated on candid assessment of warmth vs. authority/respect.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_medium_025",
-    "categoryId": "embarrassing_debate",
-    "difficulty": "medium",
+    "id": "social_questions_hard_014",
+    "categoryId": "social_questions",
+    "difficulty": "hard",
     "questionType": "open",
     "textAr": "عندما يعتذر لك شخص آذاك بعمق، هل تنتظر منه فعلاً أن يتغير، أم أن جزءاً من غرورك يستمتع سراً برؤيته في موقع الضعف والندم قبل أن تسامحه؟",
     "textEn": "When someone who deeply hurt you apologizes, are you truly waiting for genuine change—or does a hidden corner of ego briefly relish seeing them humbled first?",
@@ -1497,11 +1644,14 @@
       }
     ],
     "explanationAr": "تُقيّم بالجرأة النفسية النادرة في تفحص مشاعر الانتقام الصغير.",
-    "explanationEn": "Evaluated on rare psychological honesty about subtle vindictiveness."
+    "explanationEn": "Evaluated on rare psychological honesty about subtle vindictiveness.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_very_hard_001",
-    "categoryId": "embarrassing_debate",
+    "id": "social_questions_very_hard_001",
+    "categoryId": "social_questions",
     "difficulty": "very_hard",
     "questionType": "open",
     "textAr": "سؤال المرآة القاسي: لو عاش معك شخص يطابق «طباعك وأسلوب غضبك وتناقضاتك» بنسبة 100% لمدة سنة كاملة في بيت واحد، هل ستقع في حبه أم ستنفجر وتهجره خلال شهر؟ ولماذا؟",
@@ -1527,11 +1677,14 @@
       }
     ],
     "explanationAr": "تُقيّم بأعلى درجات الصدق الذاتي وتشخيص نقاط القوة والاحتكاك في الشخصية.",
-    "explanationEn": "Evaluated on unflinching self-knowledge and humor."
+    "explanationEn": "Evaluated on unflinching self-knowledge and humor.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_very_hard_002",
-    "categoryId": "embarrassing_debate",
+    "id": "social_questions_very_hard_002",
+    "categoryId": "social_questions",
     "difficulty": "very_hard",
     "questionType": "open",
     "textAr": "هل تعتقد أن معظم «المبادئ الأخلاقية الصارمة» التي يتغنى بها الناس في المجالس تصمد فعلاً أمام الجوع أو الخوف أو المال الضخم، أم أن الشرف السهل في أوقات الرخاء مجرد وهم لم يُختبر؟",
@@ -1557,11 +1710,14 @@
       }
     ],
     "explanationAr": "تُقيّم بالتحليل الواقعي لصلابة الأخلاق تحت الضغط القصوى.",
-    "explanationEn": "Evaluated on realistic moral psychology under extreme pressure."
+    "explanationEn": "Evaluated on realistic moral psychology under extreme pressure.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_very_hard_003",
-    "categoryId": "embarrassing_debate",
+    "id": "social_questions_very_hard_003",
+    "categoryId": "social_questions",
     "difficulty": "very_hard",
     "questionType": "open",
     "textAr": "اعترف بصدق فلسفي: كم بالمئة من «مساعدتك للآخرين وعطائك» نابع من إيثار نقي 100%، وكم بالمئة منه نابع من رغبة خفية في الشعور بالسمو الأخلاقي أو كسب الامتنان أو تسكين تأنيب الضمير؟",
@@ -1587,11 +1743,14 @@
       }
     ],
     "explanationAr": "تُقيّم بالوعي الدقيق بتداخل الدوافع البشرية دون جلد ذات مرضي.",
-    "explanationEn": "Evaluated on dissecting mixed altruistic and egoic motives honestly."
+    "explanationEn": "Evaluated on dissecting mixed altruistic and egoic motives honestly.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_very_hard_004",
-    "categoryId": "embarrassing_debate",
+    "id": "social_questions_very_hard_004",
+    "categoryId": "social_questions",
     "difficulty": "very_hard",
     "questionType": "open",
     "textAr": "لو عُرض عليك أن تعرف «الحقيقة الكاملة» حول أكثر شخص تحترمه في حياتك (بما في ذلك أظلم أسراره وضعفه الخفي)، هل تقبل المعرفة وتخاطر بتحطم صورته، أم تفضل الاحتفاظ بالنموذج الجميل الذي يُلهمك؟",
@@ -1617,11 +1776,14 @@
       }
     ],
     "explanationAr": "تُقيّم بالموازنة بين الحقيقة المجردة ووظيفة القدوة والإنسانية الناقصة.",
-    "explanationEn": "Evaluated on weighing raw truth against human imperfection and ideals."
+    "explanationEn": "Evaluated on weighing raw truth against human imperfection and ideals.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_very_hard_005",
-    "categoryId": "embarrassing_debate",
+    "id": "social_questions_very_hard_005",
+    "categoryId": "social_questions",
     "difficulty": "very_hard",
     "questionType": "open",
     "textAr": "لماذا يسهل علينا مسامحة الغريب على خطأ كبير بينما نحتفظ بمرارة لسنوات تجاه أقرب الناس إلينا على هفوة أصغر؟ وهل القرب يولّد استحقاقاً زائداً يفسد العلاقات؟",
@@ -1647,11 +1809,14 @@
       }
     ],
     "explanationAr": "تُقيّم بالتحليل النفسي العميق لتوقعات القرب والاستحقاق العاطفي.",
-    "explanationEn": "Evaluated on insightful psychology of expectations and closeness."
+    "explanationEn": "Evaluated on insightful psychology of expectations and closeness.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_very_hard_006",
-    "categoryId": "embarrassing_debate",
+    "id": "social_questions_very_hard_006",
+    "categoryId": "social_questions",
     "difficulty": "very_hard",
     "questionType": "open",
     "textAr": "بكل جرأة: هل «الخوف من أن تكون إنساناً عادياً غير استثنائي» هو الوقود الذي يدفعك للنجاح، أم هو الفخ النفسي الذي يحرمك من الاستمتاع بحياتك الحاضرة ويجعلك تركض بلا توقف؟",
@@ -1677,12 +1842,15 @@
       }
     ],
     "explanationAr": "تُقيّم بتحليل أزمة القيمة الذاتية المشروطة بالاستثنائية.",
-    "explanationEn": "Evaluated on examining conditional self-worth and fear of ordinariness."
+    "explanationEn": "Evaluated on examining conditional self-worth and fear of ordinariness.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_very_hard_007",
-    "categoryId": "embarrassing_debate",
-    "difficulty": "very_hard",
+    "id": "social_questions_genius_001",
+    "categoryId": "social_questions",
+    "difficulty": "genius",
     "questionType": "open",
     "textAr": "لو اكتشفتَ أن قراراً ظالماً صغيراً ستتخذه سراً سيُنقذ مستقبلك المهني والمالي ولن يتضرر منه إلا شخص مجهول بعيد عنك، ما القوة الحقيقية التي تردعك في تلك اللحظة تحديداً؟",
     "textEn": "If a tiny quiet injustice secured your financial future at the expense of a distant stranger who would never know, what EXACT internal force stops you in that moment?",
@@ -1707,12 +1875,15 @@
       }
     ],
     "explanationAr": "تُقيّم بكشف المحرك الأخلاقي الحقيقي (الضمير، الإيمان، الهوية الذاتية).",
-    "explanationEn": "Evaluated on identifying one's true internal moral anchor."
+    "explanationEn": "Evaluated on identifying one's true internal moral anchor.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_very_hard_008",
-    "categoryId": "embarrassing_debate",
-    "difficulty": "very_hard",
+    "id": "social_questions_genius_002",
+    "categoryId": "social_questions",
+    "difficulty": "genius",
     "questionType": "open",
     "textAr": "في علاقات الصداقة والعمل: هل تؤمن بأن «التنافس الصامت» موجود حتماً حتى بين أوفى الأصدقاء حين يتقاربون في الطموح والعمر، وأن إنكاره هو ما يحوّله إلى سمّ، أم أن الصداقة الحقيقية تتجاوزه بالكامل؟",
     "textEn": "Does subtle quiet rivalry inevitably exist even among loyal friends of the same age and ambition—turning toxic only when denied—or can true friendship transcend it completely?",
@@ -1737,12 +1908,15 @@
       }
     ],
     "explanationAr": "تُقيّم بواقعية التحليل الاجتماعي والقدرة على إدارة التنافس بنضج.",
-    "explanationEn": "Evaluated on mature honesty about peer rivalry and friendship."
+    "explanationEn": "Evaluated on mature honesty about peer rivalry and friendship.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_very_hard_009",
-    "categoryId": "embarrassing_debate",
-    "difficulty": "very_hard",
+    "id": "social_questions_genius_003",
+    "categoryId": "social_questions",
+    "difficulty": "genius",
     "questionType": "open",
     "textAr": "ما أكثر «قناع اجتماعي» تتقن ارتداءه لدرجة أن أقرب أصدقائك يظنونه طبيعتك الحقيقية، لكنه يستنزف طاقتك حين تعود وحدك آخر الليل؟",
     "textEn": "What social mask do you wear so effortlessly that even close friends mistake it for your natural self, yet it quietly drains you when you're finally alone?",
@@ -1767,12 +1941,15 @@
       }
     ],
     "explanationAr": "تُقيّم بعمق الوعي بالذات الزائفة مقابل الذات الأصيلة.",
-    "explanationEn": "Evaluated on introspection into persona vs. authentic self."
+    "explanationEn": "Evaluated on introspection into persona vs. authentic self.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_very_hard_010",
-    "categoryId": "embarrassing_debate",
-    "difficulty": "very_hard",
+    "id": "social_questions_genius_004",
+    "categoryId": "social_questions",
+    "difficulty": "genius",
     "questionType": "open",
     "textAr": "هل تظن أن «الانتقام البارد المتأخر» يداوي الجرح فعلاً ويحقق العدالة النفسية، أم أن المنتقم يظل أسير من ظلمه حتى بعد أن يرد له الصاع صاعين؟ ناقش بجرأة بعيداً عن الوعظ الجاهز.",
     "textEn": "Without reciting preachy slogans: does cold calculated revenge ever genuinely heal a wound, or does it keep the avenger chained to the offender even after winning?",
@@ -1797,12 +1974,15 @@
       }
     ],
     "explanationAr": "تُقيّم بالتحليل النفسي العميق لديناميكية الغضب والكرامة والتعافي.",
-    "explanationEn": "Evaluated on grounded psychology of vengeance, dignity, and closure."
+    "explanationEn": "Evaluated on grounded psychology of vengeance, dignity, and closure.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_very_hard_011",
-    "categoryId": "embarrassing_debate",
-    "difficulty": "very_hard",
+    "id": "social_questions_genius_005",
+    "categoryId": "social_questions",
+    "difficulty": "genius",
     "questionType": "open",
     "textAr": "لو علمتَ أن صديقاً غالياً ينسب لنفسه في المجالس فكرةً أو إنجازاً كنتَ أنت صاحب الفضل الأكبر فيه، هل تفضحه فوراً أمام الجميع، أم تصارحه على انفراد، أم تتجاهل الأمر وتُسقطه من حسابات الشراكة المستقبلية؟",
     "textEn": "You hear a dear friend casually taking credit in front of others for an achievement you largely built. Do you expose them publicly, confront privately, or stay quiet and quietly revoke future trust?",
@@ -1827,12 +2007,15 @@
       }
     ],
     "explanationAr": "تُقيّم بحكمة إدارة الكرامة والحدود المهنية والاجتماعية.",
-    "explanationEn": "Evaluated on strategic wisdom in handling credit theft and dignity."
+    "explanationEn": "Evaluated on strategic wisdom in handling credit theft and dignity.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_very_hard_012",
-    "categoryId": "embarrassing_debate",
-    "difficulty": "very_hard",
+    "id": "social_questions_genius_006",
+    "categoryId": "social_questions",
+    "difficulty": "genius",
     "questionType": "open",
     "textAr": "بصراحة حادة: هل تستخدم «الانشغال الدائم والعمل المفرط» أحياناً كمخدّر مقبول اجتماعياً للهروب من مواجهة فراغ عاطفي أو أسئلة حياتية مؤجلة؟",
     "textEn": "With sharp honesty: do you ever use constant 'busyness' and overwork as a socially applauded anesthetic to avoid confronting emotional emptiness or overdue life questions?",
@@ -1857,12 +2040,15 @@
       }
     ],
     "explanationAr": "تُقيّم بنفاذ البصيرة النفسية في ظاهرة الهروب بالإنتاجية.",
-    "explanationEn": "Evaluated on diagnosing productivity-as-avoidance honestly."
+    "explanationEn": "Evaluated on diagnosing productivity-as-avoidance honestly.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_very_hard_013",
-    "categoryId": "embarrassing_debate",
-    "difficulty": "very_hard",
+    "id": "social_questions_genius_007",
+    "categoryId": "social_questions",
+    "difficulty": "genius",
     "questionType": "open",
     "textAr": "لو واجهتك حقيقة أن «الجميع في حياتك لديهم حدّ معين للتحمل» وأن الحب غير المشروط نادر جداً خارج حدود الوالدين؛ هل يجعلك ذلك أكثر بروداً وحذراً أم أكثر امتناناً ومسؤولية تجاه من تحب؟",
     "textEn": "Facing the reality that almost every adult relationship has limits and true unconditional love is exceedingly rare—does that make you colder and guarded, or more grateful and accountable?",
@@ -1887,12 +2073,15 @@
       }
     ],
     "explanationAr": "تُقيّم بالنضج العاطفي في تقبّل الطبيعة الواقعية للعلاقات البشرية.",
-    "explanationEn": "Evaluated on emotional maturity regarding relational limits."
+    "explanationEn": "Evaluated on emotional maturity regarding relational limits.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_very_hard_014",
-    "categoryId": "embarrassing_debate",
-    "difficulty": "very_hard",
+    "id": "social_questions_genius_008",
+    "categoryId": "social_questions",
+    "difficulty": "genius",
     "questionType": "open",
     "textAr": "ما «الرأي الجريء غير الشعبي» الذي تؤمن به بقوة وتخفي التصريح به في أغلب المجالس لأنك تعلم أنه سيفتح عليك هجوماً عاطفياً قبل أن يستمع أحد لحجتك؟",
     "textEn": "What deeply held unpopular opinion do you usually keep to yourself in public because you know emotional backlash will drown out your actual reasoning?",
@@ -1917,12 +2106,15 @@
       }
     ],
     "explanationAr": "تُقيّم بجرأة الطرح وتماسك البرهان العقلي واحترام الاختلاف.",
-    "explanationEn": "Evaluated on reasoned courage and respectful articulation."
+    "explanationEn": "Evaluated on reasoned courage and respectful articulation.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "embarrassing_debate_very_hard_015",
-    "categoryId": "embarrassing_debate",
-    "difficulty": "very_hard",
+    "id": "social_questions_genius_009",
+    "categoryId": "social_questions",
+    "difficulty": "genius",
     "questionType": "open",
     "textAr": "عندما تتأمل خلافاتك القديمة مع أشخاص خاصمتهم قبل سنوات: هل تجرؤ على الاعتراف بأنك في بعض تلك القصص كنت أنت «الشخص المخطئ أو الشرير» في روايتهم، وليس الضحية البريئة دائماً؟",
     "textEn": "Looking back at old fallouts, can you honestly admit that in at least a few of those chapters YOU were the unreasonable villain in their story—not always the innocent victim?",
@@ -1947,6 +2139,9 @@
       }
     ],
     "explanationAr": "تُقيّم بأقصى درجات النضج الأخلاقي والعدالة في تقييم الذات.",
-    "explanationEn": "Evaluated on peak moral maturity and honest perspective-taking."
+    "explanationEn": "Evaluated on peak moral maturity and honest perspective-taking.",
+    "source": "أسئلة اجتماعية ونقاشية جريئة للأصدقاء",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   }
 ]

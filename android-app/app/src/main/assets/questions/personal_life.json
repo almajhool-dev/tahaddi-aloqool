@@ -1,8 +1,8 @@
 [
   {
-    "id": "personal_life_easy_001",
+    "id": "personal_life_very_easy_001",
     "categoryId": "personal_life",
-    "difficulty": "easy",
+    "difficulty": "very_easy",
     "questionType": "open",
     "textAr": "تحدّث عن فشل أو خيبة أمل مؤلمة في حياتك، ظننت وقتها أنها نهاية الطريق، ثم اتضح لاحقاً أنها أعادت توجيهك نحو الأفضل.",
     "textEn": "Share a painful failure or disappointment that felt devastating at the time, yet eventually redirected your life in a healthier direction.",
@@ -27,12 +27,15 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على الصراحة في وصف الألم دون تجميل، والقدرة على استخلاص التحول الواقعي الذي تلاه.",
-    "explanationEn": "Evaluated on honest reflection without sugarcoating the pain, paired with a meaningful takeaway."
+    "explanationEn": "Evaluated on honest reflection without sugarcoating the pain, paired with a meaningful takeaway.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "personal_life_easy_002",
+    "id": "personal_life_very_easy_002",
     "categoryId": "personal_life",
-    "difficulty": "easy",
+    "difficulty": "very_easy",
     "questionType": "open",
     "textAr": "ما أصعب «حدٍ شخصي» اضطررت لرسمه مع شخص قريب منك، وكيف أثّر ذلك القرار على سلامك النفسي وعلاقتكما؟",
     "textEn": "What was the hardest personal boundary you ever had to set with someone close to you, and how did it affect both your peace of mind and the relationship?",
@@ -57,12 +60,15 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على النضج العاطفي والتمييز بين حماية الذات والقسوة في العلاقات.",
-    "explanationEn": "Evaluated on emotional maturity and balancing self-respect with empathy in close relationships."
+    "explanationEn": "Evaluated on emotional maturity and balancing self-respect with empathy in close relationships.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "personal_life_easy_003",
+    "id": "personal_life_very_easy_003",
     "categoryId": "personal_life",
-    "difficulty": "easy",
+    "difficulty": "very_easy",
     "questionType": "open",
     "textAr": "ما القناعة القوية التي كنت تدافع عنها بحماس قبل سنوات، ثم غيّرت رأيك فيها بالكامل؟ ما الذي أقنعك بالتراجع عنها؟",
     "textEn": "What strong belief did you once defend passionately, only to completely change your mind later? What made you reconsider?",
@@ -87,12 +93,15 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على التواضع الفكري والصدق في تتبّع لحظة مراجعة الذات وتطور الوعي.",
-    "explanationEn": "Evaluated on intellectual humility and clear insight into how your thinking evolved."
+    "explanationEn": "Evaluated on intellectual humility and clear insight into how your thinking evolved.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "personal_life_easy_004",
+    "id": "personal_life_very_easy_004",
     "categoryId": "personal_life",
-    "difficulty": "easy",
+    "difficulty": "very_easy",
     "questionType": "open",
     "textAr": "هل تعتقد أنك اليوم تعيش الحياة التي اخترتها فعلاً لنفسك، أم النسخة التي يتوقعها منك الأهل والمجتمع؟ كن صريحاً مع نفسك.",
     "textEn": "Do you honestly feel you are living a life you consciously chose for yourself, or largely the version expected by family and society?",
@@ -117,12 +126,15 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على الشفافية مع الذات وتحديد مواضع الاستقلال ومواضع الامتثال في مسارك.",
-    "explanationEn": "Evaluated on candid self-examination of where your life reflects authentic agency versus social expectation."
+    "explanationEn": "Evaluated on candid self-examination of where your life reflects authentic agency versus social expectation.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "personal_life_easy_005",
+    "id": "personal_life_very_easy_005",
     "categoryId": "personal_life",
-    "difficulty": "easy",
+    "difficulty": "very_easy",
     "questionType": "open",
     "textAr": "كيف توازن في حياتك بين الطموح المستمر لتحقيق المزيد وبين الرضا الحقيقي بما تملكه الآن؟ وأيهما يغلب عليك عادةً؟",
     "textEn": "How do you balance relentless ambition for more with genuine contentment in what you already have? Which side tends to dominate in you?",
@@ -147,12 +159,15 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على العمق في استكشاف التوتر بين السعي والطمأنينة دون شعارات جاهزة.",
-    "explanationEn": "Evaluated on thoughtful reflection on the tension between striving and peace without empty platitudes."
+    "explanationEn": "Evaluated on thoughtful reflection on the tension between striving and peace without empty platitudes.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "personal_life_easy_006",
+    "id": "personal_life_very_easy_006",
     "categoryId": "personal_life",
-    "difficulty": "easy",
+    "difficulty": "very_easy",
     "questionType": "open",
     "textAr": "ما العيب الشخصي الذي تعرف وجوده فيك، وتحاول تهذيبه منذ سنوات، لكنه ما زال يظهر في لحظات الضغط؟",
     "textEn": "What personal flaw do you know you have—one you've worked on for years—that still resurfaces when you are under stress?",
@@ -177,10 +192,13 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على الشجاعة في الاعتراف الحقيقي بالضعف (بعيداً عن «عيوب مقابلات العمل» المزيفة) والوعي بكيفية التعامل معه.",
-    "explanationEn": "Evaluated on genuine vulnerability (avoiding humblebrags) and clear awareness of how you manage the trait."
+    "explanationEn": "Evaluated on genuine vulnerability (avoiding humblebrags) and clear awareness of how you manage the trait.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "personal_life_easy_007",
+    "id": "personal_life_easy_001",
     "categoryId": "personal_life",
     "difficulty": "easy",
     "questionType": "open",
@@ -207,10 +225,13 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على صدق تقييم المجازفة ونتائجها، وما كشفته لك عن شجاعتك وحدودك.",
-    "explanationEn": "Evaluated on honest appraisal of the risk, its consequences, and what it taught you about courage."
+    "explanationEn": "Evaluated on honest appraisal of the risk, its consequences, and what it taught you about courage.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "personal_life_easy_008",
+    "id": "personal_life_easy_002",
     "categoryId": "personal_life",
     "difficulty": "easy",
     "questionType": "open",
@@ -237,10 +258,13 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على النضج العاطفي والقدرة على تقبل الفقد أو التباعد دون مرارة أو لوم مفرط.",
-    "explanationEn": "Evaluated on emotional wisdom and grace in reflecting on outgrowing relationships without bitterness."
+    "explanationEn": "Evaluated on emotional wisdom and grace in reflecting on outgrowing relationships without bitterness.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "personal_life_easy_009",
+    "id": "personal_life_easy_003",
     "categoryId": "personal_life",
     "difficulty": "easy",
     "questionType": "open",
@@ -267,10 +291,13 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على الصراحة في تحليل جذور علاقتك بالمال وتأثيرها على قراراتك اليومية.",
-    "explanationEn": "Evaluated on honest reflection on the emotional roots of your financial mindset and choices."
+    "explanationEn": "Evaluated on honest reflection on the emotional roots of your financial mindset and choices.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "personal_life_easy_010",
+    "id": "personal_life_easy_004",
     "categoryId": "personal_life",
     "difficulty": "easy",
     "questionType": "open",
@@ -297,10 +324,13 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على العمق الإنساني وتفسير أثر الصمت والكلام في تشكيل علاقاتنا وندمنا.",
-    "explanationEn": "Evaluated on depth of reflection about regret, timing, and the lasting impact of words and silence."
+    "explanationEn": "Evaluated on depth of reflection about regret, timing, and the lasting impact of words and silence.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "personal_life_easy_011",
+    "id": "personal_life_easy_005",
     "categoryId": "personal_life",
     "difficulty": "easy",
     "questionType": "open",
@@ -327,10 +357,13 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على الشفافية والقدرة على تشخيص مخاوف القبول والرفض بعمق.",
-    "explanationEn": "Evaluated on genuine self-awareness regarding vulnerability, social performance, and fear of judgment."
+    "explanationEn": "Evaluated on genuine self-awareness regarding vulnerability, social performance, and fear of judgment.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "personal_life_easy_012",
+    "id": "personal_life_easy_006",
     "categoryId": "personal_life",
     "difficulty": "easy",
     "questionType": "open",
@@ -357,10 +390,13 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على التوازن بين الاستقلالية والترابط الإنساني، وسرد تجربة ناضجة.",
-    "explanationEn": "Evaluated on articulating the balance between autonomy and healthy interdependence through lived insight."
+    "explanationEn": "Evaluated on articulating the balance between autonomy and healthy interdependence through lived insight.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "personal_life_easy_013",
+    "id": "personal_life_easy_007",
     "categoryId": "personal_life",
     "difficulty": "easy",
     "questionType": "open",
@@ -387,10 +423,13 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على فصل القيمة الذاتية الجوهرية عن الألقاب والأدوار المهنية المؤقتة.",
-    "explanationEn": "Evaluated on separating intrinsic self-worth and character from external titles and achievements."
+    "explanationEn": "Evaluated on separating intrinsic self-worth and character from external titles and achievements.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "personal_life_easy_014",
+    "id": "personal_life_easy_008",
     "categoryId": "personal_life",
     "difficulty": "easy",
     "questionType": "open",
@@ -417,10 +456,13 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على تحمّل المسؤولية الشخصية بشجاعة واستكشاف كيفية كسر النمط.",
-    "explanationEn": "Evaluated on courageous self-accountability and understanding how to break recurring personal loops."
+    "explanationEn": "Evaluated on courageous self-accountability and understanding how to break recurring personal loops.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "personal_life_easy_015",
+    "id": "personal_life_easy_009",
     "categoryId": "personal_life",
     "difficulty": "easy",
     "questionType": "open",
@@ -447,10 +489,13 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على التمييز الحكيم بين الهروب من التحدي وبين التخلي الواعي عن أهداف لم تعد تناسبك.",
-    "explanationEn": "Evaluated on distinguishing fearful quitting from mature realignment with who you have become."
+    "explanationEn": "Evaluated on distinguishing fearful quitting from mature realignment with who you have become.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "personal_life_easy_016",
+    "id": "personal_life_easy_010",
     "categoryId": "personal_life",
     "difficulty": "easy",
     "questionType": "open",
@@ -477,10 +522,13 @@
       }
     ],
     "explanationAr": "تُقيّم الإجابة بجرأة المراجعة الذاتية ووضوح الدرس المعرفي المستخلص.",
-    "explanationEn": "Evaluated on intellectual humility and clarity of the turning point."
+    "explanationEn": "Evaluated on intellectual humility and clarity of the turning point.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "personal_life_easy_017",
+    "id": "personal_life_easy_011",
     "categoryId": "personal_life",
     "difficulty": "easy",
     "questionType": "open",
@@ -507,10 +555,13 @@
       }
     ],
     "explanationAr": "تُقيّم بقدرة اللاعب على الموازنة بين الموهبة والاستمرارية بحجج واقعية.",
-    "explanationEn": "Evaluated on realistic comparison between raw talent and sustained discipline."
+    "explanationEn": "Evaluated on realistic comparison between raw talent and sustained discipline.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "personal_life_easy_018",
+    "id": "personal_life_easy_012",
     "categoryId": "personal_life",
     "difficulty": "easy",
     "questionType": "open",
@@ -537,10 +588,13 @@
       }
     ],
     "explanationAr": "تُقيّم بوضوح المعيار الشخصي وقدرة المتحدث على تشخيص عاداته بصدق.",
-    "explanationEn": "Evaluated on self-diagnostic clarity and actionable criteria."
+    "explanationEn": "Evaluated on self-diagnostic clarity and actionable criteria.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "personal_life_easy_019",
+    "id": "personal_life_easy_013",
     "categoryId": "personal_life",
     "difficulty": "easy",
     "questionType": "open",
@@ -567,10 +621,13 @@
       }
     ],
     "explanationAr": "تُقيّم بصدق التجربة والوعي بأثر الضغط الاجتماعي على القرارات المصيرية.",
-    "explanationEn": "Evaluated on candor and insight into social pressure."
+    "explanationEn": "Evaluated on candor and insight into social pressure.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "personal_life_easy_020",
+    "id": "personal_life_easy_014",
     "categoryId": "personal_life",
     "difficulty": "easy",
     "questionType": "open",
@@ -597,10 +654,13 @@
       }
     ],
     "explanationAr": "تُقيّم بدقة المعايير التي يضعها المتحدث للتمييز بين الصبر والاستسلام.",
-    "explanationEn": "Evaluated on precision in distinguishing patience from inertia."
+    "explanationEn": "Evaluated on precision in distinguishing patience from inertia.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "personal_life_easy_021",
+    "id": "personal_life_easy_015",
     "categoryId": "personal_life",
     "difficulty": "easy",
     "questionType": "open",
@@ -627,10 +687,13 @@
       }
     ],
     "explanationAr": "تُقيّم بعمق الاختيار وما يكشفه عن أولويات المتحدث الحقيقية.",
-    "explanationEn": "Evaluated on reflection depth and clarity of personal priorities."
+    "explanationEn": "Evaluated on reflection depth and clarity of personal priorities.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "personal_life_easy_022",
+    "id": "personal_life_easy_016",
     "categoryId": "personal_life",
     "difficulty": "easy",
     "questionType": "open",
@@ -657,10 +720,13 @@
       }
     ],
     "explanationAr": "تُقيّم بقدرة السرد وربط التفاصيل الصغيرة بتحولات فكرية عميقة.",
-    "explanationEn": "Evaluated on storytelling clarity and psychological insight."
+    "explanationEn": "Evaluated on storytelling clarity and psychological insight.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "personal_life_easy_023",
+    "id": "personal_life_easy_017",
     "categoryId": "personal_life",
     "difficulty": "easy",
     "questionType": "open",
@@ -687,10 +753,13 @@
       }
     ],
     "explanationAr": "تُقيّم بقوة الحجة والأمثلة الواقعية أو التاريخية الداعمة.",
-    "explanationEn": "Evaluated on persuasive reasoning and concrete examples."
+    "explanationEn": "Evaluated on persuasive reasoning and concrete examples.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "personal_life_easy_024",
+    "id": "personal_life_easy_018",
     "categoryId": "personal_life",
     "difficulty": "easy",
     "questionType": "open",
@@ -717,10 +786,13 @@
       }
     ],
     "explanationAr": "تُقيّم بالنضج العاطفي والتمييز بين الأنانية وحماية الذات الصحية.",
-    "explanationEn": "Evaluated on emotional maturity and healthy boundary reasoning."
+    "explanationEn": "Evaluated on emotional maturity and healthy boundary reasoning.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "personal_life_easy_025",
+    "id": "personal_life_easy_019",
     "categoryId": "personal_life",
     "difficulty": "easy",
     "questionType": "open",
@@ -747,7 +819,10 @@
       }
     ],
     "explanationAr": "تُقيّم بقدرة اللاعب على فصل الدافع الجوهري عن السعي للمكانة.",
-    "explanationEn": "Evaluated on distinguishing intrinsic purpose from status-seeking."
+    "explanationEn": "Evaluated on distinguishing intrinsic purpose from status-seeking.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
     "id": "personal_life_medium_001",
@@ -777,7 +852,10 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على الصدق الجريء والعمق في سرد التحول من الإنكار إلى التحرر.",
-    "explanationEn": "Evaluated on rare candor and depth in describing the shift from denial to genuine self-liberation."
+    "explanationEn": "Evaluated on rare candor and depth in describing the shift from denial to genuine self-liberation.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
     "id": "personal_life_medium_002",
@@ -807,7 +885,10 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على عمق فهم العدالة العاطفية، والتعافي الداخلي، وحدود المسامحة.",
-    "explanationEn": "Evaluated on emotional nuance regarding justice, healing, resentment, and the true meaning of forgiveness."
+    "explanationEn": "Evaluated on emotional nuance regarding justice, healing, resentment, and the true meaning of forgiveness.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
     "id": "personal_life_medium_003",
@@ -837,7 +918,10 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على كشف الأولويات الجوهرية للوجود ومواجهة سؤال: لماذا لا نفعل بعض ذلك الآن؟",
-    "explanationEn": "Evaluated on clarity of ultimate priorities and honest reflection on what keeps us from living them now."
+    "explanationEn": "Evaluated on clarity of ultimate priorities and honest reflection on what keeps us from living them now.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
     "id": "personal_life_medium_004",
@@ -867,7 +951,10 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على الصدق الإنساني والعمق التأملي في أثر الحزن على إعادة ترتيب القيم.",
-    "explanationEn": "Evaluated on human depth and authentic insight into how grief recalibrates what truly matters."
+    "explanationEn": "Evaluated on human depth and authentic insight into how grief recalibrates what truly matters.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
     "id": "personal_life_medium_005",
@@ -897,7 +984,10 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على الشجاعة العاطفية والنضج في معالجة الندم أو الإغلاق النفسي الناقص.",
-    "explanationEn": "Evaluated on emotional courage and maturity in dealing with remorse or missing closure."
+    "explanationEn": "Evaluated on emotional courage and maturity in dealing with remorse or missing closure.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
     "id": "personal_life_medium_006",
@@ -927,7 +1017,10 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على الرحمة بالذات مقابل المساءلة الصادقة، وعمق الوعي بالمسار الشخصي.",
-    "explanationEn": "Evaluated on balancing self-compassion with accountability and deep insight into personal evolution."
+    "explanationEn": "Evaluated on balancing self-compassion with accountability and deep insight into personal evolution.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
     "id": "personal_life_medium_007",
@@ -957,7 +1050,10 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على الصراحة في كشف المقايضات غير المرئية للنجاح والتضحية.",
-    "explanationEn": "Evaluated on candid reflection about the unseen trade-offs of ambition and sacrifice."
+    "explanationEn": "Evaluated on candid reflection about the unseen trade-offs of ambition and sacrifice.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
     "id": "personal_life_medium_008",
@@ -987,7 +1083,10 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على عمق فهم الفرق بين الحب والتوافق والسلامة النفسية.",
-    "explanationEn": "Evaluated on mature understanding of the difference between love, compatibility, and emotional well-being."
+    "explanationEn": "Evaluated on mature understanding of the difference between love, compatibility, and emotional well-being.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
     "id": "personal_life_medium_009",
@@ -1017,7 +1116,10 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على التوازن والوفاء في تقدير الجذور مع الوعي الشجاع بكسر الأنماط المؤذية.",
-    "explanationEn": "Evaluated on honoring family roots while thoughtfully naming and breaking harmful inherited patterns."
+    "explanationEn": "Evaluated on honoring family roots while thoughtfully naming and breaking harmful inherited patterns.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
     "id": "personal_life_medium_010",
@@ -1047,7 +1149,10 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على الصدق في فحص الفجوة بين القيم المعلنة والسلوك اليومي الحقيقي.",
-    "explanationEn": "Evaluated on honest alignment checking between the legacy you desire and how you actually show up daily."
+    "explanationEn": "Evaluated on honest alignment checking between the legacy you desire and how you actually show up daily.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
     "id": "personal_life_medium_011",
@@ -1077,12 +1182,15 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على البصيرة الداخلية الجريئة والقدرة على رؤية أثر هذا الخوف في خياراتك.",
-    "explanationEn": "Evaluated on fearless self-insight and tracing how that root fear shapes concrete life decisions."
+    "explanationEn": "Evaluated on fearless self-insight and tracing how that root fear shapes concrete life decisions.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "personal_life_medium_012",
+    "id": "personal_life_hard_001",
     "categoryId": "personal_life",
-    "difficulty": "medium",
+    "difficulty": "hard",
     "questionType": "open",
     "textAr": "في أصعب أزمة مررت بها حين شعرت أن الأرض تهتز تحتك، ما المرساة الداخلية أو الخارجية التي أبقتك متماسكاً ولم تسمح لك بالانهيار؟",
     "textEn": "During the darkest crisis you have faced—when everything felt like it was falling apart—what internal or external anchor kept you from breaking?",
@@ -1107,12 +1215,15 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على الصدق والعمق في استكشاف مصادر الصمود الإنساني الحقيقية.",
-    "explanationEn": "Evaluated on authentic depth in uncovering what truly sustains human resilience in crisis."
+    "explanationEn": "Evaluated on authentic depth in uncovering what truly sustains human resilience in crisis.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "personal_life_medium_013",
+    "id": "personal_life_hard_002",
     "categoryId": "personal_life",
-    "difficulty": "medium",
+    "difficulty": "hard",
     "questionType": "open",
     "textAr": "لو عُرض عليك مسح ذكرى واحدة شديدة الإيلام من عقلك نهائياً مع محو كل ما تعلمته منها، هل توافق أم تحتفظ بالألم والدرس معاً؟ ولماذا؟",
     "textEn": "If you could permanently erase one deeply painful memory from your mind—along with every bit of wisdom you gained from it—would you erase it or keep both the scar and the lesson?",
@@ -1137,12 +1248,15 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على العمق التأملي في دور المعاناة في تشكيل الهوية والحكمة.",
-    "explanationEn": "Evaluated on reflective depth regarding the role of suffering in shaping identity and empathy."
+    "explanationEn": "Evaluated on reflective depth regarding the role of suffering in shaping identity and empathy.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "personal_life_medium_014",
+    "id": "personal_life_hard_003",
     "categoryId": "personal_life",
-    "difficulty": "medium",
+    "difficulty": "hard",
     "questionType": "open",
     "textAr": "ما اللحظة التي شعرت فيها أنك «كبرت فعلاً» — ليس بالعمر الزمني، بل بتلك القفزة الصامتة التي أدركت بعدها أنك لم تعد تنظر إلى العالم بعين الطفولة؟",
     "textEn": "What exact moment made you realize you had truly grown up—not by age, but through that quiet shift after which you could no longer see the world through a child's eyes?",
@@ -1167,12 +1281,15 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على دقة التقاط لحظة التحول الوجداني وأثرها العميق في الوعي بالمسؤولية والحياة.",
-    "explanationEn": "Evaluated on capturing a poignant turning point and articulating its lasting impact on maturity."
+    "explanationEn": "Evaluated on capturing a poignant turning point and articulating its lasting impact on maturity.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "personal_life_medium_015",
+    "id": "personal_life_hard_004",
     "categoryId": "personal_life",
-    "difficulty": "medium",
+    "difficulty": "hard",
     "questionType": "open",
     "textAr": "لو كنتَ في الثمانين من عمرك تنظر إلى الوراء على حياتك اليوم: ما القرار الذي لو لم تتخذه في هذه المرحلة من عمرك ستندم عليه أشد الندم؟",
     "textEn": "Imagine being eighty years old looking back at your life right now: what single choice or leap, if left unmade at this stage of your life, would become your deepest regret?",
@@ -1197,12 +1314,15 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على الصدق والجرأة في مواجهة التأجيل واختبار أولوياتك من منظور نهاية العمر.",
-    "explanationEn": "Evaluated on fearless clarity in confronting postponed dreams from the vantage point of old age."
+    "explanationEn": "Evaluated on fearless clarity in confronting postponed dreams from the vantage point of old age.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "personal_life_medium_016",
+    "id": "personal_life_hard_005",
     "categoryId": "personal_life",
-    "difficulty": "medium",
+    "difficulty": "hard",
     "questionType": "open",
     "textAr": "أيهما أشد قسوة على الروح على المدى الطويل: «الفشل الصريح» في حلم قاتلت من أجله، أم «النجاح المريح» في مسار لم تختره ولم تشعر يوماً أنه يشبهك؟",
     "textEn": "Which erodes the spirit more deeply over decades: failing outright at a dream you fought for, or succeeding comfortably on a path you never truly chose?",
@@ -1227,12 +1347,15 @@
       }
     ],
     "explanationAr": "تُقيّم بالتحليل النفسي والوجودي وبناء مقارنة متوازنة.",
-    "explanationEn": "Evaluated on existential nuance and balanced psychological analysis."
+    "explanationEn": "Evaluated on existential nuance and balanced psychological analysis.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "personal_life_medium_017",
+    "id": "personal_life_hard_006",
     "categoryId": "personal_life",
-    "difficulty": "medium",
+    "difficulty": "hard",
     "questionType": "open",
     "textAr": "هل «الغفران الحقيقي» يعني بالضرورة إعادة الشخص المخطئ إلى مكانته القديمة في حياتك، أم يمكن أن تسامح بقلب نقي وتُغلق الباب للأبد؟",
     "textEn": "Does genuine forgiveness require restoring someone to their old place in your life, or can you forgive completely while permanently closing the door?",
@@ -1257,12 +1380,15 @@
       }
     ],
     "explanationAr": "تُقيّم بالتمييز الدقيق بين التسامح النفسي والثقة المكتسبة.",
-    "explanationEn": "Evaluated on separating internal forgiveness from earned trust."
+    "explanationEn": "Evaluated on separating internal forgiveness from earned trust.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "personal_life_medium_018",
+    "id": "personal_life_hard_007",
     "categoryId": "personal_life",
-    "difficulty": "medium",
+    "difficulty": "hard",
     "questionType": "open",
     "textAr": "كيف توازن في حياتك بين «الطموح الذي لا يشبع» و«الرضا الذي يحفظ السكينة» دون أن يقتل أحدهما الآخر؟",
     "textEn": "How do you balance relentless ambition with inner contentment so that neither ambition breeds misery nor contentment breeds stagnation?",
@@ -1287,12 +1413,15 @@
       }
     ],
     "explanationAr": "تُقيّم بصياغة فلسفة عملية قابلة للتطبيق بعيداً عن الشعارات.",
-    "explanationEn": "Evaluated on a coherent, lived philosophy beyond clichés."
+    "explanationEn": "Evaluated on a coherent, lived philosophy beyond clichés.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "personal_life_medium_019",
+    "id": "personal_life_hard_008",
     "categoryId": "personal_life",
-    "difficulty": "medium",
+    "difficulty": "hard",
     "questionType": "open",
     "textAr": "ما التجربة القاسية التي لم تكن لتتمناها لعدو، لكنك اليوم تعترف أنك لو حذفتها من ماضيك لانهار جزء أساسي من حكمتك وقوتك؟",
     "textEn": "What harsh ordeal would you never wish on anyone, yet erasing it from your past would collapse an essential pillar of who you are today?",
@@ -1317,12 +1446,15 @@
       }
     ],
     "explanationAr": "تُقيّم بصدق التأمل في النمو ما بعد الشدائد (Post-Traumatic Growth).",
-    "explanationEn": "Evaluated on thoughtful reflection on post-adversity growth."
+    "explanationEn": "Evaluated on thoughtful reflection on post-adversity growth.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "personal_life_medium_020",
+    "id": "personal_life_hard_009",
     "categoryId": "personal_life",
-    "difficulty": "medium",
+    "difficulty": "hard",
     "questionType": "open",
     "textAr": "في الصداقة الطويلة: متى يكون الانسحاب الهادئ أكثر احتراماً من المواجهة الصريحة، ومتى يكون الصمت خيانة لعشرة السنين؟",
     "textEn": "In a long friendship, when is a quiet fade more respectful than confrontation, and when is silence a betrayal of shared history?",
@@ -1347,12 +1479,15 @@
       }
     ],
     "explanationAr": "تُقيّم بدقة المعايير الأخلاقية والاجتماعية للطرفين.",
-    "explanationEn": "Evaluated on ethical nuance and relational discernment."
+    "explanationEn": "Evaluated on ethical nuance and relational discernment.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "personal_life_medium_021",
+    "id": "personal_life_hard_010",
     "categoryId": "personal_life",
-    "difficulty": "medium",
+    "difficulty": "hard",
     "questionType": "open",
     "textAr": "لو كُتب على باب حياتك «قاعدة ذهبية واحدة» لا يجوز لك كسرها حتى لو خسرت بسببها مالاً أو منصباً أو علاقة، ما هي وكيف اختُبرت فيها؟",
     "textEn": "If one non-negotiable personal principle stood above money, status, and relationships in your life, what is it and how has it been tested?",
@@ -1377,12 +1512,15 @@
       }
     ],
     "explanationAr": "تُقيّم بثبات المبدأ وواقعية التضحية المترتبة عليه.",
-    "explanationEn": "Evaluated on principled clarity and real-world cost awareness."
+    "explanationEn": "Evaluated on principled clarity and real-world cost awareness.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "personal_life_medium_022",
+    "id": "personal_life_hard_011",
     "categoryId": "personal_life",
-    "difficulty": "medium",
+    "difficulty": "hard",
     "questionType": "open",
     "textAr": "هل ترى أن «الذكاء العاطفي العالي» قد يتحول أحياناً إلى عبء يرهق صاحبه لأنه يلتقط التوتر والكذب الخفي في كل مجلس، أم أنه نعمة خالصة؟",
     "textEn": "Can high emotional intelligence become an exhausting burden—forcing you to sense unspoken tension and subtle dishonesty everywhere—or is it an unmixed blessing?",
@@ -1407,12 +1545,15 @@
       }
     ],
     "explanationAr": "تُقيّم بعمق التحليل للوجهين الإيجابي والمرهق للحساسية الإدراكية.",
-    "explanationEn": "Evaluated on nuanced exploration of perceptive sensitivity."
+    "explanationEn": "Evaluated on nuanced exploration of perceptive sensitivity.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "personal_life_medium_023",
+    "id": "personal_life_hard_012",
     "categoryId": "personal_life",
-    "difficulty": "medium",
+    "difficulty": "hard",
     "questionType": "open",
     "textAr": "ما الثمن الخفي لـ«الاستقلالية الشديدة» والاعتماد الكامل على النفس حين تتحول إلى جدار يمنعك من قبول المساعدة حتى ممن يحبونك بصدق؟",
     "textEn": "What is the hidden cost of hyper-independence when self-reliance hardens into a wall blocking even genuine love and support?",
@@ -1437,12 +1578,15 @@
       }
     ],
     "explanationAr": "تُقيّم بالوعي النفسي بجذور الاعتماد المفرط على الذات.",
-    "explanationEn": "Evaluated on psychological awareness of hyper-independence."
+    "explanationEn": "Evaluated on psychological awareness of hyper-independence.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "personal_life_medium_024",
+    "id": "personal_life_hard_013",
     "categoryId": "personal_life",
-    "difficulty": "medium",
+    "difficulty": "hard",
     "questionType": "open",
     "textAr": "إذا اكتشفت أن شغفك الحقيقي لن يجلب لك ثروة كبيرة، بينما مجال آخر تبرع فيه لكنك لا تحبه سيؤمّن مستقبلك ومستقبل أسرتك، كيف تحسم هذه المعادلة بعقلانية؟",
     "textEn": "If your true passion cannot provide financial security, while a skill you excel at without loving guarantees your family's future, how do you solve that trade-off rationally?",
@@ -1467,12 +1611,15 @@
       }
     ],
     "explanationAr": "تُقيّم بالواقعية والحلول الإبداعية التي تتجاوز ثنائية الأبيض والأسود.",
-    "explanationEn": "Evaluated on pragmatic creativity beyond binary clichés."
+    "explanationEn": "Evaluated on pragmatic creativity beyond binary clichés.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "personal_life_medium_025",
+    "id": "personal_life_hard_014",
     "categoryId": "personal_life",
-    "difficulty": "medium",
+    "difficulty": "hard",
     "questionType": "open",
     "textAr": "ما الشيء الذي تظن أن جيلنا يضحي به اليوم دون أن يشعر في سبيل السرعة والاتصال الدائم، وسيندم عليه بشدة بعد ثلاثين عاماً؟",
     "textEn": "What quiet treasure is our generation trading away for speed and constant connectivity that we will deeply mourn thirty years from now?",
@@ -1497,7 +1644,10 @@
       }
     ],
     "explanationAr": "تُقيّم ببعد النظر الثقافي والاجتماعي وقوة التشخيص.",
-    "explanationEn": "Evaluated on cultural foresight and diagnostic sharpness."
+    "explanationEn": "Evaluated on cultural foresight and diagnostic sharpness.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
     "id": "personal_life_very_hard_001",
@@ -1527,7 +1677,10 @@
       }
     ],
     "explanationAr": "تُقيّم بالعمق الفلسفي والقدرة على تحويل فكرة وجودية إلى خطة حياة ملموسة.",
-    "explanationEn": "Evaluated on philosophical depth translated into concrete life architecture."
+    "explanationEn": "Evaluated on philosophical depth translated into concrete life architecture.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
     "id": "personal_life_very_hard_002",
@@ -1557,7 +1710,10 @@
       }
     ],
     "explanationAr": "تُقيّم بعمق البصيرة الذاتية والصدق الوجودي غير المتكلف.",
-    "explanationEn": "Evaluated on existential honesty and long-horizon self-reflection."
+    "explanationEn": "Evaluated on existential honesty and long-horizon self-reflection.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
     "id": "personal_life_very_hard_003",
@@ -1587,7 +1743,10 @@
       }
     ],
     "explanationAr": "تُقيّم بقوة الاشتباك الفلسفي والأخلاقي بين الباطن والظاهر.",
-    "explanationEn": "Evaluated on rigorous ethical synthesis between intent and impact."
+    "explanationEn": "Evaluated on rigorous ethical synthesis between intent and impact.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
     "id": "personal_life_very_hard_004",
@@ -1617,7 +1776,10 @@
       }
     ],
     "explanationAr": "تُقيّم بالحكمة الإنسانية والنضج العاطفي وتقدير تعقيد الروابط الأسرية.",
-    "explanationEn": "Evaluated on relational wisdom and emotional maturity."
+    "explanationEn": "Evaluated on relational wisdom and emotional maturity.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
     "id": "personal_life_very_hard_005",
@@ -1647,7 +1809,10 @@
       }
     ],
     "explanationAr": "تُقيّم بالتحليل العميق للغرور الإنساني والخلود الرمزي مقابل الأثر الحقيقي.",
-    "explanationEn": "Evaluated on candid analysis of ego, legacy, and real impact."
+    "explanationEn": "Evaluated on candid analysis of ego, legacy, and real impact.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
     "id": "personal_life_very_hard_006",
@@ -1677,12 +1842,15 @@
       }
     ],
     "explanationAr": "تُقيّم بوضوح المعيار الفاصل بين المراجعة المبدئية والتقلّب النفعي.",
-    "explanationEn": "Evaluated on crisp criteria separating principled evolution from opportunism."
+    "explanationEn": "Evaluated on crisp criteria separating principled evolution from opportunism.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "personal_life_very_hard_007",
+    "id": "personal_life_genius_001",
     "categoryId": "personal_life",
-    "difficulty": "very_hard",
+    "difficulty": "genius",
     "questionType": "open",
     "textAr": "هل تظن أن «الخوف من الموت» هو ما يُفسد الحياة، أم أن إدراك محدودية العمر هو الشيء الوحيد الذي يمنح قراراتنا وعلاقاتنا قيمة حقيقية وجدية؟",
     "textEn": "Does awareness of mortality ruin life through anxiety, or is finitude the sole thing that makes human choices, urgency, and devotion meaningful?",
@@ -1707,12 +1875,15 @@
       }
     ],
     "explanationAr": "تُقيّم بالتأمل الفلسفي المتماسك في الزمن والقيمة والوجود.",
-    "explanationEn": "Evaluated on coherent philosophical reasoning on finitude and meaning."
+    "explanationEn": "Evaluated on coherent philosophical reasoning on finitude and meaning.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "personal_life_very_hard_008",
+    "id": "personal_life_genius_002",
     "categoryId": "personal_life",
-    "difficulty": "very_hard",
+    "difficulty": "genius",
     "questionType": "open",
     "textAr": "كثير من الناس يخلطون بين «الحب الحقيقي» وبين «التعلق الناتج عن الخوف من الوحدة أو الرغبة في امتلاك الآخر». كيف تضع اختباراً عملياً يكشف الفارق بينهما داخل نفسك؟",
     "textEn": "Many confuse genuine love with anxious attachment or possessiveness. What concrete internal test can expose the difference inside yourself?",
@@ -1737,12 +1908,15 @@
       }
     ],
     "explanationAr": "تُقيّم بدقة التشخيص النفسي والتمييز بين العطاء والاحتياج.",
-    "explanationEn": "Evaluated on psychological precision distinguishing devotion from dependency."
+    "explanationEn": "Evaluated on psychological precision distinguishing devotion from dependency.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "personal_life_very_hard_009",
+    "id": "personal_life_genius_003",
     "categoryId": "personal_life",
-    "difficulty": "very_hard",
+    "difficulty": "genius",
     "questionType": "open",
     "textAr": "لو ملكتَ «زرّ نسيان» يمحو أشد ذكرى مؤلمة في حياتك بلا آثار جانبية، هل تضغطه أم ترفض لأن الألم جزء لا يتجزأ من وعيك وبوصلتك الأخلاقية؟",
     "textEn": "If handed a flawless 'erase button' that could delete your most painful memory with zero side effects, would you press it or refuse because pain forged your moral compass?",
@@ -1767,12 +1941,15 @@
       }
     ],
     "explanationAr": "تُقيّم بعمق الحجة حول علاقة الذاكرة والألم بالهوية الشخصية.",
-    "explanationEn": "Evaluated on thoughtful engagement with memory, suffering, and identity."
+    "explanationEn": "Evaluated on thoughtful engagement with memory, suffering, and identity.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "personal_life_very_hard_010",
+    "id": "personal_life_genius_004",
     "categoryId": "personal_life",
-    "difficulty": "very_hard",
+    "difficulty": "genius",
     "questionType": "open",
     "textAr": "ما أكثر «وهم مريح» يتمسك به البشر لتخفيف قلق الحياة، وهل ترى أن كشف الحقيقة القاسية دائماً أفضل من ترك الناس في أوهامهم الهادئة؟",
     "textEn": "What comforting illusion do humans cling to most fiercely, and is exposing a harsh truth always ethically superior to leaving people in peaceful illusion?",
@@ -1797,12 +1974,15 @@
       }
     ],
     "explanationAr": "تُقيّم بالعمق الفلسفي والاجتماعي وتوازن الحجة الأخلاقية.",
-    "explanationEn": "Evaluated on philosophical depth and ethical subtlety."
+    "explanationEn": "Evaluated on philosophical depth and ethical subtlety.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "personal_life_very_hard_011",
+    "id": "personal_life_genius_005",
     "categoryId": "personal_life",
-    "difficulty": "very_hard",
+    "difficulty": "genius",
     "questionType": "open",
     "textAr": "لو عُرض عليك عقد يضمن لك نجاحاً باهراً في كل مشاريعك القادمة بشرط ألا تشعر أبداً بالدهشة أو المفاجأة (لأن كل خطوة محسوبة ومضمونة سلفاً)، هل توقّعه؟ ولماذا؟",
     "textEn": "If offered a contract guaranteeing total success in every future endeavor at the cost of never feeling surprise, uncertainty, or wonder again, would you sign?",
@@ -1827,12 +2007,15 @@
       }
     ],
     "explanationAr": "تُقيّم بتحليل علاقة المخاطرة والجهل بالمستقبل بمعنى الإنجاز الإنساني.",
-    "explanationEn": "Evaluated on analyzing the link between uncertainty and human fulfillment."
+    "explanationEn": "Evaluated on analyzing the link between uncertainty and human fulfillment.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "personal_life_very_hard_012",
+    "id": "personal_life_genius_006",
     "categoryId": "personal_life",
-    "difficulty": "very_hard",
+    "difficulty": "genius",
     "questionType": "open",
     "textAr": "في لحظات الانكسار الكبرى، هل يبني الإنسان نفسه من جديد بالاعتماد على «الأمل» أم بالاعتماد على «التحدي والعناد النبيل» أم بـ«التسليم والقبول»؟ حلّل ديناميكية الصمود من تجربتك.",
     "textEn": "During profound collapse, do humans rebuild more sustainably through hope, defiant resolve, or radical acceptance? Analyze the mechanics of resilience.",
@@ -1857,12 +2040,15 @@
       }
     ],
     "explanationAr": "تُقيّم بالتفريق الدقيق بين آليات الصمود النفسي ومواطن قوة كل منها.",
-    "explanationEn": "Evaluated on dissecting psychological resilience mechanisms."
+    "explanationEn": "Evaluated on dissecting psychological resilience mechanisms.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "personal_life_very_hard_013",
+    "id": "personal_life_genius_007",
     "categoryId": "personal_life",
-    "difficulty": "very_hard",
+    "difficulty": "genius",
     "questionType": "open",
     "textAr": "هل يمكن للإنسان أن يكون «حراً حقاً» في عالم تُشكّل فيه الخوارزميات والأسرة واللغة والبيئة الاقتصادية 90% من رغباته قبل أن يختارها بوعي؟ كيف تنتزع مساحة حريتك؟",
     "textEn": "Can an individual be genuinely free when algorithms, upbringing, language, and economics shape 90% of their desires before conscious choice? How do you reclaim real agency?",
@@ -1887,12 +2073,15 @@
       }
     ],
     "explanationAr": "تُقيّم بعمق الوعي النقدي وتقديم استراتيجية عملية للحرية الذهنية.",
-    "explanationEn": "Evaluated on critical awareness and practical agency strategy."
+    "explanationEn": "Evaluated on critical awareness and practical agency strategy.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "personal_life_very_hard_014",
+    "id": "personal_life_genius_008",
     "categoryId": "personal_life",
-    "difficulty": "very_hard",
+    "difficulty": "genius",
     "questionType": "open",
     "textAr": "ما الفارق بين «التواضع الحقيقي» النابع من الثقة ومعرفة اتساع الكون، وبين «تصغير الذات المزيف» النابع من الخوف من الحسد أو الرغبة الخفية في انتزاع المديح؟",
     "textEn": "How do you distinguish authentic humility rooted in perspective from false modesty rooted in fear of envy or fishing for compliments?",
@@ -1917,12 +2106,15 @@
       }
     ],
     "explanationAr": "تُقيّم بالنفاذ النفسي والقدرة على فضح الدوافع الخفية بوضوح.",
-    "explanationEn": "Evaluated on incisive psychological perception of hidden motives."
+    "explanationEn": "Evaluated on incisive psychological perception of hidden motives.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "personal_life_very_hard_015",
+    "id": "personal_life_genius_009",
     "categoryId": "personal_life",
-    "difficulty": "very_hard",
+    "difficulty": "genius",
     "questionType": "open",
     "textAr": "إذا قيّمت حياتك في نهايتها ليس بمقدار ما «أخذتَ» ولا حتى بما «أنجزتَ»، بل بمقدار «الألم الذي خفّفته» و«العقول التي أيقظتها»؛ ما أول تغيير جذري يجب أن يبدأ هذا الأسبوع؟",
     "textEn": "If life were measured at the end not by what you accumulated, but by the suffering you eased and minds you awakened, what concrete shift must begin this very week?",
@@ -1947,6 +2139,9 @@
       }
     ],
     "explanationAr": "تُقيّم بربط الرؤية الأخلاقية الكبرى بخطوة عملية محددة غير إنشائية.",
-    "explanationEn": "Evaluated on translating grand ethics into immediate concrete action."
+    "explanationEn": "Evaluated on translating grand ethics into immediate concrete action.",
+    "source": "أسئلة تأملية وحوارية (اختيارية تحترم الخصوصية)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   }
 ]

@@ -1015,13 +1015,22 @@ fun AdminStudioScreen(
                             Text("إضافة سؤال جديد إلى السحابة فوراً", fontWeight = FontWeight.ExtraBold, fontSize = 15.sp, color = RoyalEmerald)
                             Spacer(Modifier.height(6.dp))
                             LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                val cats = listOf("religious_islamic", "sports_football", "general_culture", "philosophy_deep", "psychology", "science_tech", "history_geo", "logic_puzzles")
+                                val cats = vm.firebase.questionEngine.categories.map { it.id }
                                 items(cats) { c ->
                                     FilterChip(selected = qCat == c, onClick = { qCat = c }, label = { Text(DesignStudioCatalog.arabicCategoryName(c), fontSize = 11.sp) })
                                 }
                             }
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                listOf("easy" to "متقدّم", "medium" to "عميق", "very_hard" to "نخبة العباقرة").forEach { (d, lbl) ->
+                            androidx.compose.foundation.lazy.LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                items(
+                                    listOf(
+                                        "very_easy" to "سهل جداً",
+                                        "easy" to "سهل",
+                                        "medium" to "متوسط",
+                                        "hard" to "صعب",
+                                        "very_hard" to "صعب جداً",
+                                        "genius" to "العباقرة"
+                                    )
+                                ) { (d, lbl) ->
                                     FilterChip(selected = qDiff == d, onClick = { qDiff = d }, label = { Text(lbl, fontSize = 11.sp) })
                                 }
                             }
@@ -1047,6 +1056,63 @@ fun AdminStudioScreen(
                                 },
                                 modifier = Modifier.fillMaxWidth()
                             ) { Text("نشر السؤال في بنك الأسئلة") }
+                        }
+                    }
+
+                    item {
+                        var recordingEventKey by remember { mutableStateOf<String?>(null) }
+                        val clipCount = remember(recordingEventKey, state.info) { vm.dialectVoice.installedClipCount("iq") }
+                        GameCard3D(accent = RoyalPurple, modifier = Modifier.fillMaxWidth()) {
+                            Text("استوديو تسجيل الصوت العراقي الحقيقي (٦ أحداث)", fontWeight = FontWeight.ExtraBold, fontSize = 15.sp, color = RoyalGold)
+                            Spacer(Modifier.height(4.dp))
+                            Text(
+                                "سجّل العبارات بصوت عراقي بشري حقيقي من مايكروفون هاتفك لتصل فوراً لكل اللاعبين بدلاً من محرك TTS العام ($clipCount/6 مقاطع مسجّلة).",
+                                fontSize = 11.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            Spacer(Modifier.height(8.dp))
+                            com.tahaddi.aloqool.service.DialectVoiceManager.ALL_EVENT_KEYS.forEach { evKey ->
+                                val isRecThis = recordingEventKey == evKey
+                                val hasClip = vm.dialectVoice.findRecordedClip("iq", evKey) != null
+                                Row(
+                                    Modifier.fillMaxWidth().padding(vertical = 3.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                ) {
+                                    Column(Modifier.weight(1f)) {
+                                        Text(
+                                            com.tahaddi.aloqool.service.DialectVoiceManager.eventLabelAr(evKey),
+                                            fontSize = 11.sp,
+                                            fontWeight = FontWeight.Bold
+                                        )
+                                        Text(
+                                            if (hasClip) "✔ مقطع بشري مسجّل ومنشور" else "يستخدم محرك الجهاز حالياً",
+                                            fontSize = 10.sp,
+                                            color = if (hasClip) RoyalEmerald else RoyalGold
+                                        )
+                                    }
+                                    OutlinedButton(
+                                        onClick = { vm.speakDialectFeedback(evKey) },
+                                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp)
+                                    ) { Text("▶", fontSize = 11.sp) }
+                                    Button(
+                                        onClick = {
+                                            if (isRecThis) {
+                                                recordingEventKey = null
+                                                vm.stopAndPublishAdminVoiceClip("iq", evKey)
+                                            } else if (recordingEventKey == null) {
+                                                if (vm.startAdminVoiceClipRecord("iq", evKey)) {
+                                                    recordingEventKey = evKey
+                                                }
+                                            }
+                                        },
+                                        colors = ButtonDefaults.buttonColors(containerColor = if (isRecThis) RoyalCrimson else RoyalEmerald),
+                                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 2.dp)
+                                    ) {
+                                        Text(if (isRecThis) "إيقاف ونشر" else "تسجيل", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                                    }
+                                }
+                            }
                         }
                     }
 

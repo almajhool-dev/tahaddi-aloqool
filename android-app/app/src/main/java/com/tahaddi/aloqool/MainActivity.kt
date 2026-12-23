@@ -216,7 +216,7 @@ class MainActivity : ComponentActivity() {
             // Persistent Bottom Navigation Bar shown across ALL primary & browse sections so 1-tap switching ALWAYS works!
             val showBottomBar = route in setOf(
                 "home", "play_learn", "friends", "challenges", "leaderboard", "profile",
-                "rooms_browser", "settings", "founder_credits"
+                "rooms_browser", "settings", "founder_credits", "listen_together"
             )
 
             LaunchedEffect(route) {
@@ -390,6 +390,13 @@ class MainActivity : ComponentActivity() {
                                 }
                                 composable("challenge_waiting") { ChallengeWaitingScreen(state) { safeBack() } }
                                 composable("leaderboard") { LeaderboardScreen(state, vm) }
+                                composable("listen_together") {
+                                    ListenTogetherScreen(
+                                        state = state,
+                                        vm = vm,
+                                        onBack = { safeBack() }
+                                    )
+                                }
                                 composable("profile") {
                                     ProfileScreen(state, vm) {
                                         photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))

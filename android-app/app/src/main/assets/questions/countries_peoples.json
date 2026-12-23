@@ -1,0 +1,626 @@
+[
+  {
+    "id": "countries_peoples_very_easy_001",
+    "categoryId": "countries_peoples",
+    "difficulty": "very_easy",
+    "questionType": "objective",
+    "textAr": "ما اسم الأهوار التاريخية في جنوب العراق المدرجة على قائمة التراث العالمي لليونسكو والتي تُعد أكبر نظام بيئي للأراضي الرطبة في غرب أوراسيا وموطن ثقافة بناء المضايف من القصب؟",
+    "textEn": "Which UNESCO World Heritage wetlands in southern Iraq are the largest wetland ecosystem in Western Eurasia, famed for arched reed 'Mudhif' guesthouses?",
+    "optionsAr": [
+      "الأهوار العراقية (الجبايش والحمار والحويزة)",
+      "أهوار الفاو",
+      "سهول نينوى",
+      "واحة الرحالية"
+    ],
+    "optionsEn": [
+      "The Mesopotamian Marshes (Ahwar of Iraq)",
+      "Al-Faw Flats",
+      "Nineveh Plains",
+      "Rahhaliya Oasis"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "أدرجت اليونسكو الأهوار العراقية عام 2016م موقعاً مختلطاً (طبيعياً وثقافياً) إلى جانب أور وأوروك وإريدو.",
+    "explanationEn": "Inscribed by UNESCO in 2016, the Ahwar preserve millennia-old Marsh Arab reed architecture.",
+    "source": "الموسوعة الدولية للدول والشعوب والثقافات (UN / UNESCO)",
+    "countryScope": "IQ",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "countries_peoples_very_easy_002",
+    "categoryId": "countries_peoples",
+    "difficulty": "very_easy",
+    "questionType": "objective",
+    "textAr": "ما الدولة التي تضم أكثر من 17,000 جزيرة وتُعد أكبر دولة إسلامية من حيث عدد السكان في العالم؟",
+    "textEn": "Which archipelagic nation comprises over 17,000 islands and has the world's largest Muslim population?",
+    "optionsAr": [
+      "ماليزيا",
+      "إندونيسيا",
+      "باكستان",
+      "بنغلاديش"
+    ],
+    "optionsEn": [
+      "Malaysia",
+      "Indonesia",
+      "Pakistan",
+      "Bangladesh"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "تتجاوز إندونيسيا 275 مليون نسمة وتضم مئات اللغات المحلية الموحدة تحت اللغة الإندونيسية (Bahasa Indonesia).",
+    "explanationEn": "Indonesia spans 17,000+ islands with over 275 million residents and hundreds of ethnic groups.",
+    "source": "الموسوعة الدولية للدول والشعوب والثقافات (UN / UNESCO)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "countries_peoples_very_easy_003",
+    "categoryId": "countries_peoples",
+    "difficulty": "very_easy",
+    "questionType": "objective",
+    "textAr": "أي دولة تقع على قارتين (آسيا وأوروبا) وعاصمتها «أنقرة» وليس إسطنبول؟",
+    "textEn": "Which transcontinental country spans Asia and Europe with Ankara—not Istanbul—as its capital?",
+    "optionsAr": [
+      "أذربيجان",
+      "جورجيا",
+      "تركيا",
+      "كازاخستان"
+    ],
+    "optionsEn": [
+      "Azerbaijan",
+      "Georgia",
+      "Turkey (Türkiye)",
+      "Kazakhstan"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "نقل مصطفى كمال أتاتورك العاصمة من إسطنبول إلى أنقرة وسط الأناضول عام 1923م.",
+    "explanationEn": "Ankara became the capital of the Republic of Turkey in October 1923.",
+    "source": "الموسوعة الدولية للدول والشعوب والثقافات (UN / UNESCO)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "countries_peoples_very_easy_004",
+    "categoryId": "countries_peoples",
+    "difficulty": "very_easy",
+    "questionType": "objective",
+    "textAr": "ما اسم الشعار أو الزي التقليدي الرجالي في سلطنة عُمان الذي يرمز للأناقة والهوية الوطنية إلى جانب الخنجر العُماني؟",
+    "textEn": "What traditional ankle-length tunic and embroidered cap/turban form Oman's iconic national attire alongside the Omani Khanjar?",
+    "optionsAr": [
+      "الجلابية والطربوش",
+      "القفطان المغربي",
+      "الشماغ والعقال النجدي",
+      "الدشداشة العُمانية والمُصَر (أو الكُمّة)"
+    ],
+    "optionsEn": [
+      "Galabeya and Tarboosh",
+      "Moroccan Kaftan",
+      "Najdi Shemagh and Agal",
+      "Omani Dishdasha and Mussar (or Kumma)"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "تتميز الدشداشة العُمانية بـ«الفراخة» (الكركوشة) المتدلية من العنق والتي كانت تُعطّر بالبخور والعود.",
+    "explanationEn": "The Omani dishdasha features the distinctive 'farakhah' tassel traditionally scented with frankincense.",
+    "source": "الموسوعة الدولية للدول والشعوب والثقافات (UN / UNESCO)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "countries_peoples_easy_001",
+    "categoryId": "countries_peoples",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "ما اسم الفلسفة الجمالية اليابانية التقليدية التي تحتفي بجمال «النقص والبساطة وتقادم الزمن»، ويتجلى جانب منها في ترميم الفخار المكسور بعروق الذهب (كينتسوغي)؟",
+    "textEn": "What traditional Japanese aesthetic worldview finds profound beauty in imperfection, impermanence, and humble simplicity?",
+    "optionsAr": [
+      "وابي سابي (Wabi-Sabi)",
+      "إيكيغاي (Ikigai)",
+      "كايزن (Kaizen)",
+      "بوشيدو (Bushido)"
+    ],
+    "optionsEn": [
+      "Wabi-Sabi",
+      "Ikigai",
+      "Kaizen",
+      "Bushido"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "بينما «إيكيغاي» تعني سبب الوجود و«كايزن» التحسين المستمر، فإن «وابي سابي» فلسفة الجمال في عدم الكمال.",
+    "explanationEn": "Wabi-sabi celebrates transience and imperfection, contrasting with Ikigai (life purpose) and Kaizen (continuous improvement).",
+    "source": "الموسوعة الدولية للدول والشعوب والثقافات (UN / UNESCO)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "countries_peoples_easy_002",
+    "categoryId": "countries_peoples",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "أي دولة أوروبية تملك أربع لغات رسمية معترف بها دستورياً (الألمانية والفرنسية والإيطالية والرومانشية) وتشتهر بحيادها الدائم منذ عام 1815م؟",
+    "textEn": "Which European confederation recognizes FOUR official languages (German, French, Italian, and Romansh) and has maintained permanent neutrality since 1815?",
+    "optionsAr": [
+      "بلجيكا",
+      "سويسرا",
+      "لوكسمبورغ",
+      "النمسا"
+    ],
+    "optionsEn": [
+      "Belgium",
+      "Switzerland",
+      "Luxembourg",
+      "Austria"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "تضم سويسرا 26 كانتوناً وتُستخدم الرومانشية في كانتون غراوبوندن الجبلي جنوب شرق البلاد.",
+    "explanationEn": "Switzerland's 26 cantons span four linguistic zones, with Romansh spoken in Graubünden.",
+    "source": "الموسوعة الدولية للدول والشعوب والثقافات (UN / UNESCO)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "countries_peoples_easy_003",
+    "categoryId": "countries_peoples",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "ما اسم التقويم الفريد المستخدم رسمياً في إثيوبيا والذي يتكون من 13 شهراً (12 شهراً × 30 يوماً + شهر صغير من 5 أو 6 أيام) ويتأخر بنحو 7–8 سنوات عن التقويم الميلادي؟",
+    "textEn": "Which African nation officially uses a 13-month solar calendar that sits roughly 7 to 8 years behind the Gregorian calendar?",
+    "optionsAr": [
+      "كينيا",
+      "السودان",
+      "إثيوبيا",
+      "إريتريا"
+    ],
+    "optionsEn": [
+      "Kenya",
+      "Sudan",
+      "Ethiopia",
+      "Eritrea"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "يعود فارق السبع إلى ثماني سنوات في التقويم الإثيوبي (الجعزي) إلى اختلاف حساب سنة ميلاد السيد المسيح.",
+    "explanationEn": "The Ethiopian Ge'ez calendar retains 12 months of 30 days plus Pagume (5–6 days).",
+    "source": "الموسوعة الدولية للدول والشعوب والثقافات (UN / UNESCO)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "countries_peoples_easy_004",
+    "categoryId": "countries_peoples",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "ما الدولة الوحيدة في أمريكا الجنوبية التي تتحدث اللغة البرتغالية رسمياً بدلاً من الإسبانية بفضل معاهدة تورديسياس عام 1494م؟",
+    "textEn": "Which is the ONLY sovereign country in South America with Portuguese as its official language?",
+    "optionsAr": [
+      "الأرجنتين",
+      "أوروغواي",
+      "سورينام",
+      "البرازيل"
+    ],
+    "optionsEn": [
+      "Argentina",
+      "Uruguay",
+      "Suriname",
+      "Brazil"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "تعد البرازيل خامس أكبر دولة في العالم مساحةً وتضم أكثر من نصف سكان أمريكا الجنوبية.",
+    "explanationEn": "Brazil is the largest Portuguese-speaking nation on Earth, rooted in the 1494 Treaty of Tordesillas.",
+    "source": "الموسوعة الدولية للدول والشعوب والثقافات (UN / UNESCO)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "countries_peoples_medium_001",
+    "categoryId": "countries_peoples",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "ما الدولة الآسيوية الجبلية في الهيمالايا التي استبدلت مؤشر الناتج المحلي الإجمالي (GDP) بمؤشر «السعادة الوطنية الإجمالية» (GNH) عام 1972م وتُعد أول دولة في العالم ذات انبعاثات كربونية سالبة؟",
+    "textEn": "Which Himalayan kingdom pioneered 'Gross National Happiness' (GNH) in 1972 and is the world's first carbon-negative country?",
+    "optionsAr": [
+      "بوتان",
+      "نيبال",
+      "سريلانكا",
+      "لاوس"
+    ],
+    "optionsEn": [
+      "Bhutan",
+      "Nepal",
+      "Sri Lanka",
+      "Laos"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "يلزم دستور بوتان بإبقاء 60% على الأقل من مساحة البلاد غابات طبيعية دائماً، فتغطي الغابات اليوم أكثر من 70% منها.",
+    "explanationEn": "Bhutan's constitution mandates at least 60% forest cover permanently, making it net carbon-negative.",
+    "source": "الموسوعة الدولية للدول والشعوب والثقافات (UN / UNESCO)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "countries_peoples_medium_002",
+    "categoryId": "countries_peoples",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "في شمال العراق، ما اسم المدينة التاريخية المأهولة باستمرار منذ أكثر من 6,000 عام والتي تتربع وسطها قلعة دائرية مرتفعة على تل أثري مُدرج في التراث العالمي لليونسكو؟",
+    "textEn": "Which ancient city in northern Iraq has been continuously inhabited for over 6,000 years around an elevated circular UNESCO World Heritage citadel?",
+    "optionsAr": [
+      "كركوك",
+      "أربيل (أربيلا التاريخية)",
+      "دهوك",
+      "السليمانية"
+    ],
+    "optionsEn": [
+      "Kirkuk",
+      "Erbil (Ancient Arbela)",
+      "Duhok",
+      "Sulaymaniyah"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "تعد قلعة أربيل من أقدم المواقع المأهولة بلا انقطاع على وجه الأرض وشهدت قربها معركة غوغميلا الحاسمة (331 ق.م).",
+    "explanationEn": "Erbil Citadel sits atop millennia of archaeological strata near the site of Alexander's Battle of Gaugamela.",
+    "source": "الموسوعة الدولية للدول والشعوب والثقافات (UN / UNESCO)",
+    "countryScope": "IQ",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "countries_peoples_medium_003",
+    "categoryId": "countries_peoples",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "أي دولة تضم أكبر عدد من اللغات الحية المنطوقة في العالم (أكثر من 840 لغة حية — نحو 12% من لغات البشرية كلها!)؟",
+    "textEn": "Which country is the most linguistically diverse nation on Earth, home to over 840 living languages (~12% of all human languages)?",
+    "optionsAr": [
+      "الهند",
+      "نيجيريا",
+      "بابوا غينيا الجديدة",
+      "إندونيسيا"
+    ],
+    "optionsEn": [
+      "India",
+      "Nigeria",
+      "Papua New Guinea",
+      "Indonesia"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "بسبب تضاريسها الجبلية الوعرة وعزلة الوديان، تطورت مئات اللغات المستقلة داخل جزيرة واحدة.",
+    "explanationEn": "Rugged mountain valleys isolated communities across millennia, creating over 840 distinct languages.",
+    "source": "الموسوعة الدولية للدول والشعوب والثقافات (UN / UNESCO)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "countries_peoples_medium_004",
+    "categoryId": "countries_peoples",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "ما اسم «اللغة الصفيرية» الفريدة المعترف بها كتراث غير مادي في اليونسكو والتي يتواصل بها سكان جزيرة «لا غوميرا» في جزر الكناري عبر الوديان لمسافة تصل إلى 5 كيلومترات؟",
+    "textEn": "What UNESCO-protected whistled language lets inhabitants of La Gomera (Canary Islands) communicate complex Spanish messages across ravines up to 5 km away?",
+    "optionsAr": [
+      "الباسكية الصفيرية",
+      "الأمازيغية الجبلية",
+      "الكييتشوا",
+      "سيلبو غوميرو (Silbo Gomero)"
+    ],
+    "optionsEn": [
+      "Whistled Basque",
+      "Highland Amazigh",
+      "Quechua",
+      "Silbo Gomero"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "تُدرَّس لغة سيلبو غوميرو إلزامياً في مدارس جزيرة لا غوميرا وتستبدل حروف اللغة الإسبانية بنغمات صفير مميزة.",
+    "explanationEn": "Mandatory in La Gomera schools, Silbo Gomero encodes Spanish vowels and consonants into pitched whistles.",
+    "source": "الموسوعة الدولية للدول والشعوب والثقافات (UN / UNESCO)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "countries_peoples_hard_001",
+    "categoryId": "countries_peoples",
+    "difficulty": "hard",
+    "questionType": "objective",
+    "textAr": "ما الدولة الوحيدة في العالم التي لا يضم علمها الوطني أيّاً من الألوان الثلاثة الأكثر شيوعاً في أعلام العالم (الأحمر أو الأبيض أو الأزرق)؟",
+    "textEn": "Which is the ONLY national flag in the world that contains NONE of the three most common flag colors—red, white, or blue?",
+    "optionsAr": [
+      "جامايكا (أسود وأخضر وذهبي فقط)",
+      "موريتانيا",
+      "سريلانكا",
+      "البرازيل"
+    ],
+    "optionsEn": [
+      "Jamaica (only black, green, and gold)",
+      "Mauritania",
+      "Sri Lanka",
+      "Brazil"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "بعد إضافة الشريطين الأحمرين لعلم موريتانيا عام 2017م أصبحت جامايكا الدولة الوحيدة الخالية تماماً من الأحمر والأبيض والأزرق!",
+    "explanationEn": "Since Mauritania added red bands in 2017, Jamaica stands alone without red, white, or blue.",
+    "source": "الموسوعة الدولية للدول والشعوب والثقافات (UN / UNESCO)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "countries_peoples_hard_002",
+    "categoryId": "countries_peoples",
+    "difficulty": "hard",
+    "questionType": "objective",
+    "textAr": "ما الشعب الأصلي في جبال البرانس بين إسبانيا وفرنسا الذي يتحدث لغة «معزولة تماماً» لا تنتمي إلى العائلة الهندوأوروبية وتُعد أقدم لغة حية في أوروبا الغربية تسبق وصول الرومان والكلت؟",
+    "textEn": "Which people of the Pyrenees speak Europe's oldest surviving pre-Indo-European language isolate ('Euskara'), unrelated to any other known living language?",
+    "optionsAr": [
+      "الكتالونيون",
+      "شعب الباسك (إقليم الباسك)",
+      "شعب السامي",
+      "الغاليسيون"
+    ],
+    "optionsEn": [
+      "Catalans",
+      "The Basque people (Euskara)",
+      "Sámi people",
+      "Galicians"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "لا تشترك اللغة الباسكية (Euskara) بأي أصل لغوي معروف مع الإسبانية أو الفرنسية أو أي لغة هندوأوروبية أخرى.",
+    "explanationEn": "Basque (Euskara) predates Indo-European arrival in Western Europe and has no proven linguistic relatives.",
+    "source": "الموسوعة الدولية للدول والشعوب والثقافات (UN / UNESCO)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "countries_peoples_hard_003",
+    "categoryId": "countries_peoples",
+    "difficulty": "hard",
+    "questionType": "objective",
+    "textAr": "ما الدولة العربية التي تُعد موطن أقدم شجرة لبان وتجارة البخور في جنوب الجزيرة العربية وأنشأت نظام الري الجوفي الجاذبي العريق «الأفلاج» المدرج باليونسكو؟",
+    "textEn": "Which Arab nation is the ancient heartland of frankincense trade and home to the UNESCO-listed 'Aflaj' gravity-fed irrigation channels?",
+    "optionsAr": [
+      "اليمن",
+      "الأردن",
+      "سلطنة عُمان",
+      "المغرب"
+    ],
+    "optionsEn": [
+      "Yemen",
+      "Jordan",
+      "Oman",
+      "Morocco"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "تعود بعض قنوات الأفلاج في عُمان لأكثر من 1,500 عام وتُوزع المياه بين المزارعين بنظام توقيت فلكي دقيق بالظل والنجوم.",
+    "explanationEn": "Oman's Aflaj system distributes spring water via communal time-sharing historically tracked by sundials and stars.",
+    "source": "الموسوعة الدولية للدول والشعوب والثقافات (UN / UNESCO)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "countries_peoples_hard_004",
+    "categoryId": "countries_peoples",
+    "difficulty": "hard",
+    "questionType": "objective",
+    "textAr": "أي دولة تضم أكبر عدد من الأهرامات الأثرية في العالم (أكثر من 200 هرم في مروي ونوري والكرو — أي قرابة ضعف أهرامات مصر)؟",
+    "textEn": "Which country actually contains MORE ancient pyramids than Egypt (over 200 steep-sided pyramids built by the Kingdom of Kush at Meroë and Nuri)?",
+    "optionsAr": [
+      "المكسيك",
+      "بيرو",
+      "إثيوبيا",
+      "السودان"
+    ],
+    "optionsEn": [
+      "Mexico",
+      "Peru",
+      "Ethiopia",
+      "Sudan"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "شيّد ملوك مملكة كوش النوبية أهرامات مروي شديدة الانحدار بين القرنين الثامن قبل الميلاد والرابع الميلادي.",
+    "explanationEn": "Kushite royals erected over 200 steep Nubian pyramids in modern Sudan between 800 BCE and 350 CE.",
+    "source": "الموسوعة الدولية للدول والشعوب والثقافات (UN / UNESCO)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "countries_peoples_very_hard_001",
+    "categoryId": "countries_peoples",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "ما اسم الشعب البحري البدوي في جنوب شرق آسيا (إندونيسيا وماليزيا والفلبين) الذي طوّر عبر قرون من الغوص الحر «تكيفاً جينياً فريداً» (جين PDE10A) يمنحهم طحالاً أكبر بـ 50% لحبس النفس تحت الماء حتى 13 دقيقة؟",
+    "textEn": "Which Southeast Asian 'Sea Nomads' evolved a documented genetic adaptation (PDE10A) giving them 50%-larger spleens for extraordinary breath-hold freediving?",
+    "optionsAr": [
+      "شعب الباجاو (Bajau)",
+      "شعب الماوري",
+      "شعب الأينو",
+      "شعب الكارن"
+    ],
+    "optionsEn": [
+      "The Bajau people",
+      "Māori people",
+      "Ainu people",
+      "Karen people"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "أثبتت دراسة منشورة في مجلة Cell (2018) أن الطحال الأكبر يضخ كريات دم حمراء مؤكسجة إضافية أثناء الغوص لعمق 70 متراً.",
+    "explanationEn": "A landmark 2018 Cell study linked Bajau spleen enlargement to positive natural selection for freediving hypoxia.",
+    "source": "الموسوعة الدولية للدول والشعوب والثقافات (UN / UNESCO)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "countries_peoples_very_hard_002",
+    "categoryId": "countries_peoples",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "ما الدولة الوحيدة في العالم التي تملك «ثلاث عواصم رسمية» موزعة بين السلطات (تنفيذية، تشريعية، وقضائية) لتحقيق التوازن الإقليمي بعد اتحاد 1910م؟",
+    "textEn": "Which sovereign nation officially maintains THREE separate capitals—one each for its executive, legislative, and judicial branches?",
+    "optionsAr": [
+      "بوليفيا",
+      "جنوب أفريقيا (بريتوريا، كيب تاون، بلومفونتين)",
+      "هولندا",
+      "تشيلي"
+    ],
+    "optionsEn": [
+      "Bolivia",
+      "South Africa (Pretoria, Cape Town, Bloemfontein)",
+      "Netherlands",
+      "Chile"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "بريتوريا هي العاصمة الإدارية، وكيب تاون التشريعية (البرلمان)، وبلومفونتين القضائية.",
+    "explanationEn": "Pretoria is administrative, Cape Town legislative, and Bloemfontein judicial.",
+    "source": "الموسوعة الدولية للدول والشعوب والثقافات (UN / UNESCO)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "countries_peoples_very_hard_003",
+    "categoryId": "countries_peoples",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "في شمال أفريقيا والصحراء الكبرى، ما اسم الأبجدية الهندسية الأصيلة المستخدمة لكتابة اللغات الأمازيغية منذ أكثر من ألفي عام والمشتقة من الخط الليبي–البوني القديم؟",
+    "textEn": "What ancient geometric script—descended from Libyco-Berber inscriptions over 2,000 years old—is officially used to write Amazigh (Berber) languages?",
+    "optionsAr": [
+      "الجعزية (Ge'ez)",
+      "النكو (N'Ko)",
+      "تيفيناغ (Tifinagh)",
+      "أدلام (Adlam)"
+    ],
+    "optionsEn": [
+      "Ge'ez",
+      "N'Ko",
+      "Tifinagh",
+      "Adlam"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "يُكتب تيفيناغ الحديث رسمياً إلى جانب العربية على المباني الحكومية في المغرب واحتفظ به الطوارق في الصحراء عبر القرون.",
+    "explanationEn": "Preserved by the Tuareg across millennia, Neo-Tifinagh is an official script alongside Arabic in Morocco.",
+    "source": "الموسوعة الدولية للدول والشعوب والثقافات (UN / UNESCO)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "countries_peoples_very_hard_004",
+    "categoryId": "countries_peoples",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "ما الدولة الآسيوية التي لم تشهد أي هزيمة استعمارية أوروبية وبقيت مستقلة طوال الحقبة الاستعمارية بفضل الدبلوماسية الماهرة لملوكها كمنطقة عازلة بين بريطانيا (بورما) وفرنسا (الهند الصينية)؟",
+    "textEn": "Which Southeast Asian kingdom remained the ONLY country in its region never colonized by a European power by playing Britain and France off each other as a buffer state?",
+    "optionsAr": [
+      "كمبوديا",
+      "فيتنام",
+      "ميانمار",
+      "تايلاند (سيام سابقاً)"
+    ],
+    "optionsEn": [
+      "Cambodia",
+      "Vietnam",
+      "Myanmar",
+      "Thailand (formerly Siam)"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "نجح الملكان مونغكوت وشولالونغكورن في تحديث الإدارة والجيش والحفاظ على السيادة السيامية بين الإمبراطوريتين.",
+    "explanationEn": "Kings Mongkut and Chulalongkorn modernized Siam and leveraged Anglo-French rivalry to stay independent.",
+    "source": "الموسوعة الدولية للدول والشعوب والثقافات (UN / UNESCO)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "countries_peoples_genius_001",
+    "categoryId": "countries_peoples",
+    "difficulty": "genius",
+    "questionType": "objective",
+    "textAr": "ما اسم «جمهورية» أو الدولة الأوروبية المتناهية الصغر التي تأسست تقليدياً عام 301م وتُعد أقدم جمهورية دستورية مستمرة في العالم (دستورها المكتوب يعود لعام 1600م)؟",
+    "textEn": "Which landlocked European microstate—founded traditionally in 301 CE with a written constitutional code from 1600—is the world's oldest surviving republic?",
+    "optionsAr": [
+      "سان مارينو",
+      "أندورا",
+      "ليختنشتاين",
+      "مالطا"
+    ],
+    "optionsEn": [
+      "San Marino",
+      "Andorra",
+      "Liechtenstein",
+      "Malta"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "يُنتخب في سان مارينو «قائدان وصيّان» (Captains Regent) معاً كل ستة أشهر في تقليد مستوحى من قناصل روما القديمة.",
+    "explanationEn": "San Marino elects two co-heads of state (Captains Regent) every six months in an unbroken medieval republican tradition.",
+    "source": "الموسوعة الدولية للدول والشعوب والثقافات (UN / UNESCO)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "countries_peoples_genius_002",
+    "categoryId": "countries_peoples",
+    "difficulty": "genius",
+    "questionType": "objective",
+    "textAr": "في جنوب العراق وغرب إيران، ما اسم الديانة والطائفة الغنوصية التوحيدية العريقة التي حافظت على لغتها الآرامية الشرقية الخاصة وطقوس «التعميد في المياه الجارية» (المصبوتا) وصياغة الفضة والميناء على ضفاف دجلة والفرات؟",
+    "textEn": "Which ancient Iraqi-Iranian monotheistic Gnostic community preserved its own Eastern Aramaic dialect, river-water purification rites ('Masbuta'), and famous niello silver craft along the Tigris and Euphrates?",
+    "optionsAr": [
+      "الإيزيديون",
+      "الصابئة المندائيون",
+      "السريان الكلدان",
+      "الشبك"
+    ],
+    "optionsEn": [
+      "Yazidis",
+      "The Mandaeans (Sabians)",
+      "Chaldean Syriacs",
+      "Shabaks"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "يُعد الصابئة المندائيون من أقدم المكونات الأصيلة في بلاد الرافدين وكتابهم المقدس هو «كنزا ربا».",
+    "explanationEn": "Mandaeans are an indigenous Mesopotamian community whose sacred scripture is the Ginza Rabba.",
+    "source": "الموسوعة الدولية للدول والشعوب والثقافات (UN / UNESCO)",
+    "countryScope": "IQ",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "countries_peoples_genius_003",
+    "categoryId": "countries_peoples",
+    "difficulty": "genius",
+    "questionType": "objective",
+    "textAr": "ما الدولة ذات المساحة الأكبر من القارة الأوروبية؟ لا — بل ما المنطقة الجغرافية والسياسية الفريدة الواقعة بين مصر والسودان (مساحتها 2,060 كم²) التي لا تطالب بها «أي دولة في العالم» (Terra Nullius) لأن كل دولة تتمسك بالخط الحدودي الذي يمنحها مثلث حلايب الغني؟",
+    "textEn": "What 2,060 km² trapezoid between Egypt and Sudan is one of Earth's only 'terra nullius' territories claimed by NEITHER country because claiming it would forfeit the larger Halayeb Triangle?",
+    "optionsAr": [
+      "مثلث حلايب",
+      "أبيي",
+      "بير طويل (Bir Tawil)",
+      "مثلث إليمي"
+    ],
+    "optionsEn": [
+      "Halayeb Triangle",
+      "Abyei",
+      "Bir Tawil",
+      "Ilemi Triangle"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "تعترف مصر بحدود 1899 (تمنحها حلايب وتضع بير طويل للسودان) ويعترف السودان بحدود 1902 (تمنحه حلايب وتضع بير طويل لمصر)، فبقيت بير طويل بلا دولة تطالب بها!",
+    "explanationEn": "Egypt cites the 1899 border and Sudan cites the 1902 border—each awarding Halayeb to itself and Bir Tawil to the other!",
+    "source": "الموسوعة الدولية للدول والشعوب والثقافات (UN / UNESCO)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "countries_peoples_genius_004",
+    "categoryId": "countries_peoples",
+    "difficulty": "genius",
+    "questionType": "objective",
+    "textAr": "أي جزيرة في القطب الشمالي تخضع لسيادة النرويج بموجب معاهدة 1920م لكنها منطقة منزوعة السلاح وتسمح لمواطني أكثر من 40 دولة موقّعة بالعيش والعمل فيها بلا تأشيرة وتحتضن «قبو البذور العالمي» للبشرية؟",
+    "textEn": "Which Arctic archipelago under Norwegian sovereignty (1920 Treaty) is demilitarized, visa-free for treaty citizens, and hosts the Global Seed Vault?",
+    "optionsAr": [
+      "غرينلاند",
+      "جزر فارو",
+      "أرض فرانتس يوسف",
+      "سفالبارد (Svalbard)"
+    ],
+    "optionsEn": [
+      "Greenland",
+      "Faroe Islands",
+      "Franz Josef Land",
+      "Svalbard"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "يحتفظ قبو سفالبارد في التربة الصقيعية بأكثر من 1.2 مليون عينة بذور زراعية كنسخة احتياطية للأمن الغذائي العالمي.",
+    "explanationEn": "Carved into permafrost, the Svalbard Global Seed Vault safeguards over 1.2 million crop seed samples.",
+    "source": "الموسوعة الدولية للدول والشعوب والثقافات (UN / UNESCO)",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  }
+]

@@ -656,12 +656,50 @@ fun HomeScreen(
                     )
                     IllustratedBannerTile(
                         title = tr(lang, "ترتيب اللاعبين", "Leaderboard"),
-                        subtitle = tr(lang, "قمة التصنيف العالمي", "Top Global Ranks"),
+                        subtitle = tr(lang, "TOP 1 • TOP 3 • TOP 100", "TOP 1 • TOP 3 • TOP 100"),
                         artworkRes = R.drawable.art_leaderboard_trophy,
                         accent = RoyalGold,
                         modifier = Modifier.weight(1f),
                         onClick = { onNavigate("leaderboard") }
                     )
+                }
+            }
+
+            // 6b. «استمع مع صديقك» (Legal Licensed Audio-Only Listening Card + Incoming Consent Banner)
+            item(key = "listen_together_home_card") {
+                val incListen = state.incomingListenInvite
+                GameCard3D(
+                    accent = if (incListen != null) RoyalGold else RoyalPurple,
+                    modifier = Modifier.fillMaxWidth().clickable { onNavigate("listen_together") }
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Box(
+                            modifier = Modifier
+                                .size(44.dp)
+                                .clip(RoundedCornerShape(14.dp))
+                                .background(Brush.linearGradient(listOf(RoyalPurple, RoyalBlue))),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(Icons.Default.Headphones, contentDescription = null, tint = Color.White, modifier = Modifier.size(24.dp))
+                        }
+                        Column(Modifier.weight(1f)) {
+                            Text(
+                                tr(lang, "استمع مع صديقك (صوت مرخّص)", "Listen Together (Licensed Audio)"),
+                                fontWeight = FontWeight.ExtraBold,
+                                fontSize = 14.sp,
+                                color = RoyalGold
+                            )
+                            Text(
+                                if (incListen != null) "دعوة من ${incListen.hostName}: هل تريد الاستماع مع صديقك؟"
+                                else tr(lang, "أناشيد وموسيقى هادئة مرخّصة ومزامنة بموافقة صديقك", "Legal CC/PD audio player synced with friend consent"),
+                                fontSize = 11.sp,
+                                color = if (incListen != null) RoyalEmerald else MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                        Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, tint = RoyalGold)
+                    }
                 }
             }
 

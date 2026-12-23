@@ -114,7 +114,18 @@ data class UiState(
     val activeDirectPeer: PlayerSummary? = null,
     val directMessages: List<DirectChatMessage> = emptyList(),
     val playLearnExtractedText: String = "",
-    val playLearnOcrStatus: String = ""
+    val playLearnOcrStatus: String = "",
+    val playLearnOcrWarnings: List<String> = emptyList(),
+    val playLearnLessonLanguage: String = "ar",
+    val savedLessons: List<com.tahaddi.aloqool.data.local.SavedStudentLesson> = emptyList(),
+
+    // Priority 5 & 6: Licensed Listen Together + Global TOP Rankings + Tournaments
+    val cloudAudioTracks: List<com.tahaddi.aloqool.data.local.LicensedAudioTrack> = emptyList(),
+    val activeListenSession: com.tahaddi.aloqool.data.local.ListenSessionDto? = null,
+    val incomingListenInvite: com.tahaddi.aloqool.data.local.ListenSessionDto? = null,
+    val leaderboardCategory: String = "football",
+    val leaderboardTopLimit: Int = 100,
+    val tournaments: List<TournamentDto> = emptyList()
 ) {
     /**
      * Strictly requires BOTH the authorized owner identity AND server-verified Firestore admin check.
@@ -242,6 +253,8 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     val speakerOn: StateFlow<Boolean> = voice.speakerOn
     val voiceStatus: StateFlow<String> = voice.voiceStatus
     val locallyMutedPeers: StateFlow<Set<String>> = voice.locallyMutedPeers
+    val activeSpeakerIds: StateFlow<Set<String>> = voice.activeSpeakerIds
+    val remoteVolumeGain: StateFlow<Float> = voice.remoteVolumeGain
 
     private var configListener: ListenerRegistration? = null
     private var themeListener: ListenerRegistration? = null
@@ -252,6 +265,8 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     private var roomMsgListener: ListenerRegistration? = null
     private var voiceSignalListener: ListenerRegistration? = null
     private var matchListener: ListenerRegistration? = null
+    private var listenSessionListener: ListenerRegistration? = null
+    private var incomingListenListener: ListenerRegistration? = null
     private var timerJob: Job? = null
     private var lastObservedTurnKey: String = ""
 
@@ -361,6 +376,16 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         challengeListener?.remove()
         challengeListener = firebase.observeChallenges { _ ->
             refreshChallenges()
+        }
+
+        incomingListenListener?.remove()
+        incomingListenListener = firebase.observeIncomingListenInvites { invite ->
+            _state.update { it.copy(incomingListenInvite = invite) }
+        }
+
+        viewModelScope.launch {
+            firebase.syncCloudQuestionHistory()
+            syncActiveDialectVoicePack()
         }
     }
 
@@ -946,6 +971,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         matchListener?.remove()
         lastObservedTurnKey = ""
         _state.update { it.copy(matchEnded = null, lastTurnResult = null, navigationTrigger = "match") }
+        speakDialectFeedback("match_start")
 
         matchListener = firebase.observeMatch(matchId) { snapshot, lastRes, ended ->
             if (ended != null) {
@@ -953,7 +979,18 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                 matchListener?.remove()
                 val myId = firebase.currentUid()
                 if (!_state.value.isSpectating) {
-                    if (ended.winnerId == myId) sounds.playWin() else sounds.playLose()
+                    val winnerStanding = ended.standings.firstOrNull { it.userId == ended.winnerId }
+                    if (ended.winnerId == myId) {
+                        sounds.playWin()
+                        if (ended.winnerAward?.leveledUp == true) {
+                            speakDialectFeedback("level_up")
+                        } else {
+                            speakWinnerName(winnerStanding?.displayName ?: _state.value.user?.displayName.orEmpty())
+                        }
+                    } else {
+                        sounds.playLose()
+                        speakDialectFeedback("loss")
+                    }
                     viewModelScope.launch {
                         runCatching { firebase.syncMyCompletedMatchStats(matchId, ended) }
                         refreshProfile()
@@ -1049,11 +1086,30 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         _state.update { it.copy(info = if (it.language == "en") "Invite sent!" else "تم إرسال الدعوة بنجاح!") }
     }
 
-    fun sendRoomChat(text: String) {
+    fun sendRoomChat(
+        text: String,
+        replyTo: RoomChatMessage? = null,
+        stickerId: String? = null
+    ) {
         if (_state.value.isSpectating) return
         val roomId = _state.value.activeRoom?.id ?: return
         val me = _state.value.user ?: return
-        launchSafe { firebase.sendRoomMessage(roomId, me, text) }
+        launchSafe { firebase.sendRoomMessage(roomId, me, text, replyTo, stickerId) }
+    }
+
+    fun toggleRoomCommentReaction(messageId: String, field: String, currentlyActive: Boolean) {
+        if (_state.value.isSpectating) return
+        val roomId = _state.value.activeRoom?.id ?: return
+        launchSafe { firebase.toggleRoomMessageReaction(roomId, messageId, field, !currentlyActive) }
+    }
+
+    fun deleteRoomComment(messageId: String) {
+        val roomId = _state.value.activeRoom?.id ?: return
+        launchSafe { firebase.deleteRoomMessage(roomId, messageId) }
+    }
+
+    fun reportRoomComment(msg: RoomChatMessage, reason: String = "تعليق مسيء في الغرفة") {
+        submitReport("COMMENT", msg.id, reason, "بلاغ عن تعليق (${msg.displayName}): ${msg.message.take(120)}")
     }
 
     fun startActiveRoomMatch() {
@@ -1105,6 +1161,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     fun toggleMicMute() = voice.toggleMicMute()
     fun toggleSpeakerphone() = voice.toggleSpeakerphone()
     fun toggleMutePeer(peerUserId: String) = voice.toggleMuteRemotePeer(peerUserId)
+    fun setRemoteVoiceVolume(gain: Float) = voice.setRemoteVolumeGain(gain)
 
     fun refreshCategories(includeSensitive: Boolean? = null) {
         val allow = includeSensitive ?: (_state.value.user?.allowEmbarrassing == true)
@@ -1118,14 +1175,96 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         _state.update { it.copy(publicRooms = pub, spectatableRooms = spec) }
     }
 
-    fun refreshLeaderboard(scope: String, force: Boolean = false) = launchSafe {
+    fun refreshLeaderboard(
+        scope: String,
+        categoryId: String = _state.value.leaderboardCategory,
+        force: Boolean = false
+    ) = launchSafe {
         val now = System.currentTimeMillis()
-        if (!force && scope == _state.value.leaderboardScope && _state.value.leaderboard.isNotEmpty() && now - lastLeaderboardRefreshMs < 6000L) {
+        if (!force && scope == _state.value.leaderboardScope && categoryId == _state.value.leaderboardCategory && _state.value.leaderboard.isNotEmpty() && now - lastLeaderboardRefreshMs < 6000L) {
             return@launchSafe
         }
         lastLeaderboardRefreshMs = now
-        val list = firebase.getLeaderboard(scope)
-        _state.update { it.copy(leaderboardScope = scope, leaderboard = list) }
+        val list = firebase.getLeaderboard(scope, _state.value.countryIso, categoryId)
+        _state.update { it.copy(leaderboardScope = scope, leaderboardCategory = categoryId, leaderboard = list) }
+    }
+
+    fun setLeaderboardTopLimit(limit: Int) {
+        _state.update { it.copy(leaderboardTopLimit = limit.coerceIn(1, 100)) }
+    }
+
+    fun refreshTournaments() = launchSafe {
+        val list = firebase.getTournaments()
+        _state.update { it.copy(tournaments = list) }
+    }
+
+    fun joinTournament(tournamentId: String) {
+        val target = _state.value.tournaments.find { it.id == tournamentId } ?: return
+        launchSafe {
+            firebase.joinTournament(target)
+            refreshTournaments()
+            _state.update { it.copy(info = "تم تسجيلك في «${target.titleAr}» بنجاح!") }
+        }
+    }
+
+    fun openListenTogether() {
+        _state.update { it.copy(navigationTrigger = "listen_together") }
+    }
+
+    fun refreshCloudAudioTracks() = launchSafe {
+        val tracks = firebase.getLicensedCloudAudioTracks()
+        _state.update { it.copy(cloudAudioTracks = tracks) }
+    }
+
+    fun inviteFriendToListenTogether(
+        friend: PlayerSummary,
+        track: com.tahaddi.aloqool.data.local.LicensedAudioTrack
+    ) {
+        val me = _state.value.user ?: return
+        launchSafe {
+            val sess = firebase.createListenInvite(me, friend, track)
+            listenSessionListener?.remove()
+            listenSessionListener = firebase.observeListenSession(sess.id) { fresh ->
+                _state.update { it.copy(activeListenSession = fresh) }
+            }
+            _state.update {
+                it.copy(
+                    activeListenSession = sess,
+                    info = "تم إرسال دعوة الاستماع إلى ${friend.displayName} — سيبدأ التزامن فور موافقته!"
+                )
+            }
+        }
+    }
+
+    fun respondListenInvite(sessionId: String, accept: Boolean) = launchSafe {
+        firebase.respondListenInvite(sessionId, accept)
+        if (accept) {
+            listenSessionListener?.remove()
+            listenSessionListener = firebase.observeListenSession(sessionId) { fresh ->
+                _state.update { it.copy(activeListenSession = fresh) }
+            }
+            _state.update { it.copy(incomingListenInvite = null, info = "تمت الموافقة — جاري مزامنة الصوت مع صديقك!") }
+        } else {
+            _state.update { it.copy(incomingListenInvite = null, info = "تم رفض دعوة الاستماع.") }
+        }
+    }
+
+    fun syncListenPlaybackState(
+        sessionId: String,
+        track: com.tahaddi.aloqool.data.local.LicensedAudioTrack,
+        isPlaying: Boolean,
+        positionMs: Long
+    ) {
+        viewModelScope.launch {
+            runCatching { firebase.updateListenSessionState(sessionId, track, isPlaying, positionMs) }
+        }
+    }
+
+    fun endListenSession(sessionId: String) {
+        listenSessionListener?.remove()
+        listenSessionListener = null
+        _state.update { it.copy(activeListenSession = null) }
+        viewModelScope.launch { firebase.endListenSession(sessionId) }
     }
 
     fun refreshNotifications() {}
@@ -1651,11 +1790,57 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         dialectVoice.speakEvent(eventKey)
     }
 
+    fun speakWinnerName(winnerName: String) {
+        if (!_state.value.soundEnabled) return
+        dialectVoice.activeDialectCode = _state.value.dialectCode
+        dialectVoice.enabled = _state.value.soundEnabled
+        dialectVoice.speakWinnerAnnouncement(winnerName, session.phoneticName.takeIf { it.isNotBlank() })
+    }
+
+    fun recordQuestionOutcome(question: com.tahaddi.aloqool.data.local.LocalQuestion, wasCorrect: Boolean) {
+        viewModelScope.launch {
+            firebase.recordCloudQuestionHistory(question, wasCorrect)
+        }
+    }
+
+    fun syncActiveDialectVoicePack(dialectCode: String = _state.value.dialectCode) {
+        viewModelScope.launch {
+            runCatching {
+                firebase.syncDialectVoicePack(dialectCode, dialectVoice.voicePackDir(dialectCode))
+            }
+        }
+    }
+
+    fun startAdminVoiceClipRecord(dialectCode: String, eventKey: String): Boolean {
+        if (!_state.value.isAdmin) return false
+        return dialectVoice.startStudioRecording(dialectCode, eventKey)
+    }
+
+    fun stopAndPublishAdminVoiceClip(dialectCode: String, eventKey: String) {
+        if (!_state.value.isAdmin) return
+        val b64 = dialectVoice.stopStudioRecording(discard = false, targetDialect = dialectCode, eventKey = eventKey)
+        if (b64.isNullOrBlank()) {
+            _state.update { it.copy(error = "التسجيل قصير جداً أو لم يتم التقاط صوت واضح (تأكد من إذن المايكروفون).") }
+            return
+        }
+        viewModelScope.launch {
+            _state.update { it.copy(loading = true) }
+            runCatching {
+                firebase.publishDialectVoiceClip(dialectCode, eventKey, b64)
+            }.onSuccess {
+                _state.update { it.copy(loading = false, info = "تم نشر الصوت العراقي البشري الحقيقي لجميع اللاعبين!") }
+            }.onFailure { err ->
+                _state.update { it.copy(loading = false, error = "تعذّر نشر المقطع الصوتي: ${err.message}") }
+            }
+        }
+    }
+
     fun updateCountryAndDialect(countryIso: String, dialectCode: String) {
         session.countryIso = countryIso
         session.dialectCode = dialectCode
         dialectVoice.activeDialectCode = dialectCode
         _state.update { it.copy(countryIso = countryIso, dialectCode = dialectCode) }
+        syncActiveDialectVoicePack(dialectCode)
         launchSafe {
             val updated = firebase.updateCountryAndDialect(countryIso, dialectCode)
             _state.update { it.copy(user = updated, info = "تم تحديث الدولة واللهجة بنجاح!") }
@@ -1755,23 +1940,35 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         voice.leaveVoiceChannel()
     }
 
+    fun setPlayLearnLessonLanguage(langCode: String) {
+        _state.update { it.copy(playLearnLessonLanguage = langCode) }
+    }
+
     fun extractPlayLearnFromImages(uris: List<Uri>) {
         if (uris.isEmpty()) return
+        val lessonLang = _state.value.playLearnLessonLanguage
         viewModelScope.launch {
-            _state.update { it.copy(loading = true, playLearnOcrStatus = "جاري تحليل ${uris.size} صورة لاستخراج النص...") }
+            _state.update {
+                it.copy(
+                    loading = true,
+                    playLearnOcrWarnings = emptyList(),
+                    playLearnOcrStatus = "جاري فحص وضوح وقراءة ${uris.size} صورة بمحرك Tesseract 5 العربي/الإنجليزي..."
+                )
+            }
             runCatching {
-                com.tahaddi.aloqool.service.OcrTextExtractor.extractFromImageUris(getApplication(), uris)
-            }.onSuccess { (text, count) ->
-                val msg = if (text.isBlank()) {
-                    "تم فحص $count صورة — لم يُكتشف نص لاتيني واضح. إذا كان الكتاب بالعربية يمكنك لصق النص أو كتابته أدناه (محرك OCR العربي السحابي اختياري بموافقتك)."
+                com.tahaddi.aloqool.service.OcrTextExtractor.extractFromImageUris(getApplication(), uris, lessonLang)
+            }.onSuccess { report ->
+                val msg = if (report.extractedText.isBlank()) {
+                    "فُحصت ${report.processedPages} صورة (${report.engineUsed}) — لم يتم قبول نص واضح. يرجى إعادة تصوير الصفحات بإضاءة جيدة وثبات دون اهتزاز."
                 } else {
-                    "تم استخراج النص من $count صورة بنجاح! راجعه ثم اضغط تحويل الدرس إلى لعبة."
+                    "تم استخراج النص بنجاح من ${report.readablePages}/${report.processedPages} صفحة عبر ${report.engineUsed}! راجع النص ثم اضغط «حوّل درسي إلى لعبة الآن»."
                 }
                 _state.update {
                     it.copy(
                         loading = false,
-                        playLearnExtractedText = if (text.isNotBlank()) text else it.playLearnExtractedText,
-                        playLearnOcrStatus = msg
+                        playLearnExtractedText = if (report.extractedText.isNotBlank()) report.extractedText else it.playLearnExtractedText,
+                        playLearnOcrStatus = msg,
+                        playLearnOcrWarnings = report.qualityWarningsAr
                     )
                 }
             }.onFailure { err ->
@@ -1781,25 +1978,91 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun extractPlayLearnFromPdf(uri: Uri) {
+        val lessonLang = _state.value.playLearnLessonLanguage
         viewModelScope.launch {
-            _state.update { it.copy(loading = true, playLearnOcrStatus = "جاري قراءة صفحات ملف PDF...") }
+            _state.update {
+                it.copy(
+                    loading = true,
+                    playLearnOcrWarnings = emptyList(),
+                    playLearnOcrStatus = "جاري استخراج النص العربي/الإنجليزي من ملف PDF..."
+                )
+            }
             runCatching {
-                com.tahaddi.aloqool.service.OcrTextExtractor.extractFromPdfUri(getApplication(), uri)
-            }.onSuccess { (text, pages) ->
-                val msg = if (text.isBlank()) {
-                    "تمت قراءة $pages صفحة من PDF — يمكنك لصق النص العربي مباشرة أدناه لتوليد اللعبة."
+                com.tahaddi.aloqool.service.OcrTextExtractor.extractFromPdfUri(getApplication(), uri, lessonLang)
+            }.onSuccess { report ->
+                val msg = if (report.extractedText.isBlank()) {
+                    "تمت قراءة ${report.processedPages} صفحة من PDF — الصفحات غير واضحة بما يكفي، يرجى رفع نسخة أوضح أو لصق النص."
                 } else {
-                    "تم استخراج النص من $pages صفحة PDF بنجاح!"
+                    "تم استخراج النص من ${report.readablePages}/${report.processedPages} صفحة PDF عبر ${report.engineUsed} بنجاح!"
                 }
                 _state.update {
                     it.copy(
                         loading = false,
-                        playLearnExtractedText = if (text.isNotBlank()) text else it.playLearnExtractedText,
-                        playLearnOcrStatus = msg
+                        playLearnExtractedText = if (report.extractedText.isNotBlank()) report.extractedText else it.playLearnExtractedText,
+                        playLearnOcrStatus = msg,
+                        playLearnOcrWarnings = report.qualityWarningsAr
                     )
                 }
             }.onFailure { err ->
                 _state.update { it.copy(loading = false, playLearnOcrStatus = "تعذّر قراءة ملف PDF: ${err.message}") }
+            }
+        }
+    }
+
+    fun refreshSavedLessons() {
+        viewModelScope.launch {
+            runCatching { firebase.loadStudentLessons() }
+                .onSuccess { list -> _state.update { it.copy(savedLessons = list) } }
+        }
+    }
+
+    fun saveStudentLesson(lesson: com.tahaddi.aloqool.data.local.SavedStudentLesson) {
+        viewModelScope.launch {
+            runCatching { firebase.saveStudentLesson(lesson) }
+                .onSuccess {
+                    refreshSavedLessons()
+                    _state.update { it.copy(info = "تم حفظ الدرس في حسابك الخاص بسرية تامة!") }
+                }
+                .onFailure { err ->
+                    _state.update { it.copy(error = "تعذّر حفظ الدرس: ${err.message}") }
+                }
+        }
+    }
+
+    fun deleteStudentLesson(lessonId: String) {
+        viewModelScope.launch {
+            runCatching { firebase.deleteStudentLesson(lessonId) }
+                .onSuccess {
+                    refreshSavedLessons()
+                    _state.update { it.copy(info = "تم حذف الدرس من حسابك نهائياً.") }
+                }
+                .onFailure { err ->
+                    _state.update { it.copy(error = "تعذّر حذف الدرس: ${err.message}") }
+                }
+        }
+    }
+
+    fun createLessonStudyRoom(game: com.tahaddi.aloqool.data.local.GeneratedStudyGame) {
+        val me = _state.value.user ?: return
+        if (game.quizItems.isEmpty()) {
+            _state.update { it.copy(error = "أضف فقرات كافية للدرس قبل إنشاء غرفة تحدّي مع صديق.") }
+            return
+        }
+        viewModelScope.launch {
+            _state.update { it.copy(loading = true) }
+            runCatching {
+                firebase.createLessonStudyRoom(me, game.title, game.quizItems)
+            }.onSuccess { room ->
+                enterRoom(room, asSpectator = false)
+                _state.update {
+                    it.copy(
+                        loading = false,
+                        info = "تم إنشاء غرفة دراسة صوتية خاصة لدرس «${game.title}» — شارك الكود (${room.code}) أو ادعُ صديقك من الداخل!",
+                        navigationTrigger = "room_lobby"
+                    )
+                }
+            }.onFailure { err ->
+                _state.update { it.copy(loading = false, error = "تعذّر إنشاء غرفة الدرس: ${err.message}") }
             }
         }
     }
@@ -1813,6 +2076,8 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         matchListener?.remove()
         notifListener?.remove()
         challengeListener?.remove()
+        listenSessionListener?.remove()
+        incomingListenListener?.remove()
         firebase.auth.signOut()
         session.clearSession()
         _state.update {
@@ -1823,6 +2088,8 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                 activeRoom = null,
                 activeDirectPeer = null,
                 directMessages = emptyList(),
+                activeListenSession = null,
+                incomingListenInvite = null,
                 isSpectating = false,
                 activeMatch = null,
                 matchEnded = null,
@@ -1853,6 +2120,8 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         roomMsgListener?.remove()
         voiceSignalListener?.remove()
         matchListener?.remove()
+        listenSessionListener?.remove()
+        incomingListenListener?.remove()
         voice.leaveVoiceChannel()
         sounds.release()
         dialectVoice.release()

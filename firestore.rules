@@ -74,6 +74,72 @@ service cloud.firestore {
       match /private/{privDoc} {
         allow read, write: if isOwner(uid) || isAdmin();
       }
+
+      // Persistent Per-Account Question History (zero-repetition across logout/reinstall/devices)
+      match /question_history/{qId} {
+        allow read, write: if isOwner(uid) || isAdmin();
+      }
+
+      // Private Student Play & Learn Lessons — strictly owner-only (NEVER readable by other students!)
+      match /lessons/{lessonId} {
+        allow read, write: if isOwner(uid);
+      }
+    }
+
+    // Question Difficulty Calibration Telemetry
+    match /question_stats/{qId} {
+      allow read: if isSignedIn();
+      allow create, update: if isNotBanned();
+      allow delete: if isAdmin();
+    }
+
+    // Authentic Dialect Voice Packs published by Owner Voice Studio
+    match /voice_packs/{dialectCode} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    // Owner-curated Legal Licensed Audio Tracks
+    match /audio_tracks/{trackId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    // Consent-Gated Synchronized Listen Together Sessions (readable/writable ONLY by host & guest!)
+    match /listen_sessions/{sessionId} {
+      allow get: if isSignedIn() && (
+        resource == null
+        || resource.data.hostId == request.auth.uid
+        || resource.data.guestId == request.auth.uid
+        || isAdmin()
+      );
+      allow list: if isSignedIn() && (
+        resource.data.hostId == request.auth.uid
+        || resource.data.guestId == request.auth.uid
+        || isAdmin()
+      );
+      allow create: if isNotBanned()
+        && request.resource.data.hostId == request.auth.uid
+        && request.resource.data.guestId != request.auth.uid
+        && request.resource.data.status == 'INVITED';
+      allow update: if isNotBanned() && (
+        resource.data.hostId == request.auth.uid
+        || resource.data.guestId == request.auth.uid
+      );
+      allow delete: if isAdmin() || (
+        isSignedIn() && (resource.data.hostId == request.auth.uid || resource.data.guestId == request.auth.uid)
+      );
+    }
+
+    // Global, Daily, Weekly & Category Tournaments (anti-cheat participant registration)
+    match /tournaments/{tid} {
+      allow read: if isSignedIn();
+      allow create: if isAdmin() || isNotBanned();
+      allow update: if isAdmin() || (
+        isNotBanned()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['participantIds', 'updatedAt'])
+      );
+      allow delete: if isAdmin();
     }
 
     // Unique username reservation registry
@@ -117,7 +183,7 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
-    // Ludo King-Style Rooms + Live Text Chat + WebRTC Voice Signaling + Strict Spectator Privacy Firewall
+    // Ludo King-Style Rooms + Live Threaded Comments + WebRTC Voice Signaling + Strict Spectator Privacy Firewall
     match /rooms/{roomId} {
       allow read: if isSignedIn() && isNotBanned();
       allow create: if isNotBanned() && (
@@ -132,7 +198,7 @@ service cloud.firestore {
         )
       );
 
-      // STRICT PRIVACY: Only active room PLAYERS can read or send chat — SPECTATORS CANNOT!
+      // STRICT PRIVACY: Only active room PLAYERS can read, send, react, or delete own comments — SPECTATORS CANNOT!
       match /messages/{msgId} {
         allow read: if isAdmin() || (isNotBanned() && isRoomPlayer(roomId));
         allow create: if isNotBanned()
@@ -141,7 +207,12 @@ service cloud.firestore {
           && request.resource.data.message is string
           && request.resource.data.message.size() >= 1
           && request.resource.data.message.size() <= 500;
-        allow delete: if isAdmin();
+        allow update: if isAdmin() || (
+          isNotBanned()
+          && isRoomPlayer(roomId)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likedBy', 'heartedBy'])
+        );
+        allow delete: if isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
       }
 
       // STRICT PRIVACY: Only active room PLAYERS can exchange WebRTC voice signals — SPECTATORS CANNOT HEAR OR SPEAK!

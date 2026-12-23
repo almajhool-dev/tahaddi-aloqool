@@ -14,6 +14,9 @@ import org.webrtc.*
 import org.webrtc.audio.JavaAudioDeviceModule
 import java.util.Collections
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.Executors
+import java.util.concurrent.ScheduledExecutorService
+import java.util.concurrent.TimeUnit
 
 interface VoiceSignalTransport {
     fun onJoinVoice(roomId: String, onPeersReady: (List<String>) -> Unit)
@@ -25,12 +28,27 @@ interface VoiceSignalTransport {
 }
 
 /**
+ * Pure Kotlin helper for voice gain normalization & speaker threshold (JVM unit-testable).
+ */
+object VoiceAudioMath {
+    const val MIN_GAIN = 0.2f
+    const val MAX_GAIN = 3.0f
+    const val DEFAULT_GAIN = 2.0f
+    const val ACTIVE_SPEAKER_AUDIO_LEVEL_THRESHOLD = 0.025
+
+    fun clampGain(gain: Float): Float = gain.coerceIn(MIN_GAIN, MAX_GAIN)
+    fun isSpeaking(audioLevel: Double, isMuted: Boolean): Boolean =
+        !isMuted && audioLevel >= ACTIVE_SPEAKER_AUDIO_LEVEL_THRESHOLD
+}
+
+/**
  * Ultra-Clear HD Peer-to-Peer WebRTC Voice Chat Engine for Players Only (2-6 players).
  * Features:
  * - Hardware Acoustic Echo Cancellation (AEC), Noise Suppression (NS), Automatic Gain Control (AGC)
- * - Proper Android 12+ (API 31+) Speakerphone routing + AudioFocus for crystal-clear loud audio
- * - Queued ICE candidates + strict SDP state sequencing (eliminates silent failed connections)
- * - 5 redundant STUN servers + continuous ICE gathering + boosted remote volume (2.5x)
+ * - Active Speaker Detection via WebRTC `getStats` `audioLevel` (live speaking glow per player)
+ * - Adjustable Remote Output Volume Gain (`0.2x..3.0x`) + Android 12+ Speakerphone routing
+ * - Automatic ICE-Restart Recovery on transient disconnects (no silent dead calls!)
+ * - 10 redundant STUN servers + Opus 48kHz FEC voice tuning
  */
 class VoiceChatManager(
     private val context: Context,
@@ -42,6 +60,7 @@ class VoiceChatManager(
     private var localAudioTrack: AudioTrack? = null
     private var currentRoomId: String? = null
     private var audioFocusRequest: AudioFocusRequest? = null
+    private var statsExecutor: ScheduledExecutorService? = null
 
     private val iceServers: List<PeerConnection.IceServer> = listOf(
         PeerConnection.IceServer.builder("stun:stun.l.google.com:19302").createIceServer(),
@@ -60,6 +79,8 @@ class VoiceChatManager(
     private val remoteTracks = ConcurrentHashMap<String, AudioTrack>()
     private val remoteDescReady = ConcurrentHashMap<String, Boolean>()
     private val pendingIce = ConcurrentHashMap<String, MutableList<IceCandidate>>()
+    private val lastIceRestartAt = ConcurrentHashMap<String, Long>()
+    private val activeSpeakersMap = ConcurrentHashMap<String, Long>()
 
     private val _inVoice = MutableStateFlow(false)
     val inVoice = _inVoice.asStateFlow()
@@ -72,6 +93,12 @@ class VoiceChatManager(
 
     private val _locallyMutedPeers = MutableStateFlow<Set<String>>(emptySet())
     val locallyMutedPeers = _locallyMutedPeers.asStateFlow()
+
+    private val _activeSpeakerIds = MutableStateFlow<Set<String>>(emptySet())
+    val activeSpeakerIds = _activeSpeakerIds.asStateFlow()
+
+    private val _remoteVolumeGain = MutableStateFlow(VoiceAudioMath.DEFAULT_GAIN)
+    val remoteVolumeGain = _remoteVolumeGain.asStateFlow()
 
     private val _voiceStatus = MutableStateFlow("IDLE")
     val voiceStatus = _voiceStatus.asStateFlow()
@@ -151,6 +178,14 @@ class VoiceChatManager(
         }
     }
 
+    fun setRemoteVolumeGain(gain: Float) {
+        val clamped = VoiceAudioMath.clampGain(gain)
+        _remoteVolumeGain.value = clamped
+        remoteTracks.values.forEach { track ->
+            runCatching { track.setVolume(clamped.toDouble()) }
+        }
+    }
+
     fun joinVoiceChannel(roomId: String) {
         if (_inVoice.value && currentRoomId == roomId) return
         leaveVoiceChannel()
@@ -177,15 +212,63 @@ class VoiceChatManager(
         _inVoice.value = true
         _micMuted.value = false
         _voiceStatus.value = "CONNECTING"
+        startActiveSpeakerMonitor()
 
         transport.onJoinVoice(roomId) { existingPeerIds ->
             if (existingPeerIds.isEmpty()) {
                 _voiceStatus.value = "CONNECTED"
             }
             for (peerId in existingPeerIds) {
-                createOfferForPeer(roomId, peerId)
+                createOfferForPeer(roomId, peerId, iceRestart = false)
             }
         }
+    }
+
+    private fun startActiveSpeakerMonitor() {
+        stopActiveSpeakerMonitor()
+        val exec = Executors.newSingleThreadScheduledExecutor { r ->
+            Thread(r, "tahaddi-voice-speaker-stats").apply { isDaemon = true }
+        }
+        statsExecutor = exec
+        exec.scheduleAtFixedRate({
+            if (!_inVoice.value) return@scheduleAtFixedRate
+            val now = System.currentTimeMillis()
+            peers.forEach { (peerId, pc) ->
+                runCatching {
+                    pc.getStats { report ->
+                        for (stat in report.statsMap.values) {
+                            val level = (stat.members["audioLevel"] as? Number)?.toDouble() ?: continue
+                            when (stat.type) {
+                                "inbound-rtp" -> {
+                                    val muted = _locallyMutedPeers.value.contains(peerId)
+                                    if (VoiceAudioMath.isSpeaking(level, muted)) {
+                                        activeSpeakersMap[peerId] = System.currentTimeMillis()
+                                    }
+                                }
+                                "media-source" -> {
+                                    if (VoiceAudioMath.isSpeaking(level, _micMuted.value)) {
+                                        activeSpeakersMap[LOCAL_SPEAKER_KEY] = System.currentTimeMillis()
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            // Expire inactive speakers after 900ms
+            activeSpeakersMap.entries.removeIf { now - it.value > 900L }
+            val nextSet = activeSpeakersMap.keys.toSet()
+            if (_activeSpeakerIds.value != nextSet) {
+                _activeSpeakerIds.value = nextSet
+            }
+        }, 500L, 450L, TimeUnit.MILLISECONDS)
+    }
+
+    private fun stopActiveSpeakerMonitor() {
+        runCatching { statsExecutor?.shutdownNow() }
+        statsExecutor = null
+        activeSpeakersMap.clear()
+        _activeSpeakerIds.value = emptySet()
     }
 
     fun toggleMicMute() {
@@ -193,6 +276,7 @@ class VoiceChatManager(
         val nextMuted = !_micMuted.value
         _micMuted.value = nextMuted
         localAudioTrack?.setEnabled(!nextMuted)
+        if (nextMuted) activeSpeakersMap.remove(LOCAL_SPEAKER_KEY)
         transport.onMuteChanged(roomId, nextMuted)
     }
 
@@ -207,6 +291,7 @@ class VoiceChatManager(
         }
         _locallyMutedPeers.value = current
         remoteTracks[peerUserId]?.setEnabled(!nowMuted)
+        if (nowMuted) activeSpeakersMap.remove(peerUserId)
     }
 
     fun handleIncomingOffer(roomId: String, fromUserId: String, sdpJson: JSONObject) {
@@ -276,9 +361,12 @@ class VoiceChatManager(
         remoteTracks.remove(peerUserId)
         remoteDescReady.remove(peerUserId)
         pendingIce.remove(peerUserId)
+        lastIceRestartAt.remove(peerUserId)
+        activeSpeakersMap.remove(peerUserId)
     }
 
     fun leaveVoiceChannel() {
+        stopActiveSpeakerMonitor()
         val roomId = currentRoomId
         if (roomId != null) {
             transport.onLeaveVoice(roomId)
@@ -288,6 +376,7 @@ class VoiceChatManager(
         remoteTracks.clear()
         remoteDescReady.clear()
         pendingIce.clear()
+        lastIceRestartAt.clear()
         runCatching { localAudioTrack?.dispose() }
         localAudioTrack = null
         runCatching { audioSource?.dispose() }
@@ -314,12 +403,15 @@ class VoiceChatManager(
         }
     }
 
-    private fun createOfferForPeer(roomId: String, peerUserId: String) {
+    private fun createOfferForPeer(roomId: String, peerUserId: String, iceRestart: Boolean) {
         val pc = getOrCreatePeerConnection(roomId, peerUserId) ?: return
         remoteDescReady[peerUserId] = false
         val offerConstraints = MediaConstraints().apply {
             mandatory.add(MediaConstraints.KeyValuePair("OfferToReceiveAudio", "true"))
             mandatory.add(MediaConstraints.KeyValuePair("OfferToReceiveVideo", "false"))
+            if (iceRestart) {
+                mandatory.add(MediaConstraints.KeyValuePair("IceRestart", "true"))
+            }
         }
         pc.createOffer(object : SimpleSdpObserver() {
             override fun onCreateSuccess(desc: SessionDescription) {
@@ -331,8 +423,19 @@ class VoiceChatManager(
         }, offerConstraints)
     }
 
+    private fun attemptIceRestart(roomId: String, peerUserId: String) {
+        val now = System.currentTimeMillis()
+        val last = lastIceRestartAt[peerUserId] ?: 0L
+        if (now - last < 4500L) return
+        lastIceRestartAt[peerUserId] = now
+        val pc = peers[peerUserId] ?: return
+        runCatching {
+            pc.restartIce()
+            createOfferForPeer(roomId, peerUserId, iceRestart = true)
+        }
+    }
+
     private fun boostOpusVoiceSdp(sdp: String): String {
-        // Tune Opus codec for high-clarity voice (48kHz, FEC enabled, 48kbps voice bitrate)
         return sdp.replace("useinbandfec=1", "useinbandfec=1;maxaveragebitrate=48000;usedtx=0")
     }
 
@@ -360,7 +463,7 @@ class VoiceChatManager(
                     remoteTracks[peerUserId] = track
                     val muted = _locallyMutedPeers.value.contains(peerUserId)
                     track.setEnabled(!muted)
-                    track.setVolume(2.5) // Boosted crystal-clear loud audio
+                    track.setVolume(_remoteVolumeGain.value.toDouble())
                     _voiceStatus.value = "CONNECTED"
                 }
             }
@@ -371,7 +474,10 @@ class VoiceChatManager(
                     PeerConnection.IceConnectionState.COMPLETED -> _voiceStatus.value = "CONNECTED"
                     PeerConnection.IceConnectionState.CHECKING -> _voiceStatus.value = "CONNECTING"
                     PeerConnection.IceConnectionState.DISCONNECTED,
-                    PeerConnection.IceConnectionState.FAILED -> _voiceStatus.value = "RECONNECTING"
+                    PeerConnection.IceConnectionState.FAILED -> {
+                        _voiceStatus.value = "RECONNECTING"
+                        attemptIceRestart(roomId, peerUserId)
+                    }
                     else -> {}
                 }
             }
@@ -399,5 +505,9 @@ class VoiceChatManager(
         override fun onSetSuccess() {}
         override fun onCreateFailure(error: String?) {}
         override fun onSetFailure(error: String?) {}
+    }
+
+    companion object {
+        const val LOCAL_SPEAKER_KEY = "__LOCAL_SELF__"
     }
 }

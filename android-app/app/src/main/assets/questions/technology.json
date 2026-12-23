@@ -1,0 +1,860 @@
+[
+  {
+    "id": "technology_very_easy_001",
+    "categoryId": "technology",
+    "difficulty": "very_easy",
+    "questionType": "objective",
+    "textAr": "ما البروتوكول الآمن الذي يضيف طبقة تشفير TLS فوق بروتوكول تصفح الويب لحماية كلمات المرور وبيانات البطاقات أثناء انتقالها عبر الإنترنت؟",
+    "textEn": "Which secure protocol layers TLS encryption over HTTP to protect passwords and traffic in transit?",
+    "optionsAr": [
+      "HTTPS",
+      "FTP",
+      "SMTP",
+      "Telnet"
+    ],
+    "optionsEn": [
+      "HTTPS",
+      "FTP",
+      "SMTP",
+      "Telnet"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "يشفّر HTTPS البيانات بين المتصفح والخادم ويتحقق من هوية الموقع عبر الشهادات الرقمية.",
+    "explanationEn": "HTTPS authenticates servers via X.509 certificates and encrypts traffic end-to-end.",
+    "source": "معايير IETF",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "technology_very_easy_002",
+    "categoryId": "technology",
+    "difficulty": "very_easy",
+    "questionType": "objective",
+    "textAr": "في نظام التحكم بالإصدارات البرمجية «Git»، ما الأمر المستخدم لدمج تغييرات فرع مع فرع آخر؟",
+    "textEn": "In Git version control, which command merges commits from one branch into the current branch?",
+    "optionsAr": [
+      "git clone",
+      "git merge",
+      "git init",
+      "git status"
+    ],
+    "optionsEn": [
+      "git clone",
+      "git merge",
+      "git init",
+      "git status"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "يقوم git merge بتوحيد تاريخ فرعين مع حل أي تعارضات برمجية.",
+    "explanationEn": "git merge integrates changes from another branch into HEAD.",
+    "source": "توثيق Git الرسمي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "technology_very_easy_003",
+    "categoryId": "technology",
+    "difficulty": "very_easy",
+    "questionType": "objective",
+    "textAr": "ما النظام العددي الذي تعتمد عليه جميع الدوائر المنطقية داخل المعالجات الإلكترونية باستخدام رقمين فقط (0 و1)؟",
+    "textEn": "Which numeral system powers all digital logic circuits inside modern processors using only 0 and 1?",
+    "optionsAr": [
+      "النظام العشري",
+      "النظام الثماني",
+      "النظام الثنائي (Binary)",
+      "النظام الستيني"
+    ],
+    "optionsEn": [
+      "Decimal",
+      "Octal",
+      "Binary System (Base-2)",
+      "Sexagesimal"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "تُمثَّل القيمتان 0 و1 فيزيائياً بحالتي جهد كهربائي منخفض ومرتفع في الترانزستورات.",
+    "explanationEn": "Transistors switch between two voltage states representing binary 0 and 1.",
+    "source": "أساسيات هندسة الحاسوب",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "technology_very_easy_004",
+    "categoryId": "technology",
+    "difficulty": "very_easy",
+    "questionType": "objective",
+    "textAr": "من هو عالم الحاسوب البريطاني الذي اخترع الشبكة العنكبوتية العالمية (World Wide Web) عام 1989؟",
+    "textEn": "Which British computer scientist invented the World Wide Web in 1989?",
+    "optionsAr": [
+      "آلان تورنغ",
+      "فينت سيرف",
+      "دينيس ريتشي",
+      "تيم بيرنرز لي"
+    ],
+    "optionsEn": [
+      "Alan Turing",
+      "Vint Cerf",
+      "Dennis Ritchie",
+      "Tim Berners-Lee"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "ابتكر السير تيم بيرنرز لي الشبكة العنكبوتية العالمية أثناء عمله في منظمة سيرن (CERN) عام 1989.",
+    "explanationEn": "Sir Tim Berners-Lee invented the World Wide Web while working at CERN in 1989.",
+    "source": "مراجع علوم الحاسوب وIEEE وACM وNIST",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "technology_very_easy_005",
+    "categoryId": "technology",
+    "difficulty": "very_easy",
+    "questionType": "objective",
+    "textAr": "في علوم الحاسوب، ما هو أساس نظام العد الست عشري (Hexadecimal)؟",
+    "textEn": "In computer science, what is the base of the hexadecimal numeral system?",
+    "optionsAr": [
+      "16",
+      "8",
+      "12",
+      "32"
+    ],
+    "optionsEn": [
+      "16",
+      "8",
+      "12",
+      "32"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "يعتمد النظام الست عشري على الأساس 16 باستخدام الأرقام 0–9 والحروف A–F لتمثيل القيم من 0 إلى 15.",
+    "explanationEn": "Hexadecimal is a base-16 positional numeral system using digits 0–9 and letters A–F.",
+    "source": "مراجع علوم الحاسوب وIEEE وACM وNIST",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "technology_easy_001",
+    "categoryId": "technology",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "في علوم الحاسوب وهياكل البيانات، أي بنية بيانات تعمل حصراً وفق مبدأ «آخر ما يدخل هو أول ما يخرج» (LIFO)؟",
+    "textEn": "In computer science, which data structure operates strictly on the 'Last-In, First-Out' (LIFO) principle?",
+    "optionsAr": [
+      "الطابور (Queue)",
+      "المكدّس (Stack)",
+      "جدول التجزئة (Hash Table)",
+      "الرسم البياني (Graph)"
+    ],
+    "optionsEn": [
+      "Queue",
+      "Stack",
+      "Hash Table",
+      "Graph"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "يعمل المكدّس (Stack) مثل كومة أطباق حيث يُضاف العنصر الجديد إلى القمة ويُزال منها أولاً، وهو أساسي لإدارة استدعاءات الدوال (Call Stack) وميزة التراجع (Undo).",
+    "explanationEn": "A stack adds and removes elements from the same top end (push/pop), underpinning program call stacks, expression parsing, and undo mechanisms.",
+    "source": "مراجع علوم الحاسوب وIEEE وACM وNIST",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "technology_easy_002",
+    "categoryId": "technology",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "في أمن المعلومات والتشفير، ما الفرق الجوهري بين خوارزمية التشفير المتماثل (مثل AES) وخوارزمية التشفير غير المتماثل (مثل RSA)؟",
+    "textEn": "In cryptography, what is the fundamental distinction between symmetric encryption (AES) and asymmetric encryption (RSA)?",
+    "optionsAr": [
+      "المتماثل أبطأ ألف مرة من غير المتماثل",
+      "غير المتماثل لا يمكن استخدامه في التوقيع الرقمي",
+      "المتماثل يستخدم مفتاحاً سرياً واحداً للتشفير وفك التشفير، بينما غير المتماثل يستخدم زوجاً رياضياً من مفتاح عام ومفتاح خاص",
+      "المتماثل يعمل فقط على الشبكات اللاسلكية"
+    ],
+    "optionsEn": [
+      "Symmetric is 1,000x slower than asymmetric",
+      "Asymmetric cannot be used for digital signatures",
+      "Symmetric uses one shared secret key, whereas asymmetric uses a mathematically linked public/private key pair",
+      "Symmetric only works on wireless networks"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "في HTTPS يُستخدم التشفير غير المتماثل لتبادل مفتاح الجلسة بأمان ثم يُستخدم AES المتماثل لتشفير البيانات بسرعة عالية.",
+    "explanationEn": "TLS/HTTPS uses asymmetric crypto for key exchange and authentication, then fast symmetric AES for bulk traffic.",
+    "source": "مراجع علوم الحاسوب وIEEE وACM وNIST",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "technology_easy_003",
+    "categoryId": "technology",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "في هندسة الحاسوب، ما اسم المشكلة الحرجة التي تنشأ في الأنظمة متعددة المسارات عندما ينتظر المسار الأول مورداً يحجزه المسار الثاني بينما ينتظر الثاني مورداً يحجزه الأول للأبد؟",
+    "textEn": "In operating systems and concurrency, what condition occurs when two or more processes wait indefinitely for resources held by one another?",
+    "optionsAr": [
+      "حالة السباق (Race Condition)",
+      "تسرب الذاكرة (Memory Leak)",
+      "انقلاب الأولوية",
+      "الجمود المتبادل (Deadlock)"
+    ],
+    "optionsEn": [
+      "Race Condition",
+      "Memory Leak",
+      "Priority Inversion",
+      "Deadlock"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "لحدوث Deadlock لا بد من اجتماع شروط كوفمان الأربعة: الاستبعاد المتبادل، الحجز والانتظار، عدم الاستباق، والانتظار الدائري.",
+    "explanationEn": "Deadlock requires all four Coffman conditions: mutual exclusion, hold-and-wait, no preemption, and circular wait.",
+    "source": "مراجع علوم الحاسوب وIEEE وACM وNIST",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "technology_easy_004",
+    "categoryId": "technology",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "في علم الوراثة الجزيئية، ما اسم الإنزيم الذي تستخدمه الفيروسات القهقرية (مثل HIV) لتحويل مادتها الوراثية من RNA إلى DNA داخل الخلية المضيفة خلافاً للمسار المركزي المعتاد؟",
+    "textEn": "Which enzyme allows retroviruses like HIV to synthesize complementary DNA from an RNA template inside host cells?",
+    "optionsAr": [
+      "النسخ العكسي (Reverse Transcriptase)",
+      "بوليميراز الـ RNA",
+      "الهيليكاز",
+      "الليغاز"
+    ],
+    "optionsEn": [
+      "Reverse Transcriptase",
+      "RNA Polymerase",
+      "Helicase",
+      "DNA Ligase"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "حاز ديفيد بالتيمور وهوارد تيمن نوبل عام 1975م لاكتشاف إنزيم النسخ العكسي، وهو نفسه المستهدف بأدوية علاج الإيدز وتقنية RT-PCR.",
+    "explanationEn": "Discovered by Baltimore and Temin, reverse transcriptase also powers modern RT-PCR diagnostic testing.",
+    "source": "مراجع علوم الحاسوب وIEEE وACM وNIST",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "technology_easy_005",
+    "categoryId": "technology",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "في قواعد البيانات الموزعة، ما اسم المبرهنة التي صاغها إريك بروير وتؤكد أن أي مخزن بيانات موزع لا يمكنه ضمان «الاتساق القوي» و«التوافر الدائم» معاً في حال حدوث «انقسام في الشبكة»؟",
+    "textEn": "Which distributed-systems theorem by Eric Brewer states that during a network partition, a distributed datastore must choose between strong Consistency and Availability?",
+    "optionsAr": [
+      "قانون أمدال (Amdahl's Law)",
+      "مبرهنة CAP (Consistency, Availability, Partition Tolerance)",
+      "خصائص ACID",
+      "مبرهنة FLP"
+    ],
+    "optionsEn": [
+      "Amdahl's Law",
+      "CAP Theorem",
+      "ACID Properties",
+      "FLP Impossibility"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "نظراً لأن انقسام الشبكة (P) حتمي في الأنظمة الموزعة الواقعية، يختار المهندسون عملياً بين أنظمة CP (اتساق أولاً) أو AP (توافر أولاً).",
+    "explanationEn": "Because network partitions are unavoidable in real distributed systems, architects trade off Consistency (CP) vs. Availability (AP).",
+    "source": "مراجع علوم الحاسوب وIEEE وACM وNIST",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "technology_easy_006",
+    "categoryId": "technology",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "في خوارزميات الرسوم البيانية، أي خوارزمية كلاسيكية (1956) تُستخدم لإيجاد أقصر مسار من عقدة بداية إلى جميع العقد في رسم بياني ذي أوزان «غير سالبة»؟",
+    "textEn": "Which classic 1956 graph algorithm finds shortest paths from a single source to all vertices in a graph with non-negative edge weights?",
+    "optionsAr": [
+      "خوارزمية بريم (Prim's)",
+      "خوارزمية كروسكال",
+      "خوارزمية ديكسترا (Dijkstra's Algorithm)",
+      "خوارزمية البحث بالعمق (DFS)"
+    ],
+    "optionsEn": [
+      "Prim's Algorithm",
+      "Kruskal's Algorithm",
+      "Dijkstra's Algorithm",
+      "Depth-First Search (DFS)"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "تفشل خوارزمية ديكسترا عند وجود أوزان سالبة، وحينها يُلجأ إلى خوارزمية بيلمان–فورد (Bellman–Ford).",
+    "explanationEn": "Dijkstra's greedy relaxation requires non-negative weights; graphs with negative edges require Bellman–Ford.",
+    "source": "مراجع علوم الحاسوب وIEEE وACM وNIST",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "technology_medium_001",
+    "categoryId": "technology",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "ما هو التعقيد الزمني لخوارزمية البحث الثنائي (Binary Search) على مصفوفة مرتبة تحتوي على n عنصر في أسوأ حالة؟",
+    "textEn": "What is the worst-case time complexity of binary search on a sorted array of n elements?",
+    "optionsAr": [
+      "O(n)",
+      "O(n log n)",
+      "O(1)",
+      "O(log n)"
+    ],
+    "optionsEn": [
+      "O(n)",
+      "O(n log n)",
+      "O(1)",
+      "O(log n)"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "تقسّم خوارزمية البحث الثنائي نطاق البحث إلى النصف في كل خطوة، ما يجعل عدد المقارنات متناسباً مع لوغاريتم n.",
+    "explanationEn": "Binary search halves the remaining search space at every step, yielding O(log n) worst-case time complexity.",
+    "source": "مراجع علوم الحاسوب وIEEE وACM وNIST",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "technology_medium_002",
+    "categoryId": "technology",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "في نموذج OSI لشبكات الحاسوب، في أي طبقة يعمل بروتوكول الإنترنت (IP)؟",
+    "textEn": "In the OSI networking model, at which layer does the Internet Protocol (IP) operate?",
+    "optionsAr": [
+      "الطبقة الثالثة (طبقة الشبكة)",
+      "الطبقة الثانية (ربط البيانات)",
+      "الطبقة الرابعة (طبقة النقل)",
+      "الطبقة السابعة (طبقة التطبيقات)"
+    ],
+    "optionsEn": [
+      "Layer 3 (Network Layer)",
+      "Layer 2 (Data Link Layer)",
+      "Layer 4 (Transport Layer)",
+      "Layer 7 (Application Layer)"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "يعمل بروتوكول IP في الطبقة الثالثة (Network Layer) المسؤولة عن العنونة المنطقية وتوجيه الحزم بين الشبكات.",
+    "explanationEn": "IP operates at Layer 3 (Network Layer), handling logical addressing and routing packets across interconnected networks.",
+    "source": "مراجع علوم الحاسوب وIEEE وACM وNIST",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "technology_medium_003",
+    "categoryId": "technology",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "أي مسألة شهيرة أثبت آلان تورنغ عام 1936 استحالة وجود خوارزمية عامة تحلها لجميع البرامج والمدخلات؟",
+    "textEn": "Which foundational computer science problem did Alan Turing prove in 1936 cannot be solved by any general algorithm for all programs and inputs?",
+    "optionsAr": [
+      "مشكلة أقصر مسار",
+      "مشكلة التوقف (Halting Problem)",
+      "مشكلة الفرز السريع",
+      "مشكلة شجرة الامتداد الصغرى"
+    ],
+    "optionsEn": [
+      "The Shortest Path Problem",
+      "The Halting Problem",
+      "The Quicksort Problem",
+      "The Minimum Spanning Tree Problem"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "أثبت تورنغ عبر البرهان بالتناقض أنه لا يمكن كتابة برنامج يقرر دائماً ما إذا كان أي برنامج آخر سيتوقف أم سيدخل في حلقة لا نهائية.",
+    "explanationEn": "Turing proved via diagonalization that no general program can determine whether any arbitrary program and input will eventually halt or run forever.",
+    "source": "مراجع علوم الحاسوب وIEEE وACM وNIST",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "technology_medium_004",
+    "categoryId": "technology",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "ما المسألة الرياضية التي يعتمد عليها أمان خوارزمية التشفير بالمفتاح العام «RSA»؟",
+    "textEn": "Which mathematical problem underpins the security of the RSA public-key cryptosystem?",
+    "optionsAr": [
+      "حل المعادلات الخطية البسيطة",
+      "إيجاد الجذر التربيعي للأعداد الصغيرة",
+      "صعوبة تحليل الأعداد الصحيحة الضخمة إلى عواملها الأولية",
+      "حساب مساحة الدوائر"
+    ],
+    "optionsEn": [
+      "Solving simple linear equations",
+      "Finding square roots of small numbers",
+      "Difficulty of factoring large composite integers into primes",
+      "Computing circle areas"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "يسهل ضرب عددين أوليين ضخمين، لكن استنتاج هذين العاملين من حاصل ضربهما عملية شديدة الصعوبة حاسوبياً على الحواسيب التقليدية.",
+    "explanationEn": "Multiplying two large prime numbers is computationally easy, whereas factoring their product back into primes is extraordinarily hard on classical computers.",
+    "source": "مراجع علوم الحاسوب وIEEE وACM وNIST",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "technology_hard_001",
+    "categoryId": "technology",
+    "difficulty": "hard",
+    "questionType": "objective",
+    "textAr": "من هو عالم الحاسوب الهولندي الذي نشر عام 1959 الخوارزمية الشهيرة لإيجاد «أقصر مسار» في الرسوم البيانية ذات الأوزان غير السالبة، والتي ما تزال أساساً لتوجيه الشبكات والملاحة؟",
+    "textEn": "Which Dutch computer scientist published the famous 1959 algorithm for finding the shortest path in graphs with non-negative edge weights, still foundational in routing and navigation?",
+    "optionsAr": [
+      "دونالد كنوث",
+      "كلود شانون",
+      "جون فون نيومان",
+      "إدسخر ديكسترا"
+    ],
+    "optionsEn": [
+      "Donald Knuth",
+      "Claude Shannon",
+      "John von Neumann",
+      "Edsger W. Dijkstra"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "صاغ إدسخر ديكسترا خوارزمية أقصر مسار في عشرين دقيقة تقريباً، ونال جائزة تورنغ عام 1972 لإسهاماته التأسيسية في البرمجة المهيكلة ونظم التشغيل.",
+    "explanationEn": "Edsger W. Dijkstra devised his shortest-path algorithm in roughly twenty minutes and won the 1972 Turing Award for foundational contributions to structured programming and algorithms.",
+    "source": "مراجع علوم الحاسوب وIEEE وACM وNIST",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "technology_hard_002",
+    "categoryId": "technology",
+    "difficulty": "hard",
+    "questionType": "objective",
+    "textAr": "في معمارية المعالجات الحديثة (CPUs)، ما اسم الهجوم الأمني العتادي الخطير المكتشف عام 2018م الذي استغل «التنفيذ التخميني» (Speculative Execution) لتسريب بيانات الذاكرة عبر قنوات الكاش الجانبية؟",
+    "textEn": "Which landmark 2018 hardware side-channel vulnerability exploited CPU speculative execution and branch prediction to leak secret memory across isolation boundaries?",
+    "optionsAr": [
+      "ثغرة سبيكتر (Spectre) وميلتداون (Meltdown)",
+      "ثغرة هارتبليد (Heartbleed)",
+      "ثغرة شيل شوك (Shellshock)",
+      "ثغرة رو هامر (Rowhammer)"
+    ],
+    "optionsEn": [
+      "Spectre (and Meltdown)",
+      "Heartbleed",
+      "Shellshock",
+      "Rowhammer"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "أظهرت Spectre وMeltdown أن تحسينات الأداء المعمارية مثل التنفيذ خارج الترتيب والتنفيذ التخميني تترك آثاراً قابلة للقياس في ذاكرة الكاش.",
+    "explanationEn": "Spectre and Meltdown showed speculative execution leaves measurable cache-timing side channels leaking protected memory.",
+    "source": "مراجع علوم الحاسوب وIEEE وACM وNIST",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "technology_hard_003",
+    "categoryId": "technology",
+    "difficulty": "hard",
+    "questionType": "objective",
+    "textAr": "في الكيمياء الحيوية، ما اسم المسار الأيضي الحلقي داخل الميتوكوندريا الذي يؤكسد «أسيتيل مرافق الإنزيم أ» (Acetyl-CoA) لإنتاج جزيئات NADH وFADH2 المشغّلة لسلسلة نقل الإلكترون؟",
+    "textEn": "What central metabolic cycle in the mitochondrial matrix oxidizes Acetyl-CoA to generate NADH and FADH2 for oxidative phosphorylation?",
+    "optionsAr": [
+      "دورة كالفن",
+      "دورة كريبس / دورة حمض الستريك",
+      "دورة اليوريا",
+      "مسار البنتوز فوسفات"
+    ],
+    "optionsEn": [
+      "Calvin Cycle",
+      "Krebs Cycle (Citric Acid / TCA Cycle)",
+      "Urea Cycle",
+      "Pentose Phosphate Pathway"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "اكتشف هانز كريبس دورة حمض الستريك عام 1937م ونال نوبل للطب عام 1953م (بعد أن كانت مجلة Nature قد رفضت نشر ورقته الأصلية!).",
+    "explanationEn": "Hans Krebs discovered the TCA cycle in 1937 (winning the 1953 Nobel Prize after Nature famously rejected his initial submission).",
+    "source": "مراجع علوم الحاسوب وIEEE وACM وNIST",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "technology_hard_004",
+    "categoryId": "technology",
+    "difficulty": "hard",
+    "questionType": "objective",
+    "textAr": "في علوم الحاسوب ونظرية التعقيد، ما الفئة الحسابية «NP-Complete»؟",
+    "textEn": "In computational complexity theory, what characterizes an NP-Complete decision problem?",
+    "optionsAr": [
+      "مسألة مستحيلة الحل رياضياً بأي خوارزمية",
+      "مسألة يمكن حلها دائماً بزمن O(n log n)",
+      "مسألة يمكن التحقق من صحة حلها في زمن متعدد الحدود، ويمكن اختزال كل مسألة أخرى في NP إليها في زمن متعدد الحدود",
+      "مسألة تحتاج لحاسوب كمي فقط للتحقق من حلها"
+    ],
+    "optionsEn": [
+      "It is mathematically undecidable by any algorithm",
+      "It is always solvable in O(n log n) time",
+      "It lies in NP (verifiable in polynomial time) AND every problem in NP reduces to it in polynomial time",
+      "It requires a quantum computer merely to verify a solution"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "إذا وُجدت خوارزمية سريعة (متعددة الحدود) لمسألة واحدة فقط من NP-Complete (مثل 3-SAT أو البائع المتجول)، فسيثبت فوراً أن P = NP.",
+    "explanationEn": "Finding a polynomial-time algorithm for even one NP-Complete problem (like SAT) would prove P = NP.",
+    "source": "مراجع علوم الحاسوب وIEEE وACM وNIST",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "technology_hard_005",
+    "categoryId": "technology",
+    "difficulty": "hard",
+    "questionType": "objective",
+    "textAr": "في فيزياء الكم والحوسبة الكمية، ما اسم الخوارزمية الكمية التي ابتكرها بيتر شور عام 1994م وأظهرت أن حاسوباً كمياً كبيراً يمكنه كسر تشفير RSA عبر تحليل الأعداد الكبيرة إلى عواملها الأولية بزمن متعدد الحدود؟",
+    "textEn": "Which 1994 quantum algorithm can factor large integers in polynomial time, threatening classical RSA public-key encryption?",
+    "optionsAr": [
+      "خوارزمية غروفر (Grover's Algorithm)",
+      "خوارزمية دويتش–جوزا",
+      "خوارزمية كيو-آي-أو-إيه",
+      "خوارزمية شور (Shor's Algorithm)"
+    ],
+    "optionsEn": [
+      "Grover's Algorithm",
+      "Deutsch–Jozsa Algorithm",
+      "QAOA",
+      "Shor's Algorithm"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "بينما تعطي خوارزمية غروفر تسريعاً تربيعياً فقط للبحث (فلا تكسر AES-256)، تمنح خوارزمية شور تسريعاً أسياً يكسر RSA وECC.",
+    "explanationEn": "Shor's exponential speedup breaks RSA and ECC, motivating NIST's post-quantum lattice cryptography standards.",
+    "source": "مراجع علوم الحاسوب وIEEE وACM وNIST",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "technology_hard_006",
+    "categoryId": "technology",
+    "difficulty": "hard",
+    "questionType": "objective",
+    "textAr": "في هندسة الشبكات، ما الفرق التقني الحاسم بين بروتوكول النقل TCP وبروتوكول UDP في حزمة الإنترنت؟",
+    "textEn": "What is the core architectural difference between TCP and UDP at the Internet Transport Layer?",
+    "optionsAr": [
+      "TCP موجه بالاتصال ويضمن ترتيب الحزم وإعادة إرسال المفقود، بينما UDP بلا اتصال وأسرع للبث المباشر والمكالمات الصوتية",
+      "UDP يشفر الحزم تلقائياً بينما TCP لا يدعم التشفير",
+      "TCP يعمل فقط على IPv6 وUDP على IPv4",
+      "UDP أبطأ لكنه يمنع فقدان أي بايت"
+    ],
+    "optionsEn": [
+      "TCP is connection-oriented with ordered reliable delivery, whereas UDP is connectionless and lower-latency for real-time audio/video",
+      "UDP encrypts packets automatically while TCP cannot",
+      "TCP runs only on IPv6 while UDP runs on IPv4",
+      "UDP is slower but guarantees zero packet loss"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "تعتمد تطبيقات VoIP وWebRTC والألعاب التنافسية السريعة على UDP لأن إعادة إرسال حزمة صوتية متأخرة أسوأ من تجاوزها.",
+    "explanationEn": "Real-time WebRTC voice and competitive games rely on UDP because waiting for TCP retransmissions causes fatal jitter.",
+    "source": "مراجع علوم الحاسوب وIEEE وACM وNIST",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "technology_hard_007",
+    "categoryId": "technology",
+    "difficulty": "hard",
+    "questionType": "objective",
+    "textAr": "في أمن البرمجيات، ما نوع الهجوم السيبراني الذي يرسل فيه المهاجم مدخلات نصية خبيثة عبر حقول التطبيق لتتلاعب بأوامر قاعدة البيانات مباشرة (مثل ' OR '1'='1)؟",
+    "textEn": "What classic web security vulnerability occurs when untrusted user input is concatenated directly into a database query instead of using parameterized queries?",
+    "optionsAr": [
+      "البرمجة العابرة للمواقع (XSS)",
+      "حقن استعلامات قواعد البيانات (SQL Injection)",
+      "تزوير الطلبات العابرة للمواقع (CSRF)",
+      "فيضان المكدس (Stack Overflow)"
+    ],
+    "optionsEn": [
+      "Cross-Site Scripting (XSS)",
+      "SQL Injection (SQLi)",
+      "Cross-Site Request Forgery (CSRF)",
+      "Stack Buffer Overflow"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "الوقاية الجذرية من SQL Injection تكون دائماً باستخدام الاستعلامات المجهزة (Prepared Statements / Parameterized Queries).",
+    "explanationEn": "Parameterized queries (prepared statements) strictly separate SQL code from user data, neutralizing SQL Injection.",
+    "source": "مراجع علوم الحاسوب وIEEE وACM وNIST",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "technology_very_hard_001",
+    "categoryId": "technology",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "في علم التشفير النظري والأمن السيبراني، ما اسم «إثبات المعرفة الصفرية» (Zero-Knowledge Proof) الذي يتيح لطرف إقناع طرف آخر أنه يعرف سراً أو كلمة مرور أو يملك رصيداً دون كشف أي معلومة عن السر نفسه؟",
+    "textEn": "In cryptography, what protocol allows a prover to mathematically convince a verifier that a statement is true without revealing ANY underlying secret data?",
+    "optionsAr": [
+      "التشفير التماثلي الكامل (FHE)",
+      "تبادل ديفي–هيلمان",
+      "إثبات المعرفة الصفرية (Zero-Knowledge Proof / zk-SNARKs)",
+      "توقيع شنور"
+    ],
+    "optionsEn": [
+      "Fully Homomorphic Encryption (FHE)",
+      "Diffie–Hellman Key Exchange",
+      "Zero-Knowledge Proof (ZKP)",
+      "Schnorr Signature"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "طرحه شافي غولدفاسر وسيلفيو ميكالي وتشارلز راكوف عام 1985م ويحقق ثلاث خصائص: الاكتمال، السلامة، والمعرفة الصفرية.",
+    "explanationEn": "Introduced by Goldwasser, Micali, and Rackoff (1985), ZKPs satisfy completeness, soundness, and zero-knowledge.",
+    "source": "مراجع علوم الحاسوب وIEEE وACM وNIST",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "technology_very_hard_002",
+    "categoryId": "technology",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "في نظرية الحوسبة، ما اسم المبرهنة الأساسية التي أثبتها آلان تورينغ عام 1936م وأكدت استحالة كتابة برنامج عام واحد يستطيع الحكم قطعاً لأي برنامج ومدخل ما إذا كان سيتوقف أم سيعمل في حلقة لا نهائية؟",
+    "textEn": "Which foundational 1936 theorem by Alan Turing proved no general algorithm can decide for all program-input pairs whether execution terminates or loops forever?",
+    "optionsAr": [
+      "أطروحة تشيرش–تورينغ",
+      "مبرهنة كوك–ليفين",
+      "مبرهنة سافيتش",
+      "مشكلة التوقف (The Halting Problem)"
+    ],
+    "optionsEn": [
+      "Church–Turing Thesis",
+      "Cook–Levin Theorem",
+      "Savitch's Theorem",
+      "The Halting Problem"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "أثبت تورينغ استحالة حل مشكلة التوقف بالبرهان القطري (التناقض الذاتي)، مما وضع حداً رياضياً قاطعاً لقدرة البرمجيات على فحص الشيفرات آلياً.",
+    "explanationEn": "Turing's diagonalization proof established an absolute mathematical ceiling on automated static program analysis.",
+    "source": "مراجع علوم الحاسوب وIEEE وACM وNIST",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "technology_very_hard_003",
+    "categoryId": "technology",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "في الهندسة الخوارزمية للأنظمة الموزعة، ما اسم مبرهنة عام 1985م (فيشر–لينش–باترسون) التي أثبتت استحالة ضمان الوصول لإجماع حتمي (Deterministic Consensus) في شبكة غير متزامنة بالكامل بمجرد تعطل عقدة واحدة فقط؟",
+    "textEn": "Which 1985 distributed-computing theorem proves that no deterministic consensus protocol can guarantee termination in a fully asynchronous network if even ONE node may crash?",
+    "optionsAr": [
+      "مبرهنة استحالة FLP (Fischer–Lynch–Paterson)",
+      "مبرهنة CAP",
+      "مبرهنة PAXOS",
+      "مبرهنة الجنرالات البيزنطيين"
+    ],
+    "optionsEn": [
+      "FLP Impossibility Theorem",
+      "CAP Theorem",
+      "Paxos Liveness Theorem",
+      "Byzantine Generals Lemma"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "تلتف خوارزميات الإجماع الواقعية مثل Raft وPaxos على استحالة FLP باستخدام مهلات زمنية عشوائية (تزامن جزئي) بدلاً من التزامن الصفري.",
+    "explanationEn": "Real-world protocols like Raft and Paxos circumvent FLP using randomized timeouts and partial synchrony assumptions.",
+    "source": "مراجع علوم الحاسوب وIEEE وACM وNIST",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "technology_very_hard_004",
+    "categoryId": "technology",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "في الذكاء الاصطناعي والأنظمة الموزعة، ما اسم المشكلة الشهيرة في تدريب الشبكات العصبية العميقة جداً حيث تتضاعف مشتقات دالة الخسارة عبر الطبقات العكسية لتقترب من الصفر فتتوقف الطبقات الأولى عن التعلم، والتي عولجت بـ ReLU وResNet؟",
+    "textEn": "What classic deep-learning pathology causes backpropagated gradients to shrink exponentially toward zero in early layers, solved largely by ReLU and skip connections?",
+    "optionsAr": [
+      "فرط التخصيص (Overfitting)",
+      "تلاشي التدرج (Vanishing Gradient Problem)",
+      "انهيار النمط (Mode Collapse)",
+      "انحراف المتغير المشترك"
+    ],
+    "optionsEn": [
+      "Overfitting",
+      "Vanishing Gradient Problem",
+      "Mode Collapse",
+      "Covariate Shift"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "أحدثت الوصلات المتبقية (Residual Connections) في ResNet عام 2015م اختراقاً سمح بتدريب شبكات بمئات الطبقات دون تلاشي التدرج.",
+    "explanationEn": "ResNet's skip connections created unimpeded gradient highways, enabling ultra-deep neural networks.",
+    "source": "مراجع علوم الحاسوب وIEEE وACM وNIST",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "technology_genius_001",
+    "categoryId": "technology",
+    "difficulty": "genius",
+    "questionType": "objective",
+    "textAr": "في هندسة النظم الموزعة، ما اسم خوارزمية الإجماع المصممة عام 2014م بواسطة دييغو أونغارو وجون أوسترهوت لتكون بديلاً أكثر وضوحاً وقابلية للتنفيذ من «باكسوس» عبر تقسيم المشكلة إلى انتخاب القائد وتكرار السجل؟",
+    "textEn": "Which 2014 consensus algorithm by Diego Ongaro and John Ousterhout was explicitly designed for understandability as an alternative to Paxos, separating Leader Election and Log Replication?",
+    "optionsAr": [
+      "خوارزمية ريد–سولومون",
+      "خوارزمية كادميليا",
+      "خوارزمية رافت (Raft)",
+      "خوارزمية تندرمينت البيزنطية"
+    ],
+    "optionsEn": [
+      "Reed–Solomon",
+      "Kademlia DHT",
+      "Raft Consensus Algorithm",
+      "PBFT"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "تُستخدم خوارزمية Raft اليوم في قلب etcd (Kubernetes) وConsul وCockroachDB.",
+    "explanationEn": "Raft underpins etcd (Kubernetes), Consul, and TiKV via clean leader-based log replication.",
+    "source": "USENIX ATC 2014",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "technology_genius_002",
+    "categoryId": "technology",
+    "difficulty": "genius",
+    "questionType": "objective",
+    "textAr": "في معمارية نظم التشغيل، ما المقصود بـ«انقلاب الأولوية» (Priority Inversion) الذي كاد يُفشل مهمة مركبة المريخ Pathfinder عام 1997م وأصلحه مهندسو ناسا بتحديث عن بُعد من الأرض؟",
+    "textEn": "What real-time OS scheduling bug nearly crippled NASA's 1997 Mars Pathfinder rover—where a high-priority task was blocked by a low-priority task preempted by a medium-priority task?",
+    "optionsAr": [
+      "التجويع العشوائي (Starvation)",
+      "تشتت الذاكرة (Thrashing)",
+      "التوقف الحي (Livelock)",
+      "انقلاب الأولوية (Priority Inversion) وعلاجه بوراثة الأولوية"
+    ],
+    "optionsEn": [
+      "Starvation",
+      "Thrashing",
+      "Livelock",
+      "Priority Inversion (fixed via Priority Inheritance)"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "أرسل مهندسو JPL رقعة برمجية إلى المريخ لتفعيل «Priority Inheritance» على قفل الناقل المشترك فتوقفت إعادات التشغيل فوراً!",
+    "explanationEn": "JPL engineers remotely flipped the Priority Inheritance flag in VxWorks on Mars, instantly halting the watchdog resets.",
+    "source": "مراجع علوم الحاسوب وIEEE وACM وNIST",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "technology_genius_003",
+    "categoryId": "technology",
+    "difficulty": "genius",
+    "questionType": "objective",
+    "textAr": "في الرياضيات التطبيقية ونظرية التشفير، ما اسم عائلة مسائل التشفير التي اعتمدها المعهد الوطني الأمريكي للمعايير (NIST) عام 2024م (مثل ML-KEM / Kyber) لمقاومة هجمات الحواسيب الكمية المستقبلية؟",
+    "textEn": "Which mathematical family of hard problems underpins NIST's flagship 2024 post-quantum encryption standards (ML-KEM / Kyber and ML-DSA / Dilithium)?",
+    "optionsAr": [
+      "التشفير القائم على الشبكات الهندسية (Lattice-Based Cryptography / LWE)",
+      "التشفير القائم على المنحنيات الإهليلجية (ECC)",
+      "التشفير القائم على تحليل الأعداد الأولية (RSA)",
+      "تشفير اللوغاريتم المتقطع (DSA)"
+    ],
+    "optionsEn": [
+      "Lattice-Based Cryptography (Module-LWE)",
+      "Elliptic-Curve Cryptography (ECC)",
+      "Integer Factorization (RSA)",
+      "Discrete Logarithm (DSA)"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "بينما تكسر خوارزمية شور الكمية كلاً من RSA وECC وDSA، تظل مسائل أقصر متجه وتعلم الأخطاء في الشبكات عالية الأبعاد صامدة أمام الحواسيب الكمية.",
+    "explanationEn": "Unlike RSA/ECC/DSA which Shor's algorithm breaks, high-dimensional Module-LWE lattice problems resist known quantum attacks.",
+    "source": "مراجع علوم الحاسوب وIEEE وACM وNIST",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "technology_genius_004",
+    "categoryId": "technology",
+    "difficulty": "genius",
+    "questionType": "objective",
+    "textAr": "في علوم الحاسوب، ما اسم البنية البيانية الاحتمالية الفائقة الصغر التي تتيح اختبار ما إذا كان عنصر ما «غير موجود قطعاً» في مجموعة ضخمة دون أي سلبية كاذبة (0% False Negatives)، مع احتمال ضئيل جداً للإيجابية الكاذبة؟",
+    "textEn": "Which space-efficient probabilistic data structure guarantees 0% false negatives when testing set membership (used in databases, CDNs, and browsers) while permitting tiny false-positive rates?",
+    "optionsAr": [
+      "شجرة B+ (B+ Tree)",
+      "مرشّح بلوم (Bloom Filter)",
+      "قائمة القفز (Skip List)",
+      "مصفوفة التجزئة المثالية"
+    ],
+    "optionsEn": [
+      "B+ Tree",
+      "Bloom Filter",
+      "Skip List",
+      "Perfect Hash Table"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "تستخدم قواعد البيانات مثل RocksDB وCassandra مرشحات بلوم لتجنب عمليات القراءة البطيئة من القرص للمفاتيح غير الموجودة.",
+    "explanationEn": "Bloom filters use bit arrays and k hash functions to immediately reject absent keys before touching disk.",
+    "source": "مراجع علوم الحاسوب وIEEE وACM وNIST",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "technology_genius_005",
+    "categoryId": "technology",
+    "difficulty": "genius",
+    "questionType": "objective",
+    "textAr": "في هندسة الحاسوب والمترجمات، ما وظيفة «تمثيل الإسناد الأحادي الساكن» (SSA — Static Single Assignment) داخل المترجمات الحديثة مثل LLVM وGCC؟",
+    "textEn": "In modern compiler backends like LLVM and GCC, why is intermediate code converted into Static Single Assignment (SSA) form?",
+    "optionsAr": [
+      "تشفير البرنامج التنفيذي لمنع الهندسة العكسية",
+      "ضمان تشغيل البرنامج على نواة واحدة فقط",
+      "ضمان أن كل متغير يُسند له قيمة مرة واحدة فقط في الشيفرة مما يجعل تحسينات تدفق البيانات وإزالة الكود الميت وتخصيص المسجلات أسرع وأدق بكثير",
+      "تحويل لغة C إلى بايثون تلقائياً"
+    ],
+    "optionsEn": [
+      "Encrypting binaries against reverse engineering",
+      "Restricting execution to a single CPU core",
+      "Every variable is assigned exactly once, making data-flow optimizations, dead-code elimination, and register allocation far simpler and faster",
+      "Transpiling C code automatically to Python"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "تستخدم صيغة SSA دوال «Φ (Phi)» عند نقاط التقاء التفرعات البرمجية لاختيار القيمة الصحيحة حسب المسار المنفّذ.",
+    "explanationEn": "SSA uses Φ (phi) functions at control-flow merge points so def-use chains become explicit and O(1) to traverse.",
+    "source": "مراجع علوم الحاسوب وIEEE وACM وNIST",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "technology_genius_006",
+    "categoryId": "technology",
+    "difficulty": "genius",
+    "questionType": "objective",
+    "textAr": "في هندسة الشبكات وأمن الإنترنت، ما اسم الهجوم الخطير على البنية التحتية للإنترنت الذي يُعلن فيه مشغل شبكة خبيث أو مخطئ مسارات توجيه مزيفة (BGP Hijacking) فيسحب حركة بيانات دول أو بنوك كاملة نحو خوادمه؟",
+    "textEn": "What critical Internet routing attack exploits the Border Gateway Protocol by announcing unauthorized IP prefixes, diverting global traffic through an attacker's autonomous system?",
+    "optionsAr": [
+      "تسميم ذاكرة ARP المحلي فقط",
+      "هجوم SYN Flood",
+      "تزوير شهادة TLS ذاتية التوقيع",
+      "اختطاف بروتوكول التوجيه الحدودي (BGP Hijacking) والوقاية منه بـ RPKI"
+    ],
+    "optionsEn": [
+      "Local ARP Cache Poisoning",
+      "SYN Flood",
+      "Self-Signed TLS Spoofing",
+      "BGP Hijacking (mitigated by RPKI route-origin validation)"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "تعتمد الإنترنت في توجيهها بين الأنظمة المستقلة (AS) تاريخياً على «الثقة المتبادلة» في إعلانات BGP، وتأتي بنية RPKI للتوقيع التشفيري لأصول المسارات.",
+    "explanationEn": "BGP historically trusted peer prefix announcements; RPKI adds cryptographic Route Origin Authorizations to reject hijacked routes.",
+    "source": "مراجع علوم الحاسوب وIEEE وACM وNIST",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "technology_genius_007",
+    "categoryId": "technology",
+    "difficulty": "genius",
+    "questionType": "objective",
+    "textAr": "في هندسة قواعد البيانات ومحركات التخزين الحديثة (مثل RocksDB وCassandra وLevelDB)، ما البنية التخزينية التي حلت محل أشجار B-Tree التقليدية لتحقيق سرعة «كتابة متتابعة» هائلة على أقراص SSD؟",
+    "textEn": "Which write-optimized storage architecture replaced classic B-Trees in engines like RocksDB, LevelDB, and Cassandra to turn random writes into fast sequential disk appends?",
+    "optionsAr": [
+      "شجرة الدمج المهيكلة بالسجل (LSM-Tree — Log-Structured Merge-Tree)",
+      "جدول التجزئة الثابت (Static Hash)",
+      "شجرة R-Tree المكانية",
+      "شجرة اللاحقات (Suffix Tree)"
+    ],
+    "optionsEn": [
+      "Log-Structured Merge-Tree (LSM-Tree)",
+      "Static Hash Table",
+      "Spatial R-Tree",
+      "Suffix Tree"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "تكتب LSM-Tree البيانات أولاً في MemTable بالذاكرة وWAL ثم تفرغها كملفات SSTables مرتبة غير قابلة للتعديل تُدمج في الخلفية (Compaction) مع مرشحات بلوم لتسريع القراءة.",
+    "explanationEn": "LSM-Trees buffer writes in RAM (MemTable + WAL) and flush immutable sorted SSTables merged via background compaction.",
+    "source": "مراجع علوم الحاسوب وIEEE وACM وNIST",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  }
+]

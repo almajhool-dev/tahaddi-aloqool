@@ -278,6 +278,12 @@ data class RoomChatMessage(
     val photoUrl: String? = null,
     val level: Int = 1,
     val message: String = "",
+    val replyToId: String? = null,
+    val replyToName: String? = null,
+    val replyToText: String? = null,
+    val stickerId: String? = null,
+    val likedBy: List<String> = emptyList(),
+    val heartedBy: List<String> = emptyList(),
     val createdAt: String = ""
 )
 
@@ -403,13 +409,52 @@ data class LeaderboardEntry(
     val displayName: String = "",
     val username: String? = null,
     val photoUrl: String? = null,
+    val countryIso: String = "IQ",
     val level: Int = 1,
     val xp: Int = 0,
     val wins: Int = 0,
     val losses: Int = 0,
+    val winRate: Int = 0,
     val rankScore: Int = 1000,
+    val weeklyScore: Int = 0,
+    val monthlyScore: Int = 0,
+    val categoryScore: Int = 0,
     val isCurrentUser: Boolean = false
 )
+
+data class TournamentDto(
+    val id: String = "",
+    val titleAr: String = "",
+    val titleEn: String = "",
+    val type: String = "DAILY", // DAILY, WEEKLY, GLOBAL, CATEGORY, DIFFICULTY
+    val categoryId: String = "general_culture",
+    val difficulty: String = "hard",
+    val scheduleLabelAr: String = "",
+    val maxParticipants: Int = 64,
+    val participantIds: List<String> = emptyList(),
+    val rulesAr: String = "",
+    val prizeAr: String = "",
+    val status: String = "OPEN" // OPEN, ACTIVE, COMPLETED
+)
+
+object LeaderboardLogic {
+    val TOP_TIERS = listOf(1, 3, 4, 10, 100)
+
+    fun sliceTop(entries: List<LeaderboardEntry>, topLimit: Int): List<LeaderboardEntry> {
+        val safeLimit = topLimit.coerceIn(1, 100)
+        return entries.take(safeLimit).mapIndexed { idx, e -> e.copy(rank = idx + 1) }
+    }
+
+    fun rankAndSort(entries: List<LeaderboardEntry>, scope: String): List<LeaderboardEntry> {
+        val sorted = when (scope) {
+            "weekly" -> entries.sortedWith(compareByDescending<LeaderboardEntry> { it.weeklyScore }.thenByDescending { it.rankScore })
+            "monthly" -> entries.sortedWith(compareByDescending<LeaderboardEntry> { it.monthlyScore }.thenByDescending { it.rankScore })
+            "category" -> entries.sortedWith(compareByDescending<LeaderboardEntry> { it.categoryScore }.thenByDescending { it.rankScore })
+            else -> entries.sortedWith(compareByDescending<LeaderboardEntry> { it.rankScore }.thenByDescending { it.wins })
+        }
+        return sorted.mapIndexed { idx, e -> e.copy(rank = idx + 1) }
+    }
+}
 
 data class MatchHistoryEntry(
     val matchId: String = "",

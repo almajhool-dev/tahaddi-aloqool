@@ -1,8 +1,8 @@
 [
   {
-    "id": "sports_football_easy_001",
-    "categoryId": "sports_football",
-    "difficulty": "easy",
+    "id": "football_very_easy_001",
+    "categoryId": "football",
+    "difficulty": "very_easy",
     "questionType": "objective",
     "textAr": "من هو قائد المنتخب العراقي الذي سجّل هدف الفوز الرأسي الشهير أمام السعودية في نهائي كأس آسيا 2007؟",
     "textEn": "Which Iraqi national team captain scored the winning header against Saudi Arabia in the 2007 AFC Asian Cup Final?",
@@ -20,12 +20,15 @@
     ],
     "correctIndex": 0,
     "explanationAr": "سجّل يونس محمود برأسية متقنة في الدقيقة 72 ليقود «أسود الرافدين» إلى أول لقب آسيوي في تاريخ العراق عام 2007.",
-    "explanationEn": "Younis Mahmoud headed home the decisive 72nd-minute goal to lead Iraq to its historic first AFC Asian Cup triumph in 2007."
+    "explanationEn": "Younis Mahmoud headed home the decisive 72nd-minute goal to lead Iraq to its historic first AFC Asian Cup triumph in 2007.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_easy_002",
-    "categoryId": "sports_football",
-    "difficulty": "easy",
+    "id": "football_very_easy_002",
+    "categoryId": "football",
+    "difficulty": "very_easy",
     "questionType": "objective",
     "textAr": "في أي مدينة أُقيم نهائي كأس آسيا 2007 الذي جمع بين العراق والسعودية؟",
     "textEn": "In which city was the 2007 AFC Asian Cup Final between Iraq and Saudi Arabia played?",
@@ -43,12 +46,15 @@
     ],
     "correctIndex": 1,
     "explanationAr": "استضاف ملعب «غيلورا بونغ كارنو» في العاصمة الإندونيسية جاكرتا المباراة النهائية لكأس آسيا 2007 التي انتهت بفوز العراق 1-0.",
-    "explanationEn": "The 2007 AFC Asian Cup Final was held at Gelora Bung Karno Stadium in Jakarta, Indonesia, where Iraq defeated Saudi Arabia 1–0."
+    "explanationEn": "The 2007 AFC Asian Cup Final was held at Gelora Bung Karno Stadium in Jakarta, Indonesia, where Iraq defeated Saudi Arabia 1–0.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_easy_003",
-    "categoryId": "sports_football",
-    "difficulty": "easy",
+    "id": "football_very_easy_003",
+    "categoryId": "football",
+    "difficulty": "very_easy",
     "questionType": "objective",
     "textAr": "ما هو المنتخب الأكثر تتويجاً بلقب كأس الأمم الأفريقية (7 ألقاب)؟",
     "textEn": "Which national team holds the all-time record for the most Africa Cup of Nations (AFCON) titles with 7 championships?",
@@ -66,12 +72,15 @@
     ],
     "correctIndex": 2,
     "explanationAr": "يتصدر منتخب مصر سجل أبطال أفريقيا بسبعة ألقاب، منها ثلاثية تاريخية متتالية أعوام 2006 و2008 و2010.",
-    "explanationEn": "Egypt leads AFCON history with 7 titles, including an unprecedented three consecutive championships in 2006, 2008, and 2010."
+    "explanationEn": "Egypt leads AFCON history with 7 titles, including an unprecedented three consecutive championships in 2006, 2008, and 2010.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_easy_004",
-    "categoryId": "sports_football",
-    "difficulty": "easy",
+    "id": "football_very_easy_004",
+    "categoryId": "football",
+    "difficulty": "very_easy",
     "questionType": "objective",
     "textAr": "أي منتخب يحمل الرقم القياسي لعدد مرات الفوز ببطولة كأس آسيا لكرة القدم (4 ألقاب)؟",
     "textEn": "Which national team holds the record for the most AFC Asian Cup titles (4 championships)?",
@@ -89,12 +98,15 @@
     ],
     "correctIndex": 3,
     "explanationAr": "توّج منتخب اليابان بكأس آسيا أربع مرات أعوام 1992 و2000 و2004 و2011، متفوقاً على السعودية وإيران بثلاثة ألقاب لكل منهما.",
-    "explanationEn": "Japan has won four AFC Asian Cup titles (1992, 2000, 2004, and 2011), ahead of Saudi Arabia and Iran with three each."
+    "explanationEn": "Japan has won four AFC Asian Cup titles (1992, 2000, 2004, and 2011), ahead of Saudi Arabia and Iran with three each.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_easy_005",
-    "categoryId": "sports_football",
-    "difficulty": "easy",
+    "id": "football_very_easy_005",
+    "categoryId": "football",
+    "difficulty": "very_easy",
     "questionType": "objective",
     "textAr": "أمام أي نادٍ إيطالي قلب ليفربول تأخره بثلاثة أهداف نظيفة ليتوّج بدوري أبطال أوروبا 2005 في «معجزة إسطنبول»؟",
     "textEn": "Against which Italian club did Liverpool overturn a 3–0 halftime deficit to win the 2005 UEFA Champions League Final in the 'Miracle of Istanbul'?",
@@ -112,172 +124,92 @@
     ],
     "correctIndex": 0,
     "explanationAr": "عادل ليفربول النتيجة 3-3 في ست دقائق مذهلة خلال الشوط الثاني أمام إيه سي ميلان، ثم حسم اللقب بركلات الترجيح 3-2.",
-    "explanationEn": "Liverpool scored three goals in six second-half minutes to draw 3–3 with AC Milan before winning 3–2 in the penalty shootout."
+    "explanationEn": "Liverpool scored three goals in six second-half minutes to draw 3–3 with AC Milan before winning 3–2 in the penalty shootout.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_easy_006",
-    "categoryId": "sports_football",
-    "difficulty": "easy",
-    "questionType": "objective",
-    "textAr": "من هو العداء الجامايكي الذي سجّل الرقمين القياسيين العالميين لسباقَي 100 متر (9.58 ثانية) و200 متر (19.19 ثانية) في برلين 2009؟",
-    "textEn": "Which Jamaican sprinter set the men's 100m (9.58s) and 200m (19.19s) world records at the 2009 World Championships in Berlin?",
-    "optionsAr": [
-      "يوهان بليك",
-      "يوسين بولت",
-      "أسافا باول",
-      "كارل لويس"
-    ],
-    "optionsEn": [
-      "Yohan Blake",
-      "Usain Bolt",
-      "Asafa Powell",
-      "Carl Lewis"
-    ],
-    "correctIndex": 1,
-    "explanationAr": "سجّل يوسين بولت في بطولة العالم لألعاب القوى ببرلين عام 2009 أسرع رقمين في تاريخ سباقات السرعة البشرية.",
-    "explanationEn": "Usain Bolt clocked 9.58 seconds in the 100m and 19.19 seconds in the 200m at Berlin 2009, setting enduring athletics world records."
-  },
-  {
-    "id": "sports_football_easy_007",
-    "categoryId": "sports_football",
-    "difficulty": "easy",
-    "questionType": "objective",
-    "textAr": "من هو الرياضي الأكثر تتويجاً بالميداليات الذهبية الأولمبية في التاريخ برصيد 23 ذهبية؟",
-    "textEn": "Which athlete holds the all-time record for the most Olympic gold medals won by an individual (23 golds)?",
-    "optionsAr": [
-      "مارك سبيتز",
-      "لاريسا لاتينينا",
-      "مايكل فيلبس",
-      "كارل لويس"
-    ],
-    "optionsEn": [
-      "Mark Spitz",
-      "Larisa Latynina",
-      "Michael Phelps",
-      "Carl Lewis"
-    ],
-    "correctIndex": 2,
-    "explanationAr": "حصد السباح الأمريكي مايكل فيلبس 28 ميدالية أولمبية بينها 23 ذهبية عبر أربع دورات من أثينا 2004 حتى ريو 2016.",
-    "explanationEn": "American swimmer Michael Phelps won 28 Olympic medals in total, including a record 23 golds across four Olympic Games (2004–2016)."
-  },
-  {
-    "id": "sports_football_easy_008",
-    "categoryId": "sports_football",
-    "difficulty": "easy",
+    "id": "football_very_easy_006",
+    "categoryId": "football",
+    "difficulty": "very_easy",
     "questionType": "objective",
     "textAr": "مع أي مدرسة كروية اشتهر الأسلوب التكتيكي الدفاعي الصارم المعروف باسم «كاتيناتشو» (Catenaccio)؟",
     "textEn": "With which footballing nation did the famous defensive tactical system known as 'Catenaccio' become most iconically associated?",
     "optionsAr": [
       "المدرسة الهولندية",
+      "المدرسة الإيطالية",
       "المدرسة البرازيلية",
-      "المدرسة الإنجليزية",
-      "المدرسة الإيطالية"
+      "المدرسة الإنجليزية"
     ],
     "optionsEn": [
       "Netherlands",
+      "Italy",
       "Brazil",
-      "England",
-      "Italy"
+      "England"
     ],
-    "correctIndex": 3,
+    "correctIndex": 1,
     "explanationAr": "يعني مصطلح «كاتيناتشو» بالإيطالية «مزلاج الباب»، واشتهر في ستينيات القرن العشرين مع إنتر ميلان بقيادة هيلينيو هيريرا والمنتخب الإيطالي.",
-    "explanationEn": "'Catenaccio' (Italian for 'door-bolt') became synonymous with Italian football, notably Helenio Herrera's Inter Milan in the 1960s."
+    "explanationEn": "'Catenaccio' (Italian for 'door-bolt') became synonymous with Italian football, notably Helenio Herrera's Inter Milan in the 1960s.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_easy_009",
-    "categoryId": "sports_football",
+    "id": "football_easy_001",
+    "categoryId": "football",
     "difficulty": "easy",
     "questionType": "objective",
     "textAr": "ما هو أول نادٍ إنجليزي يحقق الثلاثية التاريخية (الدوري الممتاز، كأس الاتحاد، دوري أبطال أوروبا) في موسم 1998-1999؟",
     "textEn": "Which English club became the first to win the Continental Treble (Premier League, FA Cup, and UEFA Champions League) in 1998–99?",
     "optionsAr": [
-      "مانشستر يونايتد",
       "ليفربول",
       "أرسنال",
+      "مانشستر يونايتد",
       "مانشستر سيتي"
     ],
     "optionsEn": [
-      "Manchester United",
       "Liverpool",
       "Arsenal",
+      "Manchester United",
       "Manchester City"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanationAr": "حقق مانشستر يونايتد بقيادة السير أليكس فيرغسون الثلاثية التاريخية عام 1999 بعد الفوز الدرامي 2-1 على بايرن ميونخ في الوقت بدل الضائع.",
-    "explanationEn": "Under Sir Alex Ferguson, Manchester United completed the 1998–99 treble with a dramatic 2–1 stoppage-time victory over Bayern Munich in Barcelona."
+    "explanationEn": "Under Sir Alex Ferguson, Manchester United completed the 1998–99 treble with a dramatic 2–1 stoppage-time victory over Bayern Munich in Barcelona.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_easy_010",
-    "categoryId": "sports_football",
+    "id": "football_easy_002",
+    "categoryId": "football",
     "difficulty": "easy",
     "questionType": "objective",
     "textAr": "من هو النجم الجزائري الذي سجّل هدف التعادل التاريخي بالكعب لبورتو البرتغالي أمام بايرن ميونخ في نهائي كأس أوروبا للأندية البطلة 1987؟",
     "textEn": "Which Algerian legend scored the iconic backheel equalizer for FC Porto against Bayern Munich in the 1987 European Cup Final?",
     "optionsAr": [
       "لخضر بلومي",
-      "رابح ماجر",
       "مصطفى دحلب",
-      "رياض محرز"
+      "رياض محرز",
+      "رابح ماجر"
     ],
     "optionsEn": [
       "Lakhdar Belloumi",
-      "Rabah Madjer",
       "Mustapha Dahleb",
-      "Riyad Mahrez"
-    ],
-    "correctIndex": 1,
-    "explanationAr": "سجّل رابح ماجر هدفاً بالكعب وصنع هدف الفوز في فيينا ليصبح أول لاعب عربي يتوّج بكأس الأندية الأوروبية البطلة.",
-    "explanationEn": "Rabah Madjer scored a famous backheel equalizer and assisted the winner in Vienna, becoming the first Arab player to win the European Cup."
-  },
-  {
-    "id": "sports_football_easy_011",
-    "categoryId": "sports_football",
-    "difficulty": "easy",
-    "questionType": "objective",
-    "textAr": "في أي بطولة من بطولات التنس الأربع الكبرى (الغراند سلام) توّج الإسباني رافائيل نادال برقم قياسي بلغ 14 لقباً؟",
-    "textEn": "At which Grand Slam tennis tournament did Spain's Rafael Nadal win a record 14 singles titles?",
-    "optionsAr": [
-      "أستراليا المفتوحة",
-      "ويمبلدون",
-      "رولان غاروس (فرنسا المفتوحة)",
-      "أمريكا المفتوحة"
-    ],
-    "optionsEn": [
-      "Australian Open",
-      "Wimbledon",
-      "Roland-Garros (French Open)",
-      "US Open"
-    ],
-    "correctIndex": 2,
-    "explanationAr": "حصد «ملك الملاعب الترابية» رافائيل نادال 14 لقباً في بطولة فرنسا المفتوحة (رولان غاروس) بين عامي 2005 و2022.",
-    "explanationEn": "Known as the 'King of Clay', Rafael Nadal won an astonishing 14 French Open titles at Roland-Garros between 2005 and 2022."
-  },
-  {
-    "id": "sports_football_easy_012",
-    "categoryId": "sports_football",
-    "difficulty": "easy",
-    "questionType": "objective",
-    "textAr": "من هو أسطورة لوس أنجلوس ليكرز الذي قضى مسيرته الكاملة في NBA لمدة 20 موسماً مع الفريق وتوّج بـ5 ألقاب تحت لقب «بلاك مامبا»؟",
-    "textEn": "Which Los Angeles Lakers legend played his entire 20-year NBA career with the franchise and won 5 championships under the nickname 'Black Mamba'?",
-    "optionsAr": [
-      "ماجيك جونسون",
-      "شاكيل أونيل",
-      "كريم عبد الجبار",
-      "كوبي براينت"
-    ],
-    "optionsEn": [
-      "Magic Johnson",
-      "Shaquille O'Neal",
-      "Kareem Abdul-Jabbar",
-      "Kobe Bryant"
+      "Riyad Mahrez",
+      "Rabah Madjer"
     ],
     "correctIndex": 3,
-    "explanationAr": "مثّل كوبي براينت نادي لوس أنجلوس ليكرز من 1996 حتى 2016، وفاز بخمس بطولات NBA وجائزة أفضل لاعب في النهائيات مرتين.",
-    "explanationEn": "Kobe Bryant played for the Los Angeles Lakers from 1996 to 2016, winning 5 NBA championships and 2 Finals MVP awards."
+    "explanationAr": "سجّل رابح ماجر هدفاً بالكعب وصنع هدف الفوز في فيينا ليصبح أول لاعب عربي يتوّج بكأس الأندية الأوروبية البطلة.",
+    "explanationEn": "Rabah Madjer scored a famous backheel equalizer and assisted the winner in Vienna, becoming the first Arab player to win the European Cup.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_easy_013",
-    "categoryId": "sports_football",
+    "id": "football_easy_003",
+    "categoryId": "football",
     "difficulty": "easy",
     "questionType": "objective",
     "textAr": "في أي نسخة من نهائيات كأس العالم لكرة القدم استُخدمت تقنية حكم الفيديو المساعد (VAR) رسمياً لأول مرة؟",
@@ -296,11 +228,14 @@
     ],
     "correctIndex": 0,
     "explanationAr": "اعتمد الفيفا تقنية حكم الفيديو المساعد (VAR) لأول مرة في نهائيات كأس العالم خلال نسخة روسيا 2018.",
-    "explanationEn": "FIFA officially debuted Video Assistant Referee (VAR) technology in World Cup competition at the 2018 tournament in Russia."
+    "explanationEn": "FIFA officially debuted Video Assistant Referee (VAR) technology in World Cup competition at the 2018 tournament in Russia.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_easy_014",
-    "categoryId": "sports_football",
+    "id": "football_easy_004",
+    "categoryId": "football",
     "difficulty": "easy",
     "questionType": "objective",
     "textAr": "ما هي السلسلة التاريخية من ثلاث بطولات كبرى متتالية التي حققها منتخب إسبانيا بين عامي 2008 و2012؟",
@@ -319,11 +254,14 @@
     ],
     "correctIndex": 1,
     "explanationAr": "أصبحت إسبانيا أول منتخب في التاريخ يتوّج بثلاث بطولات كبرى متتالية: يورو 2008، ومونديال 2010، ويورو 2012.",
-    "explanationEn": "Spain became the first national team in history to win three consecutive major tournaments: UEFA Euro 2008, the 2010 World Cup, and UEFA Euro 2012."
+    "explanationEn": "Spain became the first national team in history to win three consecutive major tournaments: UEFA Euro 2008, the 2010 World Cup, and UEFA Euro 2012.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_easy_015",
-    "categoryId": "sports_football",
+    "id": "football_easy_005",
+    "categoryId": "football",
     "difficulty": "easy",
     "questionType": "objective",
     "textAr": "ما هو أول منتخب أفريقي بلغ الدور ربع النهائي في تاريخ كأس العالم لكرة القدم عام 1990؟",
@@ -342,11 +280,14 @@
     ],
     "correctIndex": 2,
     "explanationAr": "أبهر منتخب الكاميرون بقيادة روجيه ميلا العالم في إيطاليا 1990 وفاز على الأرجنتين حاملة اللقب قبل وصوله إلى ربع النهائي كأول منتخب أفريقي.",
-    "explanationEn": "Led by Roger Milla, Cameroon stunned defending champions Argentina at Italia '90 and became the first African side to reach the World Cup quarterfinals."
+    "explanationEn": "Led by Roger Milla, Cameroon stunned defending champions Argentina at Italia '90 and became the first African side to reach the World Cup quarterfinals.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_easy_016",
-    "categoryId": "sports_football",
+    "id": "football_easy_006",
+    "categoryId": "football",
     "difficulty": "easy",
     "questionType": "objective",
     "textAr": "في أي موسم حقق نادي أرسنال لقب الدوري الإنجليزي الممتاز من دون أي هزيمة ليُعرف بفريق «اللا هزيمة» (The Invincibles)؟",
@@ -365,11 +306,14 @@
     ],
     "correctIndex": 3,
     "explanationAr": "أنهى أرسنال بقيادة أرسين فينغر موسم 2003-2004 بـ26 انتصاراً و12 تعادلاً ومن دون أي خسارة، فمُنح نسخة ذهبية خاصة من درع الدوري.",
-    "explanationEn": "Under Arsène Wenger, Arsenal finished the 2003–04 season with 26 wins, 12 draws, and zero defeats, receiving a special gold Premier League trophy."
+    "explanationEn": "Under Arsène Wenger, Arsenal finished the 2003–04 season with 26 wins, 12 draws, and zero defeats, receiving a special gold Premier League trophy.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_easy_017",
-    "categoryId": "sports_football",
+    "id": "football_easy_007",
+    "categoryId": "football",
     "difficulty": "easy",
     "questionType": "objective",
     "textAr": "من هو حارس المرمى الوحيد في تاريخ كرة القدم الذي توّج بجائزة الكرة الذهبية (البالون دور) عام 1963؟",
@@ -388,57 +332,40 @@
     ],
     "correctIndex": 0,
     "explanationAr": "فاز الحارس السوفيتي الأسطوري ليف ياشين الملقب بـ«العنكبوت الأسود» بالكرة الذهبية عام 1963، وتُمنح اليوم جائزة أفضل حارس في العالم باسمه.",
-    "explanationEn": "Soviet legend Lev Yashin, nicknamed the 'Black Spider', won the 1963 Ballon d'Or and remains the only goalkeeper ever to receive the award."
+    "explanationEn": "Soviet legend Lev Yashin, nicknamed the 'Black Spider', won the 1963 Ballon d'Or and remains the only goalkeeper ever to receive the award.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_easy_018",
-    "categoryId": "sports_football",
-    "difficulty": "easy",
-    "questionType": "objective",
-    "textAr": "ما هي المسافة الرسمية الدقيقة لسباق الماراثون الأولمبي؟",
-    "textEn": "What is the exact official distance of an Olympic marathon race?",
-    "optionsAr": [
-      "40.000 كيلومتر",
-      "42.195 كيلومتراً",
-      "41.500 كيلومتر",
-      "45.000 كيلومتر"
-    ],
-    "optionsEn": [
-      "40.000 km",
-      "42.195 km",
-      "41.500 km",
-      "45.000 km"
-    ],
-    "correctIndex": 1,
-    "explanationAr": "تُثبَّت المسافة الرسمية للماراثون عند 42.195 كيلومتراً (26 ميلاً و385 ياردة)، وقد استُمدت من مسار سباق أولمبياد لندن 1908.",
-    "explanationEn": "Standardized from the 1908 London Olympics course, the official marathon distance is 42.195 kilometers (26 miles, 385 yards)."
-  },
-  {
-    "id": "sports_football_easy_019",
-    "categoryId": "sports_football",
+    "id": "football_easy_008",
+    "categoryId": "football",
     "difficulty": "easy",
     "questionType": "objective",
     "textAr": "من هو أول لاعب في التاريخ يتجاوز حاجز 100 هدف في دوري أبطال أوروبا وأنهى مسيرته الأوروبية برصيد قياسي بلغ 140 هدفاً؟",
     "textEn": "Who became the first player to surpass 100 UEFA Champions League goals and finished his European career with a record 140 goals?",
     "optionsAr": [
       "ليونيل ميسي",
-      "روبرت ليفاندوفسكي",
       "كريستيانو رونالدو",
+      "روبرت ليفاندوفسكي",
       "راؤول غونزاليس"
     ],
     "optionsEn": [
       "Lionel Messi",
-      "Robert Lewandowski",
       "Cristiano Ronaldo",
+      "Robert Lewandowski",
       "Raúl González"
     ],
-    "correctIndex": 2,
+    "correctIndex": 1,
     "explanationAr": "يتصدر البرتغالي كريستيانو رونالدو قائمة الهدافين التاريخيين لدوري أبطال أوروبا بـ140 هدفاً سجلها مع مانشستر يونايتد وريال مدريد ويوفنتوس.",
-    "explanationEn": "Cristiano Ronaldo leads the all-time UEFA Champions League scoring chart with 140 goals across spells with Manchester United, Real Madrid, and Juventus."
+    "explanationEn": "Cristiano Ronaldo leads the all-time UEFA Champions League scoring chart with 140 goals across spells with Manchester United, Real Madrid, and Juventus.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_easy_020",
-    "categoryId": "sports_football",
+    "id": "football_easy_009",
+    "categoryId": "football",
     "difficulty": "easy",
     "questionType": "objective",
     "textAr": "ماذا يصف المصطلح التكتيكي الألماني «غيغنبرسينغ» (Gegenpressing) في كرة القدم الحديثة؟",
@@ -446,229 +373,181 @@
     "optionsAr": [
       "التراجع الدفاعي الكامل وإغلاق منطقة الجزاء",
       "الاعتماد على الكرات الطولية من حارس المرمى إلى المهاجم",
-      "تبادل المراكز بين الظهيرين وقلبي الدفاع فقط",
-      "الضغط العكسي الفوري لاستعادة الكرة بمجرد فقدانها في مناطق الخصم"
+      "الضغط العكسي الفوري لاستعادة الكرة بمجرد فقدانها في مناطق الخصم",
+      "تبادل المراكز بين الظهيرين وقلبي الدفاع فقط"
     ],
     "optionsEn": [
       "Dropping all players deep into a low defensive block",
       "Relying strictly on long goal kicks to a target striker",
-      "Swapping positions exclusively between full-backs and center-backs",
-      "Immediately pressing opponents right after losing possession to win the ball back high up the pitch"
+      "Immediately pressing opponents right after losing possession to win the ball back high up the pitch",
+      "Swapping positions exclusively between full-backs and center-backs"
     ],
-    "correctIndex": 3,
+    "correctIndex": 2,
     "explanationAr": "اشتهر أسلوب «غيغنبرسينغ» بالضغط الشرس والفوري خلال الثواني الأولى التي تلي فقدان الكرة لاستغلال عدم تنظيم الخصم، وبرز به مدربون أمثال يورغن كلوب ورالف رانغنيك.",
-    "explanationEn": "Popularized by German coaches like Ralf Rangnick and Jürgen Klopp, Gegenpressing seeks to win the ball back immediately after losing it while the opponent is still disorganized."
+    "explanationEn": "Popularized by German coaches like Ralf Rangnick and Jürgen Klopp, Gegenpressing seeks to win the ball back immediately after losing it while the opponent is still disorganized.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_easy_021",
-    "categoryId": "sports_football",
-    "difficulty": "easy",
-    "questionType": "objective",
-    "textAr": "في أولمبياد أثينا 2004م، حقق المنتخب العراقي الأولمبي إنجازاً تاريخياً ببلوغه نصف النهائي والمركز الرابع بعد الفوز على البرتغال وكوستاريكا وأستراليا؛ من كان مدرب ذلك الجيل؟",
-    "textEn": "Who coached the Iraqi Olympic football team to its historic 4th-place finish at the 2004 Athens Olympics after defeating Portugal, Costa Rica, and Australia?",
-    "optionsAr": [
-      "عدنان حمد",
-      "عمو بابا",
-      "أكرم سلمان",
-      "جورفان فييرا"
-    ],
-    "optionsEn": [
-      "Adnan Hamad",
-      "Ammo Baba",
-      "Akram Salman",
-      "Jorvan Vieira"
-    ],
-    "correctIndex": 0,
-    "explanationAr": "قاد عدنان حمد المنتخب العراقي الأولمبي في ملحمة أثينا 2004م بمشاركة يونس محمود ونشأت أكرم وهوار ملا محمد ونور صبري.",
-    "explanationEn": "Adnan Hamad led Iraq's U-23 squad to a celebrated fourth-place run at Athens 2004."
-  },
-  {
-    "id": "sports_football_easy_022",
-    "categoryId": "sports_football",
+    "id": "football_easy_010",
+    "categoryId": "football",
     "difficulty": "easy",
     "questionType": "objective",
     "textAr": "من هو اللاعب العراقي الذي سجّل الهدف الوحيد للعراق في تاريخ مشاركته بكأس العالم (مونديال المكسيك 1986) في شباك منتخب بلجيكا؟",
     "textEn": "Who scored Iraq's only goal in FIFA World Cup history (Mexico 1986), against Belgium?",
     "optionsAr": [
       "حسين سعيد",
-      "أحمد راضي",
       "رعد حمودي",
-      "عدنان درجال"
+      "عدنان درجال",
+      "أحمد راضي"
     ],
     "optionsEn": [
       "Hussein Saeed",
-      "Ahmed Radhi",
       "Raad Hammoudi",
-      "Adnan Dirjal"
+      "Adnan Dirjal",
+      "Ahmed Radhi"
     ],
-    "correctIndex": 1,
+    "correctIndex": 3,
     "explanationAr": "سجّل الراحل أحمد راضي هدف العراق التاريخي في الدقيقة 59 أمام بلجيكا في 8 حزيران 1986م بملعب تولوكا.",
-    "explanationEn": "The late Ahmed Radhi scored Iraq's sole World Cup goal in the 59th minute against Belgium on June 8, 1986."
+    "explanationEn": "The late Ahmed Radhi scored Iraq's sole World Cup goal in the 59th minute against Belgium on June 8, 1986.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_easy_023",
-    "categoryId": "sports_football",
+    "id": "football_easy_011",
+    "categoryId": "football",
     "difficulty": "easy",
     "questionType": "objective",
     "textAr": "ما اسم الفلسفة التكتيكية الهولندية في السبعينيات التي طوّرها رينوس ميشيلز وجسّدها يوهان كرويف، وتقوم على تبادل المراكز الحر بين جميع لاعبي الميدان؟",
     "textEn": "What 1970s Dutch tactical philosophy developed by Rinus Michels and embodied by Johan Cruyff relied on fluid positional interchange across all outfield players?",
     "optionsAr": [
+      "الكرة الشاملة (Total Football)",
       "الكاتيناتشو",
       "التيكي تاكا",
-      "الكرة الشاملة (Total Football)",
       "الغيغنبرسينغ"
     ],
     "optionsEn": [
+      "Total Football (Totaalvoetbal)",
       "Catenaccio",
       "Tiki-Taka",
-      "Total Football (Totaalvoetbal)",
       "Gegenpressing"
     ],
-    "correctIndex": 2,
+    "correctIndex": 0,
     "explanationAr": "غيّرت «الكرة الشاملة» مع أياكس وهولندا مفاهيم الضغط العالي ومصيدة التسلل والمرونة الموضعية في كرة القدم الحديثة.",
-    "explanationEn": "Total Football revolutionized modern football through high pressing, offside traps, and universal versatility."
+    "explanationEn": "Total Football revolutionized modern football through high pressing, offside traps, and universal versatility.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_easy_024",
-    "categoryId": "sports_football",
+    "id": "football_easy_012",
+    "categoryId": "football",
     "difficulty": "easy",
     "questionType": "objective",
     "textAr": "أي مدرب برازيلي قاد منتخب العراق للتتويج التاريخي بكأس آسيا 2007م رغم استلامه المهمة قبل البطولة بشهرين فقط؟",
     "textEn": "Which Brazilian coach guided Iraq to the 2007 AFC Asian Cup title just two months after taking charge?",
     "optionsAr": [
       "زيكو",
+      "جورفان فييرا",
       "إيفاريستو دي ماسيدو",
-      "كارلوس ألبرتو بيريرا",
-      "جورفان فييرا"
+      "كارلوس ألبرتو بيريرا"
     ],
     "optionsEn": [
       "Zico",
+      "Jorvan Vieira",
       "Evaristo de Macedo",
-      "Carlos Alberto Parreira",
-      "Jorvan Vieira"
+      "Carlos Alberto Parreira"
     ],
-    "correctIndex": 3,
+    "correctIndex": 1,
     "explanationAr": "تولّى جورفان فييرا تدريب أسود الرافدين في أيار 2007م وتوّج باللقب في جاكرتا دون أي خسارة طوال البطولة.",
-    "explanationEn": "Jorvan Vieira took over in May 2007 and steered Iraq unbeaten to the Asian Cup trophy."
+    "explanationEn": "Jorvan Vieira took over in May 2007 and steered Iraq unbeaten to the Asian Cup trophy.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_easy_025",
-    "categoryId": "sports_football",
+    "id": "football_easy_013",
+    "categoryId": "football",
     "difficulty": "easy",
     "questionType": "objective",
     "textAr": "من هو اللاعب الوحيد في التاريخ الذي فاز بدوري أبطال أوروبا مع ثلاثة أندية أوروبية مختلفة (أياكس، ريال مدريد، وإيه سي ميلان)؟",
     "textEn": "Who is the only player in history to win the UEFA Champions League with three different clubs (Ajax, Real Madrid, and AC Milan)?",
     "optionsAr": [
-      "كلارنس سيدورف",
       "كريستيانو رونالدو",
       "زلاتان إبراهيموفيتش",
+      "كلارنس سيدورف",
       "صامويل إيتو"
     ],
     "optionsEn": [
-      "Clarence Seedorf",
       "Cristiano Ronaldo",
       "Zlatan Ibrahimović",
+      "Clarence Seedorf",
       "Samuel Eto'o"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanationAr": "توّج سيدورف باللقب مع أياكس (1995) وريال مدريد (1998) وميلان مرتين (2003 و2007).",
-    "explanationEn": "Seedorf won the Champions League with Ajax (1995), Real Madrid (1998), and Milan (2003, 2007)."
+    "explanationEn": "Seedorf won the Champions League with Ajax (1995), Real Madrid (1998), and Milan (2003, 2007).",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_easy_026",
-    "categoryId": "sports_football",
+    "id": "football_easy_014",
+    "categoryId": "football",
     "difficulty": "easy",
     "questionType": "objective",
     "textAr": "ما النادي الإنجليزي الذي أنهى موسم الدوري الإنجليزي الممتاز 2003–2004 دون أي خسارة (26 فوزاً و12 تعادلاً) فحصل على كأس ذهبية فريدة باسم «اللا هزيمة»؟",
     "textEn": "Which English club went unbeaten through the entire 2003–04 Premier League season (26W, 12D), earning a unique gold trophy as 'The Invincibles'?",
     "optionsAr": [
       "مانشستر يونايتد",
-      "أرسنال",
       "تشيلسي",
-      "ليفربول"
+      "ليفربول",
+      "أرسنال"
     ],
     "optionsEn": [
       "Manchester United",
-      "Arsenal",
       "Chelsea",
-      "Liverpool"
+      "Liverpool",
+      "Arsenal"
     ],
-    "correctIndex": 1,
+    "correctIndex": 3,
     "explanationAr": "حقق أرسنال بقيادة أرسين فينغر وتييري هنري 49 مباراة متتالية دون خسارة في الدوري الإنجليزي الممتاز.",
-    "explanationEn": "Arsène Wenger's Arsenal went 38 league games unbeaten in 2003–04 (49 consecutive league matches overall)."
+    "explanationEn": "Arsène Wenger's Arsenal went 38 league games unbeaten in 2003–04 (49 consecutive league matches overall).",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_easy_027",
-    "categoryId": "sports_football",
-    "difficulty": "easy",
-    "questionType": "objective",
-    "textAr": "في عالم التنس، ما المصطلح الدقيق الذي يطلق على فوز لاعب ببطولات الغراند سلام الأربع الكبرى بالإضافة إلى الميدالية الذهبية الأولمبية في عام ميلادي واحد، ولم تحققه إلا شتيفي غراف عام 1988؟",
-    "textEn": "In tennis, what feat—winning all four Grand Slams plus Olympic Gold in the same calendar year—was achieved uniquely by Steffi Graf in 1988?",
-    "optionsAr": [
-      "السوبر سلام",
-      "الغراند سلام المهني",
-      "الغراند سلام الذهبي (Calendar Golden Slam)",
-      "التاج الثلاثي"
-    ],
-    "optionsEn": [
-      "Super Slam",
-      "Career Grand Slam",
-      "Calendar-Year Golden Slam",
-      "Triple Crown"
-    ],
-    "correctIndex": 2,
-    "explanationAr": "توجت الألمانية شتيفي غراف بأستراليا وفرنسا وويمبلدون وأمريكا وذهبية أولمبياد سيول جميعاً في عام 1988م.",
-    "explanationEn": "Steffi Graf won all four Majors and Seoul Olympic Gold in 1988, the only Calendar Golden Slam in singles history."
-  },
-  {
-    "id": "sports_football_easy_028",
-    "categoryId": "sports_football",
+    "id": "football_easy_015",
+    "categoryId": "football",
     "difficulty": "easy",
     "questionType": "objective",
     "textAr": "من هو النادي العراقي الذي توّج بلقب كأس الاتحاد الآسيوي ثلاث مرات متتالية (2016، 2017، 2018) في رقم قياسي غير مسبوق؟",
     "textEn": "Which Iraqi club won three consecutive AFC Cup titles (2016, 2017, 2018), an unmatched tournament streak?",
     "optionsAr": [
+      "القوة الجوية",
       "الزوراء",
       "الشرطة",
-      "الطلبة",
-      "القوة الجوية"
+      "الطلبة"
     ],
     "optionsEn": [
+      "Al-Quwa Al-Jawiya (Air Force Club)",
       "Al-Zawraa",
       "Al-Shorta",
-      "Al-Talaba",
-      "Al-Quwa Al-Jawiya (Air Force Club)"
-    ],
-    "correctIndex": 3,
-    "explanationAr": "حقق القوة الجوية ثلاثية كأس الاتحاد الآسيوي المتتالية مسجلاً اسمه كأنجح نادٍ عراقي قارياً في العصر الحديث.",
-    "explanationEn": "Al-Quwa Al-Jawiya captured three straight AFC Cups from 2016 to 2018."
-  },
-  {
-    "id": "sports_football_easy_029",
-    "categoryId": "sports_football",
-    "difficulty": "easy",
-    "questionType": "objective",
-    "textAr": "في الشطرنج، من هو البطل العالمي الذي تغلب عليه حاسوب «ديب بلو» (Deep Blue) من شركة IBM في مباراة رسمية عام 1997م في لحظة تاريخية للذكاء الاصطناعي؟",
-    "textEn": "Which World Chess Champion was defeated by IBM's Deep Blue in a 1997 regulation match?",
-    "optionsAr": [
-      "غاري كاسباروف",
-      "أناتولي كاربوف",
-      "بوبي فيشر",
-      "فلاديمير كرامنيك"
-    ],
-    "optionsEn": [
-      "Garry Kasparov",
-      "Anatoly Karpov",
-      "Bobby Fischer",
-      "Vladimir Kramnik"
+      "Al-Talaba"
     ],
     "correctIndex": 0,
-    "explanationAr": "فاز ديب بلو بنتيجة 3.5–2.5 في أيار 1997م بعد أن كان كاسباروف قد تفوق على النسخة الأولى عام 1996م.",
-    "explanationEn": "Deep Blue beat reigning champion Garry Kasparov 3.5–2.5 in May 1997."
+    "explanationAr": "حقق القوة الجوية ثلاثية كأس الاتحاد الآسيوي المتتالية مسجلاً اسمه كأنجح نادٍ عراقي قارياً في العصر الحديث.",
+    "explanationEn": "Al-Quwa Al-Jawiya captured three straight AFC Cups from 2016 to 2018.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_easy_030",
-    "categoryId": "sports_football",
+    "id": "football_easy_016",
+    "categoryId": "football",
     "difficulty": "easy",
     "questionType": "objective",
     "textAr": "ما النادي الذي يحمل الرقم القياسي لعدد مرات التتويج بلقب دوري أبطال أفريقيا لكرة القدم؟",
@@ -687,34 +566,14 @@
     ],
     "correctIndex": 1,
     "explanationAr": "يتصدر النادي الأهلي المصري سجل أبطال أفريقيا بفارق كبير على أقرب ملاحقيه بأكثر من 12 لقباً قارياً.",
-    "explanationEn": "Cairo's Al Ahly leads all African clubs with 12 CAF Champions League crowns."
+    "explanationEn": "Cairo's Al Ahly leads all African clubs with 12 CAF Champions League crowns.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_easy_031",
-    "categoryId": "sports_football",
-    "difficulty": "easy",
-    "questionType": "objective",
-    "textAr": "في سباقات الفورمولا 1، من هما السائقان الوحيدان اللذان يتقاسمان الرقم القياسي لعدد بطولات العالم للسائقين (7 ألقاب لكل منهما)؟",
-    "textEn": "Which two drivers share the Formula 1 record of 7 World Drivers' Championships each?",
-    "optionsAr": [
-      "آيرتون سينا وألان بروست",
-      "سيباستيان فيتيل وماكس فيرستابين",
-      "مايكل شوماخر ولويس هاميلتون",
-      "خوان مانويل فانجيو ونيكي لاودا"
-    ],
-    "optionsEn": [
-      "Ayrton Senna and Alain Prost",
-      "Sebastian Vettel and Max Verstappen",
-      "Michael Schumacher and Lewis Hamilton",
-      "Juan Manuel Fangio and Niki Lauda"
-    ],
-    "correctIndex": 2,
-    "explanationAr": "حقق شوماخر ألقابه السبعة مع بينيتون وفيراري، وعادله هاميلتون مع مكلارين ومرسيدس عام 2020م.",
-    "explanationEn": "Schumacher (Benetton/Ferrari) and Hamilton (McLaren/Mercedes) each hold 7 F1 titles."
-  },
-  {
-    "id": "sports_football_easy_032",
-    "categoryId": "sports_football",
+    "id": "football_easy_017",
+    "categoryId": "football",
     "difficulty": "easy",
     "questionType": "objective",
     "textAr": "من هو المهاجم السويدي–الأرجنتيني أو الإيطالي؟ بل من هو حارس المرمى الوحيد في تاريخ كرة القدم الذي توّج بجائزة الكرة الذهبية (Ballon d'Or) عام 1963م؟",
@@ -722,160 +581,129 @@
     "optionsAr": [
       "دينو زوف",
       "جيانلويجي بوفون",
-      "مانويل نوير",
-      "ليف ياشين"
+      "ليف ياشين",
+      "مانويل نوير"
     ],
     "optionsEn": [
       "Dino Zoff",
       "Gianluigi Buffon",
-      "Manuel Neuer",
-      "Lev Yashin"
+      "Lev Yashin",
+      "Manuel Neuer"
     ],
-    "correctIndex": 3,
+    "correctIndex": 2,
     "explanationAr": "لُقّب الحارس السوفيتي ليف ياشين بـ«العنكبوت الأسود» وتصدى لأكثر من 150 ركلة جزاء في مسيرته.",
-    "explanationEn": "Soviet legend Lev Yashin ('The Black Spider') remains the sole Ballon d'Or-winning goalkeeper."
+    "explanationEn": "Soviet legend Lev Yashin ('The Black Spider') remains the sole Ballon d'Or-winning goalkeeper.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_easy_033",
-    "categoryId": "sports_football",
+    "id": "football_easy_018",
+    "categoryId": "football",
     "difficulty": "easy",
     "questionType": "objective",
     "textAr": "أي منتخب فاز بلقب بطولة أمم أوروبا (يورو 2004) في البرتغال بأسلوب دفاعي منضبط في واحدة من أكبر مفاجآت تاريخ كرة القدم؟",
     "textEn": "Which underdog national team shocked hosts Portugal to win UEFA Euro 2004 with disciplined defensive organization?",
     "optionsAr": [
-      "اليونان",
       "الدنمارك",
       "التشيك",
-      "كرواتيا"
+      "كرواتيا",
+      "اليونان"
     ],
     "optionsEn": [
-      "Greece",
       "Denmark",
       "Czech Republic",
-      "Croatia"
+      "Croatia",
+      "Greece"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanationAr": "تغلبت اليونان بقيادة أوتو ريهاغل على البرتغال في الافتتاح والنهائي بنتيجة 1–0 برأسية أنخيلوس خاريستياس.",
-    "explanationEn": "Otto Rehhagel's Greece defeated hosts Portugal 1–0 in both the opener and the Euro 2004 final."
+    "explanationEn": "Otto Rehhagel's Greece defeated hosts Portugal 1–0 in both the opener and the Euro 2004 final.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_easy_034",
-    "categoryId": "sports_football",
+    "id": "football_easy_019",
+    "categoryId": "football",
     "difficulty": "easy",
     "questionType": "objective",
     "textAr": "من هو الهداف التاريخي لمنتخب العراق الأول لكرة القدم عبر العصور (78 هدفاً دولياً) والذي ترأس لاحقاً الاتحاد العراقي؟",
     "textEn": "Who is the all-time top goalscorer for the Iraq national football team (78 international goals)?",
     "optionsAr": [
-      "يونس محمود",
       "حسين سعيد",
+      "يونس محمود",
       "أحمد راضي",
       "علاء كاظم"
     ],
     "optionsEn": [
-      "Younis Mahmoud",
       "Hussein Saeed",
+      "Younis Mahmoud",
       "Ahmed Radhi",
       "Alaa Kadhim"
     ],
-    "correctIndex": 1,
+    "correctIndex": 0,
     "explanationAr": "سجّل حسين سعيد 78 هدفاً دولياً لأسود الرافدين بين 1976 و1990 وتوج بهداف عدة بطولات خليجية وآسيوية.",
-    "explanationEn": "Hussein Saeed netted 78 goals for Iraq between 1976 and 1990."
+    "explanationEn": "Hussein Saeed netted 78 goals for Iraq between 1976 and 1990.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_easy_035",
-    "categoryId": "sports_football",
+    "id": "football_easy_020",
+    "categoryId": "football",
     "difficulty": "easy",
     "questionType": "objective",
     "textAr": "ما اسم الأسلوب الدفاعي الإيطالي الشهير الذي ابتكره كارل رابان وطوّره نيريو روكو وهيلينيو هيريرا بالاعتماد على «الليبرو» خلف خط الدفاع؟",
     "textEn": "What famous Italian defensive system, refined by Nereo Rocco and Helenio Herrera, stationed a sweeper ('libero') behind man-marking defenders?",
     "optionsAr": [
       "الزونال ماركينغ",
-      "الماركاج الفردي الألماني",
       "الكاتيناتشو (Catenaccio)",
+      "الماركاج الفردي الألماني",
       "خطة WM"
     ],
     "optionsEn": [
       "Zonal Marking",
-      "Gegenpressing",
       "Catenaccio",
+      "Gegenpressing",
       "WM Formation"
     ],
-    "correctIndex": 2,
+    "correctIndex": 1,
     "explanationAr": "تعني «كاتيناتشو» القفل أو الترباس الحديدي، وقادت إنتر ميلان إلى التتويج بكأس أوروبا مرتين متتاليتين (1964 و1965).",
-    "explanationEn": "Meaning 'door-bolt', Herrera's Catenaccio powered Inter Milan to back-to-back European Cups in 1964 and 1965."
+    "explanationEn": "Meaning 'door-bolt', Herrera's Catenaccio powered Inter Milan to back-to-back European Cups in 1964 and 1965.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_easy_036",
-    "categoryId": "sports_football",
-    "difficulty": "easy",
-    "questionType": "objective",
-    "textAr": "في كرة السلة الأمريكية (NBA)، من هو اللاعب الذي يحمل الرقم القياسي التاريخي لأكبر عدد من النقاط المسجلة في مسيرته بعد أن حطّم رقم كريم عبد الجبار عام 2023م؟",
-    "textEn": "Who became the NBA's all-time leading scorer in 2023, surpassing Kareem Abdul-Jabbar's 38,387 points?",
-    "optionsAr": [
-      "مايكل جوردان",
-      "كوبي براينت",
-      "كارل مالون",
-      "ليبرون جيمس"
-    ],
-    "optionsEn": [
-      "Michael Jordan",
-      "Kobe Bryant",
-      "Karl Malone",
-      "LeBron James"
-    ],
-    "correctIndex": 3,
-    "explanationAr": "تجاوز ليبرون جيمس حاجز 40,000 نقطة في الدوري الأمريكي للمحترفين ليصبح أول لاعب يحقق ذلك في التاريخ.",
-    "explanationEn": "LeBron James surpassed Abdul-Jabbar in February 2023 and later became the first player to top 40,000 NBA points."
-  },
-  {
-    "id": "sports_football_easy_037",
-    "categoryId": "sports_football",
+    "id": "football_easy_021",
+    "categoryId": "football",
     "difficulty": "easy",
     "questionType": "objective",
     "textAr": "أي منتخب فاز ببطولة أمم أوروبا عام 1992م رغم أنه لم يتأهل عبر التصفيات بل دُعي للمشاركة قبل عشرة أيام فقط من الافتتاح بدلاً من يوغوسلافيا؟",
     "textEn": "Which national team won UEFA Euro 1992 despite failing to qualify, replacing Yugoslavia just ten days before kickoff?",
     "optionsAr": [
-      "الدنمارك",
       "السويد",
       "النرويج",
+      "الدنمارك",
       "اسكتلندا"
     ],
     "optionsEn": [
-      "Denmark",
       "Sweden",
       "Norway",
+      "Denmark",
       "Scotland"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanationAr": "فازت الدنمارك بقيادة بيتر شمايكل وبراين لاودروب على ألمانيا 2–0 في نهائي غوتنبرغ.",
-    "explanationEn": "Called up from vacation, Denmark beat world champions Germany 2–0 to lift Euro 1992."
+    "explanationEn": "Called up from vacation, Denmark beat world champions Germany 2–0 to lift Euro 1992.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_easy_038",
-    "categoryId": "sports_football",
-    "difficulty": "easy",
-    "questionType": "objective",
-    "textAr": "من هو السباح الأمريكي الذي يحمل الرقم القياسي المطلق في تاريخ الألعاب الأولمبية برصيد 28 ميدالية منها 23 ذهبية؟",
-    "textEn": "Which swimmer holds the all-time Olympic record with 28 medals, including 23 golds?",
-    "optionsAr": [
-      "مارك سبيتز",
-      "مايكل فيلبس",
-      "إيان ثورب",
-      "رايان لوكتي"
-    ],
-    "optionsEn": [
-      "Mark Spitz",
-      "Michael Phelps",
-      "Ian Thorpe",
-      "Ryan Lochte"
-    ],
-    "correctIndex": 1,
-    "explanationAr": "حصد فيلبس 8 ذهبيات في أولمبياد بكين 2008 وحدها محطماً رقم مارك سبيتز الصامد منذ 1972م.",
-    "explanationEn": "Phelps won 8 golds in Beijing 2008 alone, breaking Mark Spitz's 1972 record of 7."
-  },
-  {
-    "id": "sports_football_easy_039",
-    "categoryId": "sports_football",
+    "id": "football_easy_022",
+    "categoryId": "football",
     "difficulty": "easy",
     "questionType": "objective",
     "textAr": "في كرة القدم، ما النادي الأوروبي الذي فاز بكأس أوروبا (دوري الأبطال) عام 1967م بتشكيلة وُلد جميع لاعبيها ضمن دائرة نصف قطرها 30 ميلاً من ملعب النادي وعُرفوا بـ«أسود لشبونة»؟",
@@ -883,91 +711,103 @@
     "optionsAr": [
       "نوتنغهام فورست",
       "أستون فيلا",
-      "سلتيك الإسكتلندي",
-      "فاينورد روتردام"
+      "فاينورد روتردام",
+      "سلتيك الإسكتلندي"
     ],
     "optionsEn": [
       "Nottingham Forest",
       "Aston Villa",
-      "Celtic FC (Scotland)",
-      "Feyenoord"
+      "Feyenoord",
+      "Celtic FC (Scotland)"
     ],
-    "correctIndex": 2,
+    "correctIndex": 3,
     "explanationAr": "أصبح سلتيك بقيادة جوك ستين أول نادٍ بريطاني يتوّج بكأس أوروبا بعد تغلبه على إنتر ميلان 2–1 في لشبونة.",
-    "explanationEn": "Jock Stein's Celtic beat Inter Milan 2–1 in Lisbon to become the first British European Cup winners."
+    "explanationEn": "Jock Stein's Celtic beat Inter Milan 2–1 in Lisbon to become the first British European Cup winners.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_easy_040",
-    "categoryId": "sports_football",
+    "id": "football_easy_023",
+    "categoryId": "football",
     "difficulty": "easy",
     "questionType": "objective",
     "textAr": "أي منتخبين يتقاسمان أو أي منتخب ينفرد بالرقم القياسي لأكبر عدد من ألقاب بطولة «كوبا أمريكا» بعد نسخة 2024م؟",
     "textEn": "Which national team holds the outright record for the most Copa América titles (16) following the 2024 tournament?",
     "optionsAr": [
+      "الأرجنتين (16 لقباً)",
       "أوروغواي (15 لقباً)",
       "البرازيل (9 ألقاب)",
-      "تشيلي (لقبان)",
-      "الأرجنتين (16 لقباً)"
+      "تشيلي (لقبان)"
     ],
     "optionsEn": [
+      "Argentina (16 titles)",
       "Uruguay (15 titles)",
       "Brazil (9 titles)",
-      "Chile (2 titles)",
-      "Argentina (16 titles)"
+      "Chile (2 titles)"
     ],
-    "correctIndex": 3,
+    "correctIndex": 0,
     "explanationAr": "انفردت الأرجنتين بالرقم القياسي بـ16 لقباً بعد فوزها على كولومبيا 1–0 في نهائي كوبا أمريكا 2024م.",
-    "explanationEn": "Argentina's 1–0 win over Colombia in 2024 gave them a record 16th Copa América crown."
+    "explanationEn": "Argentina's 1–0 win over Colombia in 2024 gave them a record 16th Copa América crown.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_medium_001",
-    "categoryId": "sports_football",
+    "id": "football_medium_001",
+    "categoryId": "football",
     "difficulty": "medium",
     "questionType": "objective",
     "textAr": "من هو اللاعب الفرنسي الذي سجّل أول هدف في تاريخ بطولات كأس العالم لكرة القدم عام 1930 أمام المكسيك؟",
     "textEn": "Which French player scored the very first goal in FIFA World Cup history against Mexico on July 13, 1930?",
     "optionsAr": [
-      "لوسيان لوران",
       "جول ريميه",
+      "لوسيان لوران",
       "ألكسندر فيلابلان",
       "مارسيل لانغيلير"
     ],
     "optionsEn": [
-      "Lucien Laurent",
       "Jules Rimet",
+      "Lucien Laurent",
       "Alexandre Villaplane",
       "Marcel Langiller"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanationAr": "أحرز لوسيان لوران الهدف الافتتاحي في الدقيقة 19 من مباراة فرنسا والمكسيك (4-1) في مونتيفيديو يوم 13 يوليو 1930.",
-    "explanationEn": "Lucien Laurent netted in the 19th minute of France's 4–1 win over Mexico in Montevideo on July 13, 1930, scoring the first-ever World Cup goal."
+    "explanationEn": "Lucien Laurent netted in the 19th minute of France's 4–1 win over Mexico in Montevideo on July 13, 1930, scoring the first-ever World Cup goal.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_medium_002",
-    "categoryId": "sports_football",
+    "id": "football_medium_002",
+    "categoryId": "football",
     "difficulty": "medium",
     "questionType": "objective",
     "textAr": "من هو المهاجم الفرنسي الذي يحمل الرقم القياسي لأكبر عدد من الأهداف في نسخة واحدة من كأس العالم (13 هدفاً عام 1958)؟",
     "textEn": "Which French striker holds the all-time record for the most goals scored in a single FIFA World Cup tournament (13 goals in 1958)?",
     "optionsAr": [
       "ريمون كوبا",
-      "جوست فونتين",
       "ميشيل بلاتيني",
+      "جوست فونتين",
       "تييري هنري"
     ],
     "optionsEn": [
       "Raymond Kopa",
-      "Just Fontaine",
       "Michel Platini",
+      "Just Fontaine",
       "Thierry Henry"
     ],
-    "correctIndex": 1,
+    "correctIndex": 2,
     "explanationAr": "سجّل جوست فونتين 13 هدفاً في ست مباريات فقط خلال مونديال السويد 1958، وهو رقم قياسي صامد منذ أكثر من ستة عقود.",
-    "explanationEn": "Just Fontaine scored 13 goals in just six matches at the 1958 World Cup in Sweden—a single-tournament record that still stands."
+    "explanationEn": "Just Fontaine scored 13 goals in just six matches at the 1958 World Cup in Sweden—a single-tournament record that still stands.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_medium_003",
-    "categoryId": "sports_football",
+    "id": "football_medium_003",
+    "categoryId": "football",
     "difficulty": "medium",
     "questionType": "objective",
     "textAr": "من هو لاعب أوروغواي الذي سجّل هدف الفوز الصادم في الدقيقة 79 أمام البرازيل في المباراة الحاسمة لمونديال 1950 المعروفة بـ«ماراكانازو»؟",
@@ -975,91 +815,103 @@
     "optionsAr": [
       "خوان ألبرتو سكيافينو",
       "أوبدوليو فاريلا",
-      "ألسيدس غيغيا",
-      "أوسكار ميغيز"
+      "أوسكار ميغيز",
+      "ألسيدس غيغيا"
     ],
     "optionsEn": [
       "Juan Alberto Schiaffino",
       "Obdulio Varela",
-      "Alcides Ghiggia",
-      "Óscar Míguez"
+      "Óscar Míguez",
+      "Alcides Ghiggia"
     ],
-    "correctIndex": 2,
+    "correctIndex": 3,
     "explanationAr": "أسكت ألسيدس غيغيا نحو 200 ألف متفرج في ملعب ماراكانا بهدفه الثاني لأوروغواي (2-1)، وقال مقولته الشهيرة: «ثلاثة فقط أسكتوا الماراكانا: البابا، وفرانك سيناترا، وأنا».",
-    "explanationEn": "Alcides Ghiggia stunned nearly 200,000 spectators at the Maracanã with Uruguay's winning goal (2–1), famously saying only three people ever silenced the Maracanã: the Pope, Frank Sinatra, and himself."
+    "explanationEn": "Alcides Ghiggia stunned nearly 200,000 spectators at the Maracanã with Uruguay's winning goal (2–1), famously saying only three people ever silenced the Maracanã: the Pope, Frank Sinatra, and himself.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_medium_004",
-    "categoryId": "sports_football",
+    "id": "football_medium_004",
+    "categoryId": "football",
     "difficulty": "medium",
     "questionType": "objective",
     "textAr": "من هو اللاعب المصري الذي سجّل هدفين في شباك المجر بمونديال 1934 ليصبح أول لاعب عربي وأفريقي يسجّل في تاريخ كأس العالم؟",
     "textEn": "Which Egyptian footballer scored twice against Hungary in 1934 to become the first Arab and African player to score in a FIFA World Cup?",
     "optionsAr": [
+      "عبد الرحمن فوزي",
       "مختار التتش",
       "حسين حجازي",
-      "مصطفى كامل منصور",
-      "عبد الرحمن فوزي"
+      "مصطفى كامل منصور"
     ],
     "optionsEn": [
+      "Abdulrahman Fawzi",
       "Mokhtar El Tetsh",
       "Hussein Hegazi",
-      "Mustafa Kamel Mansour",
-      "Abdulrahman Fawzi"
+      "Mustafa Kamel Mansour"
     ],
-    "correctIndex": 3,
+    "correctIndex": 0,
     "explanationAr": "سجّل عبد الرحمن فوزي هدفي مصر في مباراة المجر (2-4) في مدينة نابولي يوم 27 مايو 1934 خلال أول مشاركة عربية وأفريقية في المونديال.",
-    "explanationEn": "Abdulrahman Fawzi netted both of Egypt's goals in their 4–2 loss to Hungary in Naples on May 27, 1934, becoming the first Arab and African World Cup scorer."
+    "explanationEn": "Abdulrahman Fawzi netted both of Egypt's goals in their 4–2 loss to Hungary in Naples on May 27, 1934, becoming the first Arab and African World Cup scorer.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_medium_005",
-    "categoryId": "sports_football",
+    "id": "football_medium_005",
+    "categoryId": "football",
     "difficulty": "medium",
     "questionType": "objective",
     "textAr": "من هو المهاجم التركي الذي سجّل أسرع هدف في تاريخ نهائيات كأس العالم بعد 11 ثانية فقط أمام كوريا الجنوبية عام 2002؟",
     "textEn": "Which Turkish striker scored the fastest goal in FIFA World Cup history after just 11 seconds against South Korea in 2002?",
     "optionsAr": [
-      "هاكان شوكور",
       "إلهان مانسيز",
+      "هاكان شوكور",
       "حسن شاش",
       "نهاد قهوجي"
     ],
     "optionsEn": [
-      "Hakan Şükür",
       "İlhan Mansız",
+      "Hakan Şükür",
       "Hasan Şaş",
       "Nihat Kahveci"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanationAr": "هزّ هاكان شوكور شباك كوريا الجنوبية بعد 10.8 ثوانٍ (سُجلت رسمياً 11 ثانية) في مباراة تحديد المركز الثالث بمونديال 2002.",
-    "explanationEn": "Hakan Şükür scored after 10.8 seconds (officially recorded as 11 seconds) in the 2002 third-place playoff against co-hosts South Korea."
+    "explanationEn": "Hakan Şükür scored after 10.8 seconds (officially recorded as 11 seconds) in the 2002 third-place playoff against co-hosts South Korea.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_medium_006",
-    "categoryId": "sports_football",
+    "id": "football_medium_006",
+    "categoryId": "football",
     "difficulty": "medium",
     "questionType": "objective",
     "textAr": "من هو المهاجم الإنجليزي الذي سجّل «هاتريك» في نهائي كأس العالم 1966 وظل الوحيد صاحب هذا الإنجاز لمدة 56 عاماً حتى كيليان مبابي عام 2022؟",
     "textEn": "Which English striker scored a hat-trick in the 1966 World Cup Final and remained the only player to do so for 56 years until Kylian Mbappé in 2022?",
     "optionsAr": [
       "بوبي تشارلتون",
-      "جيف هورست",
       "جيمي غريفز",
+      "جيف هورست",
       "مارتن بيترز"
     ],
     "optionsEn": [
       "Bobby Charlton",
-      "Geoff Hurst",
       "Jimmy Greaves",
+      "Geoff Hurst",
       "Martin Peters"
     ],
-    "correctIndex": 1,
+    "correctIndex": 2,
     "explanationAr": "أحرز السير جيف هورست ثلاثة أهداف في فوز إنجلترا 4-2 على ألمانيا الغربية على ملعب ويمبلي عام 1966، ليمنح بلاده لقبها المونديالي الوحيد.",
-    "explanationEn": "Sir Geoff Hurst scored three goals in England's 4–2 extra-time victory over West Germany at Wembley in 1966."
+    "explanationEn": "Sir Geoff Hurst scored three goals in England's 4–2 extra-time victory over West Germany at Wembley in 1966.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_medium_007",
-    "categoryId": "sports_football",
+    "id": "football_medium_007",
+    "categoryId": "football",
     "difficulty": "medium",
     "questionType": "objective",
     "textAr": "من هو أول مدرب في التاريخ يفوز بكأس الأندية الأوروبية البطلة (دوري أبطال أوروبا) مع ناديين مختلفين هما فينورد 1970 وهامبورغ 1983؟",
@@ -1067,91 +919,103 @@
     "optionsAr": [
       "بيلا غوتمان",
       "أوتمار هيتسفيلد",
-      "إرنست هابل",
-      "جوزيه مورينيو"
+      "جوزيه مورينيو",
+      "إرنست هابل"
     ],
     "optionsEn": [
       "Béla Guttmann",
       "Ottmar Hitzfeld",
-      "Ernst Happel",
-      "José Mourinho"
+      "José Mourinho",
+      "Ernst Happel"
     ],
-    "correctIndex": 2,
+    "correctIndex": 3,
     "explanationAr": "سبق المدرب النمساوي إرنست هابل الجميع إلى تحقيق اللقب الأوروبي مع ناديين مختلفين قبل أن يلحقه لاحقاً هيتسفيلد ومورينيو وهاينكس وأنشيلوتي وغوارديولا.",
-    "explanationEn": "Austrian tactician Ernst Happel became the first manager to lift the European Cup with two clubs, paving the way for Hitzfeld, Mourinho, Heynckes, Ancelotti, and Guardiola."
+    "explanationEn": "Austrian tactician Ernst Happel became the first manager to lift the European Cup with two clubs, paving the way for Hitzfeld, Mourinho, Heynckes, Ancelotti, and Guardiola.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_medium_008",
-    "categoryId": "sports_football",
+    "id": "football_medium_008",
+    "categoryId": "football",
     "difficulty": "medium",
     "questionType": "objective",
     "textAr": "ما هو النادي الإنجليزي الفريد الذي توّج بكأس الأندية الأوروبية البطلة مرتين متتاليتين (1979 و1980) رغم فوزه بلقب الدوري الإنجليزي الممتاز مرة واحدة فقط في تاريخه؟",
     "textEn": "Which English club uniquely won the European Cup twice (1979 and 1980) despite having won only a single English top-flight league title in its history?",
     "optionsAr": [
+      "نوتنغهام فورست",
       "أستون فيلا",
       "ليدز يونايتد",
-      "ديربي كاونتي",
-      "نوتنغهام فورست"
+      "ديربي كاونتي"
     ],
     "optionsEn": [
+      "Nottingham Forest",
       "Aston Villa",
       "Leeds United",
-      "Derby County",
-      "Nottingham Forest"
+      "Derby County"
     ],
-    "correctIndex": 3,
+    "correctIndex": 0,
     "explanationAr": "تحت قيادة المدرب الأسطوري برايان كلوف، حقق نوتنغهام فورست الدوري الإنجليزي عام 1978 ثم توج بطلاً لأوروبا عامي 1979 و1980، ليبقى النادي الوحيد الذي تزيد ألقابه الأوروبية على ألقابه المحلية.",
-    "explanationEn": "Under Brian Clough, Nottingham Forest won its lone league title in 1978 and then back-to-back European Cups in 1979 and 1980—the only club with more European Cups than domestic top-flight titles."
+    "explanationEn": "Under Brian Clough, Nottingham Forest won its lone league title in 1978 and then back-to-back European Cups in 1979 and 1980—the only club with more European Cups than domestic top-flight titles.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_medium_009",
-    "categoryId": "sports_football",
+    "id": "football_medium_009",
+    "categoryId": "football",
     "difficulty": "medium",
     "questionType": "objective",
     "textAr": "من هو أول لاعب أفريقي (والوحيد حتى الآن) يفوز بجائزة الكرة الذهبية عام 1995؟",
     "textEn": "Who became the first (and to date only) African player to win the Ballon d'Or in 1995?",
     "optionsAr": [
-      "جورج ويا",
       "صامويل إيتو",
+      "جورج ويا",
       "ديدييه دروغبا",
       "روجيه ميلا"
     ],
     "optionsEn": [
-      "George Weah",
       "Samuel Eto'o",
+      "George Weah",
       "Didier Drogba",
       "Roger Milla"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanationAr": "توّج المهاجم الليبيري جورج ويا بالكرة الذهبية عام 1995 في أول عام فُتحت فيه الجائزة للاعبين غير الأوروبيين، ولاحقاً انتُخب رئيساً لليبيريا.",
-    "explanationEn": "Liberian striker George Weah won the 1995 Ballon d'Or—the very first year non-European players became eligible—and later served as President of Liberia."
+    "explanationEn": "Liberian striker George Weah won the 1995 Ballon d'Or—the very first year non-European players became eligible—and later served as President of Liberia.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_medium_010",
-    "categoryId": "sports_football",
+    "id": "football_medium_010",
+    "categoryId": "football",
     "difficulty": "medium",
     "questionType": "objective",
     "textAr": "من هو النجم العراقي الذي سجّل الهدف التاريخي الوحيد لمنتخب العراق في نهائيات كأس العالم 1986 بالمكسيك في شباك بلجيكا؟",
     "textEn": "Which Iraqi star scored Iraq's sole historic goal at the 1986 FIFA World Cup in Mexico, finding the net against Belgium?",
     "optionsAr": [
       "حسين سعيد",
-      "أحمد راضي",
       "عدنان درجال",
+      "أحمد راضي",
       "حارس محمد"
     ],
     "optionsEn": [
       "Hussein Saeed",
-      "Ahmed Radhi",
       "Adnan Dirjal",
+      "Ahmed Radhi",
       "Haris Mohammed"
     ],
-    "correctIndex": 1,
+    "correctIndex": 2,
     "explanationAr": "سجّل الراحل أحمد راضي هدف العراق في الدقيقة 59 أمام بلجيكا يوم 8 يونيو 1986 في مدينة تولوكا بالمكسيك.",
-    "explanationEn": "The late Ahmed Radhi scored Iraq's memorable 59th-minute goal against Belgium in Toluca on June 8, 1986."
+    "explanationEn": "The late Ahmed Radhi scored Iraq's memorable 59th-minute goal against Belgium in Toluca on June 8, 1986.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_medium_011",
-    "categoryId": "sports_football",
+    "id": "football_medium_011",
+    "categoryId": "football",
     "difficulty": "medium",
     "questionType": "objective",
     "textAr": "من هو أول شخص في تاريخ كرة القدم يفوز ببطولة كأس العالم لاعباً ثم مدرباً؟",
@@ -1159,184 +1023,78 @@
     "optionsAr": [
       "فرانتس بكنباور",
       "ديدييه ديشامب",
-      "ماريو زاغالو",
-      "كارلوس بيلاردو"
+      "كارلوس بيلاردو",
+      "ماريو زاغالو"
     ],
     "optionsEn": [
       "Franz Beckenbauer",
       "Didier Deschamps",
-      "Mário Zagallo",
-      "Carlos Bilardo"
+      "Carlos Bilardo",
+      "Mário Zagallo"
     ],
-    "correctIndex": 2,
+    "correctIndex": 3,
     "explanationAr": "فاز البرازيلي ماريو زاغالو بكأس العالم لاعباً عامي 1958 و1962 ثم مدرباً عام 1970 (ومنسقاً فنياً عام 1994)، قبل أن يحقق الإنجاز ذاته بكنباور وديشامب.",
-    "explanationEn": "Brazil's Mário Zagallo won the World Cup as a player in 1958 and 1962 and as head coach in 1970, preceding Franz Beckenbauer and Didier Deschamps."
+    "explanationEn": "Brazil's Mário Zagallo won the World Cup as a player in 1958 and 1962 and as head coach in 1970, preceding Franz Beckenbauer and Didier Deschamps.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_medium_012",
-    "categoryId": "sports_football",
+    "id": "football_medium_012",
+    "categoryId": "football",
     "difficulty": "medium",
     "questionType": "objective",
     "textAr": "من هو النحّات الفرنسي الذي صمّم كأس «جول ريميه» الأصلية التي مُنحت لأبطال كأس العالم بين عامي 1930 و1970؟",
     "textEn": "Which French sculptor designed the original Jules Rimet Trophy awarded to FIFA World Cup winners from 1930 to 1970?",
     "optionsAr": [
+      "أبيل لافلور",
       "سيلفيو غازانيغا",
       "أوغست رودان",
-      "هنري دولوناي",
-      "أبيل لافلور"
+      "هنري دولوناي"
     ],
     "optionsEn": [
+      "Abel Lafleur",
       "Silvio Gazzaniga",
       "Auguste Rodin",
-      "Henri Delaunay",
-      "Abel Lafleur"
-    ],
-    "correctIndex": 3,
-    "explanationAr": "نحت الفرنسي أبيل لافلور كأس النصر الأصلية (جول ريميه) من الفضة المطلية بالذهب، بينما صمّم الإيطالي سيلفيو غازانيغا الكأس الحالية المعتمدة منذ 1974.",
-    "explanationEn": "French sculptor Abel Lafleur crafted the original Jules Rimet Trophy in 1929, whereas Italian sculptor Silvio Gazzaniga designed the current FIFA World Cup Trophy introduced in 1974."
-  },
-  {
-    "id": "sports_football_medium_013",
-    "categoryId": "sports_football",
-    "difficulty": "medium",
-    "questionType": "objective",
-    "textAr": "من هو العدّاء اليوناني الذي فاز بأول سباق ماراثون في تاريخ الألعاب الأولمبية الحديثة في أثينا عام 1896؟",
-    "textEn": "Which Greek runner won the inaugural modern Olympic marathon at the 1896 Athens Games?",
-    "optionsAr": [
-      "سبيريدون لويس",
-      "جيمس كونولي",
-      "كونستانتينوس تسيكليتيراس",
-      "تشاريلاوس فاسيلاكوس"
-    ],
-    "optionsEn": [
-      "Spyridon Louis",
-      "James Connolly",
-      "Konstantinos Tsiklitiras",
-      "Charilaos Vasilakos"
+      "Henri Delaunay"
     ],
     "correctIndex": 0,
-    "explanationAr": "أصبح سبيريدون لويس، الذي كان يعمل ساقياً للمياه، بطلاً قومياً في اليونان بفوزه بأول سباق ماراثون أولمبي في أبريل 1896.",
-    "explanationEn": "Water-carrier Spyridon Louis became a Greek national hero by winning the very first modern Olympic marathon in Athens in April 1896."
+    "explanationAr": "نحت الفرنسي أبيل لافلور كأس النصر الأصلية (جول ريميه) من الفضة المطلية بالذهب، بينما صمّم الإيطالي سيلفيو غازانيغا الكأس الحالية المعتمدة منذ 1974.",
+    "explanationEn": "French sculptor Abel Lafleur crafted the original Jules Rimet Trophy in 1929, whereas Italian sculptor Silvio Gazzaniga designed the current FIFA World Cup Trophy introduced in 1974.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_medium_014",
-    "categoryId": "sports_football",
-    "difficulty": "medium",
-    "questionType": "objective",
-    "textAr": "كم استغرقت أطول مباراة تنس في التاريخ بين جون إيسنر ونيكولا ماهو في بطولة ويمبلدون 2010 والتي انتهت مجموعتها الخامسة 70-68؟",
-    "textEn": "How long did the longest tennis match in history—between John Isner and Nicolas Mahut at Wimbledon 2010 (ending 70–68 in the fifth set)—last?",
-    "optionsAr": [
-      "7 ساعات و45 دقيقة",
-      "11 ساعة و5 دقائق",
-      "9 ساعات و12 دقيقة",
-      "10 ساعات و30 دقيقة"
-    ],
-    "optionsEn": [
-      "7 hours and 45 minutes",
-      "11 hours and 5 minutes",
-      "9 hours and 12 minutes",
-      "10 hours and 30 minutes"
-    ],
-    "correctIndex": 1,
-    "explanationAr": "امتدت مباراة إيسنر وماهو على مدى ثلاثة أيام بمجموع لعب فعلي بلغ 11 ساعة و5 دقائق و183 شوطاً، وهو رقم قياسي استثنائي في تاريخ التنس.",
-    "explanationEn": "Played over three days, Isner defeated Mahut after 11 hours and 5 minutes of total play across 183 games—a record unlikely to be broken after final-set tiebreaks were introduced."
-  },
-  {
-    "id": "sports_football_medium_015",
-    "categoryId": "sports_football",
-    "difficulty": "medium",
-    "questionType": "objective",
-    "textAr": "من هو اللاعب الوحيد في تاريخ دوري كرة السلة الأمريكي (NBA) الذي سجّل 100 نقطة في مباراة واحدة عام 1962؟",
-    "textEn": "Who is the only player in NBA history to score 100 points in a single game (March 2, 1962)?",
-    "optionsAr": [
-      "بيل راسل",
-      "مايكل جوردان",
-      "ويلت تشامبرلين",
-      "أوسكار روبرتسون"
-    ],
-    "optionsEn": [
-      "Bill Russell",
-      "Michael Jordan",
-      "Wilt Chamberlain",
-      "Oscar Robertson"
-    ],
-    "correctIndex": 2,
-    "explanationAr": "سجّل ويلت تشامبرلين 100 نقطة بقميص فيلادلفيا ووريورز أمام نيويورك نيكس (169-147) في 2 مارس 1962، وهو رقم لم يتحطم حتى اليوم.",
-    "explanationEn": "Wilt Chamberlain scored 100 points for the Philadelphia Warriors in a 169–147 win over the New York Knicks on March 2, 1962."
-  },
-  {
-    "id": "sports_football_medium_016",
-    "categoryId": "sports_football",
-    "difficulty": "medium",
-    "questionType": "objective",
-    "textAr": "من هي العدّاءة المغربية التي أصبحت أول امرأة عربية وأفريقية ومسلمة تفوز بميدالية ذهبية أولمبية في سباق 400 متر حواجز في لوس أنجلوس 1984؟",
-    "textEn": "Which Moroccan hurdler became the first Arab, African, and Muslim woman to win an Olympic gold medal by winning the 400m hurdles at the 1984 Los Angeles Games?",
-    "optionsAr": [
-      "حسيبة بولمرقة",
-      "غادة شعاع",
-      "نزهة بدوان",
-      "نوال المتوكل"
-    ],
-    "optionsEn": [
-      "Hassiba Boulmerka",
-      "Ghada Shouaa",
-      "Nezha Bidouane",
-      "Nawal El Moutawakel"
-    ],
-    "correctIndex": 3,
-    "explanationAr": "فازت نوال المتوكل بذهبية 400 متر حواجز في أولمبياد لوس أنجلوس 1984، وأصبحت لاحقاً نائبة لرئيس اللجنة الأولمبية الدولية.",
-    "explanationEn": "Nawal El Moutawakel won gold in the inaugural women's 400m hurdles at Los Angeles 1984 and later served as Vice President of the International Olympic Committee."
-  },
-  {
-    "id": "sports_football_medium_017",
-    "categoryId": "sports_football",
+    "id": "football_medium_013",
+    "categoryId": "football",
     "difficulty": "medium",
     "questionType": "objective",
     "textAr": "أي منتخب ألحق بإنجلترا أول هزيمة على أرضها أمام فريق من خارج الجزر البريطانية بفوز تاريخي 6-3 في ملعب ويمبلي عام 1953؟",
     "textEn": "Which national team handed England its first-ever home defeat against a side from outside the British Isles with a stunning 6–3 victory at Wembley in 1953?",
     "optionsAr": [
-      "المجر",
       "أوروغواي",
+      "المجر",
       "النمسا",
       "البرازيل"
     ],
     "optionsEn": [
-      "Hungary",
       "Uruguay",
+      "Hungary",
       "Austria",
       "Brazil"
     ],
-    "correctIndex": 0,
-    "explanationAr": "سحقت «المجر الذهبية» بقيادة فيرينك بوشكاش وناندور هيديكوتي المنتخب الإنجليزي 6-3 في «مباراة القرن»، محدثةً ثورة في التكتيك الكروي العالمي.",
-    "explanationEn": "Hungary's 'Mighty Magyars', led by Ferenc Puskás and Nándor Hidegkuti, stunned England 6–3 in the 'Match of the Century', revolutionizing global football tactics."
-  },
-  {
-    "id": "sports_football_medium_018",
-    "categoryId": "sports_football",
-    "difficulty": "medium",
-    "questionType": "objective",
-    "textAr": "من هو اللاعب الوحيد في تاريخ كرة القدم الذي توّج بلقب دوري أبطال أوروبا مع ثلاثة أندية مختلفة (أياكس، ريال مدريد، ميلان)؟",
-    "textEn": "Who is the only footballer in history to have won the UEFA Champions League with three different clubs (Ajax, Real Madrid, and AC Milan)?",
-    "optionsAr": [
-      "صامويل إيتو",
-      "كلارنس سيدورف",
-      "زلاتان إبراهيموفيتش",
-      "توني كروس"
-    ],
-    "optionsEn": [
-      "Samuel Eto'o",
-      "Clarence Seedorf",
-      "Zlatan Ibrahimović",
-      "Toni Kroos"
-    ],
     "correctIndex": 1,
-    "explanationAr": "رفع الهولندي كلارنس سيدورف الكأس ذات الأذنين أربع مرات مع ثلاثة أندية: أياكس (1995)، ريال مدريد (1998)، وإيه سي ميلان (2003 و2007).",
-    "explanationEn": "Dutch midfielder Clarence Seedorf won four Champions League titles across three clubs: Ajax (1995), Real Madrid (1998), and AC Milan (2003, 2007)."
+    "explanationAr": "سحقت «المجر الذهبية» بقيادة فيرينك بوشكاش وناندور هيديكوتي المنتخب الإنجليزي 6-3 في «مباراة القرن»، محدثةً ثورة في التكتيك الكروي العالمي.",
+    "explanationEn": "Hungary's 'Mighty Magyars', led by Ferenc Puskás and Nándor Hidegkuti, stunned England 6–3 in the 'Match of the Century', revolutionizing global football tactics.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_medium_019",
-    "categoryId": "sports_football",
-    "difficulty": "medium",
+    "id": "football_hard_001",
+    "categoryId": "football",
+    "difficulty": "hard",
     "questionType": "objective",
     "textAr": "بين أي منتخبين أُجريت أول ركلات ترجيح في تاريخ نهائيات كأس العالم لكرة القدم في نصف نهائي مونديال 1982 بإشبيلية؟",
     "textEn": "Between which two national teams was the very first penalty shootout in FIFA World Cup history contested in the 1982 semifinal in Seville?",
@@ -1354,12 +1112,15 @@
     ],
     "correctIndex": 2,
     "explanationAr": "بعد تعادل ملحمي 3-3 في الوقت الإضافي يوم 8 يوليو 1982، فازت ألمانيا الغربية على فرنسا 5-4 في أول ركلات ترجيح تشهدها البطولة العالمية.",
-    "explanationEn": "Following a classic 3–3 draw after extra time on July 8, 1982, West Germany defeated France 5–4 in the first-ever World Cup penalty shootout."
+    "explanationEn": "Following a classic 3–3 draw after extra time on July 8, 1982, West Germany defeated France 5–4 in the first-ever World Cup penalty shootout.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_medium_020",
-    "categoryId": "sports_football",
-    "difficulty": "medium",
+    "id": "football_hard_002",
+    "categoryId": "football",
+    "difficulty": "hard",
     "questionType": "objective",
     "textAr": "ما هو المنتخب الوحيد الذي أنهى نهائيات كأس العالم 2010 في جنوب أفريقيا من دون أي هزيمة رغم تتويج إسبانيا باللقب؟",
     "textEn": "Which national team famously finished the 2010 FIFA World Cup in South Africa as the ONLY unbeaten team in the entire tournament, despite Spain winning the trophy?",
@@ -1377,12 +1138,15 @@
     ],
     "correctIndex": 3,
     "explanationAr": "خرجت نيوزيلندا من دور المجموعات بثلاثة تعادلات (1-1 مع سلوفاكيا، 1-1 مع إيطاليا حاملة اللقب، و0-0 مع باراغواي)، بينما خسرت إسبانيا البطلة مباراتها الافتتاحية أمام سويسرا.",
-    "explanationEn": "New Zealand exited at the group stage with three draws (1–1 vs Slovakia, 1–1 vs defending champions Italy, 0–0 vs Paraguay), whereas champions Spain lost their opener 1–0 to Switzerland."
+    "explanationEn": "New Zealand exited at the group stage with three draws (1–1 vs Slovakia, 1–1 vs defending champions Italy, 0–0 vs Paraguay), whereas champions Spain lost their opener 1–0 to Switzerland.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_medium_021",
-    "categoryId": "sports_football",
-    "difficulty": "medium",
+    "id": "football_hard_003",
+    "categoryId": "football",
+    "difficulty": "hard",
     "questionType": "objective",
     "textAr": "من هو المدرب الإنجليزي الذي ابتكر خطة «WM» (3-2-2-3) الشهيرة مع نادي أرسنال عام 1925م استجابةً لتعديل قانون التسلل الذي قلّص عدد المدافعين المطلوبين من ثلاثة إلى اثنين؟",
     "textEn": "Which Arsenal manager invented the revolutionary 'WM' (3-2-2-3) formation in 1925 in response to the offside law change?",
@@ -1400,12 +1164,15 @@
     ],
     "correctIndex": 0,
     "explanationAr": "أعاد تشابمان هيكلة خط الوسط والقلب الدفاعي فحوّل أرسنال إلى قوة مهيمنة وسادت خطة WM كرة القدم العالمية ثلاثة عقود.",
-    "explanationEn": "Chapman's WM formation dominated global football tactics for nearly three decades after 1925."
+    "explanationEn": "Chapman's WM formation dominated global football tactics for nearly three decades after 1925.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_medium_022",
-    "categoryId": "sports_football",
-    "difficulty": "medium",
+    "id": "football_hard_004",
+    "categoryId": "football",
+    "difficulty": "hard",
     "questionType": "objective",
     "textAr": "ما هو النادي الإنجليزي الوحيد الذي يمتلك ألقاب دوري أبطال أوروبا (لقبان: 1979 و1980) أكثر من عدد ألقابه في الدوري الإنجليزي الممتاز (لقب واحد: 1978)؟",
     "textEn": "Which English club has won more European Cups (2: 1979, 1980) than domestic top-flight league titles (1: 1978)?",
@@ -1423,12 +1190,15 @@
     ],
     "correctIndex": 1,
     "explanationAr": "صنع المدرب الأسطوري برايان كلوف معجزة نوتنغهام فورست بالصعود من الدرجة الثانية والفوز بالدوري ثم بطولتي أوروبا متتاليتين.",
-    "explanationEn": "Brian Clough took Forest from the Second Division to the 1978 league title and back-to-back European Cups."
+    "explanationEn": "Brian Clough took Forest from the Second Division to the 1978 league title and back-to-back European Cups.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_medium_023",
-    "categoryId": "sports_football",
-    "difficulty": "medium",
+    "id": "football_hard_005",
+    "categoryId": "football",
+    "difficulty": "hard",
     "questionType": "objective",
     "textAr": "في تاريخ كأس الخليج العربي، من هو المدرب العراقي الراحل الذي قاد «أسود الرافدين» للتتويج بألقاب الخليج الثلاثة في 1979 و1984 و1988 ولُقّب بـ«شيخ المدربين»؟",
     "textEn": "Which legendary Iraqi coach—nicknamed 'Sheikh of Coaches'—led Iraq to all three of its Arabian Gulf Cup titles in 1979, 1984, and 1988?",
@@ -1446,12 +1216,15 @@
     ],
     "correctIndex": 2,
     "explanationAr": "يعد عمو بابا أيقونة كرة القدم العراقية لاعباً ومدرباً، وسجّل أول هدف دولي للعراق عام 1957م قبل أن يصنع أمجاده التدريبية.",
-    "explanationEn": "Ammo Baba scored Iraq's first international goal in 1957 and guided Iraq to Gulf Cup glory in 1979, 1984, and 1988."
+    "explanationEn": "Ammo Baba scored Iraq's first international goal in 1957 and guided Iraq to Gulf Cup glory in 1979, 1984, and 1988.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_medium_024",
-    "categoryId": "sports_football",
-    "difficulty": "medium",
+    "id": "football_hard_006",
+    "categoryId": "football",
+    "difficulty": "hard",
     "questionType": "objective",
     "textAr": "أي مدرب إيطالي قاد إيه سي ميلان أواخر الثمانينيات وأحدث ثورة «الدفاع بالمنطقة والضغط العالي» (4-4-2) بتقليص المسافة بين الخطوط إلى 25 متراً فقط؟",
     "textEn": "Which AC Milan coach revolutionized football in the late 1980s with compact 4-4-2 zonal pressing that compressed the team into 25 meters?",
@@ -1469,12 +1242,15 @@
     ],
     "correctIndex": 3,
     "explanationAr": "توّج ميلان ساكي بكأس أوروبا عامي 1989 و1990م وأسّس لمفاهيم الضغط الجماعي الحديثة التي ألهمت غوارديولا وكلوب.",
-    "explanationEn": "Sacchi's 1989–90 Milan popularized compact zonal pressing, directly inspiring modern managers like Klopp and Guardiola."
+    "explanationEn": "Sacchi's 1989–90 Milan popularized compact zonal pressing, directly inspiring modern managers like Klopp and Guardiola.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_medium_025",
-    "categoryId": "sports_football",
-    "difficulty": "medium",
+    "id": "football_hard_007",
+    "categoryId": "football",
+    "difficulty": "hard",
     "questionType": "objective",
     "textAr": "من هو اللاعب الوحيد في تاريخ كرة القدم الذي سجّل أهدافاً في أربع نهائيات مختلفة من كأس أوروبا/دوري الأبطال؟ بل من هو أول لاعب يسجل «سوبر هاتريك» (4 أهداف) في نهائي كأس أوروبا عام 1960م؟",
     "textEn": "Who scored four goals in the famous 7–3 1960 European Cup Final for Real Madrid against Eintracht Frankfurt?",
@@ -1492,12 +1268,15 @@
     ],
     "correctIndex": 0,
     "explanationAr": "سجّل بوشكاش 4 أهداف وسجّل دي ستيفانو 3 أهداف في فوز ريال مدريد 7–3 على آينتراخت فرانكفورت في غلاسكو عام 1960م.",
-    "explanationEn": "Puskás scored 4 and Di Stéfano 3 in Real Madrid's 7–3 triumph over Eintracht Frankfurt at Hampden Park."
+    "explanationEn": "Puskás scored 4 and Di Stéfano 3 in Real Madrid's 7–3 triumph over Eintracht Frankfurt at Hampden Park.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_medium_026",
-    "categoryId": "sports_football",
-    "difficulty": "medium",
+    "id": "football_hard_008",
+    "categoryId": "football",
+    "difficulty": "hard",
     "questionType": "objective",
     "textAr": "في كرة القدم العالمية، ما اسم القاعدة التحكيمية التي أُدخلت عام 1992م ومنعت حارس المرمى من التقاط الكرة بيديه إذا أُعيدت له عمداً بقدم زميله، ما سرّع إيقاع اللعبة جذرياً؟",
     "textEn": "What 1992 football law change prohibited goalkeepers from handling deliberate foot passes from teammates, drastically speeding up the game?",
@@ -1515,12 +1294,15 @@
     ],
     "correctIndex": 1,
     "explanationAr": "جاء القانون بعد البطء الممل في مونديال إيطاليا 1990م وأجبر الحراس على تطوير مهارات اللعب بالقدمين.",
-    "explanationEn": "Introduced after the defensive 1990 World Cup, the back-pass rule forced goalkeepers to become ball-playing sweepers."
+    "explanationEn": "Introduced after the defensive 1990 World Cup, the back-pass rule forced goalkeepers to become ball-playing sweepers.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_medium_027",
-    "categoryId": "sports_football",
-    "difficulty": "medium",
+    "id": "football_hard_009",
+    "categoryId": "football",
+    "difficulty": "hard",
     "questionType": "objective",
     "textAr": "من هو المهاجم المجري الملقب بـ«النمر» الذي قاد المنتخب المجري الذهبي (الأربعينيات والخمسينيات) بتكتيك «المهاجم الوهمي» (Deep-lying Centre Forward) الشهير في فوز 6–3 على إنجلترا في ويمبلي عام 1953؟",
     "textEn": "Which Hungarian forward pioneered the classic 'False 9' role during Hungary's legendary 6–3 demolition of England at Wembley in 1953?",
@@ -1538,219 +1320,145 @@
     ],
     "correctIndex": 2,
     "explanationAr": "سجل هيديكوتي ثلاثية في ويمبلي بانسحابه لوسط الملعب مما أربك دفاع إنجلترا المعتمد على الرقابة الفردية التقليدية.",
-    "explanationEn": "Hidegkuti dropped deep to pull English center-backs out of position, scoring a hat-trick in the 'Match of the Century'."
+    "explanationEn": "Hidegkuti dropped deep to pull English center-backs out of position, scoring a hat-trick in the 'Match of the Century'.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_medium_028",
-    "categoryId": "sports_football",
-    "difficulty": "medium",
-    "questionType": "objective",
-    "textAr": "في الشطرنج، ما اسم البطل الأمريكي العبقري الذي أنهى 24 عاماً من الهيمنة السوفيتية بفوزه على بوريس سباسكي في «مباراة القرن» بريكيافيك عام 1972م؟",
-    "textEn": "Which American chess prodigy ended 24 years of Soviet dominance by defeating Boris Spassky in Reykjavik in 1972?",
-    "optionsAr": [
-      "بول مورفي",
-      "فيكتور كورتشنوي",
-      "ميخائيل تال",
-      "بوبي فيشر"
-    ],
-    "optionsEn": [
-      "Paul Morphy",
-      "Viktor Korchnoi",
-      "Mikhail Tal",
-      "Bobby Fischer"
-    ],
-    "correctIndex": 3,
-    "explanationAr": "فاز بوبي فيشر بنتيجة 12.5–8.5 رغم خسارته الجولتين الأولى والثانية، وابتكر لاحقاً نظام «ساعة فيشر» والشطرنج العشوائي 960.",
-    "explanationEn": "Fischer beat Spassky 12.5–8.5 in 1972 and later invented the Fischer increment clock and Chess960."
-  },
-  {
-    "id": "sports_football_medium_029",
-    "categoryId": "sports_football",
-    "difficulty": "medium",
+    "id": "football_hard_010",
+    "categoryId": "football",
+    "difficulty": "hard",
     "questionType": "objective",
     "textAr": "أي نادٍ ألماني يُعد أول نادٍ غير إيطالي أو إسباني أو بريطاني؟ بل أي نادٍ روماني فاجأ العالم عام 1986م وتوّج بكأس أوروبا بعد أن تصدّى حارسه هيلموت دوكادام لأربع ركلات ترجيح متتالية أمام برشلونة؟",
     "textEn": "Which Romanian club stunned Barcelona to win the 1986 European Cup after goalkeeper Helmuth Duckadam saved all four penalties in the shootout?",
     "optionsAr": [
-      "ستيوا بوخارست",
       "النجم الأحمر بلغراد",
       "دينامو كييف",
-      "سبارتا براغ"
+      "سبارتا براغ",
+      "ستيوا بوخارست"
     ],
     "optionsEn": [
-      "Steaua București",
       "Red Star Belgrade",
       "Dynamo Kyiv",
-      "Sparta Prague"
+      "Sparta Prague",
+      "Steaua București"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanationAr": "انتهت المباراة 0–0 في إشبيلية قبل أن يدخل الحارس دوكادام موسوعة غينيس بتصديه لجميع ركلات برشلونة الأربع.",
-    "explanationEn": "Helmuth Duckadam saved four straight Barcelona spot-kicks in Seville to hand Steaua the 1986 European Cup."
+    "explanationEn": "Helmuth Duckadam saved four straight Barcelona spot-kicks in Seville to hand Steaua the 1986 European Cup.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_medium_030",
-    "categoryId": "sports_football",
-    "difficulty": "medium",
+    "id": "football_hard_011",
+    "categoryId": "football",
+    "difficulty": "hard",
     "questionType": "objective",
     "textAr": "ما هو المنتخب الوحيد في تاريخ كأس العالم الذي أنهى بطولة كاملة دون أن يخسر أي مباراة ومع ذلك لم يتوّج باللقب وخرج من الدور الأول (مونديال 2010)؟",
     "textEn": "Which national team went completely unbeaten at the 2010 FIFA World Cup—including drawing holders Italy—yet failed to advance past the group stage?",
     "optionsAr": [
-      "سويسرا",
       "نيوزيلندا",
+      "سويسرا",
       "إسكتلندا",
       "الكاميرون"
     ],
     "optionsEn": [
-      "Switzerland",
       "New Zealand",
+      "Switzerland",
       "Scotland",
       "Cameroon"
     ],
-    "correctIndex": 1,
+    "correctIndex": 0,
     "explanationAr": "تعدلت نيوزيلندا في مبارياتها الثلاث أمام سلوفاكيا وإيطاليا وباراغواي فكانت الفريق الوحيد غير المهزوم في البطولة كلها (حتى إسبانيا البطلة خسرت أمام سويسرا!).",
-    "explanationEn": "New Zealand drew all three matches, finishing as the only undefeated side at the 2010 World Cup!"
+    "explanationEn": "New Zealand drew all three matches, finishing as the only undefeated side at the 2010 World Cup!",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_medium_031",
-    "categoryId": "sports_football",
-    "difficulty": "medium",
-    "questionType": "objective",
-    "textAr": "في ألعاب القوى الأولمبية، ما اسم التقنية الثورية التي أدخلها الأمريكي «ديك فوسبري» في أولمبياد مكسيكو 1968م وغيرت رياضة الوثب العالي إلى الأبد؟",
-    "textEn": "What revolutionary high-jump technique introduced by Dick Fosbury at the 1968 Mexico City Olympics permanently transformed the event?",
-    "optionsAr": [
-      "القفزة المقصية",
-      "القفزة البطنية (Straddle)",
-      "قفزة فوسبري الظهرية (Fosbury Flop)",
-      "القفزة الغربية"
-    ],
-    "optionsEn": [
-      "Scissor Kick",
-      "Straddle Technique",
-      "The Fosbury Flop",
-      "Western Roll"
-    ],
-    "correctIndex": 2,
-    "explanationAr": "سمحت قفزة فوسبري بعبور العارضة والظهر للأسفل مما يُبقي مركز ثقل الجسم فعلياً أسفل العارضة لحظة العبور!",
-    "explanationEn": "The Fosbury Flop arches the body backward so the jumper's center of mass can pass beneath the bar."
-  },
-  {
-    "id": "sports_football_medium_032",
-    "categoryId": "sports_football",
-    "difficulty": "medium",
+    "id": "football_hard_012",
+    "categoryId": "football",
+    "difficulty": "hard",
     "questionType": "objective",
     "textAr": "من هو اللاعب البرازيلي الوحيد الذي حقق لقب كأس العالم أربع مرات (مرتين لاعباً، ومرة مدرباً، ومرة مساعد مدرب)؟",
     "textEn": "Who is the only person in football history to win four FIFA World Cups (twice as player, once as head coach, once as assistant coach)?",
     "optionsAr": [
       "فرانتس بيكنباور",
+      "ماريو زاغالو",
       "ديدييه ديشامب",
-      "كارلوس ألبرتو",
-      "ماريو زاغالو"
+      "كارلوس ألبرتو"
     ],
     "optionsEn": [
       "Franz Beckenbauer",
+      "Mário Zagallo",
       "Didier Deschamps",
-      "Carlos Alberto",
-      "Mário Zagallo"
+      "Carlos Alberto"
     ],
-    "correctIndex": 3,
+    "correctIndex": 1,
     "explanationAr": "فاز زاغالو بمونديال 1958 و1962 لاعباً، و1970 مدرباً، و1994 منسقاً فنياً/مساعداً لباريرا.",
-    "explanationEn": "Zagallo won in 1958 and 1962 as a player, 1970 as head coach, and 1994 as assistant/coordinator."
+    "explanationEn": "Zagallo won in 1958 and 1962 as a player, 1970 as head coach, and 1994 as assistant/coordinator.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_medium_033",
-    "categoryId": "sports_football",
-    "difficulty": "medium",
-    "questionType": "objective",
-    "textAr": "في الملاكمة العالمية، ما الاسم الذي أُطلق على النزال الأسطوري عام 1974م في كينشاسا (زائير) الذي استعاد فيه محمد علي لقب الوزن الثقيل من جورج فورمان بتكتيك «Rope-a-Dope»؟",
-    "textEn": "What was the famous name of the 1974 Kinshasa heavyweight title bout where Muhammad Ali knocked out George Foreman using the 'Rope-a-Dope'?",
-    "optionsAr": [
-      "الهدير في الأدغال (Rumble in the Jungle)",
-      "إثارة مانيلا (Thrilla in Manila)",
-      "نزال القرن (Fight of the Century)",
-      "معركة الكونغو"
-    ],
-    "optionsEn": [
-      "The Rumble in the Jungle",
-      "Thrilla in Manila",
-      "Fight of the Century",
-      "Battle of Zaire"
-    ],
-    "correctIndex": 0,
-    "explanationAr": "استنزف محمد علي طاقة فورمان بالارتكاز على الحبال لسبع جولات ثم أسقطه بالضربة القاضية في الجولة الثامنة.",
-    "explanationEn": "Ali absorbed Foreman's punches on the ropes for seven rounds before scoring an 8th-round KO."
-  },
-  {
-    "id": "sports_football_medium_034",
-    "categoryId": "sports_football",
-    "difficulty": "medium",
+    "id": "football_hard_013",
+    "categoryId": "football",
+    "difficulty": "hard",
     "questionType": "objective",
     "textAr": "في كرة القدم، أي ناديين أوروبيين هما الوحيدان اللذان حققا «السداسية التاريخية» (الفوز بجميع البطولات الست الرسمية الممكنة في عام ميلادي واحد)؟",
     "textEn": "Which are the only two clubs in football history to win an official Sextuple (all six possible trophies in a single calendar year)?",
     "optionsAr": [
       "ريال مدريد (2017) وبرشلونة (2009)",
-      "برشلونة (2009) وبايرن ميونخ (2020)",
       "مانشستر سيتي (2023) وبايرن ميونخ (2020)",
+      "برشلونة (2009) وبايرن ميونخ (2020)",
       "إنتر ميلان (2010) ومانشستر يونايتد (1999)"
     ],
     "optionsEn": [
       "Real Madrid (2017) and Barcelona (2009)",
-      "Barcelona (2009) and Bayern Munich (2020)",
       "Manchester City (2023) and Bayern (2020)",
+      "Barcelona (2009) and Bayern Munich (2020)",
       "Inter Milan (2010) and Man Utd (1999)"
     ],
-    "correctIndex": 1,
+    "correctIndex": 2,
     "explanationAr": "حقق غوارديولا السداسية مع برشلونة 2009 وحققها هانزي فليك مع بايرن ميونخ 2020 (بينما حقق مانشستر سيتي 5 بطولات فقط عام 2023).",
-    "explanationEn": "Guardiola's Barcelona (2009) and Flick's Bayern (2020) are the sole clubs to win all six trophies in a year."
+    "explanationEn": "Guardiola's Barcelona (2009) and Flick's Bayern (2020) are the sole clubs to win all six trophies in a year.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_medium_035",
-    "categoryId": "sports_football",
-    "difficulty": "medium",
+    "id": "football_hard_014",
+    "categoryId": "football",
+    "difficulty": "hard",
     "questionType": "objective",
     "textAr": "أي لاعب أرجنتيني كان قائداً للمنتخب في مونديال 1978 وسجّل هدفي نهائي 1978 أمام هولندا وتوّج هدافاً وأفضل لاعب في البطولة؟",
     "textEn": "Which Argentine forward won the Golden Boot and Golden Ball at the 1978 World Cup, scoring twice in the final against the Netherlands?",
     "optionsAr": [
       "دانييل باساريلا",
       "أوسفالدو أرديليس",
-      "ماريو كيمبس",
-      "خورخي فالدانو"
+      "خورخي فالدانو",
+      "ماريو كيمبس"
     ],
     "optionsEn": [
       "Daniel Passarella",
       "Osvaldo Ardiles",
-      "Mario Kempes",
-      "Jorge Valdano"
-    ],
-    "correctIndex": 2,
-    "explanationAr": "سجل كيمبس 6 أهداف في مونديال 1978م قاد بها الأرجنتين إلى أول لقب عالمي في تاريخها.",
-    "explanationEn": "Mario Kempes ('El Matador') scored 6 goals including two in the final to deliver Argentina's first World Cup."
-  },
-  {
-    "id": "sports_football_medium_036",
-    "categoryId": "sports_football",
-    "difficulty": "medium",
-    "questionType": "objective",
-    "textAr": "في التنس، كم استغرقت أطول مباراة رسمية في تاريخ البطولات الكبرى بين جون إيسنر ونيكولا ماهو في ويمبلدون 2010م قبل استحداث شوط كسر التعادل في المجموعة الخامسة؟",
-    "textEn": "How long did the longest match in professional tennis history (John Isner vs. Nicolas Mahut at Wimbledon 2010) last across three days?",
-    "optionsAr": [
-      "8 ساعات و12 دقيقة",
-      "6 ساعات و40 دقيقة",
-      "14 ساعة و20 دقيقة",
-      "11 ساعة و5 دقائق (انتهت 70–68 في المجموعة الخامسة)"
-    ],
-    "optionsEn": [
-      "8 hours and 12 minutes",
-      "6 hours and 40 minutes",
-      "14 hours and 20 minutes",
-      "11 hours and 5 minutes (70–68 in the 5th set)"
+      "Jorge Valdano",
+      "Mario Kempes"
     ],
     "correctIndex": 3,
-    "explanationAr": "امتدت المباراة لثلاثة أيام وسجل فيها إيسنر 113 إرسالاً ساحقاً وماهو 103، ودفع هذا الرقم لاحقاً لاعتماد شوط كسر التعادل.",
-    "explanationEn": "The Isner–Mahut marathon lasted 11h 5m over 183 games, prompting Wimbledon to later adopt fifth-set tiebreaks."
+    "explanationAr": "سجل كيمبس 6 أهداف في مونديال 1978م قاد بها الأرجنتين إلى أول لقب عالمي في تاريخها.",
+    "explanationEn": "Mario Kempes ('El Matador') scored 6 goals including two in the final to deliver Argentina's first World Cup.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_medium_037",
-    "categoryId": "sports_football",
-    "difficulty": "medium",
+    "id": "football_hard_015",
+    "categoryId": "football",
+    "difficulty": "hard",
     "questionType": "objective",
     "textAr": "من هو «القيصر» الألماني الذي يُعد أول شخص يفوز بكأس العالم قائداً للمنتخب (1974) ومدرباً له (1990) ورسّخ دور «الليبرو المهاجم»؟",
     "textEn": "Which German legend ('Der Kaiser') perfected the attacking sweeper role and became the first man to win the World Cup as both captain (1974) and manager (1990)?",
@@ -1768,12 +1476,15 @@
     ],
     "correctIndex": 0,
     "explanationAr": "حول بيكنباور مركز الليبرو من مدافع بحت إلى صانع ألعاب خلفي يقود الهجمات المرتدة.",
-    "explanationEn": "Beckenbauer redefined the libero as a deep-lying playmaker and won World Cups as captain (1974) and coach (1990)."
+    "explanationEn": "Beckenbauer redefined the libero as a deep-lying playmaker and won World Cups as captain (1974) and coach (1990).",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_medium_038",
-    "categoryId": "sports_football",
-    "difficulty": "medium",
+    "id": "football_hard_016",
+    "categoryId": "football",
+    "difficulty": "hard",
     "questionType": "objective",
     "textAr": "في تاريخ كرة القدم العربية والآسيوية، أي نادٍ سعودي يحمل الرقم القياسي لعدد مرات التتويج بدوري أبطال آسيا (4 ألقاب)؟",
     "textEn": "Which Saudi club holds the all-time record for the most AFC Champions League titles (4)?",
@@ -1791,12 +1502,15 @@
     ],
     "correctIndex": 1,
     "explanationAr": "توج الهلال بأربعة ألقاب قارية لأبطال آسيا (1991، 2000، 2019، 2021) متقدماً على بوهانغ ستيلرز وأوراوا ريدز (3 لكل منهما).",
-    "explanationEn": "Al-Hilal leads Asia with 4 AFC Champions League titles (1991, 2000, 2019, 2021)."
+    "explanationEn": "Al-Hilal leads Asia with 4 AFC Champions League titles (1991, 2000, 2019, 2021).",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_medium_039",
-    "categoryId": "sports_football",
-    "difficulty": "medium",
+    "id": "football_hard_017",
+    "categoryId": "football",
+    "difficulty": "hard",
     "questionType": "objective",
     "textAr": "ما المصطلح التكتيكي الألماني الذي نشره رالف رانغنيك ويورغن كلوب ويعني «الضغط المضاد الفوري» خلال أول 5 ثوانٍ بعد فقدان الكرة لاستعادتها قبل أن ينتظم الخصم؟",
     "textEn": "What German tactical term popularized by Ralf Rangnick and Jürgen Klopp describes immediate counter-pressing within seconds of losing possession?",
@@ -1814,103 +1528,92 @@
     ],
     "correctIndex": 2,
     "explanationAr": "وصف كلوب الضغط العكسي بأنه «أفضل صانع ألعاب في العالم» لأنه يفتك الكرة والخصم في حالة تشتت هجومي.",
-    "explanationEn": "Klopp famously called Gegenpressing 'the best playmaker in the world' because it wins the ball while opponents are disorganized."
+    "explanationEn": "Klopp famously called Gegenpressing 'the best playmaker in the world' because it wins the ball while opponents are disorganized.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_medium_040",
-    "categoryId": "sports_football",
-    "difficulty": "medium",
-    "questionType": "objective",
-    "textAr": "أي عدّاء إثيوبي فاز بماراثون أولمبياد روما 1960م راكضاً حافي القدمين تماماً ثم عاد ليفوز بذهبية ماراثون طوكيو 1964م ليصبح أول من يحتفظ باللقب؟",
-    "textEn": "Which Ethiopian runner famously won the 1960 Rome Olympic Marathon completely barefoot, then defended his gold in Tokyo 1964?",
-    "optionsAr": [
-      "هايلي غيبريسيلاسي",
-      "كينينيسا بيكيلي",
-      "إليود كيبتشوغي",
-      "آبيبي بيكيلا"
-    ],
-    "optionsEn": [
-      "Haile Gebrselassie",
-      "Kenenisa Bekele",
-      "Eliud Kipchoge",
-      "Abebe Bikila"
-    ],
-    "correctIndex": 3,
-    "explanationAr": "أصبح آبيبي بيكيلا أول بطل أولمبي من أفريقيا جنوب الصحراء وركض حافياً لأن الأحذية المتاحة لم تناسب قدميه.",
-    "explanationEn": "Abebe Bikila became the first Sub-Saharan African Olympic gold medalist, running barefoot in Rome 1960."
-  },
-  {
-    "id": "sports_football_very_hard_001",
-    "categoryId": "sports_football",
+    "id": "football_very_hard_001",
+    "categoryId": "football",
     "difficulty": "very_hard",
     "questionType": "objective",
     "textAr": "في تاريخ نهائيات كأس العالم، من هو اللاعب الوحيد الذي سجل هدفاً في المباراة النهائية وحصد الميدالية الذهبية مع منتخبين؟ لا — بل من هو اللاعب الوحيد الذي شارك في نهائي كأس العالم بقميص منتخبين مختلفين (الأرجنتين 1930 وإيطاليا 1934)؟",
     "textEn": "Who is the only player in history to play in two FIFA World Cup Finals for two different countries (Argentina in 1930 and Italy in 1934)?",
     "optionsAr": [
-      "لويس مونتي",
       "ألفريدو دي ستيفانو",
       "فيرينتس بوشكاش",
-      "خوسيه سانتاماريا"
+      "خوسيه سانتاماريا",
+      "لويس مونتي"
     ],
     "optionsEn": [
-      "Luis Monti",
       "Alfredo Di Stéfano",
       "Ferenc Puskás",
-      "José Santamaría"
+      "José Santamaría",
+      "Luis Monti"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanationAr": "خسر مونتي نهائي 1930 مع الأرجنتين ثم جُنّس للعب مع إيطاليا وتوّج بمونديال 1934، ويظل الحالة الفريدة من نوعها.",
-    "explanationEn": "Luis Monti lost the 1930 Final with Argentina and won the 1934 Final with Italy—a feat never repeated."
+    "explanationEn": "Luis Monti lost the 1930 Final with Argentina and won the 1934 Final with Italy—a feat never repeated.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_very_hard_002",
-    "categoryId": "sports_football",
+    "id": "football_very_hard_002",
+    "categoryId": "football",
     "difficulty": "very_hard",
     "questionType": "objective",
     "textAr": "أي حارس مرمى برازيلي يحمل الرقم القياسي العالمي كأكثر حارس تسجيلاً للأهداف الرسمية في تاريخ كرة القدم (131 هدفاً من ركلات حرة وجزاء) مع نادي ساو باولو؟",
     "textEn": "Which Brazilian goalkeeper holds the all-time world record for goals scored by a keeper with 131 official goals for São Paulo?",
     "optionsAr": [
-      "خوسيه لويس تشيلافيرت",
       "روجيريو سيني",
+      "خوسيه لويس تشيلافيرت",
       "رينيه هيغيتا",
       "خورخي كامبوس"
     ],
     "optionsEn": [
-      "José Luis Chilavert",
       "Rogério Ceni",
+      "José Luis Chilavert",
       "René Higuita",
       "Jorge Campos"
     ],
-    "correctIndex": 1,
+    "correctIndex": 0,
     "explanationAr": "سجل روجيريو سيني 61 هدفاً من ركلات حرة مباشرة و70 ركلة جزاء متفوقاً بفارق شاسع على تشيلافيرت (67 هدفاً).",
-    "explanationEn": "Rogério Ceni scored 61 free kicks and 70 penalties for São Paulo, far ahead of second-placed Chilavert (67)."
+    "explanationEn": "Rogério Ceni scored 61 free kicks and 70 penalties for São Paulo, far ahead of second-placed Chilavert (67).",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_very_hard_003",
-    "categoryId": "sports_football",
+    "id": "football_very_hard_003",
+    "categoryId": "football",
     "difficulty": "very_hard",
     "questionType": "objective",
     "textAr": "في تاريخ الدوري الإنجليزي والأوروبي، ما اسم «اللغز» أو القانون الشهير في القضاء الرياضي الأوروبي لعام 1995م الذي ألغى رسوم الانتقال بعد انتهاء العقد وأزال سقف الأجانب داخل الاتحاد الأوروبي؟",
     "textEn": "What landmark 1995 European Court of Justice ruling granted footballers free-agent transfers upon contract expiry and abolished EU foreign-player quotas?",
     "optionsAr": [
       "قانون ويبستر",
-      "قانون اللعب المالي النظيف",
       "قانون بوسمان (Bosman Ruling)",
+      "قانون اللعب المالي النظيف",
       "قانون ماتوزاليم"
     ],
     "optionsEn": [
       "Webster Ruling",
-      "Financial Fair Play",
       "The Bosman Ruling",
+      "Financial Fair Play",
       "Matuzalém Ruling"
     ],
-    "correctIndex": 2,
+    "correctIndex": 1,
     "explanationAr": "رفع اللاعب البلجيكي جان مارك بوسمان الدعوى ضد ناديه لييج فأحدثت المحكمة الأوروبية زلزالاً اقتصادياً في سوق الانتقالات.",
-    "explanationEn": "Belgian midfielder Jean-Marc Bosman's 1995 ECJ victory transformed global football contracts and transfers."
+    "explanationEn": "Belgian midfielder Jean-Marc Bosman's 1995 ECJ victory transformed global football contracts and transfers.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_very_hard_004",
-    "categoryId": "sports_football",
+    "id": "football_very_hard_004",
+    "categoryId": "football",
     "difficulty": "very_hard",
     "questionType": "objective",
     "textAr": "ما هو المنتخب الذي سجل أكبر عدد من الأهداف في نسخة واحدة من كأس العالم (27 هدفاً في 5 مباريات فقط بمونديال 1954) رغم أنه لم يفز باللقب وخسر النهائي 3–2؟",
@@ -1918,207 +1621,156 @@
     "optionsAr": [
       "ألمانيا الغربية",
       "البرازيل 1970",
-      "فرنسا 1958",
-      "المجر (الفريق الذهبي)"
+      "المجر (الفريق الذهبي)",
+      "فرنسا 1958"
     ],
     "optionsEn": [
       "West Germany",
       "Brazil 1970",
-      "France 1958",
-      "Hungary (Magical Magyars)"
+      "Hungary (Magical Magyars)",
+      "France 1958"
     ],
-    "correctIndex": 3,
+    "correctIndex": 2,
     "explanationAr": "سحقت المجر ألمانيا الغربية 8–3 في المجموعات لكنها خسرت أمامها 3–2 في نهائي «معجزة برن».",
-    "explanationEn": "Hungary scored an all-time record 27 goals in 1954 before falling to West Germany in the 'Miracle of Bern'."
+    "explanationEn": "Hungary scored an all-time record 27 goals in 1954 before falling to West Germany in the 'Miracle of Bern'.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_very_hard_005",
-    "categoryId": "sports_football",
+    "id": "football_very_hard_005",
+    "categoryId": "football",
     "difficulty": "very_hard",
     "questionType": "objective",
     "textAr": "في تاريخ الكرة العراقية، ضد أي منتخب خاض العراق مباراته الأولى في تصفيات كأس آسيا؟ لا — بل في نهائي كأس آسيا 2007م أمام السعودية، من اللاعب العراقي الذي نفّذ الركلة الركنية الدقيقة التي ارتقى لها يونس محمود وسجّل منها هدف اللقب؟",
     "textEn": "In the 2007 AFC Asian Cup Final against Saudi Arabia, which Iraqi midfielder delivered the 72nd-minute corner kick that Younis Mahmoud headed home for the title?",
     "optionsAr": [
-      "هوار ملا محمد",
       "نشأت أكرم",
       "كرار جاسم",
-      "قصي منير"
+      "قصي منير",
+      "هوار ملا محمد"
     ],
     "optionsEn": [
-      "Hawar Mulla Mohammed",
       "Nashat Akram",
       "Karrar Jassim",
-      "Qusay Munir"
+      "Qusay Munir",
+      "Hawar Mulla Mohammed"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanationAr": "نفذ هوار ملا محمد الركنية المتقنة من الجهة اليمنى في الدقيقة 72 ليضعها يونس محمود برأسه في شباك ياسر المسيليم.",
-    "explanationEn": "Hawar Mulla Mohammed swung in the 72nd-minute corner headed home by Younis Mahmoud in Jakarta."
+    "explanationEn": "Hawar Mulla Mohammed swung in the 72nd-minute corner headed home by Younis Mahmoud in Jakarta.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_very_hard_006",
-    "categoryId": "sports_football",
-    "difficulty": "very_hard",
-    "questionType": "objective",
-    "textAr": "أي بطل عالم في الشطرنج يحمل الرقم القياسي لأطول فترة احتفاظ متواصل بلقب العالم في التاريخ (27 عاماً متصلة من 1894 إلى 1921)؟",
-    "textEn": "Which World Chess Champion held the title continuously for an all-time record 27 years (1894–1921)?",
-    "optionsAr": [
-      "فيلهلم شتاينيتز",
-      "إيمانويل لاسكر",
-      "خوسيه راؤول كابابلانكا",
-      "ألكسندر أليخين"
-    ],
-    "optionsEn": [
-      "Wilhelm Steinitz",
-      "Emanuel Lasker",
-      "José Raúl Capablanca",
-      "Alexander Alekhine"
-    ],
-    "correctIndex": 1,
-    "explanationAr": "كان الألماني إيمانويل لاسكر عالم رياضيات مرموقاً (صاحب مبرهنة لاسكر–نويثر) ولم يفقد اللقب إلا أمام كابابلانكا عام 1921م.",
-    "explanationEn": "Mathematician Emanuel Lasker reigned for 27 years before losing the crown to Capablanca in 1921."
-  },
-  {
-    "id": "sports_football_very_hard_007",
-    "categoryId": "sports_football",
+    "id": "football_very_hard_006",
+    "categoryId": "football",
     "difficulty": "very_hard",
     "questionType": "objective",
     "textAr": "من هو النادي الأوروبي الوحيد الذي توّج بجميع البطولات القارية الأوروبية الخمس الكبرى للـ UEFA (دوري الأبطال، الدوري الأوروبي، دوري المؤتمر، كأس الكؤوس، والسوبر الأوروبي)؟",
     "textEn": "Which club became the first and only team to win all five major UEFA club competitions (UCL, UEL, Conference League, Cup Winners' Cup, and Super Cup)?",
     "optionsAr": [
+      "تشيلسي الإنجليزي",
       "يوفنتوس الإيطالي",
       "بايرن ميونخ الألماني",
-      "تشيلسي الإنجليزي",
       "أياكس الهولندي"
     ],
     "optionsEn": [
+      "Chelsea FC",
       "Juventus",
       "Bayern Munich",
-      "Chelsea FC",
       "Ajax"
     ],
-    "correctIndex": 2,
+    "correctIndex": 0,
     "explanationAr": "أكمل تشيلسي السلسلة الأوروبية الكاملة بفوزه بدوري المؤتمر الأوروبي 2025م بعد تتويجه مسبقاً بالأربع الأخرى.",
-    "explanationEn": "Chelsea completed the clean sweep of all five UEFA competitions by lifting the 2025 UEFA Conference League."
+    "explanationEn": "Chelsea completed the clean sweep of all five UEFA competitions by lifting the 2025 UEFA Conference League.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_very_hard_008",
-    "categoryId": "sports_football",
-    "difficulty": "very_hard",
-    "questionType": "objective",
-    "textAr": "في سباقات الفورمولا 1، أي سائق توّج ببطولة العالم لعام 1970م بعد وفاته بحادث في حلبة مونزا، ليكون البطل الوحيد في تاريخ F1 الذي نال اللقب بعد رحيله؟",
-    "textEn": "Who is the only Formula 1 World Champion to be crowned posthumously, winning the 1970 title after dying in practice at Monza?",
-    "optionsAr": [
-      "جيل فيلنوف",
-      "آيرتون سينا",
-      "روني بيترسون",
-      "يوخن ريندت (Jochen Rindt)"
-    ],
-    "optionsEn": [
-      "Gilles Villeneuve",
-      "Ayrton Senna",
-      "Ronnie Peterson",
-      "Jochen Rindt"
-    ],
-    "correctIndex": 3,
-    "explanationAr": "لم يتمكن أقرب منافسيه جاكي إيكس من تجاوز رصيد ريندت في السباقات المتبقية فنال السائق النمساوي اللقب بعد وفاته.",
-    "explanationEn": "Austrian driver Jochen Rindt's points lead held through the final races of 1970 after his fatal crash at Monza."
-  },
-  {
-    "id": "sports_football_very_hard_009",
-    "categoryId": "sports_football",
-    "difficulty": "very_hard",
+    "id": "football_genius_001",
+    "categoryId": "football",
+    "difficulty": "genius",
     "questionType": "objective",
     "textAr": "ما اسم «لعنة بيلا غوتمان» الشهيرة في كرة القدم الأوروبية التي رافقت نادي بنفيكا البرتغالي منذ عام 1962م بعد رفض الإدارة زيادة راتب مدربه المجري الفائز بكأس أوروبا مرتين؟",
     "textEn": "What infamous 1962 warning did Hungarian coach Béla Guttmann issue upon leaving Benfica after winning back-to-back European Cups, followed by 8 lost European finals?",
     "optionsAr": [
-      "لن يفوز بنفيكا بأي بطولة أوروبية لمدة مئة عام من دونه",
       "لن يسجل بنفيكا في أي نهائي أوروبي لخمسين عاماً",
+      "لن يفوز بنفيكا بأي بطولة أوروبية لمدة مئة عام من دونه",
       "سيهبط بنفيكا للدرجة الثانية خلال عقد",
       "لن يفوز أي مدرب برتغالي بكأس أوروبا مع بنفيكا"
     ],
     "optionsEn": [
-      "That Benfica would not win another European final for 100 years without him",
       "That Benfica would not score in a European final for 50 years",
+      "That Benfica would not win another European final for 100 years without him",
       "That Benfica would be relegated within a decade",
       "That no Portuguese coach would win Europe with them"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanationAr": "منذ تصريح غوتمان عام 1962م خسر بنفيكا ثمانية نهائيات أوروبية متتالية (خمسة في دوري الأبطال وثلاثة في الدوري الأوروبي)!",
-    "explanationEn": "Since Guttmann's 1962 curse, Benfica have lost eight consecutive European finals (5 European Cups, 3 UEFA/Europa Leagues)."
+    "explanationEn": "Since Guttmann's 1962 curse, Benfica have lost eight consecutive European finals (5 European Cups, 3 UEFA/Europa Leagues).",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_very_hard_010",
-    "categoryId": "sports_football",
-    "difficulty": "very_hard",
+    "id": "football_genius_002",
+    "categoryId": "football",
+    "difficulty": "genius",
     "questionType": "objective",
     "textAr": "في نهائيات كأس العالم 1930م في مونتيفيديو، لماذا اضطُر الحكم البلجيكي جون لانغينوس لإجراء قرعة قبل النهائي بين الأرجنتين وأوروغواي لتحديد الكرة؟",
     "textEn": "Why did referee John Langenus use two different footballs in the 1930 World Cup Final between Argentina and Uruguay?",
     "optionsAr": [
       "لأن الكرة الأولى انفجرت في الدقيقة 40",
-      "لأن المنتخبين اختلفا على الكرة فاستُخدمت كرة الأرجنتين في الشوط الأول وكرة أوروغواي في الثاني",
       "لأن الأمطار الغزيرة أتلفت كرة الشوط الأول",
+      "لأن المنتخبين اختلفا على الكرة فاستُخدمت كرة الأرجنتين في الشوط الأول وكرة أوروغواي في الثاني",
       "لأن الفيفا فرض اختبار كرتين تجريبيتين"
     ],
     "optionsEn": [
       "Because the first ball burst in the 40th minute",
-      "Both nations refused to use the other's ball, so Argentina's was used in the 1st half and Uruguay's in the 2nd",
       "Because heavy rain ruined the first ball",
+      "Both nations refused to use the other's ball, so Argentina's was used in the 1st half and Uruguay's in the 2nd",
       "Because FIFA mandated testing two prototypes"
     ],
-    "correctIndex": 1,
+    "correctIndex": 2,
     "explanationAr": "المفارقة أن الأرجنتين تقدمت 2–1 بكرتها في الشوط الأول، ثم قلبت أوروغواي النتيجة وفازت 4–2 بكرتها في الشوط الثاني!",
-    "explanationEn": "Argentina led 2–1 at halftime with their ball; Uruguay switched to theirs and stormed back to win 4–2!"
+    "explanationEn": "Argentina led 2–1 at halftime with their ball; Uruguay switched to theirs and stormed back to win 4–2!",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_very_hard_011",
-    "categoryId": "sports_football",
-    "difficulty": "very_hard",
+    "id": "football_genius_003",
+    "categoryId": "football",
+    "difficulty": "genius",
     "questionType": "objective",
     "textAr": "من هو اللاعب الوحيد في تاريخ دوري أبطال أوروبا الذي سجّل «هاتريك» في شوط واحد خلال 6 دقائق و12 ثانية فقط (أسرع هاتريك في تاريخ البطولة عام 2022)؟",
     "textEn": "Who scored the fastest hat-trick in UEFA Champions League history—6 minutes and 12 seconds—in October 2022 against Rangers?",
     "optionsAr": [
       "بافيتيمبي غوميز",
       "روبرت ليفاندوفسكي",
-      "محمد صلاح",
-      "مايك نيويل"
+      "مايك نيويل",
+      "محمد صلاح"
     ],
     "optionsEn": [
       "Bafétimbi Gomis",
       "Robert Lewandowski",
-      "Mohamed Salah",
-      "Mike Newell"
-    ],
-    "correctIndex": 2,
-    "explanationAr": "دخل محمد صلاح بديلاً لليفربول أمام رينجرز وسجّل ثلاثية بين الدقائق 75 و81 محطماً رقم غوميز (8 دقائق).",
-    "explanationEn": "Coming off the bench against Rangers, Salah netted three in 6m 12s, breaking Bafétimbi Gomis's 8-minute record."
-  },
-  {
-    "id": "sports_football_very_hard_012",
-    "categoryId": "sports_football",
-    "difficulty": "very_hard",
-    "questionType": "objective",
-    "textAr": "في تاريخ الأولمبياد، أي رياضي أمريكي فاز بميداليات ذهبية في كل من الألعاب الأولمبية الصيفية (الملاكمة 1920) والألعاب الأولمبية الشتوية (التزلج الجماعي 1932)؟",
-    "textEn": "Who is the only athlete in Olympic history to win gold medals in both the Summer Olympics (1920 boxing) and Winter Olympics (1932 bobsleigh)?",
-    "optionsAr": [
-      "جيم ثورب",
-      "جيلس غرافستروم",
-      "كلارا هيوز",
-      "إيدي إيغان (Eddie Eagan)"
-    ],
-    "optionsEn": [
-      "Jim Thorpe",
-      "Gillis Grafström",
-      "Clara Hughes",
-      "Eddie Eagan"
+      "Mike Newell",
+      "Mohamed Salah"
     ],
     "correctIndex": 3,
-    "explanationAr": "يظل إيدي إيغان الحالة الفريدة التي جمعت ذهبية صيفية وذهبية شتوية في رياضتين مختلفتين تماماً.",
-    "explanationEn": "Eddie Eagan won light-heavyweight boxing gold in Antwerp 1920 and four-man bobsleigh gold in Lake Placid 1932."
+    "explanationAr": "دخل محمد صلاح بديلاً لليفربول أمام رينجرز وسجّل ثلاثية بين الدقائق 75 و81 محطماً رقم غوميز (8 دقائق).",
+    "explanationEn": "Coming off the bench against Rangers, Salah netted three in 6m 12s, breaking Bafétimbi Gomis's 8-minute record.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_very_hard_013",
-    "categoryId": "sports_football",
-    "difficulty": "very_hard",
+    "id": "football_genius_004",
+    "categoryId": "football",
+    "difficulty": "genius",
     "questionType": "objective",
     "textAr": "ما النادي الإسباني المغمور الذي وصل إلى نهائي كأس ملك إسبانيا عام 1980م وهو في الحقيقة الفريق الرديف لريال مدريد (كاستيا) فواجه الفريق الأول لريال مدريد وتأهل رغم خسارته لكأس الكؤوس الأوروبية؟",
     "textEn": "Which reserve side reached the 1980 Copa del Rey Final against its own senior club, qualifying for the European Cup Winners' Cup despite losing 6–1?",
@@ -2136,167 +1788,113 @@
     ],
     "correctIndex": 0,
     "explanationAr": "بعد تلك الحادثة الفريدة التي واجه فيها ريال مدريد رديفه في النهائي، عدّل الاتحاد الإسباني اللوائح ومنع الفرق الرديفة من المشاركة في الكأس.",
-    "explanationEn": "Castilla played senior Real Madrid in the 1980 final and entered Europe; Spain later barred reserve teams from the Cup."
+    "explanationEn": "Castilla played senior Real Madrid in the 1980 final and entered Europe; Spain later barred reserve teams from the Cup.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_very_hard_014",
-    "categoryId": "sports_football",
-    "difficulty": "very_hard",
-    "questionType": "objective",
-    "textAr": "في التنس، من هو اللاعب الوحيد في العصر المفتوح الذي فاز بجميع بطولات الغراند سلام الأربع على الأقل مرتين لكل بطولة؟ بل من هما اللاعبان في فردي الرجال اللذان حققا «الغراند سلام المهني المزدوج» في العصر المفتوح؟",
-    "textEn": "Which two men in the Open Era achieved the Double Career Grand Slam (winning every one of the four Majors at least twice)?",
-    "optionsAr": [
-      "روجر فيدرر ونوفاك دجوكوفيتش",
-      "نوفاك دجوكوفيتش ورافائيل نادال",
-      "بيت سامبراس وأندريه أغاسي",
-      "بيورن بورغ وإيفان ليندل"
-    ],
-    "optionsEn": [
-      "Roger Federer and Novak Djokovic",
-      "Novak Djokovic and Rafael Nadal",
-      "Pete Sampras and Andre Agassi",
-      "Björn Borg and Ivan Lendl"
-    ],
-    "correctIndex": 1,
-    "explanationAr": "فاز دجوكوفيتش بكل بطولة كبرى 3 مرات على الأقل (Triple Career Slam)، بينما فاز نادال بكل منها مرتين على الأقل (وفيدرر فاز بفرنسا مرة واحدة فقط).",
-    "explanationEn": "Djokovic (3+ of each) and Nadal (2+ of each) achieved it; Federer won Roland Garros only once (2009)."
-  },
-  {
-    "id": "sports_football_very_hard_015",
-    "categoryId": "sports_football",
-    "difficulty": "very_hard",
+    "id": "football_genius_005",
+    "categoryId": "football",
+    "difficulty": "genius",
     "questionType": "objective",
     "textAr": "أي منتخب آسيوي سجل مفاجأة تاريخية في مونديال إنجلترا 1966م بإقصائه منتخب إيطاليا 1–0 وبلوغه ربع النهائي كأول منتخب آسيوي يحقق ذلك؟",
     "textEn": "Which Asian nation stunned Italy 1–0 at the 1966 FIFA World Cup to become the first Asian side ever to reach the quarter-finals?",
     "optionsAr": [
       "كوريا الجنوبية",
-      "اليابان",
       "كوريا الشمالية",
+      "اليابان",
       "إيران"
     ],
     "optionsEn": [
       "South Korea",
-      "Japan",
       "North Korea",
+      "Japan",
       "Iran"
     ],
-    "correctIndex": 2,
+    "correctIndex": 1,
     "explanationAr": "سجل باك دو-إيك هدف الفوز الشهير على إيطاليا، ثم تقدمت كوريا الشمالية 3–0 على البرتغال قبل أن يسجل أوزيبيو رباعية ويقلبها 5–3.",
-    "explanationEn": "Pak Doo-ik eliminated Italy 1–0, and North Korea even led Portugal 3–0 before Eusébio scored four."
+    "explanationEn": "Pak Doo-ik eliminated Italy 1–0, and North Korea even led Portugal 3–0 before Eusébio scored four.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_very_hard_016",
-    "categoryId": "sports_football",
-    "difficulty": "very_hard",
-    "questionType": "objective",
-    "textAr": "في كرة السلة، كم نقطة سجّل الأسطورة «ويلت تشامبرلين» في مباراة واحدة عام 1962م أمام نيويورك نيكس وهو الرقم القياسي الذي لم يُكسر حتى اليوم؟",
-    "textEn": "How many points did Wilt Chamberlain score in a single NBA game on March 2, 1962 against the New York Knicks—an unbroken record?",
-    "optionsAr": [
-      "81 نقطة",
-      "92 نقطة",
-      "108 نقاط",
-      "100 نقطة"
-    ],
-    "optionsEn": [
-      "81 points",
-      "92 points",
-      "108 points",
-      "100 points"
-    ],
-    "correctIndex": 3,
-    "explanationAr": "سجل تشامبرلين 100 نقطة لفيلادلفيا ووريورز وظل أقرب رقم إليه هو 81 نقطة لكوبي براينت عام 2006م.",
-    "explanationEn": "Chamberlain's 100-point game in Hershey, Pennsylvania stands unmatched; Kobe Bryant's 81 (2006) is second."
-  },
-  {
-    "id": "sports_football_very_hard_017",
-    "categoryId": "sports_football",
-    "difficulty": "very_hard",
+    "id": "football_genius_006",
+    "categoryId": "football",
+    "difficulty": "genius",
     "questionType": "objective",
     "textAr": "في تاريخ كأس العالم، من هو المدرب الوحيد الذي توّج بلقب كأس العالم مرتين (1934 و1938) وابتكر خطة «الميتودو» (2-3-2-3) التي سيطرت على الثلاثينيات؟",
     "textEn": "Who is the only manager in history to win two FIFA World Cups (1934 and 1938), pioneering the 'Metodo' (2-3-2-3) system?",
     "optionsAr": [
-      "فيتوريو بوتسو",
       "هيلينيو هيريرا",
       "سيب هيربرغر",
+      "فيتوريو بوتسو",
       "فيسنتي فيولا"
     ],
     "optionsEn": [
-      "Vittorio Pozzo",
       "Helenio Herrera",
       "Sepp Herberger",
+      "Vittorio Pozzo",
       "Vicente Feola"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanationAr": "قاد بوتسو إيطاليا أيضاً لذهبية أولمبياد برلين 1936 ليجمع ثلاثة ألقاب عالمية متتالية في أربع سنوات.",
-    "explanationEn": "Vittorio Pozzo led Italy to back-to-back World Cups (1934, 1938) plus 1936 Olympic Gold using the Metodo."
+    "explanationEn": "Vittorio Pozzo led Italy to back-to-back World Cups (1934, 1938) plus 1936 Olympic Gold using the Metodo.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_very_hard_018",
-    "categoryId": "sports_football",
-    "difficulty": "very_hard",
-    "questionType": "objective",
-    "textAr": "في ألعاب القوى، ما اسم الرقم القياسي الأقدم الصامد في سباقات المضمار الأولمبية للرجال في الوثب الطويل (8.95م) الذي حطّم به مايك باول رقم بوب بيمون (8.90م) في طوكيو عام 1991م؟",
-    "textEn": "Which American long jumper broke Bob Beamon's legendary 23-year-old 8.90 m world record with an 8.95 m leap in Tokyo 1991 that still stands today?",
-    "optionsAr": [
-      "كارل لويس",
-      "مايك باول (Mike Powell)",
-      "إيفان بيدروسو",
-      "جيسي أوينز"
-    ],
-    "optionsEn": [
-      "Carl Lewis",
-      "Mike Powell",
-      "Iván Pedroso",
-      "Jesse Owens"
-    ],
-    "correctIndex": 1,
-    "explanationAr": "في واحدة من أعظم منافسات التاريخ، قفز كارل لويس 8.91م بمساعدة الرياح ثم رد عليه باول بقفزة 8.95م قانونية ما زالت صامدة.",
-    "explanationEn": "In a legendary duel with Carl Lewis at the 1991 World Championships, Powell jumped 8.95 m—still the world record."
-  },
-  {
-    "id": "sports_football_very_hard_019",
-    "categoryId": "sports_football",
-    "difficulty": "very_hard",
+    "id": "football_genius_007",
+    "categoryId": "football",
+    "difficulty": "genius",
     "questionType": "objective",
     "textAr": "في كرة القدم التكتيكية، ماذا يُطلق على المساحة الرأسية الخطيرة الواقعة بين الظهير وقلب الدفاع وبين الجناح ووسط الملعب، والتي جعلها غوارديولا محوراً للهجوم الحديث؟",
     "textEn": "In modern football tactics, what are the vertical corridors between the flanks and the central channel (between full-back and center-back) prioritized by Pep Guardiola?",
     "optionsAr": [
       "المنطقة 14 (Zone 14)",
       "الممرات الميتة",
-      "أنصاف المساحات (Half-Spaces)",
-      "الخطوط العرضية"
+      "الخطوط العرضية",
+      "أنصاف المساحات (Half-Spaces)"
     ],
     "optionsEn": [
       "Zone 14",
       "Dead Corridors",
-      "Half-Spaces",
-      "Touchline Channels"
+      "Touchline Channels",
+      "Half-Spaces"
     ],
-    "correctIndex": 2,
+    "correctIndex": 3,
     "explanationAr": "تمنح أنصاف المساحات زاوية تمرير قطرية مثالية نحو المرمى وتصعّب قرار الرقابة بين الظهير وقلب الدفاع.",
-    "explanationEn": "Half-spaces offer diagonal passing angles toward goal and create marking dilemmas between full-backs and center-backs."
+    "explanationEn": "Half-spaces offer diagonal passing angles toward goal and create marking dilemmas between full-backs and center-backs.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "sports_football_very_hard_020",
-    "categoryId": "sports_football",
-    "difficulty": "very_hard",
+    "id": "football_genius_008",
+    "categoryId": "football",
+    "difficulty": "genius",
     "questionType": "objective",
     "textAr": "في تاريخ كأس آسيا، أي منتخب فاز بلقب البطولة ثلاث مرات متتالية (1968، 1972، 1976) وهو الوحيد الذي حقق هذا الإنجاز المتتالي في تاريخ القارة؟",
     "textEn": "Which national team is the ONLY side to win three consecutive AFC Asian Cup titles (1968, 1972, 1976)?",
     "optionsAr": [
+      "إيران",
       "اليابان",
       "كوريا الجنوبية",
-      "السعودية",
-      "إيران"
+      "السعودية"
     ],
     "optionsEn": [
+      "Iran",
       "Japan",
       "South Korea",
-      "Saudi Arabia",
-      "Iran"
+      "Saudi Arabia"
     ],
-    "correctIndex": 3,
+    "correctIndex": 0,
     "explanationAr": "فازت إيران بثلاث نسخ متتالية دون أن تخسر أي مباراة طوال البطولات الثلاث.",
-    "explanationEn": "Iran won three straight Asian Cups from 1968 to 1976 without losing a single match."
+    "explanationEn": "Iran won three straight Asian Cups from 1968 to 1976 without losing a single match.",
+    "source": "أرشيف FIFA وUEFA وAFC والتاريخ الكروي الموثق",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   }
 ]

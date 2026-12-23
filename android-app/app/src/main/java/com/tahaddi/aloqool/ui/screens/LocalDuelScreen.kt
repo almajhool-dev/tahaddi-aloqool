@@ -48,8 +48,8 @@ fun LocalDuelScreen(
     var isSoloEndless by remember { mutableStateOf(false) }
     var player1Name by remember { mutableStateOf(tr(language, "اللاعب 1", "Player 1")) }
     var player2Name by remember { mutableStateOf(tr(language, "اللاعب 2", "Player 2")) }
-    var selectedCategory by remember { mutableStateOf("religious_islamic") }
-    var difficulty by remember { mutableStateOf("medium") }
+    var selectedCategory by remember { mutableStateOf("football") }
+    var difficulty by remember { mutableStateOf(vm.session.preferredDifficulty) }
     var roundsPerPlayer by remember { mutableStateOf(5) }
     var timeLimitSec by remember { mutableStateOf(25) }
     var allowEmbarrassing by remember { mutableStateOf(false) }
@@ -57,6 +57,7 @@ fun LocalDuelScreen(
     // Match runtime state
     val usedIds = remember { mutableSetOf<String>() }
     var currentQuestion by remember { mutableStateOf<LocalQuestion?>(null) }
+    var exhaustedNotice by remember { mutableStateOf<String?>(null) }
     var currentPlayerIndex by remember { mutableStateOf(0) } // 0 = P1, 1 = P2
     var turnCount by remember { mutableStateOf(0) }
     var p1Score by remember { mutableStateOf(0) }
@@ -73,30 +74,35 @@ fun LocalDuelScreen(
     var openRatingMode by remember { mutableStateOf(false) }
     var openStars by remember { mutableStateOf(4) }
 
-    fun basePoints(diff: String): Int = when (diff) {
-        "easy" -> 10
-        "very_hard" -> 35
-        else -> 20
-    }
+    fun basePoints(diff: String): Int = com.tahaddi.aloqool.data.local.ScoringEngine.basePoints(diff)
 
     fun loadNextQuestion() {
-        val next = engine.nextUniqueQuestion(
+        when (val res = engine.drawStrictUniqueQuestion(
             categoryId = selectedCategory,
             difficulty = difficulty,
             isTieBreaker = isTieBreaker,
             usedInMatchIds = usedIds
-        )
-        currentQuestion = next
-        secondsLeft = timeLimitSec
-        answeredThisTurn = false
-        feedbackText = null
-        openAnswerDraft = ""
-        openRatingMode = false
-        openStars = 4
+        )) {
+            is com.tahaddi.aloqool.data.local.QuestionDrawResult.Found -> {
+                exhaustedNotice = null
+                currentQuestion = res.question
+                secondsLeft = timeLimitSec
+                answeredThisTurn = false
+                feedbackText = null
+                openAnswerDraft = ""
+                openRatingMode = false
+                openStars = 4
+            }
+            is com.tahaddi.aloqool.data.local.QuestionDrawResult.Exhausted -> {
+                currentQuestion = null
+                exhaustedNotice = if (language == "en") res.messageEn else res.messageAr
+            }
+        }
     }
 
     fun startDuel() {
         usedIds.clear()
+        exhaustedNotice = null
         currentPlayerIndex = 0
         turnCount = 0
         p1Score = 0
@@ -107,6 +113,7 @@ fun LocalDuelScreen(
         tieBreakerRound = 0
         stage = "PLAYING"
         vm.sounds.playJoin()
+        vm.speakDialectFeedback("match_start")
         loadNextQuestion()
     }
 
@@ -125,7 +132,6 @@ fun LocalDuelScreen(
                 currentPlayerIndex = turnCount % 2
                 loadNextQuestion()
             } else if (p1Score == p2Score) {
-                // MANDATORY TIE-BREAKER — NO TIES EVER!
                 isTieBreaker = true
                 tieBreakerRound = 1
                 currentPlayerIndex = 0
@@ -134,9 +140,10 @@ fun LocalDuelScreen(
             } else {
                 stage = "RESULT"
                 vm.sounds.playWin()
+                val winner = if (p1Score > p2Score) player1Name else player2Name
+                vm.speakWinnerName(winner)
             }
         } else {
-            // Tie-breaker plays in balanced pairs (P1 then P2)
             val tbOffset = turnCount - totalRegularTurns
             if (tbOffset % 2 == 1) {
                 currentPlayerIndex = 1
@@ -149,34 +156,49 @@ fun LocalDuelScreen(
                 } else {
                     stage = "RESULT"
                     vm.sounds.playWin()
+                    val winner = if (p1Score > p2Score) player1Name else player2Name
+                    vm.speakWinnerName(winner)
                 }
             }
         }
     }
 
-    fun recordOutcome(isCorrect: Boolean, pts: Int, explanation: String) {
+    fun recordOutcome(isCorrect: Boolean, deltaPts: Int, explanation: String) {
         if (answeredThisTurn) return
         answeredThisTurn = true
         feedbackPositive = isCorrect
+        val qNow = currentQuestion
+        if (qNow != null) {
+            vm.recordQuestionOutcome(qNow, isCorrect)
+        }
+        val sourceLine = qNow?.source?.takeIf { it.isNotBlank() }?.let { "\nالمصدر: $it" } ?: ""
         if (isCorrect) {
             vm.sounds.playCorrect()
+            vm.speakDialectFeedback("correct")
             if (currentPlayerIndex == 0 || isSoloEndless) {
-                p1Score += pts
+                p1Score = com.tahaddi.aloqool.data.local.ScoringEngine.applyScoreDelta(p1Score, deltaPts)
                 p1Correct += 1
             } else {
-                p2Score += pts
+                p2Score = com.tahaddi.aloqool.data.local.ScoringEngine.applyScoreDelta(p2Score, deltaPts)
                 p2Correct += 1
             }
-            feedbackText = tr(language, "✔ إجابة صحيحة! (+$pts نقطة)\n$explanation", "✔ Correct! (+$pts pts)\n$explanation")
+            feedbackText = tr(language, "✔ إجابة صحيحة! (+$deltaPts نقطة)\n$explanation$sourceLine", "✔ Correct! (+$deltaPts pts)\n$explanation$sourceLine")
         } else {
             vm.sounds.playWrong()
-            feedbackText = tr(language, "✖ إجابة خاطئة أو انتهى الوقت\n$explanation", "✖ Wrong or Timed Out\n$explanation")
+            vm.speakDialectFeedback("wrong")
+            val penalty = if (deltaPts < 0) deltaPts else -com.tahaddi.aloqool.data.local.ScoringEngine.wrongAnswerPenalty(qNow?.difficulty ?: difficulty)
+            if (currentPlayerIndex == 0 || isSoloEndless) {
+                p1Score = com.tahaddi.aloqool.data.local.ScoringEngine.applyScoreDelta(p1Score, penalty)
+            } else {
+                p2Score = com.tahaddi.aloqool.data.local.ScoringEngine.applyScoreDelta(p2Score, penalty)
+            }
+            feedbackText = tr(language, "✖ إجابة خاطئة ($penalty نقطة)\n$explanation$sourceLine", "✖ Wrong ($penalty pts)\n$explanation$sourceLine")
         }
     }
 
     // Countdown timer during active turn
     LaunchedEffect(stage, currentQuestion?.id, answeredThisTurn, openRatingMode) {
-        if (stage != "PLAYING" || answeredThisTurn || openRatingMode) return@LaunchedEffect
+        if (stage != "PLAYING" || currentQuestion == null || answeredThisTurn || openRatingMode) return@LaunchedEffect
         while (secondsLeft > 0) {
             delay(1000)
             secondsLeft -= 1
@@ -184,7 +206,8 @@ fun LocalDuelScreen(
         }
         if (!answeredThisTurn) {
             val exp = if (language == "en") currentQuestion?.explanationEn.orEmpty() else currentQuestion?.explanationAr.orEmpty()
-            recordOutcome(false, 0, exp)
+            val pen = -com.tahaddi.aloqool.data.local.ScoringEngine.wrongAnswerPenalty(currentQuestion?.difficulty ?: difficulty)
+            recordOutcome(false, pen, exp)
         }
     }
 
@@ -201,7 +224,7 @@ fun LocalDuelScreen(
                     IconButton(onClick = onExit) { Icon(Icons.Default.ArrowBack, contentDescription = null) }
                     Column {
                         Text(tr(language, "تحدّي الأسئلة غير المحدودة ∞", "Unlimited Questions Arena ∞"), fontSize = 20.sp, fontWeight = FontWeight.ExtraBold)
-                        Text(tr(language, "بنك أسئلة عميقة بلا تكرار وبلا أسئلة سطحية (11 قسماً)", "Deep zero-repeat, zero-triviality question bank across 11 specialties"), fontSize = 12.sp, color = RoyalGold)
+                        Text(tr(language, "محرك الذكاء: 20 قسماً • 6 مستويات صعوبة • منع تكرار دلالي", "AI Smart Engine: 20 Specialties • 6 Difficulty Tiers • Semantic Zero-Repeat"), fontSize = 12.sp, color = RoyalGold)
                     }
                 }
             }
@@ -290,18 +313,25 @@ fun LocalDuelScreen(
             }
 
             item {
-                Text(tr(language, "مستوى الصعوبة:", "Difficulty:"), fontWeight = FontWeight.Bold)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                    listOf(
-                        "easy" to tr(language, "متقدّم", "Challenging"),
-                        "medium" to tr(language, "عميق", "Deep Pro"),
-                        "very_hard" to tr(language, "نخبة العباقرة", "Genius")
-                    ).forEach { (k, label) ->
+                Text(tr(language, "مستوى الصعوبة (6 مستويات ذكية):", "Difficulty (6 Smart Tiers):"), fontWeight = FontWeight.Bold)
+                androidx.compose.foundation.lazy.LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                    val tiers = listOf(
+                        "very_easy" to tr(language, "سهل جداً", "Very Easy"),
+                        "easy" to tr(language, "سهل", "Easy"),
+                        "medium" to tr(language, "متوسط", "Medium"),
+                        "hard" to tr(language, "صعب", "Hard"),
+                        "very_hard" to tr(language, "صعب جداً", "Very Hard"),
+                        "genius" to tr(language, "العباقرة", "Genius")
+                    )
+                    items(tiers.size) { i ->
+                        val (k, label) = tiers[i]
                         FilterChip(
                             selected = difficulty == k,
-                            onClick = { difficulty = k },
-                            label = { Text(label) },
-                            modifier = Modifier.weight(1f)
+                            onClick = {
+                                difficulty = k
+                                vm.session.preferredDifficulty = k
+                            },
+                            label = { Text(label, fontSize = 12.sp) }
                         )
                     }
                 }
@@ -368,10 +398,35 @@ fun LocalDuelScreen(
         return
     }
 
+    // Honest Exhaustion Card (NEVER silently repeats previously seen questions!)
+    if (exhaustedNotice != null) {
+        Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
+            GameCard3D(accent = RoyalGold, modifier = Modifier.fillMaxWidth()) {
+                Icon(Icons.Default.Verified, contentDescription = null, tint = RoyalGold, modifier = Modifier.size(48.dp))
+                Spacer(Modifier.height(10.dp))
+                Text(tr(language, "أنهيت جميع الأسئلة الجديدة في هذا المستوى!", "All Unseen Questions Completed!"), fontWeight = FontWeight.ExtraBold, fontSize = 18.sp, color = RoyalGold)
+                Spacer(Modifier.height(8.dp))
+                Text(exhaustedNotice!!, fontSize = 14.sp, lineHeight = 22.sp)
+                Spacer(Modifier.height(16.dp))
+                GameButton3D(
+                    text = tr(language, "اختيار قسم أو مستوى صعوبة آخر", "Choose Another Category or Tier"),
+                    icon = Icons.Default.Tune,
+                    onClick = {
+                        exhaustedNotice = null
+                        stage = "SETUP"
+                    },
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+        }
+        return
+    }
+
     // PLAYING STAGE
     val q = currentQuestion ?: return
     val activePlayerName = if (isSoloEndless) tr(language, "وضع لا نهائي ∞", "Endless Solo ∞")
     else if (currentPlayerIndex == 0) player1Name else player2Name
+    var isFavQ by remember(q.id) { mutableStateOf(vm.session.getFavoriteQuestionIds().contains(q.id)) }
 
     LazyColumn(
         modifier = Modifier.fillMaxSize().padding(16.dp),
@@ -380,8 +435,13 @@ fun LocalDuelScreen(
         item {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                 TextButton(onClick = { stage = "SETUP" }) { Text(tr(language, "إنهاء", "Exit")) }
-                Text("∞ ${tr(language, "سؤال", "Q")} #${turnCount + 1}", fontWeight = FontWeight.ExtraBold, color = RoyalGold)
-                Text("⏱ ${secondsLeft}s", fontWeight = FontWeight.ExtraBold, color = if (secondsLeft <= 5) RoyalCrimson else RoyalEmerald)
+                Text("${DesignStudioCatalog.arabicDifficultyName(q.difficulty)} • #${turnCount + 1}", fontWeight = FontWeight.ExtraBold, color = RoyalGold, fontSize = 13.sp)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    IconButton(onClick = { isFavQ = vm.session.toggleFavoriteQuestion(q.id).contains(q.id) }) {
+                        Icon(if (isFavQ) Icons.Default.Bookmark else Icons.Default.BookmarkBorder, contentDescription = null, tint = RoyalGold)
+                    }
+                    Text("⏱ ${secondsLeft}s", fontWeight = FontWeight.ExtraBold, color = if (secondsLeft <= 5) RoyalCrimson else RoyalEmerald)
+                }
             }
         }
 
@@ -389,7 +449,7 @@ fun LocalDuelScreen(
             item {
                 Card(colors = CardDefaults.cardColors(containerColor = RoyalCrimson), shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth()) {
                     Text(
-                        tr(language, "⚡ جولة كسر التعادل #$tieBreakerRound — أسئلة أصعب، لا تعادل!", "⚡ Tie-Breaker #$tieBreakerRound — Harder Questions!"),
+                        tr(language, "⚡ جولة كسر التعادل #$tieBreakerRound — أسئلة عباقرة، لا تعادل!", "⚡ Tie-Breaker #$tieBreakerRound — Genius Questions!"),
                         color = Color.White,
                         fontWeight = FontWeight.ExtraBold,
                         textAlign = TextAlign.Center,
@@ -438,10 +498,15 @@ fun LocalDuelScreen(
                     enabled = !answeredThisTurn,
                     onClick = {
                         val right = idx == q.correctIndex
-                        val speedBonus = ((secondsLeft.toFloat() / timeLimitSec) * 5).roundToInt()
-                        val pts = basePoints(q.difficulty) + speedBonus
+                        val delta = com.tahaddi.aloqool.data.local.ScoringEngine.computeTurnDelta(
+                            difficulty = q.difficulty,
+                            isCorrect = right,
+                            remainingSec = secondsLeft,
+                            timeLimitSec = timeLimitSec,
+                            isTieBreaker = isTieBreaker
+                        )
                         val exp = if (language == "en") q.explanationEn else q.explanationAr
-                        recordOutcome(right, pts, exp)
+                        recordOutcome(right, delta, exp)
                     },
                     modifier = Modifier.fillMaxWidth()
                 )

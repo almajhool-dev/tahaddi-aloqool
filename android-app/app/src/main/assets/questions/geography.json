@@ -1,0 +1,1276 @@
+[
+  {
+    "id": "geography_very_easy_001",
+    "categoryId": "geography",
+    "difficulty": "very_easy",
+    "questionType": "objective",
+    "textAr": "ما اسم المضيق البحري الذي يفصل بين إسبانيا في أوروبا والمغرب في أفريقيا؟",
+    "textEn": "Which narrow strait separates Spain in Europe from Morocco in Africa?",
+    "optionsAr": [
+      "مضيق جبل طارق",
+      "مضيق البوسفور",
+      "مضيق باب المندب",
+      "مضيق ملقا"
+    ],
+    "optionsEn": [
+      "Strait of Gibraltar",
+      "Bosphorus Strait",
+      "Bab el-Mandeb",
+      "Strait of Malacca"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "يربط مضيق جبل طارق بين المحيط الأطلسي والبحر المتوسط، وسُمي تيمّناً بالقائد طارق بن زياد.",
+    "explanationEn": "The Strait of Gibraltar connects the Atlantic Ocean to the Mediterranean Sea and is named after Tariq ibn Ziyad.",
+    "source": "أطلس الجغرافيا الطبيعية والسياسية الدولي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "geography_very_easy_002",
+    "categoryId": "geography",
+    "difficulty": "very_easy",
+    "questionType": "objective",
+    "textAr": "ما هو أعمق خندق بحري معروف في محيطات الأرض؟",
+    "textEn": "What is the deepest known trench in Earth's oceans?",
+    "optionsAr": [
+      "خندق تونغا",
+      "خندق ماريانا",
+      "خندق بورتوريكو",
+      "خندق جاوة"
+    ],
+    "optionsEn": [
+      "Tonga Trench",
+      "Mariana Trench",
+      "Puerto Rico Trench",
+      "Java Trench"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "يقع خندق ماريانا في غرب المحيط الهادئ، وتصل أعمق نقطة فيه (تشالنجر ديب) إلى نحو 10,984 متراً تحت سطح البحر.",
+    "explanationEn": "Located in the western Pacific Ocean, the Mariana Trench reaches nearly 11,000 meters deep at the Challenger Deep.",
+    "source": "أطلس الجغرافيا الطبيعية والسياسية الدولي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "geography_very_easy_003",
+    "categoryId": "geography",
+    "difficulty": "very_easy",
+    "questionType": "objective",
+    "textAr": "ما اسم الممر المائي الاصطناعي في مصر الذي يربط بين البحر المتوسط والبحر الأحمر؟",
+    "textEn": "Which artificial waterway in Egypt links the Mediterranean Sea directly to the Red Sea?",
+    "optionsAr": [
+      "قناة بنما",
+      "قناة كيل",
+      "قناة السويس",
+      "قناة كورنث"
+    ],
+    "optionsEn": [
+      "Panama Canal",
+      "Kiel Canal",
+      "Suez Canal",
+      "Corinth Canal"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "افتُتحت قناة السويس عام 1869 واختصرت رحلات السفن بين أوروبا وآسيا من دون الحاجة للدوران حول أفريقيا.",
+    "explanationEn": "Opened in 1869, the Suez Canal provides the shortest maritime route between Europe and Asia without rounding Africa.",
+    "source": "أطلس الجغرافيا الطبيعية والسياسية الدولي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "geography_very_easy_004",
+    "categoryId": "geography",
+    "difficulty": "very_easy",
+    "questionType": "objective",
+    "textAr": "أي سلسلة جبلية تُعد الحد الجغرافي الطبيعي التقليدي الفاصل بين أوروبا وآسيا؟",
+    "textEn": "Which mountain range forms the traditional natural boundary between Europe and Asia?",
+    "optionsAr": [
+      "جبال الألب",
+      "جبال الأنديز",
+      "جبال روكي",
+      "جبال الأورال"
+    ],
+    "optionsEn": [
+      "The Alps",
+      "The Andes",
+      "The Rocky Mountains",
+      "The Ural Mountains"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "تمتد جبال الأورال من الشمال إلى الجنوب عبر غرب روسيا لتفصل تقليدياً بين الشطرين الأوروبي والآسيوي.",
+    "explanationEn": "Running roughly north to south through western Russia, the Ural Mountains mark the conventional dividing line between Europe and Asia.",
+    "source": "أطلس الجغرافيا الطبيعية والسياسية الدولي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "geography_very_easy_005",
+    "categoryId": "geography",
+    "difficulty": "very_easy",
+    "questionType": "objective",
+    "textAr": "ما هي أكبر جزيرة في العالم (باستثناء الكتلة القارية لأستراليا)؟",
+    "textEn": "What is the largest island in the world (excluding continental landmasses such as Australia)?",
+    "optionsAr": [
+      "غرينلاند",
+      "مدغشقر",
+      "بورنيو",
+      "غينيا الجديدة"
+    ],
+    "optionsEn": [
+      "Greenland",
+      "Madagascar",
+      "Borneo",
+      "New Guinea"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "تزيد مساحة غرينلاند على 2.16 مليون كيلومتر مربع، وهي إقليم يتمتع بالحكم الذاتي ضمن مملكة الدنمارك.",
+    "explanationEn": "Greenland spans over 2.16 million square kilometers, making it Earth's largest non-continental island.",
+    "source": "أطلس الجغرافيا الطبيعية والسياسية الدولي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "geography_easy_001",
+    "categoryId": "geography",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "أي دولة في العالم تمتلك أطول خط ساحلي بحري على الإطلاق؟",
+    "textEn": "Which country has the longest coastline in the world?",
+    "optionsAr": [
+      "إندونيسيا",
+      "كندا",
+      "أستراليا",
+      "النرويج"
+    ],
+    "optionsEn": [
+      "Indonesia",
+      "Canada",
+      "Australia",
+      "Norway"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "بفضل آلاف الجزر والخلجان القطبية، يتجاوز طول السواحل الكندية 202,000 كيلومتر، وهو الأطول عالمياً.",
+    "explanationEn": "With its vast Arctic archipelago and indented shores, Canada has over 202,000 km of coastline—the longest on Earth.",
+    "source": "أطلس الجغرافيا الطبيعية والسياسية الدولي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "geography_easy_002",
+    "categoryId": "geography",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "ما اسم المضيق البحري الاستراتيجي الذي يربط بين البحر الأحمر وخليج عدن، ويفصل بين شبه الجزيرة العربية (اليمن) والقرن الأفريقي؟",
+    "textEn": "Which strategic maritime strait connects the Red Sea to the Gulf of Aden, separating the Arabian Peninsula (Yemen) from the Horn of Africa?",
+    "optionsAr": [
+      "مضيق البوسفور",
+      "مضيق ملقا",
+      "مضيق باب المندب",
+      "مضيق الدردنيل"
+    ],
+    "optionsEn": [
+      "Bosphorus Strait",
+      "Strait of Malacca",
+      "Bab el-Mandeb",
+      "Dardanelles"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "يبلغ عرض مضيق باب المندب نحو 30 كيلومتراً فقط، ويُعد شرياناً حيوياً للتجارة البحرية العالمية المتجهة عبر البحر الأحمر وقناة السويس.",
+    "explanationEn": "Only about 30 kilometers wide, the Bab el-Mandeb strait is a vital choke point for global maritime trade transiting the Red Sea and Suez Canal.",
+    "source": "أطلس الجغرافيا الطبيعية والسياسية الدولي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "geography_easy_003",
+    "categoryId": "geography",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "أين تقع أخفض نقطة يابسة مكشوفة على سطح كوكب الأرض، إذ تنخفض بأكثر من 430 متراً تحت مستوى سطح البحر؟",
+    "textEn": "Where is the lowest dry land elevation on Earth's surface located, sitting more than 430 meters below sea level?",
+    "optionsAr": [
+      "وادي الموت في كاليفورنيا",
+      "منخفض القطارة في مصر",
+      "منخفض توربان في الصين",
+      "ساحل البحر الميت في غور الأردن"
+    ],
+    "optionsEn": [
+      "Death Valley in California",
+      "Qattara Depression in Egypt",
+      "Turpan Depression in China",
+      "The Dead Sea shoreline in the Jordan Rift Valley"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "يقع البحر الميت ضمن أخدود وادي الأردن الصدعي، وتجعله ملوحته الفائقة وانخفاضه الجغرافي الفريد أخفض منطقة يابسة غير مغطاة بالجليد على سطح الأرض.",
+    "explanationEn": "Situated in the Jordan Rift Valley, the hypersaline Dead Sea's shoreline forms the lowest exposed land elevation on Earth.",
+    "source": "أطلس الجغرافيا الطبيعية والسياسية الدولي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "geography_easy_004",
+    "categoryId": "geography",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "ما اسم الدولة الحبيسة المزدوجة في آسيا الوسطى التي لا تحدها إلا دول حبيسة مثلها، إلى جانب ليختنشتاين في أوروبا؟",
+    "textEn": "Which Central Asian nation is one of the world's only two doubly landlocked countries (alongside Liechtenstein)?",
+    "optionsAr": [
+      "أوزبكستان",
+      "كازاخستان",
+      "قرغيزستان",
+      "طاجيكستان"
+    ],
+    "optionsEn": [
+      "Uzbekistan",
+      "Kazakhstan",
+      "Kyrgyzstan",
+      "Tajikistan"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "أوزبكستان وليختنشتاين هما الدولتان الوحيدتان في العالم اللتان يجب عبور حدود دولتين على الأقل للوصول منهما إلى محيط مفتوح.",
+    "explanationEn": "Uzbekistan and Liechtenstein are the only two doubly landlocked countries on Earth.",
+    "source": "أطلس الجغرافيا الطبيعية والسياسية الدولي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "geography_easy_005",
+    "categoryId": "geography",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "أي مضيق بحري استراتيجي يفصل بين جزيرة سومطرة الإندونيسية وشبه جزيرة الملايو ويمر عبره قرابة ربع التجارة البحرية العالمية؟",
+    "textEn": "Which strategic strait separates Sumatra from the Malay Peninsula and carries roughly a quarter of global maritime trade?",
+    "optionsAr": [
+      "مضيق سوندا",
+      "مضيق ملقا",
+      "مضيق لومبوك",
+      "مضيق توريس"
+    ],
+    "optionsEn": [
+      "Sunda Strait",
+      "Strait of Malacca",
+      "Lombok Strait",
+      "Torres Strait"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "يعد مضيق ملقا أقصر ممر بحري يربط المحيط الهندي ببحر الصين الجنوبي والمحيط الهادئ.",
+    "explanationEn": "The Strait of Malacca is the primary shipping lane linking the Indian Ocean to the Pacific.",
+    "source": "أطلس الجغرافيا الطبيعية والسياسية الدولي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "geography_easy_006",
+    "categoryId": "geography",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "أي مدينة عراقية قديمة كانت عاصمة مملكة المناذرة العربية وحلقة وصل ثقافية بين الجزيرة العربية وبلاد الرافدين قبل الإسلام؟",
+    "textEn": "Which ancient Iraqi city served as the capital of the Arab Lakhmid Kingdom prior to Islam?",
+    "optionsAr": [
+      "الأنبار",
+      "واسط",
+      "الحيرة",
+      "المدائن"
+    ],
+    "optionsEn": [
+      "Al-Anbar",
+      "Wasit",
+      "Al-Hirah",
+      "Ctesiphon"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "كانت الحيرة قرب الكوفة حاضرة المناذرة ومركزاً للشعر العربي والخط والترجمة قبل الإسلام.",
+    "explanationEn": "Al-Hirah near modern Kufa was the cultural and political capital of the Lakhmids.",
+    "source": "أطلس الجغرافيا الطبيعية والسياسية الدولي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "geography_easy_007",
+    "categoryId": "geography",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "أي تيار محيطي دافئ ينبع من خليج المكسيك ويعبر الأطلسي ليجعل مناخ غرب أوروبا أدفأ بكثير من مناطق تقع على نفس خط العرض في كندا؟",
+    "textEn": "Which warm Atlantic ocean current originates in the Gulf of Mexico and keeps Western Europe far milder than similar latitudes in Canada?",
+    "optionsAr": [
+      "تيار همبولت",
+      "تيار بنغيلا",
+      "تيار لابرادور",
+      "تيار الخليج (Gulf Stream)"
+    ],
+    "optionsEn": [
+      "Humboldt Current",
+      "Benguela Current",
+      "Labrador Current",
+      "The Gulf Stream"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "ينقل تيار الخليج كميات هائلة من الحرارة المدارية نحو شمال شرق الأطلسي فيلطف شتاء أوروبا الغربية.",
+    "explanationEn": "The Gulf Stream transports tropical heat northeastward, moderating Western European winters.",
+    "source": "أطلس الجغرافيا الطبيعية والسياسية الدولي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "geography_easy_008",
+    "categoryId": "geography",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "في أي معركة بحرية عام 1571م اشتبك الأسطول العثماني مع أسطول «العصبة المقدسة» الأوروبية قبالة سواحل اليونان وكانت آخر معركة كبرى للسفن ذات المجاديف؟",
+    "textEn": "In which 1571 naval battle off Greece did the Ottoman fleet clash with the European Holy League in the last major battle of rowing galleys?",
+    "optionsAr": [
+      "معركة ليبانتو",
+      "معركة بروزة",
+      "معركة نافارين",
+      "معركة جربة"
+    ],
+    "optionsEn": [
+      "Battle of Lepanto",
+      "Battle of Preveza",
+      "Battle of Navarino",
+      "Battle of Djerba"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "دارت معركة ليبانتو عام 1571م في خليج باتراس وكانت نقطة تحول في توازن القوى البحرية بالمتوسط.",
+    "explanationEn": "The Battle of Lepanto (1571) was a decisive galley battle in the Gulf of Patras.",
+    "source": "أطلس الجغرافيا الطبيعية والسياسية الدولي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "geography_easy_009",
+    "categoryId": "geography",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "أي ظاهرة جيولوجية كبرى تمتد من بلاد الشام عبر البحر الأحمر إلى شرق أفريقيا وتعمل ببطء على شق القارة الأفريقية إلى صفيحتين؟",
+    "textEn": "Which massive tectonic fracture runs from the Levant through the Red Sea into East Africa, slowly splitting the African plate?",
+    "optionsAr": [
+      "صدع سان أندرياس",
+      "الأخدود الأفريقي العظيم",
+      "حيد وسط الأطلسي",
+      "خندق تونغا"
+    ],
+    "optionsEn": [
+      "San Andreas Fault",
+      "Great Rift Valley (East African Rift)",
+      "Mid-Atlantic Ridge",
+      "Tonga Trench"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "الأخدود الأفريقي العظيم صدع تكتوني تباعدي يضم البحر الميت والبحر الأحمر وبحيرات شرق أفريقيا الكبرى.",
+    "explanationEn": "The Great Rift Valley is a divergent plate boundary stretching from the Levant to Mozambique.",
+    "source": "أطلس الجغرافيا الطبيعية والسياسية الدولي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "geography_easy_010",
+    "categoryId": "geography",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "ما اسم الحوض المائي الداخلي المغلق الأكبر في العالم، والذي يصب فيه نهر الفولغا دون أي منفذ إلى المحيطات؟",
+    "textEn": "What is the world's largest endorheic (closed) water body, fed chiefly by the Volga River with no ocean outlet?",
+    "optionsAr": [
+      "بحر آرال",
+      "البحر الميت",
+      "بحر قزوين",
+      "بحيرة تشاد"
+    ],
+    "optionsEn": [
+      "Aral Sea",
+      "Dead Sea",
+      "Caspian Sea",
+      "Lake Chad"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "يمثل بحر قزوين أكبر مسطح مائي داخلي مغلق على الأرض ويستمد نحو 80% من مياهه من نهر الفولغا.",
+    "explanationEn": "The Caspian Sea is Earth's largest enclosed inland water body, receiving ~80% of its inflow from the Volga.",
+    "source": "أطلس الجغرافيا الطبيعية والسياسية الدولي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "geography_easy_011",
+    "categoryId": "geography",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "ما اسم الممر المائي الضيق الذي يربط البحر الأسود ببحر مرمرة ويشطر مدينة إسطنبول بين قارتي آسيا وأوروبا؟",
+    "textEn": "Which narrow waterway connects the Black Sea to the Sea of Marmara and divides Istanbul between Europe and Asia?",
+    "optionsAr": [
+      "مضيق الدردنيل",
+      "مضيق كيرتش",
+      "مضيق أوترانتو",
+      "مضيق البوسفور"
+    ],
+    "optionsEn": [
+      "Dardanelles Strait",
+      "Kerch Strait",
+      "Strait of Otranto",
+      "Bosphorus Strait"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "يعد مضيق البوسفور أضيق مضيق في العالم يُستخدم للملاحة الدولية إذ يصل أضيق مواضعه إلى نحو 700 متر.",
+    "explanationEn": "The Bosphorus is the world's narrowest strait used for international navigation (~700m at its narrowest).",
+    "source": "أطلس الجغرافيا الطبيعية والسياسية الدولي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "geography_medium_001",
+    "categoryId": "geography",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "ما هو النهر الرئيسي الوحيد في العالم الذي يعبر خط الاستواء مرتين في مساره؟",
+    "textEn": "Which is the only major river in the world that crosses the Equator twice?",
+    "optionsAr": [
+      "نهر الكونغو",
+      "نهر النيل",
+      "نهر الأمازون",
+      "نهر النيجر"
+    ],
+    "optionsEn": [
+      "Congo River",
+      "Nile River",
+      "Amazon River",
+      "Niger River"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "يتجه نهر الكونغو شمالاً عابراً خط الاستواء ثم ينعطف غرباً وجنوباً ليعبره مرة ثانية قبل أن يصب في المحيط الأطلسي، وهو أيضاً أعمق أنهار العالم.",
+    "explanationEn": "The Congo River arches northward across the Equator and curves southward to cross it a second time; it is also the world's deepest river.",
+    "source": "أطلس الجغرافيا الطبيعية والسياسية الدولي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "geography_medium_002",
+    "categoryId": "geography",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "إلى جانب ليختنشتاين، ما هي الدولة الأخرى الوحيدة في العالم التي تُصنّف «حبيسة مزدوجة» (محاطة بدول حبيسة فقط)؟",
+    "textEn": "Alongside Liechtenstein, which is the only other doubly landlocked country in the world (surrounded solely by landlocked countries)?",
+    "optionsAr": [
+      "كازاخستان",
+      "أوزبكستان",
+      "منغوليا",
+      "أفغانستان"
+    ],
+    "optionsEn": [
+      "Kazakhstan",
+      "Uzbekistan",
+      "Mongolia",
+      "Afghanistan"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "تحتاج للعبور عبر دولتين على الأقل للوصول إلى محيط مفتوح انطلاقاً من أوزبكستان أو ليختنشتاين، ما يجعلهما الدولتين الحبيستين المزدوجتين الوحيدتين.",
+    "explanationEn": "Uzbekistan and Liechtenstein are the only two nations on Earth requiring crossing at least two national borders to reach an open ocean.",
+    "source": "أطلس الجغرافيا الطبيعية والسياسية الدولي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "geography_medium_003",
+    "categoryId": "geography",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "ما اسم المضيق الاستراتيجي الذي يربط بين الخليج العربي وخليج عُمان؟",
+    "textEn": "Which strategic waterway connects the Persian/Arabian Gulf to the Gulf of Oman?",
+    "optionsAr": [
+      "مضيق باب المندب",
+      "مضيق تيران",
+      "مضيق هرمز",
+      "مضيق الدردنيل"
+    ],
+    "optionsEn": [
+      "Bab el-Mandeb",
+      "Straits of Tiran",
+      "Strait of Hormuz",
+      "Dardanelles Strait"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "يمثل مضيق هرمز أحد أهم الممرات البحرية في العالم، إذ يمر عبره جزء كبير من تجارة النفط والغاز العالمية.",
+    "explanationEn": "The Strait of Hormuz links the Gulf to the Gulf of Oman and is one of the world's most vital energy transit chokepoints.",
+    "source": "أطلس الجغرافيا الطبيعية والسياسية الدولي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "geography_medium_004",
+    "categoryId": "geography",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "من هو المستكشف البرتغالي الذي قاد أول رحلة بحرية أوروبية تدور حول الطرف الجنوبي لأفريقيا وتصل مباشرة إلى الهند عام 1498؟",
+    "textEn": "Which Portuguese navigator commanded the first European voyage to sail around southern Africa and reach India by sea in 1498?",
+    "optionsAr": [
+      "كريستوفر كولومبوس",
+      "فرديناند ماجلان",
+      "بارتولوميو دياز",
+      "فاسكو دا غاما"
+    ],
+    "optionsEn": [
+      "Christopher Columbus",
+      "Ferdinand Magellan",
+      "Bartolomeu Dias",
+      "Vasco da Gama"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "وصل فاسكو دا غاما إلى كاليكوت على الساحل الهندي في مايو 1498م، فاتحاً الطريق البحري المباشر بين أوروبا وآسيا.",
+    "explanationEn": "Vasco da Gama reached Calicut on India's Malabar Coast in May 1498, opening a direct sea route from Europe to Asia.",
+    "source": "أطلس الجغرافيا الطبيعية والسياسية الدولي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "geography_medium_005",
+    "categoryId": "geography",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "ما اسم المضيق البحري الضيق الذي يفصل بين قارة آسيا (روسيا) وقارة أمريكا الشمالية (ألاسكا)؟",
+    "textEn": "What is the name of the narrow strait separating Asia (Russia) from North America (Alaska)?",
+    "optionsAr": [
+      "مضيق بيرنغ",
+      "مضيق ماجلان",
+      "مضيق ديفيس",
+      "مضيق كوك"
+    ],
+    "optionsEn": [
+      "Bering Strait",
+      "Strait of Magellan",
+      "Davis Strait",
+      "Cook Strait"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "يبلغ عرض مضيق بيرنغ في أضيق نقطة نحو 82 كيلومتراً، ويربط المحيط الهادئ بالمحيط المتجمد الشمالي.",
+    "explanationEn": "Only about 82 km wide at its narrowest point, the Bering Strait separates Russia and Alaska and connects the Pacific and Arctic oceans.",
+    "source": "أطلس الجغرافيا الطبيعية والسياسية الدولي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "geography_medium_006",
+    "categoryId": "geography",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "ما اسم الصحراء الواقعة في شمال دولة تشيلي والتي تُصنّف علمياً بأنها أكثر الصحارى غير القطبية جفافاً على وجه الأرض؟",
+    "textEn": "Which desert in northern Chile is scientifically recognized as the driest non-polar desert on Earth?",
+    "optionsAr": [
+      "صحراء جوبي",
+      "صحراء أتاكاما",
+      "صحراء ناميب",
+      "صحراء الربع الخالي"
+    ],
+    "optionsEn": [
+      "Gobi Desert",
+      "Atacama Desert",
+      "Namib Desert",
+      "Rub' al Khali"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "تقع صحراء أتاكاما في ظل المطر بين جبال الأنديز وتيار همبولت البارد في المحيط الهادئ، ما يجعل سماءها شديدة الصفاء وموطناً لأضخم المراصد الفلكية في العالم.",
+    "explanationEn": "Trapped in a double rain shadow between the Andes and the cold Humboldt Current, the hyper-arid Atacama Desert offers crystal-clear skies ideal for major astronomical observatories.",
+    "source": "أطلس الجغرافيا الطبيعية والسياسية الدولي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "geography_hard_001",
+    "categoryId": "geography",
+    "difficulty": "hard",
+    "questionType": "objective",
+    "textAr": "ما اسم النقش الجبلي ثلاثي اللغات (الفارسية القديمة والعيلامية والبابلية) في غرب إيران الذي لعِبَ الدور نفسه لحجر رشيد في فك رموز الكتابة المسمارية؟",
+    "textEn": "Which trilingual rock inscription in western Iran (Old Persian, Elamite, Babylonian) served as the 'Rosetta Stone' for deciphering cuneiform?",
+    "optionsAr": [
+      "نقش رستم",
+      "مسلة شلمنصر",
+      "نقش بيستون",
+      "ألواح إيبلا"
+    ],
+    "optionsEn": [
+      "Naqsh-e Rostam",
+      "Black Obelisk of Shalmaneser",
+      "Behistun Inscription",
+      "Ebla Tablets"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "أمر داريوس الأول بنحت نقش بيستون نحو 520 ق.م، واستعان به هنري رولنسون في القرن التاسع عشر لفك شيفرة المسمارية.",
+    "explanationEn": "Commissioned by Darius I (~520 BCE), the Behistun Inscription enabled Henry Rawlinson to decipher cuneiform.",
+    "source": "أطلس الجغرافيا الطبيعية والسياسية الدولي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "geography_hard_002",
+    "categoryId": "geography",
+    "difficulty": "hard",
+    "questionType": "objective",
+    "textAr": "ما اسم أعمق نقطة معروفة في المحيط الأطلسي وتقع في خندق بورتوريكو بعمق يتجاوز 8,300 متر؟",
+    "textEn": "What is the deepest known point in the Atlantic Ocean, located in the Puerto Rico Trench at over 8,300 meters?",
+    "optionsAr": [
+      "أعماق تشالنجر",
+      "أعماق هوريزون",
+      "أعماق مولوي",
+      "أعماق ميلووكي (Milwaukee Deep)"
+    ],
+    "optionsEn": [
+      "Challenger Deep",
+      "Horizon Deep",
+      "Molloy Deep",
+      "Milwaukee Deep"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "تقع أعماق ميلووكي في خندق بورتوريكو شمال الجزيرة بينما تقع أعماق تشالنجر في المحيط الهادئ.",
+    "explanationEn": "Milwaukee Deep lies in the Puerto Rico Trench, the deepest point of the Atlantic Ocean.",
+    "source": "أطلس الجغرافيا الطبيعية والسياسية الدولي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "geography_hard_003",
+    "categoryId": "geography",
+    "difficulty": "hard",
+    "questionType": "objective",
+    "textAr": "أي جزيرة هي الوحيدة في العالم التي تتقاسم السيادة على أراضيها ثلاث دول مستقلة في وقت واحد؟",
+    "textEn": "Which island is the only one on Earth divided politically among three sovereign nations?",
+    "optionsAr": [
+      "جزيرة بورنيو",
+      "جزيرة غينيا الجديدة",
+      "جزيرة تيمور",
+      "جزيرة هيسبانيولا"
+    ],
+    "optionsEn": [
+      "Borneo",
+      "New Guinea",
+      "Timor",
+      "Hispaniola"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "تتقاسم جزيرة بورنيو كل من إندونيسيا (كاليمانتان) وماليزيا (صباح وسراوق) وسلطنة بروناي.",
+    "explanationEn": "Borneo is shared by Indonesia, Malaysia, and Brunei.",
+    "source": "أطلس الجغرافيا الطبيعية والسياسية الدولي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "geography_hard_004",
+    "categoryId": "geography",
+    "difficulty": "hard",
+    "questionType": "objective",
+    "textAr": "ما الاسم الذي يُطلق على الظاهرة الجغرافية التي يتدفق فيها نهر في اتجاه واحد ثم ينقسم طبيعياً ليصب في حوضين نهريين أو محيطين مختلفين كما في قناة كاسيكياري بأمريكا الجنوبية؟",
+    "textEn": "What geographic phenomenon occurs when a river naturally splits to drain into two distinct major basins, exemplified by South America's Casiquiare Canal?",
+    "optionsAr": [
+      "الأسر النهري",
+      "التشعب النهري (River Bifurcation)",
+      "الدلتا المقلوبة",
+      "التعرج النهري"
+    ],
+    "optionsEn": [
+      "Stream Capture",
+      "River Bifurcation",
+      "Inverted Delta",
+      "Meander Cutoff"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "تربط قناة كاسيكياري الطبيعية بين حوض نهر أورينوكو وحوض نهر الأمازون في أكبر تشعب نهري طبيعي بالعالم.",
+    "explanationEn": "The Casiquiare Canal is the largest natural river bifurcation, linking the Orinoco and Amazon basins.",
+    "source": "أطلس الجغرافيا الطبيعية والسياسية الدولي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "geography_hard_005",
+    "categoryId": "geography",
+    "difficulty": "hard",
+    "questionType": "objective",
+    "textAr": "أي اتفاقية دولية عام 1936م منحت تركيا السيادة الكاملة على مضيقي البوسفور والدردنيل ونظمت مرور السفن الحربية إلى البحر الأسود؟",
+    "textEn": "Which 1936 convention restored Turkish control over the Bosphorus and Dardanelles and regulates naval transit into the Black Sea?",
+    "optionsAr": [
+      "اتفاقية لوزان",
+      "اتفاقية سايكس بيكو",
+      "اتفاقية مونترو",
+      "اتفاقية سان ريمو"
+    ],
+    "optionsEn": [
+      "Treaty of Lausanne",
+      "Sykes–Picot Agreement",
+      "Montreux Convention",
+      "San Remo Conference"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "ما زالت اتفاقية مونترو لعام 1936م هي الإطار القانوني الدولي النافذ لتنظيم عبور السفن الحربية والتجارية عبر المضائق التركية.",
+    "explanationEn": "The 1936 Montreux Convention remains the governing international law for the Turkish Straits.",
+    "source": "أطلس الجغرافيا الطبيعية والسياسية الدولي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "geography_hard_006",
+    "categoryId": "geography",
+    "difficulty": "hard",
+    "questionType": "objective",
+    "textAr": "ما الدولة التي تضم أطول سلسلة جبلية غير منقطعة فوق سطح الأرض على اليابسة (جبال الأنديز) وتمتد عبر 7 دول في أمريكا الجنوبية؟",
+    "textEn": "Which nation hosts the highest peak of the Andes (Aconcagua, 6,961 m), the tallest mountain outside Asia?",
+    "optionsAr": [
+      "تشيلي",
+      "بيرو",
+      "بوليفيا",
+      "الأرجنتين"
+    ],
+    "optionsEn": [
+      "Chile",
+      "Peru",
+      "Bolivia",
+      "Argentina"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "تقع قمة أكونكاغوا (6,961م) بالكامل داخل مقاطعة ميندوزا الأرجنتينية وهي أعلى قمة في نصفي الكرة الغربي والجنوبي.",
+    "explanationEn": "Aconcagua (6,961 m) lies entirely in Mendoza Province, Argentina, the highest peak outside Asia.",
+    "source": "أطلس الجغرافيا الطبيعية والسياسية الدولي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "geography_hard_007",
+    "categoryId": "geography",
+    "difficulty": "hard",
+    "questionType": "objective",
+    "textAr": "ما هي الدولة التي تقع أراضيها في أقصى الشرق وأقصى الغرب الجغرافي في آن واحد لأن خط الطول 180 درجة يعبر أرخبيلها، كما تقع في جميع أنصاف الكرة الأربعة؟",
+    "textEn": "Which Pacific island nation is the ONLY sovereign state spanning all four hemispheres (Northern, Southern, Eastern, and Western)?",
+    "optionsAr": [
+      "كيريباتي",
+      "فيجي",
+      "ساموا",
+      "توفالو"
+    ],
+    "optionsEn": [
+      "Kiribati",
+      "Fiji",
+      "Samoa",
+      "Tuvalu"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "تمتد جزر كيريباتي على جانبي خط الاستواء وخط الطول 180 درجة معاً، ما يجعلها الدولة الوحيدة الواقعة في الأنصاف الأربعة للأرض.",
+    "explanationEn": "Kiribati straddles both the Equator and the 180th meridian, making it the only country in all four hemispheres.",
+    "source": "أطلس الجغرافيا الطبيعية والسياسية الدولي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "geography_hard_008",
+    "categoryId": "geography",
+    "difficulty": "hard",
+    "questionType": "objective",
+    "textAr": "أي معاهدة عام 1713م أنهت حرب الخلافة الإسبانية ومنحت بريطانيا السيادة على جبل طارق واحتكار تجارة «الأسيينتو»؟",
+    "textEn": "Which 1713 treaty ended the War of the Spanish Succession and ceded Gibraltar to Great Britain?",
+    "optionsAr": [
+      "معاهدة ريسويك",
+      "معاهدة أوترخت",
+      "معاهدة باريس",
+      "معاهدة إيكس لا شابيل"
+    ],
+    "optionsEn": [
+      "Treaty of Ryswick",
+      "Treaty of Utrecht",
+      "Treaty of Paris",
+      "Treaty of Aix-la-Chapelle"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "أعادت معاهدة أوترخت رسم الخريطة الأوروبية وبدأت صعود الإمبراطورية البحرية البريطانية.",
+    "explanationEn": "The 1713 Treaty of Utrecht transferred Gibraltar and Menorca to Britain and reshaped Europe's balance of power.",
+    "source": "أطلس الجغرافيا الطبيعية والسياسية الدولي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "geography_very_hard_001",
+    "categoryId": "geography",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "ما اسم آخر ملوك بابل المستقلة الذي عُرف بولعه بالآثار والتنقيب عن معابد أسلافه، وأقام عشر سنوات في واحة «تيماء» بشمال الجزيرة العربية تاركاً ابنه بلشاصر نائباً عنه في بابل؟",
+    "textEn": "Who was the last independent king of Babylon, famed as 'the first archaeologist', who spent ten years residing in Tayma (Arabia) leaving Belshazzar as regent?",
+    "optionsAr": [
+      "نرغال شراصر",
+      "أمير مردوخ",
+      "نبونيد (نابونيدوس)",
+      "لاباشي مردوخ"
+    ],
+    "optionsEn": [
+      "Neriglissar",
+      "Amel-Marduk",
+      "Nabonidus",
+      "Labashi-Marduk"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "حكم نبونيد (556–539 ق.م) واصطدم بكهنة مردوخ لرفعه شأن الإله «سين»، قبل أن يدخل كورش الأخميني بابل عام 539 ق.م.",
+    "explanationEn": "Nabonidus (556–539 BCE) elevated the moon god Sin and ruled from Tayma for a decade before Cyrus took Babylon.",
+    "source": "أطلس الجغرافيا الطبيعية والسياسية الدولي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "geography_very_hard_002",
+    "categoryId": "geography",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "في الجغرافيا السياسية، ما اسم الممر الجبلي الضيق الذي منحته بريطانيا وروسيا القيصرية لأفغانستان عام 1895م كمنطقة عازلة تمنع التماس الحدودي بين إمبراطوريتيهما؟",
+    "textEn": "Which narrow Afghan panhandle was created in 1895 as a buffer strip separating British India from the Russian Empire?",
+    "optionsAr": [
+      "ممر خيبر",
+      "ممر بولان",
+      "ممر كاراكورام",
+      "ممر واخان"
+    ],
+    "optionsEn": [
+      "Khyber Pass",
+      "Bolan Pass",
+      "Karakoram Pass",
+      "Wakhan Corridor"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "يفصل ممر واخان اليوم بين طاجيكستان وباكستان ويمنح أفغانستان حدوداً جبلية قصيرة مع الصين.",
+    "explanationEn": "The Wakhan Corridor was carved during the Great Game to keep Russian Turkestan and British India apart.",
+    "source": "أطلس الجغرافيا الطبيعية والسياسية الدولي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "geography_very_hard_003",
+    "categoryId": "geography",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "أي مدينة محصنة على نهر دجلة شمال الموصل كانت آخر معقل للآشوريين؟ بل أي مدينة في شمال سوريا صمد فيها آخر ملوك آشور «آشور أوباليط الثاني» بعد سقوط نينوى حتى عام 609 ق.م؟",
+    "textEn": "In which northern Mesopotamian city did the last Assyrian king, Ashur-uballit II, establish a rump capital after Nineveh fell until 609 BCE?",
+    "optionsAr": [
+      "حران",
+      "كركميش",
+      "أربيل",
+      "دور شروكين"
+    ],
+    "optionsEn": [
+      "Harran",
+      "Carchemish",
+      "Arbela",
+      "Dur-Sharrukin"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "انسحب بقايا الجيش الآشوري بقيادة آشور أوباليط الثاني إلى حران وحاول المصريون إسنادهم قبل سقوطها عام 609 ق.م ثم معركة كركميش 605 ق.م.",
+    "explanationEn": "Ashur-uballit II made his last stand at Harran (612–609 BCE) before the final Babylonian victory at Carchemish (605 BCE).",
+    "source": "أطلس الجغرافيا الطبيعية والسياسية الدولي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "geography_very_hard_004",
+    "categoryId": "geography",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "في علم المناخ والجغرافيا، ما اسم النطاق الاستوائي الضيق من الضغط المنخفض حيث تلتقي الرياح التجارية الشمالية الشرقية والجنوبية الشرقية وتتشكل عواصف رعدية كثيفة؟",
+    "textEn": "In climatology, what is the narrow equatorial low-pressure belt where Northern and Southern Hemisphere trade winds converge?",
+    "optionsAr": [
+      "خلايا فيريل",
+      "منطقة التقارب بين المدارين (ITCZ)",
+      "تيار النفاث القطبي",
+      "نطاق عروض الخيل"
+    ],
+    "optionsEn": [
+      "Ferrel Cell",
+      "Intertropical Convergence Zone (ITCZ)",
+      "Polar Jet Stream",
+      "Horse Latitudes"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "تُعرف منطقة التقارب بين المدارين بحرياً بـ«الركود الاستوائي» (Doldrums) وتتحرك شمالاً وجنوباً موسمياً فتصنع مواسم المونسون.",
+    "explanationEn": "Known to sailors as the Doldrums, the ITCZ shifts seasonally and drives tropical monsoon rainfall.",
+    "source": "أطلس الجغرافيا الطبيعية والسياسية الدولي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "geography_very_hard_005",
+    "categoryId": "geography",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "ما اسم أطول سلسلة جبال على كوكب الأرض على الإطلاق (نحو 65,000 كم)، والتي تقع 90% من امتدادها تحت مياه المحيطات؟",
+    "textEn": "What is the longest mountain range on Earth (~65,000 km), over 90% of which lies submerged beneath the oceans?",
+    "optionsAr": [
+      "جبال الأنديز",
+      "حزام جبال الألب والهيمالايا",
+      "سلسلة حيد منتصف المحيط (Mid-Ocean Ridge)",
+      "جبال الروكي"
+    ],
+    "optionsEn": [
+      "The Andes",
+      "Alpide Belt",
+      "The Mid-Ocean Ridge system",
+      "Rocky Mountains"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "يمتد نظام حيد منتصف المحيط عبر كل محيطات العالم ويمثل خط إنتاج القشرة المحيطية الجديدة بفعل تباعد الصفائح.",
+    "explanationEn": "The global Mid-Ocean Ridge system spans ~65,000 km along divergent oceanic plate boundaries.",
+    "source": "أطلس الجغرافيا الطبيعية والسياسية الدولي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "geography_very_hard_006",
+    "categoryId": "geography",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "أي إقليم أو مملكة بيزنطية منشقة صمدت على ساحل البحر الأسود حتى عام 1461م — أي بعد سقوط القسطنطينية بثماني سنوات — لتكون آخر بقايا الإمبراطورية الرومانية الشرقية؟",
+    "textEn": "Which Byzantine successor state on the Black Sea survived until 1461—eight years after Constantinople fell—as the final remnant of the Eastern Roman Empire?",
+    "optionsAr": [
+      "إمبراطورية نيقية",
+      "إمارة إبيروس",
+      "دسبوتية المورة",
+      "إمبراطورية طرابزون"
+    ],
+    "optionsEn": [
+      "Empire of Nicaea",
+      "Despotate of Epirus",
+      "Despotate of the Morea",
+      "Empire of Trebizond"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "حكمت سلالة آل كومنينوس إمبراطورية طرابزون منذ عام 1204م حتى استسلمت للسلطان محمد الفاتح عام 1461م.",
+    "explanationEn": "Ruled by the Megas Komnenos dynasty from 1204, Trebizond surrendered to Mehmed II in August 1461.",
+    "source": "أطلس الجغرافيا الطبيعية والسياسية الدولي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "geography_very_hard_007",
+    "categoryId": "geography",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "في الجغرافيا الفلكية، ما اسم النقطة البحرية النائية في جنوب المحيط الهادئ التي تُعد أبعد مكان على سطح الأرض عن أي يابسة (2,688 كم من أقرب جزيرة) وتُستخدم مقبرة للمركبات الفضائية؟",
+    "textEn": "What is the oceanic pole of inaccessibility in the South Pacific—2,688 km from the nearest land—used as a spacecraft cemetery?",
+    "optionsAr": [
+      "نقطة نيمو (Point Nemo)",
+      "نقطة بوفيت",
+      "نقطة تريستان",
+      "نقطة ماكموردو"
+    ],
+    "optionsEn": [
+      "Point Nemo",
+      "Bouvet Point",
+      "Tristan Point",
+      "McMurdo Point"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "أقرب بشر أحياناً إلى نقطة نيمو هم رواد محطة الفضاء الدولية حين تمر فوقها على ارتفاع 400 كم!",
+    "explanationEn": "Point Nemo is so remote that ISS astronauts passing 400 km overhead are often the closest humans to it.",
+    "source": "أطلس الجغرافيا الطبيعية والسياسية الدولي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "geography_very_hard_008",
+    "categoryId": "geography",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "ما اسم التحالف التجاري البحري القوي لمدن شمال ألمانيا والبلطيق بين القرنين الثالث عشر والسابع عشر الذي احتكر تجارة بحر البلطيق وبحر الشمال وامتلك أساطيل وقوانين خاصة؟",
+    "textEn": "What powerful medieval commercial confederation of northern German and Baltic merchant guilds monopolized North and Baltic Sea trade?",
+    "optionsAr": [
+      "الرابطة اللومباردية",
+      "الرابطة الهانزية (Hanseatic League)",
+      "اتحاد كالمار",
+      "شركة الهند الشرقية"
+    ],
+    "optionsEn": [
+      "Lombard League",
+      "Hanseatic League",
+      "Kalmar Union",
+      "East India Company"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "تزعمت مدينة لوبيك الرابطة الهانزية التي ضمت عشرات المدن التجارية من لندن ونوفغورود حتى بيرغن.",
+    "explanationEn": "Led by Lübeck, the Hanseatic League dominated Northern European maritime commerce for four centuries.",
+    "source": "أطلس الجغرافيا الطبيعية والسياسية الدولي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "geography_genius_001",
+    "categoryId": "geography",
+    "difficulty": "genius",
+    "questionType": "objective",
+    "textAr": "ما اسم الانهيار الغامض الذي ضرب حضارات شرق المتوسط (الحيثيين والموكينيين وأوغاريت) نحو 1177 ق.م واقترن بغزوات «شعوب البحر» والجفاف وتفكك شبكات تجارة القصدير؟",
+    "textEn": "What systemic catastrophe (~1177 BCE) destroyed the Hittite Empire, Mycenaean palaces, and Ugarit amid drought, Sea Peoples raids, and tin-trade breakdown?",
+    "optionsAr": [
+      "انهيار عصر الحديد المبكر",
+      "أزمة القرن الثالث",
+      "انهيار العصر البرونزي المتأخر",
+      "حدث 4.2 ألف سنة"
+    ],
+    "optionsEn": [
+      "Early Iron Age Crisis",
+      "Crisis of the Third Century",
+      "Late Bronze Age Collapse",
+      "4.2-kiloyear Event"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "كان انهياراً شبكياً متزامناً أدى إلى زوال إمبراطوريات كبرى ومهد لانتشار تكنولوجيا الحديد وظهور الأبجدية الفينيقية.",
+    "explanationEn": "The Late Bronze Age Collapse ended multiple interconnected Mediterranean empires and ushered in the Iron Age.",
+    "source": "أطلس الجغرافيا الطبيعية والسياسية الدولي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "geography_genius_002",
+    "categoryId": "geography",
+    "difficulty": "genius",
+    "questionType": "objective",
+    "textAr": "أي صحراء ساحلية في أمريكا الجنوبية تُعد أكثر صحراء غير قطبية جفافاً على وجه الأرض، ولم تسجل بعض محطاتها أي قطرة مطر لقرون بسبب ظل المطر الأنديزي وتيار همبولت البارد؟",
+    "textEn": "Which South American coastal desert is the driest non-polar place on Earth due to the Andean rain shadow and cold Humboldt Current?",
+    "optionsAr": [
+      "صحراء ناميب",
+      "صحراء باتاغونيا",
+      "صحراء سونورا",
+      "صحراء أتاكاما"
+    ],
+    "optionsEn": [
+      "Namib Desert",
+      "Patagonian Desert",
+      "Sonoran Desert",
+      "Atacama Desert"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "تستخدم ناسا تربة صحراء أتاكاما في شمال تشيلي لاختبار مركبات المريخ بسبب جفافها الشديد وندرة الميكروبات فيها.",
+    "explanationEn": "Chile's Atacama Desert is so arid that NASA uses it as a Mars analog for rover testing.",
+    "source": "أطلس الجغرافيا الطبيعية والسياسية الدولي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "geography_genius_003",
+    "categoryId": "geography",
+    "difficulty": "genius",
+    "questionType": "objective",
+    "textAr": "في جغرافيا البحار، ما اسم البحر الوحيد في العالم الذي لا تحده أي شواطئ يابسة على الإطلاق، بل تحدده بالكامل أربعة تيارات محيطية دوّارة في شمال الأطلسي؟",
+    "textEn": "What is the only sea on Earth with no land boundaries, defined entirely by four circulating Atlantic ocean currents?",
+    "optionsAr": [
+      "بحر سارغاسو",
+      "بحر تيمور",
+      "بحر كورال",
+      "بحر لابرادور"
+    ],
+    "optionsEn": [
+      "Sargasso Sea",
+      "Timor Sea",
+      "Coral Sea",
+      "Labrador Sea"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "تحيط ببحر سارغاسو دوامة شمال الأطلسي (تيار الخليج، الأطلسي الشمالي، الكناري، والاستوائي الشمالي) ويشتهر بطحالب السارغاسوم الطافية.",
+    "explanationEn": "The Sargasso Sea is bounded solely by the North Atlantic Gyre currents and is famed for floating Sargassum seaweed.",
+    "source": "أطلس الجغرافيا الطبيعية والسياسية الدولي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "geography_genius_004",
+    "categoryId": "geography",
+    "difficulty": "genius",
+    "questionType": "objective",
+    "textAr": "ما اسم الحملة البحرية الصينية السبعية الكبرى في مطلع القرن الخامس عشر (1405–1433) التي قادها أميرال مسلم صيني بأسطول من سفن الكنز العملاقة وصولاً إلى الخليج العربي وشرق أفريقيا؟",
+    "textEn": "Which 15th-century Chinese Muslim admiral led seven colossal Ming treasure-fleet voyages (1405–1433) reaching the Persian Gulf and East Africa?",
+    "optionsAr": [
+      "يوي فاي",
+      "تشنغ خه (Zheng He)",
+      "بان تشاو",
+      "شي لانغ"
+    ],
+    "optionsEn": [
+      "Yue Fei",
+      "Zheng He",
+      "Ban Chao",
+      "Shi Lang"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "قاد تشنغ خه (حجي محمود شمس الدين) أساطيل تضم مئات السفن قبل أن توقف أسرة مينغ الرحلات البحرية البعيدة.",
+    "explanationEn": "Admiral Zheng He commanded hundreds of Ming treasure ships across the Indian Ocean before Ming isolationism ended the voyages.",
+    "source": "أطلس الجغرافيا الطبيعية والسياسية الدولي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "geography_genius_005",
+    "categoryId": "geography",
+    "difficulty": "genius",
+    "questionType": "objective",
+    "textAr": "أي خط جغرافي حيوي رسمه عالم الطبيعة ألفريد راسل والاس في أرخبيل الملايو ويفصل بين الحيوانات الآسيوية والحيوانات الأسترالية رغم ضيق المضيق البحري الفاصل؟",
+    "textEn": "Which biogeographical boundary drawn by Alfred Russel Wallace in the Malay Archipelago separates Asian from Australasian fauna despite narrow straits?",
+    "optionsAr": [
+      "خط ويبر",
+      "خط دوراند",
+      "خط والاس (Wallace Line)",
+      "خط كرزون"
+    ],
+    "optionsEn": [
+      "Weber Line",
+      "Durand Line",
+      "Wallace Line",
+      "Curzon Line"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "يمر خط والاس عبر مضيق لومبوك العميق الذي بقي مغموراً بالمياه حتى في العصور الجليدية فمنع هجرة الثدييات البرية.",
+    "explanationEn": "The Wallace Line runs through deep-water straits like Lombok that remained submerged during ice ages, isolating fauna.",
+    "source": "أطلس الجغرافيا الطبيعية والسياسية الدولي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "geography_genius_006",
+    "categoryId": "geography",
+    "difficulty": "genius",
+    "questionType": "objective",
+    "textAr": "ما اسم الجزيرة البركانية النائية في جنوب الأطلسي التابعة للنرويج التي تُعد أبعد جزيرة غير مأهولة عن أي يابسة أخرى على وجه الأرض (نحو 1,700 كم شمال أنتاركتيكا)؟",
+    "textEn": "Which subantarctic Norwegian volcanic island is the most remote uninhabited island on Earth (~1,700 km north of Antarctica)?",
+    "optionsAr": [
+      "جزيرة تريستان دا كونا",
+      "جزيرة كيرغولين",
+      "جزيرة جورجيا الجنوبية",
+      "جزيرة بوفيه (Bouvet Island)"
+    ],
+    "optionsEn": [
+      "Tristan da Cunha",
+      "Kerguelen Islands",
+      "South Georgia",
+      "Bouvet Island"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "تغطي الأنهار الجليدية نحو 93% من مساحة جزيرة بوفيه وتعد محمية طبيعية غير مأهولة بالكامل.",
+    "explanationEn": "Covered 93% by glaciers, Bouvet Island is Earth's most isolated uninhabited island.",
+    "source": "أطلس الجغرافيا الطبيعية والسياسية الدولي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "geography_genius_007",
+    "categoryId": "geography",
+    "difficulty": "genius",
+    "questionType": "objective",
+    "textAr": "أي معركة بحرية عام 1905م دمّر فيها الأسطول الياباني بقيادة الأدميرال توغو أسطول البلطيق الروسي بعد رحلته حول نصف الكرة الأرضية وأثبتت صعود قوة آسيوية عظمى؟",
+    "textEn": "In which 1905 naval battle did Admiral Togo's Japanese fleet annihilate Russia's Baltic Fleet after its 18,000-mile voyage, heralding Japan as a great power?",
+    "optionsAr": [
+      "معركة تسوشيما",
+      "معركة جوتلاند",
+      "معركة بورت آرثر",
+      "معركة البحر الأصفر"
+    ],
+    "optionsEn": [
+      "Battle of Tsushima",
+      "Battle of Jutland",
+      "Battle of Port Arthur",
+      "Battle of the Yellow Sea"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "استخدم توغو مناورة «عبور حرف T» البحرية ودمر ثلثي الأسطول الروسي خلال يوم واحد في مضيق تسوشيما.",
+    "explanationEn": "Crossing the Russian T in the Tsushima Strait, Admiral Togo destroyed two-thirds of the Baltic Fleet in 24 hours.",
+    "source": "أطلس الجغرافيا الطبيعية والسياسية الدولي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "geography_genius_008",
+    "categoryId": "geography",
+    "difficulty": "genius",
+    "questionType": "objective",
+    "textAr": "ما اسم الحضارة البحرية الفينيقية–المصرية في القرن السادس قبل الميلاد التي ذكر هيرودوت أن الفرعون نخاو الثاني كلّفها بأول رحلة دوران حول قارة أفريقيا، واستدل هيرودوت بصحتها لتفصيل فلكي لم يصدقه بنفسه؟",
+    "textEn": "What astronomical observation reported by Phoenician sailors sent by Pharaoh Necho II (~600 BCE) inadvertently proved to modern historians they truly circumnavigated Africa?",
+    "optionsAr": [
+      "اختفاء القمر لثلاث ليالٍ عند خط الاستواء",
+      "رؤية الشمس إلى يمينهم (نحو الشمال) عند الإبحار غرباً جنوب القارة",
+      "تغير اتجاه المد والجزر عند رأس الرجاء",
+      "ظهور نجم الشمال فوق خط الأفق الجنوبي"
+    ],
+    "optionsEn": [
+      "The Moon vanishing for three nights at the Equator",
+      "Seeing the Sun on their right (to the north) while sailing west around southern Africa",
+      "Tides reversing at the Cape of Good Hope",
+      "Polaris rising above the southern horizon"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "استغرب هيرودوت ادعاء الفينيقيين أن الشمس كانت على يمينهم وهم يبحرون غرباً، وهو عين ما يحدث فعلاً جنوب مدار الجدي!",
+    "explanationEn": "Herodotus doubted their claim of seeing the Sun on their right sailing west—precisely what occurs south of the Tropic of Capricorn!",
+    "source": "أطلس الجغرافيا الطبيعية والسياسية الدولي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "geography_genius_009",
+    "categoryId": "geography",
+    "difficulty": "genius",
+    "questionType": "objective",
+    "textAr": "ما اسم الظاهرة التاريخية المعروفة بـ«العصر الجليدي الصغير» بين القرنين الرابع عشر والتاسع عشر التي تزامنت مع انخفاض البقع الشمسية (الحد الأدنى لماوندر) وتسببت في مجاعات وتجمد نهر التايمز؟",
+    "textEn": "Which multi-century cooling period (14th–19th c.) coincided with the Maunder Minimum of sunspots, freezing the Thames and triggering famines?",
+    "optionsAr": [
+      "الدرياس الأصغر (Younger Dryas)",
+      "الشتاء البركاني 536م",
+      "العصر الجليدي الصغير (Little Ice Age)",
+      "الفترة المظلمة المناخية"
+    ],
+    "optionsEn": [
+      "The Younger Dryas",
+      "Volcanic Winter of 536 CE",
+      "The Little Ice Age",
+      "Late Antique Little Ice Age"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "أسهمت ثورات بركانية كبرى وتراجع النشاط الشمسي في موجة تبريد أثرت بعمق على الزراعة والسياسة في أوروبا وآسيا.",
+    "explanationEn": "Volcanic aerosols and low solar activity (Maunder Minimum) drove the Little Ice Age's crop failures and frozen rivers.",
+    "source": "أطلس الجغرافيا الطبيعية والسياسية الدولي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "geography_genius_010",
+    "categoryId": "geography",
+    "difficulty": "genius",
+    "questionType": "objective",
+    "textAr": "أي معاهدة عام 1842م أنهت حرب الأفيون الأولى وأجبرت أسرة تشينغ الصينية على التنازل عن جزيرة هونغ كونغ لبريطانيا وفتح خمسة موانئ تجارية؟",
+    "textEn": "Which 1842 treaty ended the First Opium War, ceding Hong Kong Island to Britain and opening five Chinese treaty ports?",
+    "optionsAr": [
+      "معاهدة تيانجين",
+      "معاهدة شيمونوسيكي",
+      "معاهدة بكين",
+      "معاهدة نانجينغ"
+    ],
+    "optionsEn": [
+      "Treaty of Tientsin",
+      "Treaty of Shimonoseki",
+      "Convention of Peking",
+      "Treaty of Nanking"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "دشّنت معاهدة نانجينغ عام 1842م ما عُرف في التاريخ الصيني بـ«المعاهدات غير المتكافئة».",
+    "explanationEn": "The 1842 Treaty of Nanking inaugurated the era of 'unequal treaties' in Qing China.",
+    "source": "أطلس الجغرافيا الطبيعية والسياسية الدولي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  },
+  {
+    "id": "geography_genius_011",
+    "categoryId": "geography",
+    "difficulty": "genius",
+    "questionType": "objective",
+    "textAr": "ما اسم «المستوطنة» أو الممر المائي الاستراتيجي في مضيق هرمز الذي تقع فيه جزر طنب الكبرى والصغرى وأبو موسى وتقابله شبه جزيرة مسندم العُمانية؟",
+    "textEn": "Which Omani exclave peninsula forms the southern shore of the Strait of Hormuz, separated from mainland Oman by the UAE?",
+    "optionsAr": [
+      "شبه جزيرة مسندم",
+      "شبه جزيرة ظفار",
+      "شبه جزيرة الفاو",
+      "شبه جزيرة قطر"
+    ],
+    "optionsEn": [
+      "Musandam Peninsula",
+      "Dhofar Peninsula",
+      "Al-Faw Peninsula",
+      "Qatar Peninsula"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "تعد محافظة مسندم جيباً خارجياً (Exclave) لسلطنة عُمان وتشرف مباشرة على الممرات الملاحية الضيقة لمضيق هرمز.",
+    "explanationEn": "Oman's Musandam exclave commands the narrow shipping lanes on the southern side of the Strait of Hormuz.",
+    "source": "أطلس الجغرافيا الطبيعية والسياسية الدولي",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
+  }
+]

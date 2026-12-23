@@ -74,14 +74,20 @@ fun CategorySelectionScreen(
             )
         }
 
+        var favCategories by remember { mutableStateOf(vm.session.getFavoriteCategoryIds()) }
+        val sortedCategories = remember(state.categories, favCategories) {
+            state.categories.sortedByDescending { it.id in favCategories }
+        }
+
         LazyVerticalGrid(
             columns = GridCells.Fixed(2),
             horizontalArrangement = Arrangement.spacedBy(10.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
             modifier = Modifier.weight(1f)
         ) {
-            items(state.categories) { cat ->
+            items(sortedCategories, key = { it.id }) { cat ->
                 val selected = draft.categoryId == cat.id
+                val isFav = cat.id in favCategories
                 val accent = runCatching { Color(android.graphics.Color.parseColor(cat.colorHex)) }.getOrDefault(RoyalBlue)
                 Card(
                     shape = RoundedCornerShape(18.dp),
@@ -90,7 +96,7 @@ fun CategorySelectionScreen(
                         containerColor = if (selected) RoyalGold.copy(alpha = 0.16f) else MaterialTheme.colorScheme.surfaceVariant
                     ),
                     modifier = Modifier
-                        .height(124.dp)
+                        .height(126.dp)
                         .clickable { vm.updateSetupDraft { it.copy(categoryId = cat.id) } }
                 ) {
                     Column(
@@ -99,19 +105,38 @@ fun CategorySelectionScreen(
                             .padding(12.dp),
                         verticalArrangement = Arrangement.SpaceBetween
                     ) {
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                            Box(
-                                modifier = Modifier
-                                    .size(12.dp)
-                                    .clip(CircleShape)
-                                    .background(accent)
-                            )
-                            Text(
-                                tr(lang, "∞ غير محدود", "∞ Unlimited"),
-                                fontSize = 11.sp,
-                                color = RoyalGold,
-                                fontWeight = FontWeight.Bold
-                            )
+                        Row(
+                            Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(10.dp)
+                                        .clip(CircleShape)
+                                        .background(accent)
+                                )
+                                Text(
+                                    tr(lang, "${cat.counts.total} سؤال", "${cat.counts.total} Qs"),
+                                    fontSize = 10.sp,
+                                    color = RoyalGold,
+                                    fontWeight = FontWeight.Bold
+                                )
+                            }
+                            IconButton(
+                                onClick = {
+                                    favCategories = vm.session.toggleFavoriteCategory(cat.id)
+                                },
+                                modifier = Modifier.size(24.dp)
+                            ) {
+                                Icon(
+                                    if (isFav) Icons.Default.Star else Icons.Default.StarBorder,
+                                    contentDescription = tr(lang, "مفضل", "Favorite"),
+                                    tint = if (isFav) RoyalGold else Color.Gray,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                            }
                         }
                         Text(
                             if (lang == "en") cat.nameEn else cat.nameAr,
@@ -153,9 +178,12 @@ fun DifficultySetupScreen(
     val draft = state.setupDraft
 
     val difficulties = listOf(
-        Triple("easy", tr(lang, "متقدّم (بلا سطحية)", "Challenging"), tr(lang, "أسئلة ثقافية وتخصصية قوية بلا سهولة (+10 نقاط)", "Solid specialist questions, zero triviality (+10 pts)")),
-        Triple("medium", tr(lang, "عميق واحترافي", "Deep Pro"), tr(lang, "أسئلة تحليلية ومعرفية عالية الدقة (+20 نقطة)", "High-precision analytical knowledge (+20 pts)")),
-        Triple("very_hard", tr(lang, "نخبة العباقرة", "Genius Elite"), tr(lang, "أسئلة معقدة بمستوى المليون للخبراء (+35 نقطة)", "Millionaire-tier elite expert challenge (+35 pts)"))
+        Triple("very_easy", tr(lang, "سهل جداً", "Very Easy"), tr(lang, "معلومات أساسية واضحة (+8 / خطأ −2)", "Clear basics (+8 / wrong -2)")),
+        Triple("easy", tr(lang, "سهل", "Easy"), tr(lang, "معرفة عامة متزنة (+12 / خطأ −3)", "Balanced fundamentals (+12 / wrong -3)")),
+        Triple("medium", tr(lang, "متوسط", "Medium"), tr(lang, "يحتاج معرفة وفهماً دقيقاً (+20 / خطأ −4)", "Requires solid comprehension (+20 / wrong -4)")),
+        Triple("hard", tr(lang, "صعب", "Hard"), tr(lang, "ربط معلومات وتحليل عميق (+30 / خطأ −5)", "Analytical synthesis (+30 / wrong -5)")),
+        Triple("very_hard", tr(lang, "صعب جداً", "Very Hard"), tr(lang, "معلومات متخصصة ونادرة (+42 / خطأ −6)", "Rare specialist knowledge (+42 / wrong -6)")),
+        Triple("genius", tr(lang, "مستوى العباقرة", "Genius Level"), tr(lang, "استنتاج ومنطق ومعرفة نادرة فقط (+60 / خطأ −8)", "Pure deduction & deep mastery (+60 / wrong -8)"))
     )
 
     LazyColumn(
@@ -377,9 +405,13 @@ fun RoomLobbyScreen(
     val speakerOn by vm.speakerOn.collectAsState()
     val voiceStatus by vm.voiceStatus.collectAsState()
     val locallyMutedPeers by vm.locallyMutedPeers.collectAsState()
+    val activeSpeakerIds by vm.activeSpeakerIds.collectAsState()
+    val remoteVolumeGain by vm.remoteVolumeGain.collectAsState()
     val context = LocalContext.current
 
     var chatInput by remember { mutableStateOf("") }
+    var replyToMsg by remember { mutableStateOf<com.tahaddi.aloqool.data.model.RoomChatMessage?>(null) }
+    var showRoomStickers by remember { mutableStateOf(false) }
     var showInviteDialog by remember { mutableStateOf(false) }
     var chatFieldFocused by remember { mutableStateOf(false) }
     val density = androidx.compose.ui.platform.LocalDensity.current
@@ -551,57 +583,79 @@ fun RoomLobbyScreen(
                 border = BorderStroke(1.dp, if (inVoice) RoyalEmerald else Color.Gray.copy(alpha = 0.3f)),
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Icon(
-                        if (inVoice) Icons.Default.GraphicEq else Icons.Default.HeadsetMic,
-                        contentDescription = null,
-                        tint = if (inVoice) RoyalEmerald else RoyalGold
-                    )
-                    Spacer(Modifier.width(10.dp))
-                    Column(Modifier.weight(1f)) {
-                        Text(
-                            if (inVoice) tr(lang, "صوت HD مباشر", "HD Live Voice")
-                            else tr(lang, "الدردشة الصوتية المباشرة HD", "HD Room Voice Chat"),
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 13.sp
+                Column(Modifier.padding(12.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(
+                            if (inVoice) Icons.Default.GraphicEq else Icons.Default.HeadsetMic,
+                            contentDescription = null,
+                            tint = if (inVoice) RoyalEmerald else RoyalGold
                         )
-                        if (inVoice) {
+                        Spacer(Modifier.width(10.dp))
+                        Column(Modifier.weight(1f)) {
                             Text(
-                                when (voiceStatus) {
-                                    "CONNECTED" -> tr(lang, "متصل بوضوح عالٍ (مكبر الصوت مفعّل)", "Connected HD (Speaker Active)")
-                                    "RECONNECTING" -> tr(lang, "إعادة الاتصال بالصوت...", "Reconnecting...")
-                                    else -> tr(lang, "جاري ربط الصوت...", "Connecting audio...")
-                                },
-                                fontSize = 11.sp,
-                                color = RoyalEmerald
+                                if (inVoice) tr(lang, "صوت HD مباشر", "HD Live Voice")
+                                else tr(lang, "الدردشة الصوتية المباشرة HD", "HD Room Voice Chat"),
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 13.sp
                             )
+                            if (inVoice) {
+                                Text(
+                                    when (voiceStatus) {
+                                        "CONNECTED" -> tr(lang, "متصل HD (عزل ضوضاء + إعادة اتصال تلقائي)", "Connected HD (NS + Auto-Reconnect)")
+                                        "RECONNECTING" -> tr(lang, "إعادة الاتصال بالصوت تلقائياً...", "Auto-Reconnecting...")
+                                        else -> tr(lang, "جاري ربط الصوت...", "Connecting audio...")
+                                    },
+                                    fontSize = 11.sp,
+                                    color = RoyalEmerald
+                                )
+                            }
+                        }
+                        if (inVoice) {
+                            IconButton(onClick = { vm.toggleSpeakerphone() }) {
+                                Icon(
+                                    if (speakerOn) Icons.Default.VolumeUp else Icons.Default.Hearing,
+                                    contentDescription = null,
+                                    tint = if (speakerOn) RoyalGold else MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            IconButton(onClick = { vm.toggleMicMute() }) {
+                                Icon(
+                                    if (micMuted) Icons.Default.MicOff else Icons.Default.Mic,
+                                    contentDescription = null,
+                                    tint = if (micMuted) RoyalCrimson else RoyalEmerald
+                                )
+                            }
+                            IconButton(onClick = { vm.leaveRoomVoice() }) {
+                                Icon(Icons.Default.CallEnd, contentDescription = null, tint = RoyalCrimson)
+                            }
+                        } else {
+                            Button(
+                                onClick = onRequestMicPermission,
+                                colors = ButtonDefaults.buttonColors(containerColor = RoyalEmerald),
+                                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
+                            ) {
+                                Text(tr(lang, "فتح المايك HD", "Join HD Voice"), fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                            }
                         }
                     }
                     if (inVoice) {
-                        IconButton(onClick = { vm.toggleSpeakerphone() }) {
-                            Icon(
-                                if (speakerOn) Icons.Default.VolumeUp else Icons.Default.Hearing,
-                                contentDescription = null,
-                                tint = if (speakerOn) RoyalGold else MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                        IconButton(onClick = { vm.toggleMicMute() }) {
-                            Icon(
-                                if (micMuted) Icons.Default.MicOff else Icons.Default.Mic,
-                                contentDescription = null,
-                                tint = if (micMuted) RoyalCrimson else RoyalEmerald
-                            )
-                        }
-                        IconButton(onClick = { vm.leaveRoomVoice() }) {
-                            Icon(Icons.Default.CallEnd, contentDescription = null, tint = RoyalCrimson)
-                        }
-                    } else {
-                        Button(
-                            onClick = onRequestMicPermission,
-                            colors = ButtonDefaults.buttonColors(containerColor = RoyalEmerald),
-                            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier.fillMaxWidth().padding(top = 4.dp)
                         ) {
-                            Text(tr(lang, "فتح المايك HD", "Join HD Voice"), fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                            Text(
+                                tr(lang, "الصوت ${(remoteVolumeGain * 100).roundToInt()}%", "Vol ${(remoteVolumeGain * 100).roundToInt()}%"),
+                                fontSize = 10.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = RoyalGold,
+                                modifier = Modifier.width(66.dp)
+                            )
+                            Slider(
+                                value = remoteVolumeGain,
+                                onValueChange = { vm.setRemoteVoiceVolume(it) },
+                                valueRange = 0.2f..3.0f,
+                                modifier = Modifier.weight(1f).height(26.dp)
+                            )
                         }
                     }
                 }
@@ -609,22 +663,37 @@ fun RoomLobbyScreen(
             Spacer(Modifier.height(10.dp))
         }
 
-        // Ludo King-Style Player Seats List (with per-player mute for players only)
+        // Ludo King-Style Player Seats List (with Active Speaker Glow + per-player mute)
         Text("${tr(lang, "اللاعبون في الغرفة", "Players")} (${room.members.size}/${room.maxPlayers})", fontWeight = FontWeight.Bold, fontSize = 14.sp)
         Spacer(Modifier.height(6.dp))
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             room.members.forEach { member ->
                 val isLocallyMuted = locallyMutedPeers.contains(member.userId)
-                Card(shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth()) {
+                val isSpeakingNow = !isSpectating && member.inVoice && !member.isMicMuted && (
+                    activeSpeakerIds.contains(member.userId) ||
+                        (member.userId == myId && activeSpeakerIds.contains(com.tahaddi.aloqool.data.voice.VoiceChatManager.LOCAL_SPEAKER_KEY))
+                )
+                Card(
+                    shape = RoundedCornerShape(14.dp),
+                    border = if (isSpeakingNow) BorderStroke(2.dp, RoyalEmerald) else null,
+                    colors = CardDefaults.cardColors(
+                        containerColor = if (isSpeakingNow) RoyalEmerald.copy(alpha = 0.14f) else MaterialTheme.colorScheme.surfaceVariant
+                    ),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
                     Row(Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
-                        PlayerAvatar(member.photoUrl, member.displayName, 38)
+                        PlayerAvatar(member.photoUrl, member.displayName, 38, borderColor = if (isSpeakingNow) RoyalEmerald else RoyalGold)
                         Spacer(Modifier.width(10.dp))
                         Column(Modifier.weight(1f)) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Text(member.displayName, fontWeight = FontWeight.Bold, fontSize = 14.sp)
                                 if (member.role == "HOST") {
                                     Spacer(Modifier.width(6.dp))
-                                    Text("👑", fontSize = 13.sp)
+                                    Text(tr(lang, "المضيف", "Host"), fontSize = 10.sp, fontWeight = FontWeight.ExtraBold, color = RoyalGold)
+                                }
+                                if (isSpeakingNow) {
+                                    Spacer(Modifier.width(6.dp))
+                                    Text(tr(lang, "يتحدث الآن", "Speaking"), fontSize = 10.sp, fontWeight = FontWeight.ExtraBold, color = RoyalEmerald)
                                 }
                             }
                             Text("Lv.${member.level} • ${if (member.isReady) tr(lang, "جاهز", "Ready") else tr(lang, "ينتظر", "Waiting")}", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -654,7 +723,7 @@ fun RoomLobbyScreen(
         Spacer(Modifier.height(10.dp))
         } // end !compactForKeyboard
 
-        // Live Room Text Chat (PLAYERS ONLY — COMPLETELY HIDDEN & BLOCKED FOR SPECTATORS!)
+        // Live Threaded Room Comments, Replies, Likes/Hearts, Stickers & Moderation (PLAYERS ONLY!)
         if (!isSpectating) {
             Card(
                 shape = RoundedCornerShape(16.dp),
@@ -663,24 +732,155 @@ fun RoomLobbyScreen(
                     .weight(1f)
             ) {
                 Column(Modifier.fillMaxSize().padding(10.dp)) {
-                    Text(tr(lang, "دردشة الغرفة (خاصة باللاعبين)", "Room Chat (Players Only)"), fontWeight = FontWeight.Bold, fontSize = 13.sp, color = RoyalGold)
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                        Text(tr(lang, "تعليقات ودردشة الغرفة (تفاعلات وردود)", "Room Comments & Replies"), fontWeight = FontWeight.Bold, fontSize = 13.sp, color = RoyalGold)
+                        Text("${state.roomMessages.size}", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
                     LazyColumn(
                         state = roomChatListState,
                         modifier = Modifier.weight(1f).padding(vertical = 6.dp),
-                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
                         items(state.roomMessages, key = { it.id }) { msg ->
-                            Text(
-                                text = "${msg.displayName}: ${msg.message}",
-                                fontSize = 13.sp
-                            )
+                            val iLiked = msg.likedBy.contains(myId)
+                            val iHearted = msg.heartedBy.contains(myId)
+                            val stickerObj = msg.stickerId?.let { sid ->
+                                com.tahaddi.aloqool.data.local.StickersCatalog.allStickers.find { it.id == sid }
+                            }
+                            Surface(
+                                shape = RoundedCornerShape(12.dp),
+                                color = MaterialTheme.colorScheme.surface.copy(alpha = 0.65f),
+                                border = BorderStroke(1.dp, RoyalGold.copy(alpha = 0.18f)),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Column(Modifier.padding(8.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                                    if (!msg.replyToName.isNullOrBlank()) {
+                                        Surface(
+                                            shape = RoundedCornerShape(8.dp),
+                                            color = RoyalBlue.copy(alpha = 0.14f),
+                                            modifier = Modifier.fillMaxWidth()
+                                        ) {
+                                            Text(
+                                                "↩ رد على ${msg.replyToName}: ${msg.replyToText.orEmpty()}",
+                                                fontSize = 10.sp,
+                                                color = RoyalGold,
+                                                maxLines = 1,
+                                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 3.dp)
+                                            )
+                                        }
+                                    }
+                                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                        Text(msg.displayName, fontWeight = FontWeight.ExtraBold, fontSize = 12.sp, color = RoyalGold)
+                                        Text("Lv.${msg.level}", fontSize = 10.sp, color = RoyalEmerald)
+                                    }
+                                    if (stickerObj != null) {
+                                        Box(
+                                            modifier = Modifier
+                                                .clip(RoundedCornerShape(12.dp))
+                                                .background(
+                                                    androidx.compose.ui.graphics.Brush.linearGradient(
+                                                        listOf(Color(stickerObj.accentHex), Color(stickerObj.secondaryHex))
+                                                    )
+                                                )
+                                                .padding(horizontal = 12.dp, vertical = 6.dp)
+                                        ) {
+                                            Text(stickerObj.caption, color = Color.White, fontWeight = FontWeight.ExtraBold, fontSize = 13.sp)
+                                        }
+                                    } else {
+                                        Text(msg.message, fontSize = 13.sp)
+                                    }
+                                    Row(
+                                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        modifier = Modifier.padding(top = 2.dp)
+                                    ) {
+                                        Text(
+                                            text = if (msg.likedBy.isNotEmpty()) "إعجاب (${msg.likedBy.size})" else "إعجاب",
+                                            fontSize = 10.sp,
+                                            fontWeight = FontWeight.Bold,
+                                            color = if (iLiked) RoyalGold else MaterialTheme.colorScheme.onSurfaceVariant,
+                                            modifier = Modifier.clickable { vm.toggleRoomCommentReaction(msg.id, "likedBy", iLiked) }
+                                        )
+                                        Text(
+                                            text = if (msg.heartedBy.isNotEmpty()) "قلب (${msg.heartedBy.size})" else "قلب",
+                                            fontSize = 10.sp,
+                                            fontWeight = FontWeight.Bold,
+                                            color = if (iHearted) RoyalCrimson else MaterialTheme.colorScheme.onSurfaceVariant,
+                                            modifier = Modifier.clickable { vm.toggleRoomCommentReaction(msg.id, "heartedBy", iHearted) }
+                                        )
+                                        Text(
+                                            text = "رد",
+                                            fontSize = 10.sp,
+                                            fontWeight = FontWeight.Bold,
+                                            color = RoyalBlue,
+                                            modifier = Modifier.clickable { replyToMsg = msg }
+                                        )
+                                        if (msg.userId == myId || state.isAdmin) {
+                                            Text(
+                                                text = "حذف",
+                                                fontSize = 10.sp,
+                                                fontWeight = FontWeight.Bold,
+                                                color = RoyalCrimson,
+                                                modifier = Modifier.clickable { vm.deleteRoomComment(msg.id) }
+                                            )
+                                        } else {
+                                            Text(
+                                                text = "إبلاغ",
+                                                fontSize = 10.sp,
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                modifier = Modifier.clickable { vm.reportRoomComment(msg) }
+                                            )
+                                        }
+                                    }
+                                }
+                            }
                         }
                     }
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+
+                    val activeReply = replyToMsg
+                    if (activeReply != null) {
+                        Surface(
+                            shape = RoundedCornerShape(8.dp),
+                            color = RoyalBlue.copy(alpha = 0.16f),
+                            modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp)
+                        ) {
+                            Row(Modifier.padding(horizontal = 8.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                                Text("الرد على ${activeReply.displayName}: ${activeReply.message.take(40)}", fontSize = 11.sp, modifier = Modifier.weight(1f), maxLines = 1)
+                                Text("إلغاء", fontSize = 11.sp, color = RoyalCrimson, fontWeight = FontWeight.Bold, modifier = Modifier.clickable { replyToMsg = null })
+                            }
+                        }
+                    }
+
+                    if (showRoomStickers) {
+                        androidx.compose.foundation.lazy.LazyRow(
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            modifier = Modifier.fillMaxWidth().padding(bottom = 6.dp)
+                        ) {
+                            items(com.tahaddi.aloqool.data.local.StickersCatalog.allStickers.take(24), key = { it.id }) { st ->
+                                Surface(
+                                    shape = RoundedCornerShape(10.dp),
+                                    color = Color(st.accentHex).copy(alpha = 0.22f),
+                                    border = BorderStroke(1.dp, Color(st.accentHex)),
+                                    modifier = Modifier.clickable {
+                                        vm.sendRoomChat("", replyTo = replyToMsg, stickerId = st.id)
+                                        replyToMsg = null
+                                        showRoomStickers = false
+                                    }
+                                ) {
+                                    Text(st.titleAr, fontSize = 11.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp))
+                                }
+                            }
+                        }
+                    }
+
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        IconButton(onClick = { showRoomStickers = !showRoomStickers }) {
+                            Icon(Icons.Default.EmojiEmotions, contentDescription = "ملصقات", tint = if (showRoomStickers) RoyalGold else MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
                         OutlinedTextField(
                             value = chatInput,
                             onValueChange = { chatInput = it },
-                            placeholder = { Text(tr(lang, "اكتب رسالة...", "Type message..."), fontSize = 13.sp) },
+                            placeholder = { Text(tr(lang, "اكتب تعليقاً أو رداً...", "Write comment or reply..."), fontSize = 13.sp) },
                             singleLine = true,
                             modifier = Modifier
                                 .weight(1f)
@@ -688,8 +888,9 @@ fun RoomLobbyScreen(
                         )
                         IconButton(onClick = {
                             if (chatInput.isNotBlank()) {
-                                vm.sendRoomChat(chatInput)
+                                vm.sendRoomChat(chatInput, replyTo = replyToMsg)
                                 chatInput = ""
+                                replyToMsg = null
                             }
                         }) {
                             Icon(Icons.Default.Send, contentDescription = null, tint = RoyalGold)

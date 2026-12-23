@@ -865,10 +865,11 @@ class FirebaseGameService(
         }
     }
 
+    @Suppress("UNCHECKED_CAST")
     fun observeRoomMessages(roomId: String, onMessages: (List<RoomChatMessage>) -> Unit): ListenerRegistration {
         return db.collection("rooms").document(roomId).collection("messages")
             .orderBy("createdAt", Query.Direction.ASCENDING)
-            .limitToLast(60)
+            .limitToLast(80)
             .addSnapshotListener { snap, _ ->
                 if (snap == null) return@addSnapshotListener
                 val list = snap.documents.map { d ->
@@ -877,7 +878,15 @@ class FirebaseGameService(
                         roomId = roomId,
                         userId = d.getString("userId").orEmpty(),
                         displayName = d.getString("displayName").orEmpty(),
+                        photoUrl = d.getString("photoUrl"),
+                        level = (d.getLong("level") ?: 1L).toInt(),
                         message = d.getString("message").orEmpty(),
+                        replyToId = d.getString("replyToId"),
+                        replyToName = d.getString("replyToName"),
+                        replyToText = d.getString("replyToText"),
+                        stickerId = d.getString("stickerId"),
+                        likedBy = (d.get("likedBy") as? List<String>).orEmpty(),
+                        heartedBy = (d.get("heartedBy") as? List<String>).orEmpty(),
                         createdAt = d.getString("createdAt").orEmpty()
                     )
                 }
@@ -885,17 +894,49 @@ class FirebaseGameService(
             }
     }
 
-    suspend fun sendRoomMessage(roomId: String, me: UserProfile, text: String) {
+    suspend fun sendRoomMessage(
+        roomId: String,
+        me: UserProfile,
+        text: String,
+        replyTo: RoomChatMessage? = null,
+        stickerId: String? = null
+    ) {
         val clean = text.trim().take(500)
-        if (clean.isEmpty()) return
-        db.collection("rooms").document(roomId).collection("messages").add(
-            mapOf(
-                "userId" to me.id,
-                "displayName" to me.displayName,
-                "message" to clean,
-                "createdAt" to nowIso()
-            )
-        ).await()
+        if (clean.isEmpty() && stickerId.isNullOrBlank()) return
+        val displayMsg = clean.ifBlank {
+            com.tahaddi.aloqool.data.local.StickersCatalog.allStickers.find { it.id == stickerId }?.caption ?: "ملصق"
+        }
+        val payload = hashMapOf<String, Any?>(
+            "userId" to me.id,
+            "displayName" to me.displayName,
+            "photoUrl" to me.photoUrl,
+            "level" to me.level,
+            "message" to displayMsg,
+            "replyToId" to replyTo?.id,
+            "replyToName" to replyTo?.displayName,
+            "replyToText" to replyTo?.message?.take(80),
+            "stickerId" to stickerId,
+            "likedBy" to emptyList<String>(),
+            "heartedBy" to emptyList<String>(),
+            "createdAt" to nowIso()
+        )
+        db.collection("rooms").document(roomId).collection("messages").add(payload).await()
+    }
+
+    suspend fun toggleRoomMessageReaction(roomId: String, messageId: String, field: String, add: Boolean) {
+        val uid = currentUid() ?: return
+        if (field != "likedBy" && field != "heartedBy") return
+        val op = if (add) com.google.firebase.firestore.FieldValue.arrayUnion(uid)
+        else com.google.firebase.firestore.FieldValue.arrayRemove(uid)
+        db.collection("rooms").document(roomId).collection("messages").document(messageId)
+            .update(field, op)
+            .await()
+    }
+
+    suspend fun deleteRoomMessage(roomId: String, messageId: String) {
+        db.collection("rooms").document(roomId).collection("messages").document(messageId)
+            .delete()
+            .await()
     }
 
     // --- WebRTC Voice Signaling over Cloud Firestore ---
@@ -951,8 +992,17 @@ class FirebaseGameService(
                 connected = true
             )
         }
+        val roomSnap = db.collection("rooms").document(room.id).get().await()
+        @Suppress("UNCHECKED_CAST")
+        val customLessonRaw = (roomSnap.get("customLessonQuestions") as? List<Map<String, Any?>>).orEmpty()
         val usedIds = mutableSetOf<String>()
-        val firstQ = pickLiveQuestion(categoryId, room.difficulty, false, usedIds)
+        val firstQ = if (customLessonRaw.isNotEmpty()) {
+            val picked = mapToLocalQuestion(customLessonRaw.first())
+            usedIds.add(picked.id)
+            picked
+        } else {
+            pickLiveQuestion(categoryId, room.difficulty, false, usedIds)
+        }
 
         val data = hashMapOf<String, Any?>(
             "roomId" to room.id,
@@ -967,6 +1017,7 @@ class FirebaseGameService(
             "playerIds" to players.map { it.userId },
             "players" to players.map(::matchPlayerToMap),
             "usedQuestionIds" to usedIds.toList(),
+            "customLessonQuestions" to customLessonRaw,
             "currentTurnPlayerId" to players.first().userId,
             "currentQuestion" to localQuestionToMap(firstQ),
             "turnPhase" to "ANSWERING",
@@ -1083,7 +1134,7 @@ class FirebaseGameService(
 
             val q = parseLocalQuestion(data["currentQuestion"])
             if (q.id.isNotBlank()) {
-                questionEngine.markExternallySeen(q.id, q.textAr)
+                questionEngine.markExternallySeen(q.id, q.textAr, q.categoryId, q.difficulty, null)
             }
             val turnNum = (data["turnNumber"] as? Long)?.toInt() ?: 1
             val roundNum = (data["roundNumber"] as? Long)?.toInt() ?: 1
@@ -1139,14 +1190,16 @@ class FirebaseGameService(
         val q = parseLocalQuestion(data["currentQuestion"])
         val isCorrect = selectedIndex >= 0 && selectedIndex == q.correctIndex
         val timeLimit = (data["timeLimitSeconds"] as? Long)?.toInt() ?: 25
-        val base = when (q.difficulty) {
-            "easy" -> 10
-            "very_hard" -> 35
-            else -> 20
-        }
-        val bonus = ((remainingSec.toFloat() / timeLimit.coerceAtLeast(1)) * 5).roundToInt().coerceIn(0, 10)
-        val pts = if (isCorrect) base + bonus else 0
-        advanceMatchAfterAnswer(ref, data, uid, q, isCorrect, pts, selectedIndex < 0)
+        val isTb = (data["status"] as? String) == "TIE_BREAKER"
+        val delta = com.tahaddi.aloqool.data.local.ScoringEngine.computeTurnDelta(
+            difficulty = q.difficulty,
+            isCorrect = isCorrect,
+            remainingSec = remainingSec,
+            timeLimitSec = timeLimit,
+            isTieBreaker = isTb
+        )
+        runCatching { recordCloudQuestionHistory(q, isCorrect) }
+        advanceMatchAfterAnswer(ref, data, uid, q, isCorrect, delta, selectedIndex < 0)
     }
 
     suspend fun submitLiveOpenAnswer(matchId: String, text: String) {
@@ -1163,11 +1216,7 @@ class FirebaseGameService(
         val turnPlayerId = data["currentTurnPlayerId"] as? String ?: return
         val q = parseLocalQuestion(data["currentQuestion"])
         val ratio = (scores.values.sum().toDouble() / 15.0).coerceIn(0.0, 1.0)
-        val base = when (q.difficulty) {
-            "easy" -> 13
-            "very_hard" -> 45
-            else -> 25
-        }
+        val base = com.tahaddi.aloqool.data.local.ScoringEngine.basePoints(q.difficulty)
         val pts = (base * ratio).roundToInt()
         advanceMatchAfterAnswer(ref, data, turnPlayerId, q, ratio >= 0.5, pts, false)
     }
@@ -1184,7 +1233,7 @@ class FirebaseGameService(
         val players = parseMatchPlayers(data["players"]).map { p ->
             if (p.userId == answeringPlayerId) {
                 p.copy(
-                    score = p.score + pointsAwarded,
+                    score = com.tahaddi.aloqool.data.local.ScoringEngine.applyScoreDelta(p.score, pointsAwarded),
                     correctAnswers = p.correctAnswers + if (isCorrect) 1 else 0,
                     totalAnswers = p.totalAnswers + 1
                 )
@@ -1257,7 +1306,16 @@ class FirebaseGameService(
 
         @Suppress("UNCHECKED_CAST")
         val usedIds = ((data["usedQuestionIds"] as? List<String>) ?: emptyList()).toMutableSet()
-        val nextQ = pickLiveQuestion(categoryId, difficulty, enteringTieBreaker, usedIds)
+        @Suppress("UNCHECKED_CAST")
+        val customLessonRaw = (data["customLessonQuestions"] as? List<Map<String, Any?>>).orEmpty()
+        val nextQ = if (customLessonRaw.isNotEmpty()) {
+            val mapped = customLessonRaw.map { mapToLocalQuestion(it) }
+            val fresh = mapped.firstOrNull { it.id !in usedIds } ?: mapped[nextTurnNum % mapped.size]
+            usedIds.add(fresh.id)
+            fresh
+        } else {
+            pickLiveQuestion(categoryId, difficulty, enteringTieBreaker, usedIds)
+        }
 
         ref.update(
             mapOf(
@@ -1293,22 +1351,23 @@ class FirebaseGameService(
         val bestStreak = maxOf((snap.getLong("bestStreak") ?: 0L).toInt(), newStreak)
         val oldRank = (snap.getLong("rankScore") ?: 1000L).toInt()
 
-        val diffBonus = when (difficulty) {
-            "very_hard" -> 100
-            "medium" -> 50
-            else -> 20
-        }
-        val xpEarned = 100 + diffBonus + (correctAnswers * 8).coerceAtMost(60) + (if (wonTieBreaker) 40 else 0)
+        val xpEarned = com.tahaddi.aloqool.data.local.ScoringEngine.winnerXpReward(
+            difficulty = difficulty,
+            correctAnswers = correctAnswers,
+            wonTieBreaker = wonTieBreaker
+        )
         val newXp = oldXp + xpEarned
         val (newLevel, _, _, _) = computeLevelProgress(newXp)
-        val rankDelta = if (difficulty == "very_hard") 35 else if (difficulty == "medium") 25 else 18
+        val rankDelta = com.tahaddi.aloqool.data.local.ScoringEngine.winnerRankDelta(difficulty)
+        val oldWeekly = (snap.getLong("weeklyScore") ?: 0L).toInt()
+        val oldMonthly = (snap.getLong("monthlyScore") ?: 0L).toInt()
 
         @Suppress("UNCHECKED_CAST")
         val badges = ((snap.get("badges") as? List<String>) ?: emptyList()).toMutableSet()
         if (oldWins + 1 >= 1) badges.add("FIRST_WIN")
         if (newStreak >= 3) badges.add("STREAK_3")
         if (wonTieBreaker) badges.add("CLUTCH_TIEBREAKER")
-        if (difficulty == "very_hard") badges.add("GENIUS_SLAYER")
+        if (difficulty == "very_hard" || difficulty == "genius") badges.add("GENIUS_SLAYER")
         if (newLevel >= 10) badges.add("LEVEL_10")
         if (newLevel >= 100) badges.add("LEGEND_100")
 
@@ -1323,6 +1382,8 @@ class FirebaseGameService(
                     "winStreak" to newStreak,
                     "bestStreak" to bestStreak,
                     "rankScore" to oldRank + rankDelta,
+                    "weeklyScore" to oldWeekly + rankDelta,
+                    "monthlyScore" to oldMonthly + rankDelta,
                     "badges" to badges.toList(),
                     "updatedAt" to nowIso()
                 )
@@ -1822,12 +1883,16 @@ class FirebaseGameService(
         }
     }
 
-    // --- 7. Leaderboards, Badges, Notifications, Reports ---
-    suspend fun getLeaderboard(scope: String): List<LeaderboardEntry> {
+    // --- 7. Leaderboards (TOP 1/3/4/10/100 across 6 scopes), Badges, Notifications, Reports ---
+    suspend fun getLeaderboard(
+        scope: String,
+        countryIso: String = session.countryIso,
+        categoryId: String = "football"
+    ): List<LeaderboardEntry> {
         val uid = currentUid() ?: return emptyList()
         val snap = db.collection("users")
             .orderBy("rankScore", Query.Direction.DESCENDING)
-            .limit(100)
+            .limit(120)
             .get()
             .await()
 
@@ -1835,24 +1900,40 @@ class FirebaseGameService(
             getFriends().friends.map { it.id }.toSet() + uid
         } else null
 
-        return snap.documents
+        @Suppress("UNCHECKED_CAST")
+        val mapped = snap.documents
             .filter { it.getBoolean("isBanned") != true }
             .filter { friendIds == null || friendIds.contains(it.id) }
-            .mapIndexed { idx, d ->
+            .filter { d ->
+                if (scope == "country") (d.getString("countryIso") ?: "IQ").equals(countryIso, ignoreCase = true)
+                else true
+            }
+            .map { d ->
+                val wins = (d.getLong("wins") ?: 0L).toInt()
+                val losses = (d.getLong("losses") ?: 0L).toInt()
+                val total = (wins + losses).coerceAtLeast(1)
+                val catMap = d.get("categoryScores") as? Map<String, Any?>
+                val catScore = (catMap?.get(categoryId) as? Number)?.toInt() ?: (d.getLong("rankScore") ?: 1000L).toInt()
                 LeaderboardEntry(
-                    rank = idx + 1,
+                    rank = 1,
                     userId = d.id,
                     displayName = d.getString("displayName").orEmpty(),
                     username = d.getString("username"),
                     photoUrl = d.getString("photoUrl"),
+                    countryIso = d.getString("countryIso") ?: "IQ",
                     level = (d.getLong("level") ?: 1L).toInt(),
                     xp = (d.getLong("xp") ?: 0L).toInt(),
-                    wins = (d.getLong("wins") ?: 0L).toInt(),
-                    losses = (d.getLong("losses") ?: 0L).toInt(),
+                    wins = wins,
+                    losses = losses,
+                    winRate = if (wins + losses > 0) (wins * 100) / total else 0,
                     rankScore = (d.getLong("rankScore") ?: 1000L).toInt(),
+                    weeklyScore = (d.getLong("weeklyScore") ?: 0L).toInt(),
+                    monthlyScore = (d.getLong("monthlyScore") ?: 0L).toInt(),
+                    categoryScore = catScore,
                     isCurrentUser = d.id == uid
                 )
             }
+        return LeaderboardLogic.rankAndSort(mapped, scope).take(100)
     }
 
     suspend fun getBadges(user: UserProfile): List<BadgeDto> {
@@ -2188,5 +2269,529 @@ class FirebaseGameService(
             explanationAr = m["explanationAr"] as? String ?: "",
             explanationEn = m["explanationEn"] as? String ?: ""
         )
+    }
+
+    // --- Persistent Account-Linked Cloud Question History (Survives Phone Switch & Logout/Login) ---
+    suspend fun recordCloudQuestionHistory(q: LocalQuestion, wasCorrect: Boolean?) {
+        val uid = currentUid() ?: return
+        val fp = com.tahaddi.aloqool.data.local.QuestionEngineLogic.normalizeFingerprint(q.textAr)
+        val sem = com.tahaddi.aloqool.data.local.QuestionEngineLogic.extractSemanticTokens(q.textAr).take(16)
+        val now = nowIso()
+        val rec = com.tahaddi.aloqool.data.local.QuestionHistoryRecord(
+            questionId = q.id,
+            userId = uid,
+            seenAt = now,
+            categoryId = q.categoryId,
+            difficulty = q.difficulty,
+            language = session.language,
+            countryIso = session.countryIso,
+            wasCorrect = wasCorrect,
+            seenCount = 1,
+            textFingerprint = fp,
+            semanticSignature = sem
+        )
+        session.recordQuestionSeen(rec)
+        runCatching {
+            val safeId = q.id.replace("/", "_").take(120)
+            db.collection("users").document(uid)
+                .collection("question_history").document(safeId)
+                .set(
+                    mapOf(
+                        "questionId" to q.id,
+                        "userId" to uid,
+                        "seenAt" to now,
+                        "categoryId" to q.categoryId,
+                        "difficulty" to q.difficulty,
+                        "language" to session.language,
+                        "countryIso" to session.countryIso,
+                        "wasCorrect" to (wasCorrect ?: false),
+                        "seenCount" to com.google.firebase.firestore.FieldValue.increment(1),
+                        "textFingerprint" to fp,
+                        "semanticSignature" to sem
+                    ),
+                    com.google.firebase.firestore.SetOptions.merge()
+                ).await()
+        }
+        // Quality Calibration Telemetry: aggregate question pass rate for difficulty audit
+        if (wasCorrect != null) {
+            runCatching {
+                val safeId = q.id.replace("/", "_").take(120)
+                db.collection("question_stats").document(safeId)
+                    .set(
+                        mapOf(
+                            "questionId" to q.id,
+                            "categoryId" to q.categoryId,
+                            "difficulty" to q.difficulty,
+                            "attempts" to com.google.firebase.firestore.FieldValue.increment(1),
+                            "correct" to com.google.firebase.firestore.FieldValue.increment(if (wasCorrect) 1 else 0),
+                            "updatedAt" to now
+                        ),
+                        com.google.firebase.firestore.SetOptions.merge()
+                    ).await()
+            }
+        }
+    }
+
+    @Suppress("UNCHECKED_CAST")
+    suspend fun syncCloudQuestionHistory() {
+        val uid = currentUid() ?: return
+        session.activeUserId = uid
+        runCatching {
+            val snap = db.collection("users").document(uid)
+                .collection("question_history")
+                .limit(2000)
+                .get()
+                .await()
+            val records = snap.documents.mapNotNull { d ->
+                val qid = d.getString("questionId") ?: d.id
+                if (qid.isBlank()) return@mapNotNull null
+                com.tahaddi.aloqool.data.local.QuestionHistoryRecord(
+                    questionId = qid,
+                    userId = uid,
+                    seenAt = d.getString("seenAt").orEmpty(),
+                    categoryId = d.getString("categoryId").orEmpty(),
+                    difficulty = d.getString("difficulty") ?: "medium",
+                    language = d.getString("language") ?: "ar",
+                    countryIso = d.getString("countryIso") ?: "IQ",
+                    wasCorrect = d.getBoolean("wasCorrect"),
+                    seenCount = (d.getLong("seenCount") ?: 1L).toInt(),
+                    textFingerprint = d.getString("textFingerprint").orEmpty(),
+                    semanticSignature = (d.get("semanticSignature") as? List<String>) ?: emptyList()
+                )
+            }
+            session.mergeCloudQuestionHistory(uid, records)
+        }
+    }
+
+    private fun mapToLocalQuestion(m: Map<String, Any?>): LocalQuestion = parseLocalQuestion(m)
+
+    // --- Play & Learn Private Owner-Only Student Lessons (`users/{uid}/lessons`) ---
+    suspend fun saveStudentLesson(lesson: com.tahaddi.aloqool.data.local.SavedStudentLesson) {
+        val uid = currentUid() ?: throw IllegalStateException("يرجى تسجيل الدخول لحفظ الدرس")
+        val docId = lesson.id.ifBlank { "lesson_${System.currentTimeMillis()}" }.replace("/", "_")
+        val nowMs = System.currentTimeMillis()
+        db.collection("users").document(uid).collection("lessons").document(docId).set(
+            mapOf(
+                "id" to docId,
+                "ownerUid" to uid,
+                "title" to lesson.title.take(120),
+                "rawText" to lesson.rawText.take(20000),
+                "contentType" to lesson.contentType,
+                "stage" to lesson.metadata.stage,
+                "grade" to lesson.metadata.grade,
+                "subject" to lesson.metadata.subject,
+                "countryIso" to lesson.metadata.countryIso,
+                "curriculum" to lesson.metadata.curriculum,
+                "lessonLanguage" to lesson.metadata.lessonLanguage,
+                "masteryPercent" to lesson.masteryPercent,
+                "questionCount" to lesson.questionCount,
+                "createdAtMs" to (if (lesson.createdAtMs > 0L) lesson.createdAtMs else nowMs),
+                "updatedAtMs" to nowMs
+            ),
+            com.google.firebase.firestore.SetOptions.merge()
+        ).await()
+    }
+
+    suspend fun loadStudentLessons(): List<com.tahaddi.aloqool.data.local.SavedStudentLesson> {
+        val uid = currentUid() ?: return emptyList()
+        val snap = db.collection("users").document(uid).collection("lessons")
+            .orderBy("updatedAtMs", Query.Direction.DESCENDING)
+            .limit(40)
+            .get()
+            .await()
+        return snap.documents.map { d ->
+            com.tahaddi.aloqool.data.local.SavedStudentLesson(
+                id = d.getString("id") ?: d.id,
+                title = d.getString("title").orEmpty(),
+                rawText = d.getString("rawText").orEmpty(),
+                contentType = d.getString("contentType") ?: "GENERAL_LESSON",
+                metadata = com.tahaddi.aloqool.data.local.LessonMetadata(
+                    stage = d.getString("stage") ?: "MIDDLE",
+                    grade = d.getString("grade").orEmpty(),
+                    subject = d.getString("subject").orEmpty(),
+                    countryIso = d.getString("countryIso") ?: "IQ",
+                    curriculum = d.getString("curriculum").orEmpty(),
+                    lessonLanguage = d.getString("lessonLanguage") ?: "ar"
+                ),
+                masteryPercent = (d.getLong("masteryPercent") ?: 0L).toInt(),
+                questionCount = (d.getLong("questionCount") ?: 0L).toInt(),
+                createdAtMs = d.getLong("createdAtMs") ?: 0L,
+                updatedAtMs = d.getLong("updatedAtMs") ?: 0L
+            )
+        }
+    }
+
+    suspend fun deleteStudentLesson(lessonId: String) {
+        val uid = currentUid() ?: return
+        db.collection("users").document(uid).collection("lessons").document(lessonId).delete().await()
+    }
+
+    suspend fun createLessonStudyRoom(
+        host: UserProfile,
+        lessonTitle: String,
+        quizItems: List<com.tahaddi.aloqool.data.local.LessonQuizItem>
+    ): RoomDto {
+        val code = generateRoomCode()
+        val docRef = db.collection("rooms").document()
+        val memberMap = mapOf(
+            "userId" to host.id,
+            "displayName" to host.displayName,
+            "username" to host.username,
+            "photoUrl" to host.photoUrl,
+            "level" to host.level,
+            "role" to "HOST",
+            "isReady" to true,
+            "isConnected" to true,
+            "inVoice" to false,
+            "isMicMuted" to false
+        )
+        val lessonQs = quizItems.take(20).mapIndexed { idx, q ->
+            localQuestionToMap(
+                LocalQuestion(
+                    id = "lesson_${docRef.id}_$idx",
+                    categoryId = "play_learn_lesson",
+                    difficulty = "medium",
+                    questionType = "objective",
+                    textAr = q.prompt,
+                    textEn = q.prompt,
+                    optionsAr = q.options,
+                    optionsEn = q.options,
+                    correctIndex = q.correctIndex,
+                    explanationAr = q.explanation,
+                    explanationEn = q.explanation
+                )
+            )
+        }
+        val data = hashMapOf<String, Any?>(
+            "code" to code,
+            "name" to "درس: ${lessonTitle.take(40)}",
+            "hostId" to host.id,
+            "visibility" to "PRIVATE",
+            "maxPlayers" to 4,
+            "status" to "WAITING",
+            "categoryId" to "play_learn_lesson",
+            "difficulty" to "medium",
+            "roundsPerPlayer" to minOf(6, maxOf(2, lessonQs.size / 2)),
+            "timeLimitSeconds" to 30,
+            "allowEmbarrassing" to false,
+            "voiceEnabled" to true,
+            "allowSpectators" to false,
+            "playerIds" to listOf(host.id),
+            "spectatorIds" to emptyList<String>(),
+            "activeMatchId" to null,
+            "members" to listOf(memberMap),
+            "customLessonQuestions" to lessonQs,
+            "createdAt" to nowIso(),
+            "updatedAt" to nowIso()
+        )
+        docRef.set(data).await()
+        return mapRoom(docRef.id, data)
+    }
+
+    // --- Authentic Human Dialect Voice Packs (`voice_packs/{dialect}`) ---
+    suspend fun publishDialectVoiceClip(dialectCode: String, eventKey: String, base64M4a: String) {
+        val code = dialectCode.lowercase()
+        db.collection("voice_packs").document(code).set(
+            mapOf(
+                "dialectCode" to code,
+                "clip_$eventKey" to base64M4a,
+                "updatedAt" to nowIso()
+            ),
+            com.google.firebase.firestore.SetOptions.merge()
+        ).await()
+    }
+
+    suspend fun syncDialectVoicePack(dialectCode: String, targetDir: java.io.File): Int {
+        val code = dialectCode.lowercase()
+        return runCatching {
+            val snap = db.collection("voice_packs").document(code).get().await()
+            if (!snap.exists()) return 0
+            targetDir.mkdirs()
+            var installed = 0
+            for (ev in com.tahaddi.aloqool.service.DialectVoiceManager.ALL_EVENT_KEYS) {
+                val b64 = snap.getString("clip_$ev")
+                if (!b64.isNullOrBlank()) {
+                    val bytes = android.util.Base64.decode(b64, android.util.Base64.DEFAULT)
+                    if (bytes.size > 800) {
+                        java.io.File(targetDir, "$ev.m4a").writeBytes(bytes)
+                        installed++
+                    }
+                }
+            }
+            installed
+        }.getOrDefault(0)
+    }
+
+    // --- Priority 5: Legal Licensed Audio Tracks (`audio_tracks`) & Consent-Gated Listen Together (`listen_sessions`) ---
+    suspend fun getLicensedCloudAudioTracks(): List<com.tahaddi.aloqool.data.local.LicensedAudioTrack> {
+        return runCatching {
+            val snap = db.collection("audio_tracks").limit(60).get().await()
+            snap.documents.mapNotNull { d ->
+                val url = d.getString("streamUrl").orEmpty()
+                val licUrl = d.getString("licenseUrl") ?: "owner_licensed"
+                if (!com.tahaddi.aloqool.data.local.LicensedAudioPolicy.isAllowedLicense(licUrl, url)) return@mapNotNull null
+                com.tahaddi.aloqool.data.local.LicensedAudioTrack(
+                    id = "fs_aud_${d.id}",
+                    title = d.getString("title").orEmpty(),
+                    artist = d.getString("artist").orEmpty(),
+                    category = d.getString("category") ?: "latmiyat",
+                    streamUrl = url,
+                    licenseName = d.getString("licenseName") ?: "مرخّص من المالك",
+                    licenseUrl = licUrl,
+                    sourceName = d.getString("sourceName") ?: "مكتبة تحدّي العقول المرخّصة"
+                )
+            }
+        }.getOrDefault(emptyList())
+    }
+
+    suspend fun createListenInvite(
+        me: UserProfile,
+        friend: PlayerSummary,
+        track: com.tahaddi.aloqool.data.local.LicensedAudioTrack
+    ): com.tahaddi.aloqool.data.local.ListenSessionDto {
+        if (!com.tahaddi.aloqool.data.local.LicensedAudioPolicy.isAllowedLicense(track.licenseUrl, track.streamUrl)) {
+            throw IllegalStateException("المقطع الصوتي غير مرخّص قانونياً")
+        }
+        val ref = db.collection("listen_sessions").document()
+        val nowMs = System.currentTimeMillis()
+        val data = mapOf(
+            "hostId" to me.id,
+            "hostName" to me.displayName,
+            "guestId" to friend.id,
+            "guestName" to friend.displayName,
+            "participants" to listOf(me.id, friend.id),
+            "status" to "INVITED",
+            "trackId" to track.id,
+            "trackTitle" to track.title,
+            "trackArtist" to track.artist,
+            "trackUrl" to track.streamUrl,
+            "licenseName" to track.licenseName,
+            "isPlaying" to false,
+            "positionMs" to 0L,
+            "updatedAtMs" to nowMs
+        )
+        ref.set(data).await()
+        pushNotification(
+            friend.id,
+            "LISTEN_INVITE",
+            "دعوة استماع مع صديق",
+            "Listen Together Invite",
+            "هل تريد الاستماع مع صديقك ${me.displayName} إلى «${track.title}»؟",
+            "${me.displayName} invited you to listen together to ${track.title}"
+        )
+        return com.tahaddi.aloqool.data.local.ListenSessionDto(
+            id = ref.id,
+            hostId = me.id,
+            hostName = me.displayName,
+            guestId = friend.id,
+            guestName = friend.displayName,
+            status = "INVITED",
+            trackId = track.id,
+            trackTitle = track.title,
+            trackArtist = track.artist,
+            trackUrl = track.streamUrl,
+            licenseName = track.licenseName,
+            isPlaying = false,
+            positionMs = 0L,
+            updatedAtMs = nowMs
+        )
+    }
+
+    suspend fun respondListenInvite(sessionId: String, accept: Boolean) {
+        val nextStatus = if (accept) "ACCEPTED" else "REJECTED"
+        db.collection("listen_sessions").document(sessionId).update(
+            mapOf(
+                "status" to nextStatus,
+                "isPlaying" to accept,
+                "positionMs" to 0L,
+                "updatedAtMs" to System.currentTimeMillis()
+            )
+        ).await()
+    }
+
+    suspend fun updateListenSessionState(
+        sessionId: String,
+        track: com.tahaddi.aloqool.data.local.LicensedAudioTrack,
+        isPlaying: Boolean,
+        positionMs: Long
+    ) {
+        db.collection("listen_sessions").document(sessionId).update(
+            mapOf(
+                "trackId" to track.id,
+                "trackTitle" to track.title,
+                "trackArtist" to track.artist,
+                "trackUrl" to track.streamUrl,
+                "licenseName" to track.licenseName,
+                "isPlaying" to isPlaying,
+                "positionMs" to positionMs.coerceAtLeast(0L),
+                "updatedAtMs" to System.currentTimeMillis()
+            )
+        ).await()
+    }
+
+    suspend fun endListenSession(sessionId: String) {
+        runCatching {
+            db.collection("listen_sessions").document(sessionId).update(
+                mapOf("status" to "ENDED", "isPlaying" to false, "updatedAtMs" to System.currentTimeMillis())
+            ).await()
+        }
+    }
+
+    private fun mapListenSession(id: String, d: Map<String, Any?>): com.tahaddi.aloqool.data.local.ListenSessionDto =
+        com.tahaddi.aloqool.data.local.ListenSessionDto(
+            id = id,
+            hostId = d["hostId"] as? String ?: "",
+            hostName = d["hostName"] as? String ?: "",
+            guestId = d["guestId"] as? String ?: "",
+            guestName = d["guestName"] as? String ?: "",
+            status = d["status"] as? String ?: "ENDED",
+            trackId = d["trackId"] as? String ?: "",
+            trackTitle = d["trackTitle"] as? String ?: "",
+            trackArtist = d["trackArtist"] as? String ?: "",
+            trackUrl = d["trackUrl"] as? String ?: "",
+            licenseName = d["licenseName"] as? String ?: "",
+            isPlaying = d["isPlaying"] as? Boolean ?: false,
+            positionMs = (d["positionMs"] as? Number)?.toLong() ?: 0L,
+            updatedAtMs = (d["updatedAtMs"] as? Number)?.toLong() ?: 0L
+        )
+
+    fun observeListenSession(
+        sessionId: String,
+        onUpdate: (com.tahaddi.aloqool.data.local.ListenSessionDto?) -> Unit
+    ): ListenerRegistration {
+        return db.collection("listen_sessions").document(sessionId).addSnapshotListener { snap, _ ->
+            if (snap == null || !snap.exists()) onUpdate(null)
+            else onUpdate(mapListenSession(snap.id, snap.data ?: emptyMap()))
+        }
+    }
+
+    fun observeIncomingListenInvites(
+        onInvite: (com.tahaddi.aloqool.data.local.ListenSessionDto?) -> Unit
+    ): ListenerRegistration? {
+        val uid = currentUid() ?: return null
+        return db.collection("listen_sessions")
+            .whereEqualTo("guestId", uid)
+            .whereEqualTo("status", "INVITED")
+            .limit(5)
+            .addSnapshotListener { snap, _ ->
+                val latest = snap?.documents
+                    ?.map { mapListenSession(it.id, it.data ?: emptyMap()) }
+                    ?.maxByOrNull { it.updatedAtMs }
+                onInvite(latest)
+            }
+    }
+
+    // --- Priority 6: Tournaments (Daily, Weekly, Global, Category, Difficulty) ---
+    @Suppress("UNCHECKED_CAST")
+    suspend fun getTournaments(): List<TournamentDto> {
+        val defaultTemplates = listOf(
+            TournamentDto(
+                id = "tour_daily_all",
+                titleAr = "كأس التحدّي اليومي السريع",
+                titleEn = "Daily Speed Mind Cup",
+                type = "DAILY",
+                categoryId = "general_culture",
+                difficulty = "medium",
+                scheduleLabelAr = "يومي • يُجدد كل 24 ساعة",
+                maxParticipants = 64,
+                rulesAr = "مباريات متناوبة بلا تعادل، الفوز يمنح +40 نقطة تصنيف ووسام بطل اليوم.",
+                prizeAr = "وسام بطل اليوم + 350 XP",
+                status = "OPEN"
+            ),
+            TournamentDto(
+                id = "tour_weekly_football",
+                titleAr = "بطولة كرة القدم الكبرى الأسبوعية",
+                titleEn = "Weekly Football Masters",
+                type = "CATEGORY",
+                categoryId = "football",
+                difficulty = "hard",
+                scheduleLabelAr = "أسبوعي • كل جمعة الساعة 9 مساءً",
+                maxParticipants = 128,
+                rulesAr = "أسئلة كرة قدم عميقة بلا تكرار (دوري الأبطال، كأس العالم، الكرة العربية والعراقية).",
+                prizeAr = "كأس أسطورة الملاعب + 600 XP",
+                status = "OPEN"
+            ),
+            TournamentDto(
+                id = "tour_global_genius",
+                titleAr = "بطولة العباقرة العالمية (TOP 100)",
+                titleEn = "Global Genius Championship",
+                type = "DIFFICULTY",
+                categoryId = "science",
+                difficulty = "genius",
+                scheduleLabelAr = "موسمي عالمي • مفتوح للمستوى 3+",
+                maxParticipants = 100,
+                rulesAr = "مستوى العباقرة حصراً — يمنع الأسئلة السهلة، خطأ الإجابة يخصم −8 نقاط.",
+                prizeAr = "تاج TOP 1 العالمي + 1000 XP",
+                status = "OPEN"
+            ),
+            TournamentDto(
+                id = "tour_islamic_heritage",
+                titleAr = "بطولة الثقافة الإسلامية والسيرة",
+                titleEn = "Islamic Knowledge Cup",
+                type = "WEEKLY",
+                categoryId = "religious_islamic",
+                difficulty = "hard",
+                scheduleLabelAr = "أسبوعي • مفتوح للجميع",
+                maxParticipants = 64,
+                rulesAr = "أسئلة موثّقة من القرآن الكريم والسيرة والتاريخ الإسلامي مع كسر تعادل.",
+                prizeAr = "وسام النور والمعرفة + 500 XP",
+                status = "OPEN"
+            )
+        )
+        return runCatching {
+            val snap = db.collection("tournaments").limit(20).get().await()
+            val remoteById = snap.documents.associate { d ->
+                d.id to TournamentDto(
+                    id = d.id,
+                    titleAr = d.getString("titleAr").orEmpty(),
+                    titleEn = d.getString("titleEn").orEmpty(),
+                    type = d.getString("type") ?: "DAILY",
+                    categoryId = d.getString("categoryId") ?: "general_culture",
+                    difficulty = d.getString("difficulty") ?: "medium",
+                    scheduleLabelAr = d.getString("scheduleLabelAr").orEmpty(),
+                    maxParticipants = (d.getLong("maxParticipants") ?: 64L).toInt(),
+                    participantIds = (d.get("participantIds") as? List<String>).orEmpty(),
+                    rulesAr = d.getString("rulesAr").orEmpty(),
+                    prizeAr = d.getString("prizeAr").orEmpty(),
+                    status = d.getString("status") ?: "OPEN"
+                )
+            }
+            val merged = defaultTemplates.map { def -> remoteById[def.id] ?: def } +
+                remoteById.values.filter { r -> defaultTemplates.none { it.id == r.id } }
+            merged
+        }.getOrDefault(defaultTemplates)
+    }
+
+    suspend fun joinTournament(tournament: TournamentDto) {
+        val uid = currentUid() ?: throw IllegalStateException("يرجى تسجيل الدخول أولاً")
+        if (uid in tournament.participantIds) return
+        if (tournament.participantIds.size >= tournament.maxParticipants) {
+            throw IllegalStateException("اكتمل عدد المشاركين في البطولة")
+        }
+        val ref = db.collection("tournaments").document(tournament.id)
+        val snap = ref.get().await()
+        if (!snap.exists()) {
+            ref.set(
+                mapOf(
+                    "titleAr" to tournament.titleAr,
+                    "titleEn" to tournament.titleEn,
+                    "type" to tournament.type,
+                    "categoryId" to tournament.categoryId,
+                    "difficulty" to tournament.difficulty,
+                    "scheduleLabelAr" to tournament.scheduleLabelAr,
+                    "maxParticipants" to tournament.maxParticipants,
+                    "participantIds" to listOf(uid),
+                    "rulesAr" to tournament.rulesAr,
+                    "prizeAr" to tournament.prizeAr,
+                    "status" to "OPEN",
+                    "updatedAt" to nowIso()
+                )
+            ).await()
+        } else {
+            ref.update(
+                "participantIds", com.google.firebase.firestore.FieldValue.arrayUnion(uid),
+                "updatedAt", nowIso()
+            ).await()
+        }
     }
 }

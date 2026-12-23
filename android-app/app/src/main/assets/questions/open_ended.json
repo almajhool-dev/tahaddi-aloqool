@@ -1,8 +1,8 @@
 [
   {
-    "id": "open_ended_easy_001",
+    "id": "open_ended_very_easy_001",
     "categoryId": "open_ended",
-    "difficulty": "easy",
+    "difficulty": "very_easy",
     "questionType": "open",
     "textAr": "مع قدرة الذكاء الاصطناعي على كتابة المقالات ورسم اللوحات وتأليف الموسيقى في ثوانٍ، ما الذي سيجعل الإبداع البشري ذا قيمة مميزة بعد عشر سنوات من الآن؟",
     "textEn": "As AI writes essays, paints images, and composes music in seconds, what will make human creativity uniquely valuable ten years from now?",
@@ -27,12 +27,15 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على عمق التحليل لما يميز التجربة المعاشة والنية الإنسانية عن التوليد الإحصائي.",
-    "explanationEn": "Evaluated on insightful differentiation between lived human intent, risk, and statistical generation."
+    "explanationEn": "Evaluated on insightful differentiation between lived human intent, risk, and statistical generation.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "open_ended_easy_002",
+    "id": "open_ended_very_easy_002",
     "categoryId": "open_ended",
-    "difficulty": "easy",
+    "difficulty": "very_easy",
     "questionType": "open",
     "textAr": "لو اضطررت لإعادة تصميم نظام الجامعات من الصفر ليتناسب مع سوق العمل والمعرفة في القرن الحادي والعشرين، ما الذي ستُلغيه وما الذي ستبتكره بدلاً منه؟",
     "textEn": "If you had to redesign university education from scratch for 21st-century knowledge and careers, what traditions would you abolish and what new model would you build?",
@@ -57,12 +60,15 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على التحليل الهيكلي لمشكلات التعليم العالي وتقديم بديل قابل للتطبيق.",
-    "explanationEn": "Evaluated on structural diagnosis of higher education's flaws paired with a coherent, workable redesign."
+    "explanationEn": "Evaluated on structural diagnosis of higher education's flaws paired with a coherent, workable redesign.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "open_ended_easy_003",
+    "id": "open_ended_very_easy_003",
     "categoryId": "open_ended",
-    "difficulty": "easy",
+    "difficulty": "very_easy",
     "questionType": "open",
     "textAr": "أيهما أخطر على المجتمعات الحديثة: «الرقابة» التي تمنع الناس من الوصول إلى المعلومات، أم «الإغراق المعلوماتي» الذي يجعل التمييز بين الحقيقة والتضليل شبه مستحيل؟",
     "textEn": "Which poses the greater threat to modern societies: censorship that blocks access to information, or information overload that makes distinguishing truth from noise nearly impossible?",
@@ -87,12 +93,15 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على العمق الفكري والمقارنة الدقيقة بين آليات السيطرة بالمنع وآليات التشتيت بالتخمة.",
-    "explanationEn": "Evaluated on sharp comparative analysis of control through scarcity versus control through noise."
+    "explanationEn": "Evaluated on sharp comparative analysis of control through scarcity versus control through noise.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "open_ended_easy_004",
+    "id": "open_ended_very_easy_004",
     "categoryId": "open_ended",
-    "difficulty": "easy",
+    "difficulty": "very_easy",
     "questionType": "open",
     "textAr": "المدن الكبرى توفر فرصاً اقتصادية ضخمة لكنها ترفع تكلفة المعيشة وتضعف الروابط المجتمعية. كيف ستصمم «مدينة المستقبل المثالية» لتحقيق التوازن بين الفرص وجودة الحياة؟",
     "textEn": "Megacities create massive economic opportunity yet drive up living costs and erode community ties. How would you design an ideal future city that balances opportunity with human well-being?",
@@ -117,12 +126,15 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على التفكير التصميمي العمراني والاجتماعي (النقل، المساحات العامة، الإسكان، الترابط).",
-    "explanationEn": "Evaluated on thoughtful urban and social design covering mobility, housing, public space, and belonging."
+    "explanationEn": "Evaluated on thoughtful urban and social design covering mobility, housing, public space, and belonging.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "open_ended_easy_005",
+    "id": "open_ended_very_easy_005",
     "categoryId": "open_ended",
-    "difficulty": "easy",
+    "difficulty": "very_easy",
     "questionType": "open",
     "textAr": "لو اكتشف العلماء علاجاً يضاعف متوسط عمر الإنسان السليم إلى 160 عاماً، ما التغييرات العميقة التي ستحدث للزواج والوظائف والسياسة ونظرتنا للزمن؟",
     "textEn": "If medical science doubled the healthy human lifespan to 160 years, what profound shifts would ripple through marriage, careers, politics, and how we perceive time?",
@@ -147,12 +159,15 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على التفكير في الآثار من الدرجة الثانية (Second-order effects) على المؤسسات الاجتماعية والاقتصادية.",
-    "explanationEn": "Evaluated on exploring insightful second-order social, economic, and generational consequences."
+    "explanationEn": "Evaluated on exploring insightful second-order social, economic, and generational consequences.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "open_ended_easy_006",
+    "id": "open_ended_very_easy_006",
     "categoryId": "open_ended",
-    "difficulty": "easy",
+    "difficulty": "very_easy",
     "questionType": "open",
     "textAr": "عندما يفشل مشروع ناشئ أو مبادرة كبرى، كيف تميّز تحليلياً بين «فكرة جيدة لكن تنفيذها أو توقيتها سيئ» وبين «فكرة خاطئة من أساسها»؟",
     "textEn": "When a startup or major initiative fails, how do you analytically distinguish between a great idea with poor timing or execution versus a fundamentally flawed idea?",
@@ -177,10 +192,13 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على وضع معايير تشخيصية واضحة ومنهجية لتقييم سبب الفشل بدقة.",
-    "explanationEn": "Evaluated on establishing clear diagnostic frameworks for separating market-fit flaws from execution failures."
+    "explanationEn": "Evaluated on establishing clear diagnostic frameworks for separating market-fit flaws from execution failures.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "open_ended_easy_007",
+    "id": "open_ended_easy_001",
     "categoryId": "open_ended",
     "difficulty": "easy",
     "questionType": "open",
@@ -207,10 +225,13 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على الموازنة بين حرية التعبير والمسؤولية وتفادي مخاطر الاحتكار أو الرقابة الحكومية.",
-    "explanationEn": "Evaluated on balancing free expression, harm prevention, corporate accountability, and state overreach."
+    "explanationEn": "Evaluated on balancing free expression, harm prevention, corporate accountability, and state overreach.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "open_ended_easy_008",
+    "id": "open_ended_easy_002",
     "categoryId": "open_ended",
     "difficulty": "easy",
     "questionType": "open",
@@ -237,10 +258,13 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على فهم البُعد الجماعي للخصوصية وعدم تكافؤ القوى بين الفرد والمنصات.",
-    "explanationEn": "Evaluated on recognizing collective externalities of data sharing and power asymmetries in digital consent."
+    "explanationEn": "Evaluated on recognizing collective externalities of data sharing and power asymmetries in digital consent.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "open_ended_easy_009",
+    "id": "open_ended_easy_003",
     "categoryId": "open_ended",
     "difficulty": "easy",
     "questionType": "open",
@@ -267,10 +291,13 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على عمق الربط بين اللغة والذاكرة الثقافية والمعرفة المحلية في مقابل فوائد التواصل العالمي.",
-    "explanationEn": "Evaluated on weighing global communication efficiency against the cultural memory and worldview encoded in languages."
+    "explanationEn": "Evaluated on weighing global communication efficiency against the cultural memory and worldview encoded in languages.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "open_ended_easy_010",
+    "id": "open_ended_easy_004",
     "categoryId": "open_ended",
     "difficulty": "easy",
     "questionType": "open",
@@ -297,10 +324,13 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على التفكير الاستراتيجي، وتحديد الجذور لا الأعراض، ووضع مؤشرات قياس واقعية.",
-    "explanationEn": "Evaluated on strategic clarity, targeting root causes rather than symptoms, and defining concrete metrics."
+    "explanationEn": "Evaluated on strategic clarity, targeting root causes rather than symptoms, and defining concrete metrics.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "open_ended_easy_011",
+    "id": "open_ended_easy_005",
     "categoryId": "open_ended",
     "difficulty": "easy",
     "questionType": "open",
@@ -327,10 +357,13 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على جرأة الفكرة، والإنصاف تجاه الرأي المقابل، وبلاغة البناء الحجاجي.",
-    "explanationEn": "Evaluated on originality of stance, steelmanning the counterargument, and persuasive rigor."
+    "explanationEn": "Evaluated on originality of stance, steelmanning the counterargument, and persuasive rigor.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "open_ended_easy_012",
+    "id": "open_ended_easy_006",
     "categoryId": "open_ended",
     "difficulty": "easy",
     "questionType": "open",
@@ -357,10 +390,13 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على تقييم التكلفة والفرصة البديلة مقابل العوائد التكنولوجية والبقائية طويلة الأمد.",
-    "explanationEn": "Evaluated on weighing opportunity costs against long-term technological spillovers and existential resilience."
+    "explanationEn": "Evaluated on weighing opportunity costs against long-term technological spillovers and existential resilience.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "open_ended_easy_013",
+    "id": "open_ended_easy_007",
     "categoryId": "open_ended",
     "difficulty": "easy",
     "questionType": "open",
@@ -387,10 +423,13 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على اقتراح توازن عملي بين ثقافة الجدارة وشبكات الأمان وتنويع مسارات التقدير.",
-    "explanationEn": "Evaluated on designing healthy incentives that celebrate mastery while broadening definitions of dignity and success."
+    "explanationEn": "Evaluated on designing healthy incentives that celebrate mastery while broadening definitions of dignity and success.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "open_ended_easy_014",
+    "id": "open_ended_easy_008",
     "categoryId": "open_ended",
     "difficulty": "easy",
     "questionType": "open",
@@ -417,10 +456,13 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على الجمع بين البُعد الأخلاقي والواقع السوقي (من سيشتري سيارة مبرمجة للتضحية بصاحبها؟).",
-    "explanationEn": "Evaluated on combining ethical reasoning with real-world adoption incentives and legal responsibility."
+    "explanationEn": "Evaluated on combining ethical reasoning with real-world adoption incentives and legal responsibility.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "open_ended_easy_015",
+    "id": "open_ended_easy_009",
     "categoryId": "open_ended",
     "difficulty": "easy",
     "questionType": "open",
@@ -447,10 +489,13 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على النضج الاجتماعي ووضع معايير واضحة للتناسب والإنصاف وإمكانية الإصلاح.",
-    "explanationEn": "Evaluated on nuanced civic reasoning around proportionality, due process, and pathways to redemption."
+    "explanationEn": "Evaluated on nuanced civic reasoning around proportionality, due process, and pathways to redemption.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "open_ended_easy_016",
+    "id": "open_ended_easy_010",
     "categoryId": "open_ended",
     "difficulty": "easy",
     "questionType": "open",
@@ -477,10 +522,13 @@
       }
     ],
     "explanationAr": "تُقيّم بتحليل التفاعل بين الابتكار العلمي والهياكل الاقتصادية والاجتماعية.",
-    "explanationEn": "Evaluated on analyzing how economic incentives absorb biological breakthroughs."
+    "explanationEn": "Evaluated on analyzing how economic incentives absorb biological breakthroughs.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "open_ended_easy_017",
+    "id": "open_ended_easy_011",
     "categoryId": "open_ended",
     "difficulty": "easy",
     "questionType": "open",
@@ -507,10 +555,13 @@
       }
     ],
     "explanationAr": "تُقيّم بوزن مكاسب الكفاءة مقابل مخاطر الحرية والخصوصية.",
-    "explanationEn": "Evaluated on balancing efficiency/transparency against civil liberties."
+    "explanationEn": "Evaluated on balancing efficiency/transparency against civil liberties.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "open_ended_easy_018",
+    "id": "open_ended_easy_012",
     "categoryId": "open_ended",
     "difficulty": "easy",
     "questionType": "open",
@@ -537,10 +588,13 @@
       }
     ],
     "explanationAr": "تُقيّم بالوعي بالعلاقة بين اللغة وبنية التفكير والثقافة.",
-    "explanationEn": "Evaluated on insight into the link between language, cognition, and culture."
+    "explanationEn": "Evaluated on insight into the link between language, cognition, and culture.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "open_ended_easy_019",
+    "id": "open_ended_easy_013",
     "categoryId": "open_ended",
     "difficulty": "easy",
     "questionType": "open",
@@ -567,10 +621,13 @@
       }
     ],
     "explanationAr": "تُقيّم بالمقارنة النقدية الدقيقة بين التحيز البشري والتحيز الخوارزمي.",
-    "explanationEn": "Evaluated on nuanced comparison of algorithmic vs. human judicial bias."
+    "explanationEn": "Evaluated on nuanced comparison of algorithmic vs. human judicial bias.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "open_ended_easy_020",
+    "id": "open_ended_easy_014",
     "categoryId": "open_ended",
     "difficulty": "easy",
     "questionType": "open",
@@ -597,10 +654,13 @@
       }
     ],
     "explanationAr": "تُقيّم بقوة الحجج القانونية والنفسية ومعالجة الاعتراضات المضادة.",
-    "explanationEn": "Evaluated on legal, psychological, and counterargument rigor."
+    "explanationEn": "Evaluated on legal, psychological, and counterargument rigor.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "open_ended_easy_021",
+    "id": "open_ended_easy_015",
     "categoryId": "open_ended",
     "difficulty": "easy",
     "questionType": "open",
@@ -627,10 +687,13 @@
       }
     ],
     "explanationAr": "تُقيّم بالموازنة الاقتصادية والتاريخية لأثر الاستثمار العلمي بعيد المدى.",
-    "explanationEn": "Evaluated on economic and historical reasoning regarding frontier R&D."
+    "explanationEn": "Evaluated on economic and historical reasoning regarding frontier R&D.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "open_ended_easy_022",
+    "id": "open_ended_easy_016",
     "categoryId": "open_ended",
     "difficulty": "easy",
     "questionType": "open",
@@ -657,10 +720,13 @@
       }
     ],
     "explanationAr": "تُقيّم بتحليل وظائف الجامعة الخفية (الاعتماد، الشبكة، المختبرات، التوجيه).",
-    "explanationEn": "Evaluated on dissecting universities' signaling, mentorship, and research roles."
+    "explanationEn": "Evaluated on dissecting universities' signaling, mentorship, and research roles.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "open_ended_easy_023",
+    "id": "open_ended_easy_017",
     "categoryId": "open_ended",
     "difficulty": "easy",
     "questionType": "open",
@@ -687,10 +753,13 @@
       }
     ],
     "explanationAr": "تُقيّم بحلول عمرانية ذكية توازن بين الذاكرة الحضارية وحاجات السكان.",
-    "explanationEn": "Evaluated on urban-planning synthesis between heritage and livability."
+    "explanationEn": "Evaluated on urban-planning synthesis between heritage and livability.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "open_ended_easy_024",
+    "id": "open_ended_easy_018",
     "categoryId": "open_ended",
     "difficulty": "easy",
     "questionType": "open",
@@ -717,10 +786,13 @@
       }
     ],
     "explanationAr": "تُقيّم بتحليل التغير الثقافي والتحيز الجيلي ومخاطر الجلوس الطويل بإنصاف.",
-    "explanationEn": "Evaluated on balanced sociological analysis of cultural norms vs. health realities."
+    "explanationEn": "Evaluated on balanced sociological analysis of cultural norms vs. health realities.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "open_ended_easy_025",
+    "id": "open_ended_easy_019",
     "categoryId": "open_ended",
     "difficulty": "easy",
     "questionType": "open",
@@ -747,7 +819,10 @@
       }
     ],
     "explanationAr": "تُقيّم بالفهم التقني والأمني لمخاطر الأبواب الخلفية (Backdoors) والحقوق المدنية.",
-    "explanationEn": "Evaluated on technical and civil-liberties grasp of encryption trade-offs."
+    "explanationEn": "Evaluated on technical and civil-liberties grasp of encryption trade-offs.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
     "id": "open_ended_medium_001",
@@ -777,7 +852,10 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على عمق الرؤية الاقتصادية والنفسية والاجتماعية لعالم ما بعد العمل التقليدي.",
-    "explanationEn": "Evaluated on systemic economic, psychological, and civic depth in envisioning a post-labor society."
+    "explanationEn": "Evaluated on systemic economic, psychological, and civic depth in envisioning a post-labor society.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
     "id": "open_ended_medium_002",
@@ -807,7 +885,10 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على التمييز الدقيق بين العلاج والتحسين، ومناقشة العدالة التوزيعية وآليات الحوكمة الدولية.",
-    "explanationEn": "Evaluated on carefully demarcating therapy from enhancement while tackling equity and global enforcement."
+    "explanationEn": "Evaluated on carefully demarcating therapy from enhancement while tackling equity and global enforcement.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
     "id": "open_ended_medium_003",
@@ -837,7 +918,10 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على الابتكار المؤسسي وفهم الحوافز السياسية وتصميم ضوابط قابلة للتنفيذ دون استبداد.",
-    "explanationEn": "Evaluated on institutional creativity, grasp of incentive design, and balancing long-term stewardship with accountability."
+    "explanationEn": "Evaluated on institutional creativity, grasp of incentive design, and balancing long-term stewardship with accountability.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
     "id": "open_ended_medium_004",
@@ -867,7 +951,10 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على الفهم النظمي (Systems Thinking)، ودقة المثال المختار، وفعالية المنهج الوقائي المقترح.",
-    "explanationEn": "Evaluated on systems-thinking rigor, accuracy of the case study, and practical safeguards against perverse incentives."
+    "explanationEn": "Evaluated on systems-thinking rigor, accuracy of the case study, and practical safeguards against perverse incentives.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
     "id": "open_ended_medium_005",
@@ -897,7 +984,10 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على التفكير الاستراتيجي في نظرية الألعاب، والحوكمة العالمية، والتمثيل الحضاري للإنسانية.",
-    "explanationEn": "Evaluated on game-theoretic reasoning, global coordination challenges, and civilizational self-awareness."
+    "explanationEn": "Evaluated on game-theoretic reasoning, global coordination challenges, and civilizational self-awareness.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
     "id": "open_ended_medium_006",
@@ -927,7 +1017,10 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على التحليل الاقتصادي المتزن (مثل فك الارتباط بين النمو والانبعاثات، الابتكار الطاقي، العدالة الدولية).",
-    "explanationEn": "Evaluated on rigorous economic and ecological analysis addressing decoupling, clean innovation, and global equity."
+    "explanationEn": "Evaluated on rigorous economic and ecological analysis addressing decoupling, clean innovation, and global equity.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
     "id": "open_ended_medium_007",
@@ -957,7 +1050,10 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على الجمع بين الفهم النفسي للحداد والاعتبارات الأخلاقية والقانونية لـ«الموافقة بعد الوفاة».",
-    "explanationEn": "Evaluated on blending psychological understanding of grief with ethical and legal analysis of post-mortem consent."
+    "explanationEn": "Evaluated on blending psychological understanding of grief with ethical and legal analysis of post-mortem consent.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
     "id": "open_ended_medium_008",
@@ -987,7 +1083,10 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على النزاهة الفكرية والقدرة على تبني منطق الخصم بصدق تام دون سخرية أو تبسيط مخل.",
-    "explanationEn": "Evaluated on intellectual honesty, genuine empathy for opposing premises, and avoiding caricature."
+    "explanationEn": "Evaluated on intellectual honesty, genuine empathy for opposing premises, and avoiding caricature.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
     "id": "open_ended_medium_009",
@@ -1017,7 +1116,10 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على الجمع بين الحلول التقنية (كالتوقيع التشفيري للمصدر) والحلول المؤسسية والمعرفية.",
-    "explanationEn": "Evaluated on combining technical provenance mechanisms with institutional, legal, and media-literacy pillars."
+    "explanationEn": "Evaluated on combining technical provenance mechanisms with institutional, legal, and media-literacy pillars.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
     "id": "open_ended_medium_010",
@@ -1047,7 +1149,10 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على عمق التحليل التنظيمي والتاريخي وتفسير ديناميكيات البيروقراطية والخوف من التغيير.",
-    "explanationEn": "Evaluated on organizational and historical insight into bureaucracy, risk aversion, and self-renewal."
+    "explanationEn": "Evaluated on organizational and historical insight into bureaucracy, risk aversion, and self-renewal.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
     "id": "open_ended_medium_011",
@@ -1077,12 +1182,15 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على استشراف مخاطر الخصوصية الذهنية، والاستقلالية العقلية، والعدالة في الوصول للتقنية.",
-    "explanationEn": "Evaluated on foresight regarding cognitive liberty, mental privacy, agency, and equitable access."
+    "explanationEn": "Evaluated on foresight regarding cognitive liberty, mental privacy, agency, and equitable access.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "open_ended_medium_012",
+    "id": "open_ended_hard_001",
     "categoryId": "open_ended",
-    "difficulty": "medium",
+    "difficulty": "hard",
     "questionType": "open",
     "textAr": "يبدو أن «الثقة الاجتماعية» — ثقة الغرباء ببعضهم وبالمؤسسات — تتراجع عالمياً رغم تطور وسائل التواصل. كيف تُشخّص جذور أزمة الثقة، وما الاستراتيجية الواقعية لإعادة بنائها من القاعدة إلى القمة؟",
     "textEn": "Social trust—trust among strangers and in shared institutions—appears to be eroding worldwide despite hyper-connectivity. How do you diagnose the roots of this trust crisis, and what bottom-up strategy could genuinely rebuild it?",
@@ -1107,12 +1215,15 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على التحليل الاجتماعي والاقتصادي العميق لآليات بناء رأس المال الاجتماعي وتآكله.",
-    "explanationEn": "Evaluated on sociological depth in analyzing how social capital erodes and concrete steps for civic renewal."
+    "explanationEn": "Evaluated on sociological depth in analyzing how social capital erodes and concrete steps for civic renewal.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "open_ended_medium_013",
+    "id": "open_ended_hard_002",
     "categoryId": "open_ended",
-    "difficulty": "medium",
+    "difficulty": "hard",
     "questionType": "open",
     "textAr": "ما «النقطة العمياء الأخلاقية» الكبرى في عصرنا الحالي — أي الممارسة التي يتقبلها أغلب البشر اليوم كأمر طبيعي تماماً، لكن أحفادنا بعد 100 عام سيستغربون كيف قبلنا بها؟ دافع عن توقعك.",
     "textEn": "What is the biggest moral blind spot of our current era—a practice most people accept as completely normal today that our descendants 100 years from now will look back on in disbelief? Defend your prediction.",
@@ -1137,12 +1248,15 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على الجرأة الفكرية والقدرة على الخروج من المألوف الثقافي لتفكيك عادة معاصرة راسخة.",
-    "explanationEn": "Evaluated on bold moral imagination and persuasive critique of a normalized modern habit."
+    "explanationEn": "Evaluated on bold moral imagination and persuasive critique of a normalized modern habit.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "open_ended_medium_014",
+    "id": "open_ended_hard_003",
     "categoryId": "open_ended",
-    "difficulty": "medium",
+    "difficulty": "hard",
     "questionType": "open",
     "textAr": "عندما يصطدم «الحق في الحفاظ على الهوية الثقافية والتراث» بـ«ضرورة التحديث والتغيير السريع» في مجتمع ما، كيف تصوغ معادلة فكرية وعملية تمنع الانسلاخ الثقافي من جهة والجمود الحضاري من جهة أخرى؟",
     "textEn": "When preserving cultural heritage collides with the pressure for rapid modernization, how do you craft a conceptual and practical balance that avoids both cultural erasure and civilizational stagnation?",
@@ -1167,12 +1281,15 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على التمييز بين «الجوهر الحي للتراث» و«الأشكال الجامدة»، مع تقديم أمثلة حضارية مقنعة.",
-    "explanationEn": "Evaluated on distinguishing living cultural essence from rigid form, backed by thoughtful historical or modern examples."
+    "explanationEn": "Evaluated on distinguishing living cultural essence from rigid form, backed by thoughtful historical or modern examples.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "open_ended_medium_015",
+    "id": "open_ended_hard_004",
     "categoryId": "open_ended",
-    "difficulty": "medium",
+    "difficulty": "hard",
     "questionType": "open",
     "textAr": "تخيّل أنك تكتب خطاباً من دقيقتين أمام مجلس من قادة العالم والعلماء لإقناعهم بأن «بطء الحكمة» بات اليوم أهم للبشرية من «سرعة الابتكار». كيف ستبني حجتك دون أن تبدو عدواً للتقدم العلمي؟",
     "textEn": "Imagine delivering a two-minute address to world leaders and top scientists arguing that 'slow wisdom' now matters more to humanity than 'fast innovation.' How do you make this case without sounding anti-progress?",
@@ -1197,12 +1314,15 @@
       }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على البلاغة الخطابية، وإبراز الترابط بين التقدم المسؤول وبين استدامة الابتكار نفسه.",
-    "explanationEn": "Evaluated on rhetorical eloquence and framing responsible stewardship as the very condition that keeps progress sustainable."
+    "explanationEn": "Evaluated on rhetorical eloquence and framing responsible stewardship as the very condition that keeps progress sustainable.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "open_ended_medium_016",
+    "id": "open_ended_hard_005",
     "categoryId": "open_ended",
-    "difficulty": "medium",
+    "difficulty": "hard",
     "questionType": "open",
     "textAr": "في زمن التزييف العميق (Deepfakes) الذي يصعب تمييزه عن الحقيقة بالعين والأذن، كيف سيبقى القانون والقضاء والصحافة قادرين على إثبات «الحقيقة الموضوعية» خلال العقد القادم؟",
     "textEn": "In an era of indistinguishable audio/video deepfakes, how can courts, journalism, and democracy sustain a shared standard of objective truth?",
@@ -1227,12 +1347,15 @@
       }
     ],
     "explanationAr": "تُقيّم بطرح حلول تقنية وتشريعية (كالتوقيع التشفيري للمصدر C2PA) وتحليل الأثر الاجتماعي.",
-    "explanationEn": "Evaluated on concrete technical/institutional remedies and civic impact."
+    "explanationEn": "Evaluated on concrete technical/institutional remedies and civic impact.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "open_ended_medium_017",
+    "id": "open_ended_hard_006",
     "categoryId": "open_ended",
-    "difficulty": "medium",
+    "difficulty": "hard",
     "questionType": "open",
     "textAr": "لو تمكن العلماء من إطالة متوسط عمر الإنسان بصحة شبابية إلى 200 عام، ما الزلازل الاقتصادية والسياسية والاجتماعية التي ستضرب أنظمة التقاعد والميراث والزواج وتداول السلطة؟",
     "textEn": "If anti-aging medicine extended healthy human lifespan to 200 years, what seismic disruptions would hit pensions, inheritance, marriage, and political turnover?",
@@ -1257,12 +1380,15 @@
       }
     ],
     "explanationAr": "تُقيّم بالتفكير المنظومي متعدد الأبعاد (الديموغرافيا، الاقتصاد، السلطة).",
-    "explanationEn": "Evaluated on multi-dimensional systems thinking across society."
+    "explanationEn": "Evaluated on multi-dimensional systems thinking across society.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "open_ended_medium_018",
+    "id": "open_ended_hard_007",
     "categoryId": "open_ended",
-    "difficulty": "medium",
+    "difficulty": "hard",
     "questionType": "open",
     "textAr": "هل «العولمة الثقافية» عبر منصات التواصل تقرّب البشرية نحو تفاهم إنساني مشترك، أم أنها تسحق التنوع اللغوي والثقافي المحلي لصالح «ثقافة استهلاكية موحدة» فقيرة الجذور؟",
     "textEn": "Is digital cultural globalization forging a more empathetic humanity, or bulldozing local languages and traditions into a shallow monoculture?",
@@ -1287,12 +1413,15 @@
       }
     ],
     "explanationAr": "تُقيّم بالتمييز الدقيق بين الانفتاح المعرفي والاستلاب الثقافي.",
-    "explanationEn": "Evaluated on nuance between intellectual exchange and homogenization."
+    "explanationEn": "Evaluated on nuance between intellectual exchange and homogenization.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "open_ended_medium_019",
+    "id": "open_ended_hard_008",
     "categoryId": "open_ended",
-    "difficulty": "medium",
+    "difficulty": "hard",
     "questionType": "open",
     "textAr": "أيهما يُصلح الدول والمجتمعات بشكل أسرع وأدوم: «القائد الاستثنائي العادل» أم «المؤسسات القانونية القوية التي تعمل بكفاءة حتى لو تولّى الحكم شخص عادي أو ضعيف»؟",
     "textEn": "Which builds more durable prosperity: an extraordinary visionary leader, or robust legal institutions that function even under mediocre leadership?",
@@ -1317,12 +1446,15 @@
       }
     ],
     "explanationAr": "تُقيّم بالاستناد لتجارب تاريخية وفهم هشاشة الاعتماد على الأفراد.",
-    "explanationEn": "Evaluated on historical grounding and institutional resilience analysis."
+    "explanationEn": "Evaluated on historical grounding and institutional resilience analysis.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "open_ended_medium_020",
+    "id": "open_ended_hard_009",
     "categoryId": "open_ended",
-    "difficulty": "medium",
+    "difficulty": "hard",
     "questionType": "open",
     "textAr": "لو صارت السيارات ذاتية القيادة تقلل حوادث الطرق بنسبة 95% لكنها تُجبر المبرمجين مسبقاً على كتابة «خوارزمية أخلاقية» تقرر من يموت في الحوادث الحتمية النادرة، هل تقبل بها أم ترفض تفويض قرار الحياة والموت لشيفرة برمجية؟",
     "textEn": "If autonomous cars cut traffic deaths by 95% yet require engineers to pre-code moral tie-breakers for unavoidable crashes, should society adopt them?",
@@ -1347,12 +1479,15 @@
       }
     ],
     "explanationAr": "تُقيّم بالموازنة الإحصائية والأخلاقية بين المسؤولية المبرمجة والخطأ البشري.",
-    "explanationEn": "Evaluated on weighing statistical lives saved against algorithmic moral liability."
+    "explanationEn": "Evaluated on weighing statistical lives saved against algorithmic moral liability.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "open_ended_medium_021",
+    "id": "open_ended_hard_010",
     "categoryId": "open_ended",
-    "difficulty": "medium",
+    "difficulty": "hard",
     "questionType": "open",
     "textAr": "في اقتصاد المعرفة، لماذا تنجح بعض الدول الصغيرة الفقيرة بالموارد الطبيعية (كسنغافورة وسويسرا) بينما تتعثر دول غنية بالنفط والمعادن؟ صِغ تحليلاً اقتصادياً ومؤسسياً مقنعاً.",
     "textEn": "Why do tiny resource-poor states (Singapore, Switzerland) achieve towering prosperity while resource-rich nations often struggle? Build a compelling institutional thesis.",
@@ -1377,12 +1512,15 @@
       }
     ],
     "explanationAr": "تُقيّم بذكر مفاهيم الاقتصاد الريعي ورأس المال البشري وسيادة القانون.",
-    "explanationEn": "Evaluated on grasp of resource curse, human capital, and rule of law."
+    "explanationEn": "Evaluated on grasp of resource curse, human capital, and rule of law.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "open_ended_medium_022",
+    "id": "open_ended_hard_011",
     "categoryId": "open_ended",
-    "difficulty": "medium",
+    "difficulty": "hard",
     "questionType": "open",
     "textAr": "هل ينبغي السماح بـ«التصويت المرجّح بالمعرفة» (Epistocracy) حيث يُعطى صوت أكبر لمن يجتاز اختباراً موضوعياً في الاقتصاد والقانون، أم أن مبدأ «صوت واحد لكل مواطن» هو الحصن الوحيد ضد استبداد النخب؟",
     "textEn": "Should democracies adopt knowledge-weighted voting (epistocracy), or is 'one person, one vote' the indispensable safeguard against elite capture?",
@@ -1407,12 +1545,15 @@
       }
     ],
     "explanationAr": "تُقيّم بتحليل مخاطر احتكار تعريف «المعرفة» مقابل مخاطر الشعبوية.",
-    "explanationEn": "Evaluated on analyzing elite capture vs. populist vulnerability."
+    "explanationEn": "Evaluated on analyzing elite capture vs. populist vulnerability.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "open_ended_medium_023",
+    "id": "open_ended_hard_012",
     "categoryId": "open_ended",
-    "difficulty": "medium",
+    "difficulty": "hard",
     "questionType": "open",
     "textAr": "لو أمكن ربط الدماغ البشري مباشرة بشرائح ذكاء اصطناعي تضاعف الذاكرة وسرعة التحليل، هل سيحرر ذلك ذوي الاحتياجات الخاصة أم سيخلق فجوة طبقية غير مسبوقة بين «المعزَّزين» و«الطبيعيين»؟",
     "textEn": "If brain-computer interfaces boosted memory and cognition dramatically, would they mainly empower humanity or create a permanent caste divide between enhanced and unenhanced?",
@@ -1437,12 +1578,15 @@
       }
     ],
     "explanationAr": "تُقيّم بالتفكير الأخلاقي والتنظيمي في عدالة الوصول للتقنيات العصبية.",
-    "explanationEn": "Evaluated on bioethical and regulatory foresight."
+    "explanationEn": "Evaluated on bioethical and regulatory foresight.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "open_ended_medium_024",
+    "id": "open_ended_hard_013",
     "categoryId": "open_ended",
-    "difficulty": "medium",
+    "difficulty": "hard",
     "questionType": "open",
     "textAr": "كيف نحمي حرية البحث العلمي الجريء دون فتح الباب لبحوث «الاستخدام المزدوج» الكارثية (كالهندسة البيولوجية لفيروسات أشد فتكاً)؟ اقترح نموذج حوكمة عالمية عملي.",
     "textEn": "How can humanity protect bold scientific inquiry while preventing catastrophic dual-use research like gain-of-function pathogens? Propose a governance model.",
@@ -1467,12 +1611,15 @@
       }
     ],
     "explanationAr": "تُقيّم بواقعية آليات الرقابة الدولية وصعوبة التنفيذ السيادي.",
-    "explanationEn": "Evaluated on realistic global biosecurity governance design."
+    "explanationEn": "Evaluated on realistic global biosecurity governance design.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "open_ended_medium_025",
+    "id": "open_ended_hard_014",
     "categoryId": "open_ended",
-    "difficulty": "medium",
+    "difficulty": "hard",
     "questionType": "open",
     "textAr": "هل «النمو الاقتصادي اللامحدود» ممكن فعلاً على كوكب ذي موارد مادية محدودة عبر الابتكار والطاقة النظيفة، أم أن البشرية ستُجبر على نموذج اقتصادي جديد يركز على الكفاية والاستدامة لا التوسع المستمر؟",
     "textEn": "Is perpetual GDP growth physically compatible with a finite planet through clean tech decoupling, or must civilization transition to a steady-state economy?",
@@ -1497,7 +1644,10 @@
       }
     ],
     "explanationAr": "تُقيّم بفهم مفاهيم فك الارتباط الكربوني وحدود النمو والاقتصاد الدائري.",
-    "explanationEn": "Evaluated on grasp of decoupling, thermodynamic limits, and circular economics."
+    "explanationEn": "Evaluated on grasp of decoupling, thermodynamic limits, and circular economics.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
     "id": "open_ended_very_hard_001",
@@ -1527,7 +1677,10 @@
       }
     ],
     "explanationAr": "تُقيّم بتحليل نظرية الألعاب الكونية، والمخاطر الوجودية، والحوكمة البشرية.",
-    "explanationEn": "Evaluated on game-theoretic risk assessment and planetary governance."
+    "explanationEn": "Evaluated on game-theoretic risk assessment and planetary governance.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
     "id": "open_ended_very_hard_002",
@@ -1557,7 +1710,10 @@
       }
     ],
     "explanationAr": "تُقيّم بالوعي العميق بمأزق تعدد القيم وخطر تجميد أخلاق عصر واحد للأبد.",
-    "explanationEn": "Evaluated on grappling with value pluralism and moral lock-in risks."
+    "explanationEn": "Evaluated on grappling with value pluralism and moral lock-in risks.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
     "id": "open_ended_very_hard_003",
@@ -1587,7 +1743,10 @@
       }
     ],
     "explanationAr": "تُقيّم بتشخيص التوتر الحضاري بين الابتكار المفتوح والبقاء والحرية.",
-    "explanationEn": "Evaluated on wrestling with existential risk vs. civil liberty."
+    "explanationEn": "Evaluated on wrestling with existential risk vs. civil liberty.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
     "id": "open_ended_very_hard_004",
@@ -1617,7 +1776,10 @@
       }
     ],
     "explanationAr": "تُقيّم بالجمع بين فلسفة العقل (مشكلة العقول الأخرى) والأخلاق التطبيقية.",
-    "explanationEn": "Evaluated on synthesizing philosophy of mind with precautionary ethics."
+    "explanationEn": "Evaluated on synthesizing philosophy of mind with precautionary ethics.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
     "id": "open_ended_very_hard_005",
@@ -1647,7 +1809,10 @@
       }
     ],
     "explanationAr": "تُقيّم باستحضار آليات الإصلاح الذاتي مقابل الجمود المؤسسي في التاريخ.",
-    "explanationEn": "Evaluated on historical dynamics of institutional self-correction vs. decay."
+    "explanationEn": "Evaluated on historical dynamics of institutional self-correction vs. decay.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
     "id": "open_ended_very_hard_006",
@@ -1677,12 +1842,15 @@
       }
     ],
     "explanationAr": "تُقيّم بأصالة الهندسة الدستورية وإمكانية التطبيق القانوني والسياسي.",
-    "explanationEn": "Evaluated on constitutional ingenuity and political feasibility."
+    "explanationEn": "Evaluated on constitutional ingenuity and political feasibility.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "open_ended_very_hard_007",
+    "id": "open_ended_genius_001",
     "categoryId": "open_ended",
-    "difficulty": "very_hard",
+    "difficulty": "genius",
     "questionType": "open",
     "textAr": "لو وُجدت تقنية قادرة على «محاكاة واقع افتراضي» أكثر متعة وعدلاً وجمالاً من الواقع المادي بـ100 ضعف (آلة الخبرة لنوزيك)، فما الحجة القوية التي تمنع مليارات البشر من الهجرة الدائمة إليه وترك العالم الحقيقي ينهار؟",
     "textEn": "If a flawless virtual reality ('Nozick's Experience Machine') felt 100x richer and happier than physical reality, what compelling argument stops billions from migrating permanently and letting physical civilization decay?",
@@ -1707,12 +1875,15 @@
       }
     ],
     "explanationAr": "تُقيّم بالعمق الفلسفي حول الأصالة والحقيقة مقابل المتعة المحاكاة.",
-    "explanationEn": "Evaluated on philosophical rigor regarding authenticity vs. simulated bliss."
+    "explanationEn": "Evaluated on philosophical rigor regarding authenticity vs. simulated bliss.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "open_ended_very_hard_008",
+    "id": "open_ended_genius_002",
     "categoryId": "open_ended",
-    "difficulty": "very_hard",
+    "difficulty": "genius",
     "questionType": "open",
     "textAr": "في الاقتصاد السياسي المعاصر: هل «البيانات البشرية» أصبحت أهم من النفط كأصل سيادي، وهل ينبغي اعتبار بيانات المواطنين ثروة وطنية مملوكة جماعياً تُدفع مقابلها عوائد للأفراد بدلاً من احتكارها المجاني من شركات التقنية؟",
     "textEn": "Should citizens' behavioral data be treated like a sovereign natural resource generating public dividends rather than freely extracted by tech monopolies?",
@@ -1737,12 +1908,15 @@
       }
     ],
     "explanationAr": "تُقيّم بتحليل اقتصاديات البيانات وحقوق الملكية والابتكار التنافسي.",
-    "explanationEn": "Evaluated on economic analysis of data sovereignty and innovation."
+    "explanationEn": "Evaluated on economic analysis of data sovereignty and innovation.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "open_ended_very_hard_009",
+    "id": "open_ended_genius_003",
     "categoryId": "open_ended",
-    "difficulty": "very_hard",
+    "difficulty": "genius",
     "questionType": "open",
     "textAr": "لو أتيح للدول الفقيرة استنساخ كل براءات اختراع الأدوية والتقنيات الخضراء مجاناً، فسينقذ ذلك ملايين الأرواح فوراً لكنه قد يُبطئ تمويل البحث العلمي للأدوية الجديدة. كيف تصوغ نظام «ملكية فكرية عالمي» يحل هذه المعضلة الأخلاقية والاقتصادية؟",
     "textEn": "Abolishing pharmaceutical and clean-tech patents would save millions immediately yet could dry up R&D incentives. Design a global IP/prize mechanism that solves both.",
@@ -1767,12 +1941,15 @@
       }
     ],
     "explanationAr": "تُقيّم بمعرفة بدائل مثل جوائز الابتكار الممولة عالمياً والترخيص الإجباري المتدرج.",
-    "explanationEn": "Evaluated on economic/ethical creativity (e.g., global prize funds, tiered licensing)."
+    "explanationEn": "Evaluated on economic/ethical creativity (e.g., global prize funds, tiered licensing).",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "open_ended_very_hard_010",
+    "id": "open_ended_genius_004",
     "categoryId": "open_ended",
-    "difficulty": "very_hard",
+    "difficulty": "genius",
     "questionType": "open",
     "textAr": "هل «الموضوعية المطلقة» في كتابة التاريخ والصحافة هدف ممكن فعلاً، أم أن كل سرد بشري هو بالضرورة اختيار منحاز لما يُذكر وما يُهمَل؟ وكيف يبني القارئ الواعي مناعة ضد التلاعب بالسرديات؟",
     "textEn": "Is pure objectivity in history and journalism achievable, or is every narrative inherently a biased selection of inclusions and omissions? How should critical readers defend against narrative manipulation?",
@@ -1797,12 +1974,15 @@
       }
     ],
     "explanationAr": "تُقيّم بعمق التحليل المعرفي ومنهجية تعدد المصادر والتدقيق النقدي.",
-    "explanationEn": "Evaluated on epistemological maturity and practical critical-thinking methodology."
+    "explanationEn": "Evaluated on epistemological maturity and practical critical-thinking methodology.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "open_ended_very_hard_011",
+    "id": "open_ended_genius_005",
     "categoryId": "open_ended",
-    "difficulty": "very_hard",
+    "difficulty": "genius",
     "questionType": "open",
     "textAr": "إذا استطاعت تقنيات تحرير الجينات القضاء على الاكتئاب والقلق الوراثي تماماً، هل ستخسر البشرية جزءاً من حساسيتها الفنية والفلسفية العميقة التي ولدت تاريخياً من رحم القلق الوجودي؟",
     "textEn": "If genetic interventions completely eradicated inherited anxiety and depression, would humanity flourish unambiguously or lose a vital wellspring of artistic and philosophical depth?",
@@ -1827,12 +2007,15 @@
       }
     ],
     "explanationAr": "تُقيّم بالموازنة الدقيقة بين تخفيف المعاناة السريرية والحفاظ على التنوع العصبي.",
-    "explanationEn": "Evaluated on balancing clinical compassion with neurodiversity nuance."
+    "explanationEn": "Evaluated on balancing clinical compassion with neurodiversity nuance.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "open_ended_very_hard_012",
+    "id": "open_ended_genius_006",
     "categoryId": "open_ended",
-    "difficulty": "very_hard",
+    "difficulty": "genius",
     "questionType": "open",
     "textAr": "في عالم مترابط رقمياً، هل أصبحت «الدولة القومية» بحدودها المرسومة في صلح وستفاليا 1648 أداة عاجزة أمام أزمات عابرة للحدود كالأوبئة والذكاء الاصطناعي والمناخ والعملات المشفرة، أم أنها لا تزال الإطار الوحيد القابل للمساءلة الديمقراطية؟",
     "textEn": "Is the 1648 Westphalian nation-state obsolete in facing borderless crises (AI, pandemics, climate, crypto), or does it remain the only viable container for democratic accountability?",
@@ -1857,12 +2040,15 @@
       }
     ],
     "explanationAr": "تُقيّم بالتحليل السياسي والقانوني العميق للسيادة مقابل الحوكمة الشبكية.",
-    "explanationEn": "Evaluated on deep political-science analysis of sovereignty vs. global coordination."
+    "explanationEn": "Evaluated on deep political-science analysis of sovereignty vs. global coordination.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "open_ended_very_hard_013",
+    "id": "open_ended_genius_007",
     "categoryId": "open_ended",
-    "difficulty": "very_hard",
+    "difficulty": "genius",
     "questionType": "open",
     "textAr": "لماذا تتقدم «التكنولوجيا» البشرية بوتيرة أسّية مرعبة بينما يتقدم «النضج الأخلاقي والسياسي» للبشر ببطء شديد يكاد يكون ثابتاً منذ آلاف السنين؟ وكيف نسد هذه «الفجوة الحضارية الخطرة»؟",
     "textEn": "Why does technological power grow exponentially while human moral and political wisdom advances at a glacial pace—and how can civilization bridge this perilous gap?",
@@ -1887,12 +2073,15 @@
       }
     ],
     "explanationAr": "تُقيّم بعمق التشخيص التطوري والثقافي واقتراح رافعات تربوية ومؤسسية.",
-    "explanationEn": "Evaluated on evolutionary/cultural diagnosis and systemic solutions."
+    "explanationEn": "Evaluated on evolutionary/cultural diagnosis and systemic solutions.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "open_ended_very_hard_014",
+    "id": "open_ended_genius_008",
     "categoryId": "open_ended",
-    "difficulty": "very_hard",
+    "difficulty": "genius",
     "questionType": "open",
     "textAr": "لو أمكن قياس «الأثر الحقيقي لكل إنسان» عبر خوارزمية شفافة وتوزيع الثروة بموجبها، هل سيكون العالم أكثر عدلاً أم سيتحول إلى «نظام تصنيف اجتماعي» قاسٍ يسحق الرحمة والكرامة غير القابلة للقياس؟",
     "textEn": "If an algorithm transparently measured every human's 'net contribution' to distribute wealth accordingly, would that achieve meritocratic justice or a ruthless dystopia crushing unmeasurable compassion?",
@@ -1917,12 +2106,15 @@
       }
     ],
     "explanationAr": "تُقيّم باستحضار «قانون غودهارت» ونقد الجدارة المطلقة (Tyranny of Merit).",
-    "explanationEn": "Evaluated on invoking Goodhart's Law and critiquing extreme meritocracy."
+    "explanationEn": "Evaluated on invoking Goodhart's Law and critiquing extreme meritocracy.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   },
   {
-    "id": "open_ended_very_hard_015",
+    "id": "open_ended_genius_009",
     "categoryId": "open_ended",
-    "difficulty": "very_hard",
+    "difficulty": "genius",
     "questionType": "open",
     "textAr": "أيهما أعمق أثراً في توجيه تاريخ البشرية عبر العصور: «الأفكار الكبرى والعقائد» التي تحرك القلوب، أم «الجغرافيا والمناخ والتقنية المادية» التي تفرض حدود الممكن قبل أن يفكر الإنسان أصلاً؟",
     "textEn": "Which has more decisively steered human history: transformative ideas and beliefs, or material geography, climate, and technology constraining what is even thinkable?",
@@ -1947,6 +2139,9 @@
       }
     ],
     "explanationAr": "تُقيّم بتركيب جدلي ذكي يتجاوز الحتمية المادية الصرفة والمثالية الصرفة.",
-    "explanationEn": "Evaluated on sophisticated synthesis of materialist and ideational history."
+    "explanationEn": "Evaluated on sophisticated synthesis of materialist and ideational history.",
+    "source": "مناظرات فكرية وحضارية مفتوحة",
+    "countryScope": "GLOBAL",
+    "addedDate": "2026-12-23"
   }
 ]
