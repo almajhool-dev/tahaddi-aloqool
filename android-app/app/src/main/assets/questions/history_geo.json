@@ -6,8 +6,18 @@
     "questionType": "objective",
     "textAr": "ما هو أعلى جبل على وجه الأرض فوق مستوى سطح البحر؟",
     "textEn": "What is the highest mountain on Earth above sea level?",
-    "optionsAr": ["جبل كليمنجارو", "جبل إيفرست", "جبل كاي تو (K2)", "جبل مون بلان"],
-    "optionsEn": ["Mount Kilimanjaro", "Mount Everest", "K2", "Mont Blanc"],
+    "optionsAr": [
+      "جبل كليمنجارو",
+      "جبل إيفرست",
+      "جبل كاي تو (K2)",
+      "جبل مون بلان"
+    ],
+    "optionsEn": [
+      "Mount Kilimanjaro",
+      "Mount Everest",
+      "K2",
+      "Mont Blanc"
+    ],
     "correctIndex": 1,
     "explanationAr": "يبلغ ارتفاع قمة إيفرست في سلسلة جبال الهيمالايا 8,848.86 متراً فوق مستوى سطح البحر.",
     "explanationEn": "Mount Everest in the Himalayas rises to 8,848.86 meters (29,031.7 feet) above sea level."
@@ -19,8 +29,18 @@
     "questionType": "objective",
     "textAr": "ما هو أطول نهر في قارة أفريقيا؟",
     "textEn": "What is the longest river in Africa?",
-    "optionsAr": ["نهر الكونغو", "نهر النيجر", "نهر النيل", "نهر زامبيزي"],
-    "optionsEn": ["Congo River", "Niger River", "Nile River", "Zambezi River"],
+    "optionsAr": [
+      "نهر الكونغو",
+      "نهر النيجر",
+      "نهر النيل",
+      "نهر زامبيزي"
+    ],
+    "optionsEn": [
+      "Congo River",
+      "Niger River",
+      "Nile River",
+      "Zambezi River"
+    ],
     "correctIndex": 2,
     "explanationAr": "يمتد نهر النيل لنحو 6,650 كيلومتراً عبر شمال شرق أفريقيا ليصب في البحر الأبيض المتوسط.",
     "explanationEn": "The Nile River flows roughly 6,650 km across northeastern Africa into the Mediterranean Sea."
@@ -32,8 +52,18 @@
     "questionType": "objective",
     "textAr": "ما هي الدولة التي تُلقب بـ«أرض الشمس المشرقة»؟",
     "textEn": "Which country is famously nicknamed the 'Land of the Rising Sun'?",
-    "optionsAr": ["اليابان", "الصين", "كوريا الجنوبية", "تايلاند"],
-    "optionsEn": ["Japan", "China", "South Korea", "Thailand"],
+    "optionsAr": [
+      "اليابان",
+      "الصين",
+      "كوريا الجنوبية",
+      "تايلاند"
+    ],
+    "optionsEn": [
+      "Japan",
+      "China",
+      "South Korea",
+      "Thailand"
+    ],
     "correctIndex": 0,
     "explanationAr": "يعني اسم اليابان بلغتها (نيهون/نيبون) «منبع الشمس»، إذ تقع في أقصى شرق آسيا بالنسبة للصين القديمة.",
     "explanationEn": "Japan's native name, Nihon or Nippon, literally means 'origin of the sun' because it lies to the east of mainland Asia."
@@ -45,8 +75,18 @@
     "questionType": "objective",
     "textAr": "ما هي أبرد قارة على كوكب الأرض وتغطيها صفائح جليدية شاسعة؟",
     "textEn": "Which is the coldest continent on Earth, covered almost entirely by ice sheets?",
-    "optionsAr": ["أوروبا", "أمريكا الشمالية", "آسيا", "القارة القطبية الجنوبية (أنتاركتيكا)"],
-    "optionsEn": ["Europe", "North America", "Asia", "Antarctica"],
+    "optionsAr": [
+      "أوروبا",
+      "أمريكا الشمالية",
+      "آسيا",
+      "القارة القطبية الجنوبية (أنتاركتيكا)"
+    ],
+    "optionsEn": [
+      "Europe",
+      "North America",
+      "Asia",
+      "Antarctica"
+    ],
     "correctIndex": 3,
     "explanationAr": "تُعد أنتاركتيكا أبرد وأكثر القارات جفافاً ورياحاً، وتحتوي على نحو 90% من الجليد الأرضي.",
     "explanationEn": "Antarctica is Earth's coldest, driest, and windiest continent, holding roughly 90% of the planet's ice."
@@ -58,8 +98,18 @@
     "questionType": "objective",
     "textAr": "ما هي عاصمة جمهورية العراق؟",
     "textEn": "What is the capital city of Iraq?",
-    "optionsAr": ["البصرة", "بغداد", "الموصل", "أربيل"],
-    "optionsEn": ["Basra", "Baghdad", "Mosul", "Erbil"],
+    "optionsAr": [
+      "البصرة",
+      "بغداد",
+      "الموصل",
+      "أربيل"
+    ],
+    "optionsEn": [
+      "Basra",
+      "Baghdad",
+      "Mosul",
+      "Erbil"
+    ],
     "correctIndex": 1,
     "explanationAr": "بغداد هي عاصمة العراق وأكبر مدنه، وتقع على ضفتي نهر دجلة.",
     "explanationEn": "Baghdad is the capital and largest city of Iraq, straddling the Tigris River."
@@ -71,8 +121,18 @@
     "questionType": "objective",
     "textAr": "أي حضارة قديمة شيّدت مدرج «الكولوسيوم» الشهير في روما؟",
     "textEn": "Which ancient civilization built the famous Colosseum in Rome?",
-    "optionsAr": ["الحضارة الإغريقية", "الحضارة الفرعونية", "الحضارة الرومانية", "الحضارة الفارسية"],
-    "optionsEn": ["Ancient Greece", "Ancient Egypt", "Roman Empire", "Persian Empire"],
+    "optionsAr": [
+      "الحضارة الإغريقية",
+      "الحضارة الفرعونية",
+      "الحضارة الرومانية",
+      "الحضارة الفارسية"
+    ],
+    "optionsEn": [
+      "Ancient Greece",
+      "Ancient Egypt",
+      "Roman Empire",
+      "Persian Empire"
+    ],
     "correctIndex": 2,
     "explanationAr": "أكمل الرومان بناء مدرج الكولوسيوم عام 80 ميلادية، وهو أكبر مدرج أثري بُني على الإطلاق.",
     "explanationEn": "Completed in 80 CE under the Roman Empire, the Colosseum is the largest ancient amphitheater ever built."
@@ -84,8 +144,18 @@
     "questionType": "objective",
     "textAr": "ما اسم خط العرض الوهمي الذي يقسم الكرة الأرضية إلى نصفين: شمالي وجنوبي؟",
     "textEn": "What is the imaginary latitude line that divides Earth into the Northern and Southern Hemispheres?",
-    "optionsAr": ["خط الاستواء", "خط غرينتش", "مدار السرطان", "مدار الجدي"],
-    "optionsEn": ["The Equator", "Prime Meridian", "Tropic of Cancer", "Tropic of Capricorn"],
+    "optionsAr": [
+      "خط الاستواء",
+      "خط غرينتش",
+      "مدار السرطان",
+      "مدار الجدي"
+    ],
+    "optionsEn": [
+      "The Equator",
+      "Prime Meridian",
+      "Tropic of Cancer",
+      "Tropic of Capricorn"
+    ],
     "correctIndex": 0,
     "explanationAr": "يمثل خط الاستواء درجة العرض صفر (0°) ويقسم الأرض بالتساوي بين القطبين الشمالي والجنوبي.",
     "explanationEn": "Located at 0° latitude, the Equator divides Earth symmetrically into Northern and Southern Hemispheres."
@@ -97,8 +167,18 @@
     "questionType": "objective",
     "textAr": "ما هي أصغر دولة مستقلة في العالم من حيث المساحة الجغرافية؟",
     "textEn": "What is the smallest independent country in the world by land area?",
-    "optionsAr": ["موناكو", "سان مارينو", "ناورو", "دولة الفاتيكان"],
-    "optionsEn": ["Monaco", "San Marino", "Nauru", "Vatican City"],
+    "optionsAr": [
+      "موناكو",
+      "سان مارينو",
+      "ناورو",
+      "دولة الفاتيكان"
+    ],
+    "optionsEn": [
+      "Monaco",
+      "San Marino",
+      "Nauru",
+      "Vatican City"
+    ],
     "correctIndex": 3,
     "explanationAr": "تبلغ مساحة دولة الفاتيكان نحو 0.49 كيلومتر مربع فقط، وتقع بالكامل داخل مدينة روما.",
     "explanationEn": "Vatican City covers only about 0.49 square kilometers and is completely enclosed within Rome."
@@ -110,8 +190,18 @@
     "questionType": "objective",
     "textAr": "في أي عام انتهت الحرب العالمية الثانية؟",
     "textEn": "In which year did World War II end?",
-    "optionsAr": ["1942", "1945", "1948", "1939"],
-    "optionsEn": ["1942", "1945", "1948", "1939"],
+    "optionsAr": [
+      "1942",
+      "1945",
+      "1948",
+      "1939"
+    ],
+    "optionsEn": [
+      "1942",
+      "1945",
+      "1948",
+      "1939"
+    ],
     "correctIndex": 1,
     "explanationAr": "انتهت الحرب العالمية الثانية عام 1945 باستسلام ألمانيا في مايو ثم اليابان في سبتمبر.",
     "explanationEn": "World War II ended in 1945 with the surrender of Germany in May and Japan in September."
@@ -123,8 +213,18 @@
     "questionType": "objective",
     "textAr": "ما اسم السور التاريخي الضخم الممتد عبر شمال الصين لحمايتها قديماً من الغزوات؟",
     "textEn": "What is the monumental fortification stretching across northern China to guard against ancient invasions?",
-    "optionsAr": ["سور هادريان", "سور بابل", "سور الصين العظيم", "سور القسطنطينية"],
-    "optionsEn": ["Hadrian's Wall", "Walls of Babylon", "The Great Wall of China", "Walls of Constantinople"],
+    "optionsAr": [
+      "سور هادريان",
+      "سور بابل",
+      "سور الصين العظيم",
+      "سور القسطنطينية"
+    ],
+    "optionsEn": [
+      "Hadrian's Wall",
+      "Walls of Babylon",
+      "The Great Wall of China",
+      "Walls of Constantinople"
+    ],
     "correctIndex": 2,
     "explanationAr": "بُني سور الصين العظيم على مراحل عبر عدة سلالات حاكمة، ويمتد بأفرعه التاريخية لأكثر من 21,000 كيلومتر.",
     "explanationEn": "Built across multiple Chinese dynasties, the Great Wall spans over 21,000 km across all its historic sections."
@@ -136,8 +236,18 @@
     "questionType": "objective",
     "textAr": "ما هي أكبر دولة في العالم من حيث المساحة الإجمالية؟",
     "textEn": "What is the largest country in the world by total land area?",
-    "optionsAr": ["روسيا", "كندا", "الصين", "الولايات المتحدة"],
-    "optionsEn": ["Russia", "Canada", "China", "United States"],
+    "optionsAr": [
+      "روسيا",
+      "كندا",
+      "الصين",
+      "الولايات المتحدة"
+    ],
+    "optionsEn": [
+      "Russia",
+      "Canada",
+      "China",
+      "United States"
+    ],
     "correctIndex": 0,
     "explanationAr": "تزيد مساحة روسيا على 17 مليون كيلومتر مربع، وتمتد عبر 11 منطقة زمنية بين أوروبا الشرقية وشمال آسيا.",
     "explanationEn": "Russia spans more than 17 million square kilometers across Eastern Europe and northern Asia, covering 11 time zones."
@@ -149,8 +259,18 @@
     "questionType": "objective",
     "textAr": "ما هما النهران اللذان أُطلق بسببهما اسم «بلاد ما بين النهرين» على أرض العراق التاريخية؟",
     "textEn": "Which two rivers gave ancient Mesopotamia its name ('land between rivers')?",
-    "optionsAr": ["النيل والأردن", "السند والغانج", "العاصي والليطاني", "دجلة والفرات"],
-    "optionsEn": ["Nile and Jordan", "Indus and Ganges", "Orontes and Litani", "Tigris and Euphrates"],
+    "optionsAr": [
+      "النيل والأردن",
+      "السند والغانج",
+      "العاصي والليطاني",
+      "دجلة والفرات"
+    ],
+    "optionsEn": [
+      "Nile and Jordan",
+      "Indus and Ganges",
+      "Orontes and Litani",
+      "Tigris and Euphrates"
+    ],
     "correctIndex": 3,
     "explanationAr": "ازدهرت حضارات سومر وأكد وبابل وآشور في السهل الخصب الواقع بين نهري دجلة والفرات.",
     "explanationEn": "The ancient civilizations of Sumer, Akkad, Babylon, and Assyria flourished in the fertile basin of the Tigris and Euphrates."
@@ -162,8 +282,18 @@
     "questionType": "objective",
     "textAr": "من هو أول رئيس للولايات المتحدة الأمريكية؟",
     "textEn": "Who was the first President of the United States?",
-    "optionsAr": ["توماس جيفرسون", "جورج واشنطن", "أبراهام لينكولن", "جون آدامز"],
-    "optionsEn": ["Thomas Jefferson", "George Washington", "Abraham Lincoln", "John Adams"],
+    "optionsAr": [
+      "توماس جيفرسون",
+      "جورج واشنطن",
+      "أبراهام لينكولن",
+      "جون آدامز"
+    ],
+    "optionsEn": [
+      "Thomas Jefferson",
+      "George Washington",
+      "Abraham Lincoln",
+      "John Adams"
+    ],
     "correctIndex": 1,
     "explanationAr": "تولى جورج واشنطن منصب أول رئيس للولايات المتحدة عام 1789 بعد قيادته الجيش القاري في حرب الاستقلال.",
     "explanationEn": "George Washington took office as the first U.S. President in 1789 after commanding the Continental Army."
@@ -175,8 +305,18 @@
     "questionType": "objective",
     "textAr": "ما هو البحر الذي يفصل بين قارتي أوروبا وأفريقيا؟",
     "textEn": "Which sea separates the continents of Europe and Africa?",
-    "optionsAr": ["البحر الأحمر", "البحر الأسود", "البحر الأبيض المتوسط", "بحر العرب"],
-    "optionsEn": ["Red Sea", "Black Sea", "Mediterranean Sea", "Arabian Sea"],
+    "optionsAr": [
+      "البحر الأحمر",
+      "البحر الأسود",
+      "البحر الأبيض المتوسط",
+      "بحر العرب"
+    ],
+    "optionsEn": [
+      "Red Sea",
+      "Black Sea",
+      "Mediterranean Sea",
+      "Arabian Sea"
+    ],
     "correctIndex": 2,
     "explanationAr": "يقع البحر الأبيض المتوسط بين جنوب أوروبا وشمال أفريقيا وغرب آسيا، ويتصل بالأطلسي عبر مضيق جبل طارق.",
     "explanationEn": "The Mediterranean Sea lies between southern Europe and northern Africa, connecting to the Atlantic via the Strait of Gibraltar."
@@ -188,8 +328,18 @@
     "questionType": "objective",
     "textAr": "في أي عام هبط الإنسان لأول مرة على سطح القمر ضمن رحلة أبولو 11؟",
     "textEn": "In which year did humans first walk on the Moon during the Apollo 11 mission?",
-    "optionsAr": ["1969", "1965", "1972", "1961"],
-    "optionsEn": ["1969", "1965", "1972", "1961"],
+    "optionsAr": [
+      "1969",
+      "1965",
+      "1972",
+      "1961"
+    ],
+    "optionsEn": [
+      "1969",
+      "1965",
+      "1972",
+      "1961"
+    ],
     "correctIndex": 0,
     "explanationAr": "في 20 يوليو 1969 هبطت مركبة أبولو 11 على سطح القمر وخطا نيل أرمسترونغ أولى خطواته عليه.",
     "explanationEn": "On July 20, 1969, Apollo 11 landed on the Moon and Neil Armstrong became the first human to set foot on its surface."
@@ -201,8 +351,18 @@
     "questionType": "objective",
     "textAr": "ما اسم المضيق البحري الذي يفصل بين إسبانيا في أوروبا والمغرب في أفريقيا؟",
     "textEn": "Which narrow strait separates Spain in Europe from Morocco in Africa?",
-    "optionsAr": ["مضيق البوسفور", "مضيق باب المندب", "مضيق جبل طارق", "مضيق ملقا"],
-    "optionsEn": ["Bosphorus Strait", "Bab el-Mandeb", "Strait of Gibraltar", "Strait of Malacca"],
+    "optionsAr": [
+      "مضيق البوسفور",
+      "مضيق باب المندب",
+      "مضيق جبل طارق",
+      "مضيق ملقا"
+    ],
+    "optionsEn": [
+      "Bosphorus Strait",
+      "Bab el-Mandeb",
+      "Strait of Gibraltar",
+      "Strait of Malacca"
+    ],
     "correctIndex": 2,
     "explanationAr": "يربط مضيق جبل طارق بين المحيط الأطلسي والبحر المتوسط، وسُمي تيمّناً بالقائد طارق بن زياد.",
     "explanationEn": "The Strait of Gibraltar connects the Atlantic Ocean to the Mediterranean Sea and is named after Tariq ibn Ziyad."
@@ -214,8 +374,18 @@
     "questionType": "objective",
     "textAr": "من هو الخليفة العباسي الذي أسّس مدينة بغداد (مدينة السلام) عام 762م؟",
     "textEn": "Which Abbasid Caliph founded the Round City of Baghdad in 762 CE?",
-    "optionsAr": ["أبو جعفر المنصور", "هارون الرشيد", "المأمون", "أبو العباس السفاح"],
-    "optionsEn": ["Al-Mansur", "Harun al-Rashid", "Al-Ma'mun", "Al-Saffah"],
+    "optionsAr": [
+      "أبو جعفر المنصور",
+      "هارون الرشيد",
+      "المأمون",
+      "أبو العباس السفاح"
+    ],
+    "optionsEn": [
+      "Al-Mansur",
+      "Harun al-Rashid",
+      "Al-Ma'mun",
+      "Al-Saffah"
+    ],
     "correctIndex": 0,
     "explanationAr": "اختار الخليفة أبو جعفر المنصور موقع بغداد عام 145 هـ (762م) وبناها على شكل دائري لتكون عاصمة للخلافة العباسية.",
     "explanationEn": "Caliph Abu Ja'far al-Mansur founded Baghdad in 762 CE with a circular plan as the capital of the Abbasid Caliphate."
@@ -227,8 +397,18 @@
     "questionType": "objective",
     "textAr": "في أي دولة في أمريكا الجنوبية تقع قلعة «ماتشو بيتشو» الأثرية التابعة لحضارة الإنكا؟",
     "textEn": "In which South American country is the ancient Incan citadel of Machu Picchu located?",
-    "optionsAr": ["تشيلي", "كولومبيا", "بوليفيا", "بيرو"],
-    "optionsEn": ["Chile", "Colombia", "Bolivia", "Peru"],
+    "optionsAr": [
+      "تشيلي",
+      "كولومبيا",
+      "بوليفيا",
+      "بيرو"
+    ],
+    "optionsEn": [
+      "Chile",
+      "Colombia",
+      "Bolivia",
+      "Peru"
+    ],
     "correctIndex": 3,
     "explanationAr": "تقع ماتشو بيتشو في جبال الأنديز بدولة بيرو، وقد شُيّدت في القرن الخامس عشر خلال عصر إمبراطورية الإنكا.",
     "explanationEn": "Machu Picchu stands high in the Andes Mountains of Peru and was built by the Inca Empire in the 15th century."
@@ -240,8 +420,18 @@
     "questionType": "objective",
     "textAr": "في أي عام سقط جدار برلين الذي كان يفصل بين شطري المدينة؟",
     "textEn": "In which year did the Berlin Wall fall?",
-    "optionsAr": ["1985", "1989", "1991", "1987"],
-    "optionsEn": ["1985", "1989", "1991", "1987"],
+    "optionsAr": [
+      "1985",
+      "1989",
+      "1991",
+      "1987"
+    ],
+    "optionsEn": [
+      "1985",
+      "1989",
+      "1991",
+      "1987"
+    ],
     "correctIndex": 1,
     "explanationAr": "سقط جدار برلين في 9 نوفمبر 1989، مما مهّد لإعادة توحيد ألمانيا في العام التالي.",
     "explanationEn": "The Berlin Wall fell on November 9, 1989, paving the way for German reunification in October 1990."
@@ -253,8 +443,18 @@
     "questionType": "objective",
     "textAr": "ما هو أعمق خندق بحري معروف في محيطات الأرض؟",
     "textEn": "What is the deepest known trench in Earth's oceans?",
-    "optionsAr": ["خندق تونغا", "خندق بورتوريكو", "خندق ماريانا", "خندق جاوة"],
-    "optionsEn": ["Tonga Trench", "Puerto Rico Trench", "Mariana Trench", "Java Trench"],
+    "optionsAr": [
+      "خندق تونغا",
+      "خندق بورتوريكو",
+      "خندق ماريانا",
+      "خندق جاوة"
+    ],
+    "optionsEn": [
+      "Tonga Trench",
+      "Puerto Rico Trench",
+      "Mariana Trench",
+      "Java Trench"
+    ],
     "correctIndex": 2,
     "explanationAr": "يقع خندق ماريانا في غرب المحيط الهادئ، وتصل أعمق نقطة فيه (تشالنجر ديب) إلى نحو 10,984 متراً تحت سطح البحر.",
     "explanationEn": "Located in the western Pacific Ocean, the Mariana Trench reaches nearly 11,000 meters deep at the Challenger Deep."
@@ -266,8 +466,18 @@
     "questionType": "objective",
     "textAr": "أي دولة تاريخية حكمها السلطان سليمان القانوني في القرن السادس عشر؟",
     "textEn": "Which empire was ruled by Sultan Suleiman the Magnificent during the 16th century?",
-    "optionsAr": ["الدولة العثمانية", "الدولة الصفوية", "سلطنة المماليك", "الدولة المغولية"],
-    "optionsEn": ["Ottoman Empire", "Safavid Empire", "Mamluk Sultanate", "Mughal Empire"],
+    "optionsAr": [
+      "الدولة العثمانية",
+      "الدولة الصفوية",
+      "سلطنة المماليك",
+      "الدولة المغولية"
+    ],
+    "optionsEn": [
+      "Ottoman Empire",
+      "Safavid Empire",
+      "Mamluk Sultanate",
+      "Mughal Empire"
+    ],
     "correctIndex": 0,
     "explanationAr": "حكم سليمان القانوني الدولة العثمانية من 1520 إلى 1566م، وبلغت في عهده أوج اتساعها وتنظيمها التشريعي والمعماري.",
     "explanationEn": "Suleiman ruled the Ottoman Empire from 1520 to 1566 CE, presiding over the apex of its military, legal, and cultural power."
@@ -279,8 +489,18 @@
     "questionType": "objective",
     "textAr": "ما اسم الممر المائي الاصطناعي في مصر الذي يربط بين البحر المتوسط والبحر الأحمر؟",
     "textEn": "Which artificial waterway in Egypt links the Mediterranean Sea directly to the Red Sea?",
-    "optionsAr": ["قناة بنما", "قناة كيل", "قناة كورنث", "قناة السويس"],
-    "optionsEn": ["Panama Canal", "Kiel Canal", "Corinth Canal", "Suez Canal"],
+    "optionsAr": [
+      "قناة بنما",
+      "قناة كيل",
+      "قناة كورنث",
+      "قناة السويس"
+    ],
+    "optionsEn": [
+      "Panama Canal",
+      "Kiel Canal",
+      "Corinth Canal",
+      "Suez Canal"
+    ],
     "correctIndex": 3,
     "explanationAr": "افتُتحت قناة السويس عام 1869 واختصرت رحلات السفن بين أوروبا وآسيا من دون الحاجة للدوران حول أفريقيا.",
     "explanationEn": "Opened in 1869, the Suez Canal provides the shortest maritime route between Europe and Asia without rounding Africa."
@@ -292,8 +512,18 @@
     "questionType": "objective",
     "textAr": "ما اسم المدينة الرومانية القديمة التي طمرها رماد بركان فيزوف عام 79 ميلادية؟",
     "textEn": "Which ancient Roman city was buried beneath volcanic ash by the eruption of Mount Vesuvius in 79 CE?",
-    "optionsAr": ["قرطاج", "بومبي", "أثينا", "الإسكندرية"],
-    "optionsEn": ["Carthage", "Pompeii", "Athens", "Alexandria"],
+    "optionsAr": [
+      "قرطاج",
+      "بومبي",
+      "أثينا",
+      "الإسكندرية"
+    ],
+    "optionsEn": [
+      "Carthage",
+      "Pompeii",
+      "Athens",
+      "Alexandria"
+    ],
     "correctIndex": 1,
     "explanationAr": "حفظ الرماد البركاني مباني وآثار مدينة بومبي الإيطالية بشكل فريد، مما قدم نافذة دقيقة على الحياة الرومانية اليومية.",
     "explanationEn": "Volcanic ash from Mount Vesuvius preserved Pompeii's streets and buildings, offering an extraordinary snapshot of Roman life."
@@ -305,8 +535,18 @@
     "questionType": "objective",
     "textAr": "أي سلسلة جبلية تُعد الحد الجغرافي الطبيعي التقليدي الفاصل بين أوروبا وآسيا؟",
     "textEn": "Which mountain range forms the traditional natural boundary between Europe and Asia?",
-    "optionsAr": ["جبال الألب", "جبال الأنديز", "جبال الأورال", "جبال روكي"],
-    "optionsEn": ["The Alps", "The Andes", "The Ural Mountains", "The Rocky Mountains"],
+    "optionsAr": [
+      "جبال الألب",
+      "جبال الأنديز",
+      "جبال الأورال",
+      "جبال روكي"
+    ],
+    "optionsEn": [
+      "The Alps",
+      "The Andes",
+      "The Ural Mountains",
+      "The Rocky Mountains"
+    ],
     "correctIndex": 2,
     "explanationAr": "تمتد جبال الأورال من الشمال إلى الجنوب عبر غرب روسيا لتفصل تقليدياً بين الشطرين الأوروبي والآسيوي.",
     "explanationEn": "Running roughly north to south through western Russia, the Ural Mountains mark the conventional dividing line between Europe and Asia."
@@ -318,8 +558,18 @@
     "questionType": "objective",
     "textAr": "من هو القائد الذي انتصر في معركة حطين وحرر القدس عام 1187 ميلادية؟",
     "textEn": "Which military leader won the Battle of Hattin and recaptured Jerusalem in 1187 CE?",
-    "optionsAr": ["صلاح الدين الأيوبي", "نور الدين زنكي", "الظاهر بيبرس", "طارق بن زياد"],
-    "optionsEn": ["Saladin (Salah ad-Din)", "Nur ad-Din Zangi", "Baibars", "Tariq ibn Ziyad"],
+    "optionsAr": [
+      "صلاح الدين الأيوبي",
+      "نور الدين زنكي",
+      "الظاهر بيبرس",
+      "طارق بن زياد"
+    ],
+    "optionsEn": [
+      "Saladin (Salah ad-Din)",
+      "Nur ad-Din Zangi",
+      "Baibars",
+      "Tariq ibn Ziyad"
+    ],
     "correctIndex": 0,
     "explanationAr": "قاد صلاح الدين الأيوبي الجيوش الإسلامية إلى النصر في حطين في يوليو 1187 ثم دخل القدس في أكتوبر من العام نفسه.",
     "explanationEn": "Saladin defeated the Crusader army at Hattin in July 1187 and entered Jerusalem in October of that year."
@@ -331,8 +581,18 @@
     "questionType": "objective",
     "textAr": "ما هي أكبر جزيرة في العالم (باستثناء الكتلة القارية لأستراليا)؟",
     "textEn": "What is the largest island in the world (excluding continental landmasses such as Australia)?",
-    "optionsAr": ["مدغشقر", "بورنيو", "غينيا الجديدة", "غرينلاند"],
-    "optionsEn": ["Madagascar", "Borneo", "New Guinea", "Greenland"],
+    "optionsAr": [
+      "مدغشقر",
+      "بورنيو",
+      "غينيا الجديدة",
+      "غرينلاند"
+    ],
+    "optionsEn": [
+      "Madagascar",
+      "Borneo",
+      "New Guinea",
+      "Greenland"
+    ],
     "correctIndex": 3,
     "explanationAr": "تزيد مساحة غرينلاند على 2.16 مليون كيلومتر مربع، وهي إقليم يتمتع بالحكم الذاتي ضمن مملكة الدنمارك.",
     "explanationEn": "Greenland spans over 2.16 million square kilometers, making it Earth's largest non-continental island."
@@ -344,8 +604,18 @@
     "questionType": "objective",
     "textAr": "من هو الملك البابلي القديم الذي اشتُهر بإصدار واحدة من أقدم مدونات القوانين المكتوبة في التاريخ؟",
     "textEn": "Which ancient Babylonian king is famed for promulgating one of the earliest comprehensive written legal codes?",
-    "optionsAr": ["نبوخذ نصر الثاني", "حمورابي", "سرجون الأكدي", "آشور بانيبال"],
-    "optionsEn": ["Nebuchadnezzar II", "Hammurabi", "Sargon of Akkad", "Ashurbanipal"],
+    "optionsAr": [
+      "نبوخذ نصر الثاني",
+      "حمورابي",
+      "سرجون الأكدي",
+      "آشور بانيبال"
+    ],
+    "optionsEn": [
+      "Nebuchadnezzar II",
+      "Hammurabi",
+      "Sargon of Akkad",
+      "Ashurbanipal"
+    ],
     "correctIndex": 1,
     "explanationAr": "نُقشت شريعة حمورابي بالخط المسماري على مسلة من حجر الديوريت الأسود نحو عام 1750 ق.م وتضم 282 مادة قانونية.",
     "explanationEn": "Inscribed on a basalt stele around 1750 BCE, the Code of Hammurabi contains 282 laws governing Babylonian society."
@@ -357,8 +627,18 @@
     "questionType": "objective",
     "textAr": "أي دولة في العالم تمتلك أطول خط ساحلي بحري على الإطلاق؟",
     "textEn": "Which country has the longest coastline in the world?",
-    "optionsAr": ["إندونيسيا", "أستراليا", "كندا", "النرويج"],
-    "optionsEn": ["Indonesia", "Australia", "Canada", "Norway"],
+    "optionsAr": [
+      "إندونيسيا",
+      "أستراليا",
+      "كندا",
+      "النرويج"
+    ],
+    "optionsEn": [
+      "Indonesia",
+      "Australia",
+      "Canada",
+      "Norway"
+    ],
     "correctIndex": 2,
     "explanationAr": "بفضل آلاف الجزر والخلجان القطبية، يتجاوز طول السواحل الكندية 202,000 كيلومتر، وهو الأطول عالمياً.",
     "explanationEn": "With its vast Arctic archipelago and indented shores, Canada has over 202,000 km of coastline—the longest on Earth."
@@ -370,8 +650,18 @@
     "questionType": "objective",
     "textAr": "في أي عام فُتحت مدينة القسطنطينية على يد السلطان العثماني محمد الفاتح؟",
     "textEn": "In which year did Ottoman Sultan Mehmed II conquer Constantinople?",
-    "optionsAr": ["1453", "1492", "1389", "1517"],
-    "optionsEn": ["1453", "1492", "1389", "1517"],
+    "optionsAr": [
+      "1453",
+      "1492",
+      "1389",
+      "1517"
+    ],
+    "optionsEn": [
+      "1453",
+      "1492",
+      "1389",
+      "1517"
+    ],
     "correctIndex": 0,
     "explanationAr": "فُتحت القسطنطينية في 29 مايو 1453م، وهو الحدث الذي أنهى الإمبراطورية البيزنطية واعتبره كثير من المؤرخين نهاية العصور الوسطى.",
     "explanationEn": "Constantinople fell on May 29, 1453, ending the Byzantine Empire and marking a watershed transition into the early modern era."
@@ -383,8 +673,18 @@
     "questionType": "objective",
     "textAr": "ما هي الدولة الأفريقية التي كانت تُعرف تاريخياً باسم «الحبشة»؟",
     "textEn": "Which modern African country was historically known as Abyssinia?",
-    "optionsAr": ["السودان", "كينيا", "الصومال", "إثيوبيا"],
-    "optionsEn": ["Sudan", "Kenya", "Somalia", "Ethiopia"],
+    "optionsAr": [
+      "السودان",
+      "كينيا",
+      "الصومال",
+      "إثيوبيا"
+    ],
+    "optionsEn": [
+      "Sudan",
+      "Kenya",
+      "Somalia",
+      "Ethiopia"
+    ],
     "correctIndex": 3,
     "explanationAr": "ارتبط اسم الحبشة تاريخياً بإمبراطورية إثيوبيا، وهي من أقدم الدول المستقلة في أفريقيا.",
     "explanationEn": "Abyssinia was the historical name for Ethiopia, one of the oldest continuous polities in Africa."
@@ -396,8 +696,18 @@
     "questionType": "objective",
     "textAr": "من هو القائد القرطاجي الشهير الذي عبر جبال الألب بجيشه وفيلة الحرب لغزو إيطاليا في الحرب البونيقية الثانية؟",
     "textEn": "Which Carthaginian general famously crossed the Alps with war elephants to invade Italy during the Second Punic War?",
-    "optionsAr": ["سكيبيو الإفريقي", "حنبعل برقة", "بيروس الإبيري", "يوليوس قيصر"],
-    "optionsEn": ["Scipio Africanus", "Hannibal Barca", "Pyrrhus of Epirus", "Julius Caesar"],
+    "optionsAr": [
+      "سكيبيو الإفريقي",
+      "حنبعل برقة",
+      "بيروس الإبيري",
+      "يوليوس قيصر"
+    ],
+    "optionsEn": [
+      "Scipio Africanus",
+      "Hannibal Barca",
+      "Pyrrhus of Epirus",
+      "Julius Caesar"
+    ],
     "correctIndex": 1,
     "explanationAr": "قاد حنبعل برقة جيشه عبر جبال الألب عام 218 ق.م وحقق انتصارات تكتيكية بارزة ضد روما أبرزها معركة كاناي.",
     "explanationEn": "Hannibal Barca led his army across the Alps in 218 BCE and inflicted crushing defeats on Rome, notably at the Battle of Cannae."
@@ -409,8 +719,18 @@
     "questionType": "objective",
     "textAr": "ما هو النهر الرئيسي الوحيد في العالم الذي يعبر خط الاستواء مرتين في مساره؟",
     "textEn": "Which is the only major river in the world that crosses the Equator twice?",
-    "optionsAr": ["نهر النيل", "نهر الأمازون", "نهر الكونغو", "نهر النيجر"],
-    "optionsEn": ["Nile River", "Amazon River", "Congo River", "Niger River"],
+    "optionsAr": [
+      "نهر النيل",
+      "نهر الأمازون",
+      "نهر الكونغو",
+      "نهر النيجر"
+    ],
+    "optionsEn": [
+      "Nile River",
+      "Amazon River",
+      "Congo River",
+      "Niger River"
+    ],
     "correctIndex": 2,
     "explanationAr": "يتجه نهر الكونغو شمالاً عابراً خط الاستواء ثم ينعطف غرباً وجنوباً ليعبره مرة ثانية قبل أن يصب في المحيط الأطلسي، وهو أيضاً أعمق أنهار العالم.",
     "explanationEn": "The Congo River arches northward across the Equator and curves southward to cross it a second time; it is also the world's deepest river."
@@ -422,8 +742,18 @@
     "questionType": "objective",
     "textAr": "ما اسم المعاهدة التي أنهت حرب الثلاثين عاماً في أوروبا عام 1648 وأرست المفهوم الحديث لسيادة الدول؟",
     "textEn": "Which 1648 treaty ended the Thirty Years' War in Europe and laid the groundwork for modern state sovereignty?",
-    "optionsAr": ["صلح وستفاليا", "معاهدة فرساي", "مؤتمر فيينا", "معاهدة أوترخت"],
-    "optionsEn": ["Peace of Westphalia", "Treaty of Versailles", "Congress of Vienna", "Treaty of Utrecht"],
+    "optionsAr": [
+      "صلح وستفاليا",
+      "معاهدة فرساي",
+      "مؤتمر فيينا",
+      "معاهدة أوترخت"
+    ],
+    "optionsEn": [
+      "Peace of Westphalia",
+      "Treaty of Versailles",
+      "Congress of Vienna",
+      "Treaty of Utrecht"
+    ],
     "correctIndex": 0,
     "explanationAr": "أنهى صلح وستفاليا (1648) الصراعات الدينية الطاحنة في وسط أوروبا وكرّس مبدأ السيادة الإقليمية للدول القومية.",
     "explanationEn": "The Peace of Westphalia (1648) concluded the Thirty Years' War and established the principle of territorial state sovereignty."
@@ -435,8 +765,18 @@
     "questionType": "objective",
     "textAr": "إلى جانب ليختنشتاين، ما هي الدولة الأخرى الوحيدة في العالم التي تُصنّف «حبيسة مزدوجة» (محاطة بدول حبيسة فقط)؟",
     "textEn": "Alongside Liechtenstein, which is the only other doubly landlocked country in the world (surrounded solely by landlocked countries)?",
-    "optionsAr": ["كازاخستان", "منغوليا", "أفغانستان", "أوزبكستان"],
-    "optionsEn": ["Kazakhstan", "Mongolia", "Afghanistan", "Uzbekistan"],
+    "optionsAr": [
+      "كازاخستان",
+      "منغوليا",
+      "أفغانستان",
+      "أوزبكستان"
+    ],
+    "optionsEn": [
+      "Kazakhstan",
+      "Mongolia",
+      "Afghanistan",
+      "Uzbekistan"
+    ],
     "correctIndex": 3,
     "explanationAr": "تحتاج للعبور عبر دولتين على الأقل للوصول إلى محيط مفتوح انطلاقاً من أوزبكستان أو ليختنشتاين، ما يجعلهما الدولتين الحبيستين المزدوجتين الوحيدتين.",
     "explanationEn": "Uzbekistan and Liechtenstein are the only two nations on Earth requiring crossing at least two national borders to reach an open ocean."
@@ -448,8 +788,18 @@
     "questionType": "objective",
     "textAr": "في أي معركة فاصلة عام 1260م أوقف المماليك بقيادة سيف الدين قطز والظاهر بيبرس الزحف المغولي في بلاد الشام؟",
     "textEn": "At which decisive 1260 CE battle did the Mamluks led by Qutuz and Baibars halt the Mongol expansion in the Levant?",
-    "optionsAr": ["معركة ملاذكرد", "معركة عين جالوت", "معركة الزلاقة", "معركة مرج دابق"],
-    "optionsEn": ["Battle of Manzikert", "Battle of Ain Jalut", "Battle of Sagrajas", "Battle of Marj Dabiq"],
+    "optionsAr": [
+      "معركة ملاذكرد",
+      "معركة عين جالوت",
+      "معركة الزلاقة",
+      "معركة مرج دابق"
+    ],
+    "optionsEn": [
+      "Battle of Manzikert",
+      "Battle of Ain Jalut",
+      "Battle of Sagrajas",
+      "Battle of Marj Dabiq"
+    ],
     "correctIndex": 1,
     "explanationAr": "وقعت معركة عين جالوت في سبتمبر 1260م بفلسطين، وكانت أول هزيمة ميدانية كبرى للجيش المغولي أوقفت تقدمه نحو مصر وشمال أفريقيا.",
     "explanationEn": "Fought in September 1260 in Palestine, Ain Jalut was the first major pitched defeat of a Mongol army, halting their advance toward Egypt."
@@ -461,8 +811,18 @@
     "questionType": "objective",
     "textAr": "ما اسم المضيق الاستراتيجي الذي يربط بين الخليج العربي وخليج عُمان؟",
     "textEn": "Which strategic waterway connects the Persian/Arabian Gulf to the Gulf of Oman?",
-    "optionsAr": ["مضيق باب المندب", "مضيق تيران", "مضيق هرمز", "مضيق الدردنيل"],
-    "optionsEn": ["Bab el-Mandeb", "Straits of Tiran", "Strait of Hormuz", "Dardanelles Strait"],
+    "optionsAr": [
+      "مضيق باب المندب",
+      "مضيق تيران",
+      "مضيق هرمز",
+      "مضيق الدردنيل"
+    ],
+    "optionsEn": [
+      "Bab el-Mandeb",
+      "Straits of Tiran",
+      "Strait of Hormuz",
+      "Dardanelles Strait"
+    ],
     "correctIndex": 2,
     "explanationAr": "يمثل مضيق هرمز أحد أهم الممرات البحرية في العالم، إذ يمر عبره جزء كبير من تجارة النفط والغاز العالمية.",
     "explanationEn": "The Strait of Hormuz links the Gulf to the Gulf of Oman and is one of the world's most vital energy transit chokepoints."
@@ -474,8 +834,18 @@
     "questionType": "objective",
     "textAr": "ما هي الكتابة القديمة التي نجح العالم الفرنسي جان فرانسوا شامبليون في فك رموزها عام 1822 بالاعتماد على حجر رشيد؟",
     "textEn": "Which ancient writing system did French scholar Jean-François Champollion decipher in 1822 using the Rosetta Stone?",
-    "optionsAr": ["الهيروغليفية المصرية", "الكتابة المسمارية", "الأبجدية الفينيقية", "الخط المسند"],
-    "optionsEn": ["Egyptian hieroglyphs", "Cuneiform script", "Phoenician alphabet", "Ancient South Arabian script"],
+    "optionsAr": [
+      "الهيروغليفية المصرية",
+      "الكتابة المسمارية",
+      "الأبجدية الفينيقية",
+      "الخط المسند"
+    ],
+    "optionsEn": [
+      "Egyptian hieroglyphs",
+      "Cuneiform script",
+      "Phoenician alphabet",
+      "Ancient South Arabian script"
+    ],
     "correctIndex": 0,
     "explanationAr": "أتاحت مقارنة النصوص الثلاثة المنقوشة على حجر رشيد لشامبليون كشف أسرار اللغة الهيروغليفية وفتح باب علم المصريات الحديث.",
     "explanationEn": "Comparing the trilingual inscriptions on the Rosetta Stone enabled Champollion to unlock Egyptian hieroglyphs in 1822."
@@ -487,8 +857,18 @@
     "questionType": "objective",
     "textAr": "ما الاسم الإغريقي القديم للمدينة التي أعاد الإمبراطور قسطنطين تأسيسها باسم القسطنطينية عام 330م؟",
     "textEn": "What was the ancient Greek name of the city refounded as Constantinople by Emperor Constantine in 330 CE?",
-    "optionsAr": ["نيقية", "أنطاكية", "أفسس", "بيزنطة"],
-    "optionsEn": ["Nicaea", "Antioch", "Ephesus", "Byzantium"],
+    "optionsAr": [
+      "نيقية",
+      "أنطاكية",
+      "أفسس",
+      "بيزنطة"
+    ],
+    "optionsEn": [
+      "Nicaea",
+      "Antioch",
+      "Ephesus",
+      "Byzantium"
+    ],
     "correctIndex": 3,
     "explanationAr": "تأسست بيزنطة مستوطنةً إغريقية على مضيق البوسفور، ثم جعلها قسطنطين «روما الجديدة» وعُرفت بالقسطنطينية ثم إسطنبول.",
     "explanationEn": "Originally a Greek colony named Byzantium on the Bosphorus, it became Constantinople in 330 CE and is modern-day Istanbul."
@@ -500,8 +880,18 @@
     "questionType": "objective",
     "textAr": "ما اسم أعمق بحيرة مياه عذبة في العالم وتقع في إقليم سيبيريا بروسيا؟",
     "textEn": "Which lake in Siberia, Russia is the deepest freshwater lake in the world?",
-    "optionsAr": ["بحيرة سوبيريور", "بحيرة بايكال", "بحيرة تنجانيقا", "بحيرة فيكتوريا"],
-    "optionsEn": ["Lake Superior", "Lake Baikal", "Lake Tanganyika", "Lake Victoria"],
+    "optionsAr": [
+      "بحيرة سوبيريور",
+      "بحيرة بايكال",
+      "بحيرة تنجانيقا",
+      "بحيرة فيكتوريا"
+    ],
+    "optionsEn": [
+      "Lake Superior",
+      "Lake Baikal",
+      "Lake Tanganyika",
+      "Lake Victoria"
+    ],
     "correctIndex": 1,
     "explanationAr": "يبلغ عمق بحيرة بايكال نحو 1,642 متراً وتحتوي وحدها على نحو 20% من المياه العذبة السطحية غير المتجمدة في العالم.",
     "explanationEn": "Lake Baikal reaches a depth of 1,642 meters and holds roughly 20% of the world's unfrozen surface freshwater."
@@ -513,8 +903,18 @@
     "questionType": "objective",
     "textAr": "من هو الرحالة المغربي في القرن الرابع عشر الذي قطع نحو 117 ألف كيلومتر عبر ثلاث قارات ودوّن مشاهداته في كتاب «الرحلة»؟",
     "textEn": "Which 14th-century Moroccan traveler covered roughly 117,000 km across Africa, Asia, and Europe and recorded his journeys in the 'Rihla'?",
-    "optionsAr": ["الإدريسي", "ابن جبير", "ابن بطوطة", "أحمد بن ماجد"],
-    "optionsEn": ["Al-Idrisi", "Ibn Jubayr", "Ibn Battuta", "Ahmad ibn Majid"],
+    "optionsAr": [
+      "الإدريسي",
+      "ابن جبير",
+      "ابن بطوطة",
+      "أحمد بن ماجد"
+    ],
+    "optionsEn": [
+      "Al-Idrisi",
+      "Ibn Jubayr",
+      "Ibn Battuta",
+      "Ahmad ibn Majid"
+    ],
     "correctIndex": 2,
     "explanationAr": "انطلق محمد بن بطوطة من طنجة عام 1325م في رحلة استمرت نحو 29 عاماً، متجاوزاً المسافة التي قطعها ماركو بولو بنحو ثلاثة أضعاف.",
     "explanationEn": "Departing Tangier in 1325 CE, Ibn Battuta traveled for 29 years, covering roughly three times the distance of Marco Polo."
@@ -526,8 +926,18 @@
     "questionType": "objective",
     "textAr": "ما اسم شبكة الطرق التجارية التاريخية التي ربطت الصين بآسيا الوسطى والعالم المتوسطي منذ عهد سلالة هان؟",
     "textEn": "What was the historic network of trade routes linking China to Central Asia and the Mediterranean world from the Han Dynasty onward?",
-    "optionsAr": ["طريق الحرير", "طريق البخور", "الطريق الملكي الفارسي", "طريق الكهرمان"],
-    "optionsEn": ["The Silk Road", "The Incense Route", "The Royal Road", "The Amber Road"],
+    "optionsAr": [
+      "طريق الحرير",
+      "طريق البخور",
+      "الطريق الملكي الفارسي",
+      "طريق الكهرمان"
+    ],
+    "optionsEn": [
+      "The Silk Road",
+      "The Incense Route",
+      "The Royal Road",
+      "The Amber Road"
+    ],
     "correctIndex": 0,
     "explanationAr": "لم يقتصر طريق الحرير على تجارة الحرير والتوابل، بل كان جسراً حيوياً لتبادل العلوم والورق والطباعة والثقافات بين الشرق والغرب.",
     "explanationEn": "Beyond silk and spices, the Silk Road facilitated the exchange of papermaking, science, art, and ideas across Eurasia."
@@ -539,8 +949,18 @@
     "questionType": "objective",
     "textAr": "من هو المستكشف البرتغالي الذي قاد أول رحلة بحرية أوروبية تدور حول الطرف الجنوبي لأفريقيا وتصل مباشرة إلى الهند عام 1498؟",
     "textEn": "Which Portuguese navigator commanded the first European voyage to sail around southern Africa and reach India by sea in 1498?",
-    "optionsAr": ["كريستوفر كولومبوس", "فرديناند ماجلان", "بارتولوميو دياز", "فاسكو دا غاما"],
-    "optionsEn": ["Christopher Columbus", "Ferdinand Magellan", "Bartolomeu Dias", "Vasco da Gama"],
+    "optionsAr": [
+      "كريستوفر كولومبوس",
+      "فرديناند ماجلان",
+      "بارتولوميو دياز",
+      "فاسكو دا غاما"
+    ],
+    "optionsEn": [
+      "Christopher Columbus",
+      "Ferdinand Magellan",
+      "Bartolomeu Dias",
+      "Vasco da Gama"
+    ],
     "correctIndex": 3,
     "explanationAr": "وصل فاسكو دا غاما إلى كاليكوت على الساحل الهندي في مايو 1498م، فاتحاً الطريق البحري المباشر بين أوروبا وآسيا.",
     "explanationEn": "Vasco da Gama reached Calicut on India's Malabar Coast in May 1498, opening a direct sea route from Europe to Asia."
@@ -552,8 +972,18 @@
     "questionType": "objective",
     "textAr": "ما اسم المدينة التاريخية في دولة مالي التي ازدهرت في القرنين الخامس عشر والسادس عشر كمركز عالمي للعلم والمخطوطات الإسلامية وجامعة سانكوري؟",
     "textEn": "Which historic city in present-day Mali flourished in the 15th and 16th centuries as a renowned center of Islamic scholarship and the Sankore Madrasah?",
-    "optionsAr": ["غاو", "تمبكتو", "كانو", "مراكش"],
-    "optionsEn": ["Gao", "Timbuktu", "Kano", "Marrakech"],
+    "optionsAr": [
+      "غاو",
+      "تمبكتو",
+      "كانو",
+      "مراكش"
+    ],
+    "optionsEn": [
+      "Gao",
+      "Timbuktu",
+      "Kano",
+      "Marrakech"
+    ],
     "correctIndex": 1,
     "explanationAr": "ضمت تمبكتو خلال عهدي إمبراطوريتي مالي وصنغاي مئات الآلاف من المخطوطات العلمية والدينية وكانت مقصداً لطلبة العلم من أنحاء أفريقيا.",
     "explanationEn": "Under the Mali and Songhai empires, Timbuktu housed hundreds of thousands of manuscripts and drew scholars from across West and North Africa."
@@ -565,8 +995,18 @@
     "questionType": "objective",
     "textAr": "ما اسم المضيق البحري الضيق الذي يفصل بين قارة آسيا (روسيا) وقارة أمريكا الشمالية (ألاسكا)؟",
     "textEn": "What is the name of the narrow strait separating Asia (Russia) from North America (Alaska)?",
-    "optionsAr": ["مضيق ماجلان", "مضيق ديفيس", "مضيق بيرنغ", "مضيق كوك"],
-    "optionsEn": ["Strait of Magellan", "Davis Strait", "Bering Strait", "Cook Strait"],
+    "optionsAr": [
+      "مضيق ماجلان",
+      "مضيق ديفيس",
+      "مضيق بيرنغ",
+      "مضيق كوك"
+    ],
+    "optionsEn": [
+      "Strait of Magellan",
+      "Davis Strait",
+      "Bering Strait",
+      "Cook Strait"
+    ],
     "correctIndex": 2,
     "explanationAr": "يبلغ عرض مضيق بيرنغ في أضيق نقطة نحو 82 كيلومتراً، ويربط المحيط الهادئ بالمحيط المتجمد الشمالي.",
     "explanationEn": "Only about 82 km wide at its narrowest point, the Bering Strait separates Russia and Alaska and connects the Pacific and Arctic oceans."
@@ -578,10 +1018,365 @@
     "questionType": "objective",
     "textAr": "ما اسم الوثيقة الإنجليزية التاريخية التي وُقّعت عام 1215م وقيّدت سلطات الملك جون ووضعت لبنات مبكرة للقانون الدستوري؟",
     "textEn": "What is the name of the 1215 English royal charter that limited King John's authority and became a cornerstone of constitutional law?",
-    "optionsAr": ["الماغنا كارتا (الميثاق الأعظم)", "إعلان حقوق الإنسان", "معاهدة تورديسياس", "مرسوم نانت"],
-    "optionsEn": ["Magna Carta", "Declaration of the Rights of Man", "Treaty of Tordesillas", "Edict of Nantes"],
+    "optionsAr": [
+      "الماغنا كارتا (الميثاق الأعظم)",
+      "إعلان حقوق الإنسان",
+      "معاهدة تورديسياس",
+      "مرسوم نانت"
+    ],
+    "optionsEn": [
+      "Magna Carta",
+      "Declaration of the Rights of Man",
+      "Treaty of Tordesillas",
+      "Edict of Nantes"
+    ],
     "correctIndex": 0,
     "explanationAr": "أقرّت وثيقة الماغنا كارتا عام 1215م مبدأ خضوع الحاكم للقانون وحماية حقوق الأفراد من الاعتقال التعسفي.",
     "explanationEn": "Sealed at Runnymede in 1215, Magna Carta established the foundational principle that even the monarch is subject to the law."
+  },
+  {
+    "id": "history_geo_easy_16",
+    "categoryId": "history_geo",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "ما اسم البوابة البابلية الشهيرة المكسوّة بالآجر المزجّج الأزرق التي شيّدها الملك نبوخذ نصر الثاني نحو عام 575 ق.م مدخلاً رئيسياً لمدينة بابل؟",
+    "textEn": "What is the name of the famous blue glazed-brick ceremonial gate built in Babylon by King Nebuchadnezzar II around 575 BCE?",
+    "optionsAr": [
+      "بوابة نينوى",
+      "بوابة عشتار",
+      "بوابة أور",
+      "بوابة تدمر"
+    ],
+    "optionsEn": [
+      "Nineveh Gate",
+      "Ishtar Gate",
+      "Ur Gate",
+      "Palmyra Gate"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "كانت بوابة عشتار المدخل الثامن لمدينة بابل الداخلية، وزُيّنت بنقوش بارزة لثيران وتنانين أسطورية (موشخوشو) احتفاءً بعظمة بابل.",
+    "explanationEn": "The Ishtar Gate served as the eighth inner gate of Babylon, adorned with glazed reliefs of bulls and mythical dragons (mushhushshu) celebrating Babylonian splendor."
+  },
+  {
+    "id": "history_geo_easy_17",
+    "categoryId": "history_geo",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "ما اسم الممر المائي الاصطناعي الاستراتيجي في أمريكا الوسطى الذي يربط بين المحيط الأطلسي والمحيط الهادئ ويختصر آلاف الكيلومترات على السفن؟",
+    "textEn": "What is the name of the strategic artificial waterway across Central America connecting the Atlantic Ocean to the Pacific Ocean?",
+    "optionsAr": [
+      "قناة كيل",
+      "قناة كورنث",
+      "قناة بنما",
+      "مضيق ماجلان"
+    ],
+    "optionsEn": [
+      "Kiel Canal",
+      "Corinth Canal",
+      "Panama Canal",
+      "Strait of Magellan"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "افتُتحت قناة بنما رسمياً عام 1914 بطول نحو 82 كيلومتراً، وتستخدم نظام الأهوسة لرفع السفن وخفضها عبر بحيرة غاتون.",
+    "explanationEn": "Opened in 1914 and spanning roughly 82 kilometers, the Panama Canal uses a lock system to lift ships across Lake Gatun, avoiding the hazardous trip around Cape Horn."
+  },
+  {
+    "id": "history_geo_easy_18",
+    "categoryId": "history_geo",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "ما هي أطول سلسلة جبلية قارية على اليابسة في العالم، وتمتد على طول الساحل الغربي لأمريكا الجنوبية؟",
+    "textEn": "What is the longest continental mountain range on land in the world, stretching along the western edge of South America?",
+    "optionsAr": [
+      "جبال الأنديز",
+      "جبال الهيمالايا",
+      "جبال الروكي",
+      "جبال الألب"
+    ],
+    "optionsEn": [
+      "Andes Mountains",
+      "Himalayas",
+      "Rocky Mountains",
+      "Alps"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "تمتد سلسلة جبال الأنديز لنحو 7,000 كيلومتر عبر سبع دول في أمريكا الجنوبية، وتضم قمة أكونكاغوا، أعلى قمة خارج قارة آسيا.",
+    "explanationEn": "The Andes stretch roughly 7,000 kilometers across seven South American countries and include Aconcagua, the highest peak outside Asia."
+  },
+  {
+    "id": "history_geo_easy_19",
+    "categoryId": "history_geo",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "أي حضارة قديمة في جنوب بلاد الرافدين ابتكرت «الكتابة المسمارية» على الألواح الطينية نحو عام 3200 ق.م، لتُعدّ أقدم نظام كتابة معروف في التاريخ؟",
+    "textEn": "Which ancient civilization of southern Mesopotamia invented cuneiform writing on clay tablets around 3200 BCE, the earliest known writing system in history?",
+    "optionsAr": [
+      "الحضارة الفينيقية",
+      "الحضارة الحيثية",
+      "الحضارة الإغريقية",
+      "الحضارة السومرية"
+    ],
+    "optionsEn": [
+      "Phoenician civilization",
+      "Hittite civilization",
+      "Ancient Greek civilization",
+      "Sumerian civilization"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "نشأت الكتابة المسمارية في مدينة الوركاء (أوروك) السومرية لتدوين المعاملات الاقتصادية ثم تطورت لتشمل الأدب والقوانين والفلك والرياضيات.",
+    "explanationEn": "Cuneiform originated in the Sumerian city of Uruk for accounting records before expanding into literature, law codes, astronomy, and mathematics."
+  },
+  {
+    "id": "history_geo_easy_20",
+    "categoryId": "history_geo",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "ما هي المدينة التي اتخذها الأمويون عاصمةً للدولة الأموية طوال فترة حكمها في المشرق (661–750م)؟",
+    "textEn": "Which city served as the capital of the Umayyad Caliphate from 661 to 750 CE?",
+    "optionsAr": [
+      "الكوفة",
+      "دمشق",
+      "الفسطاط",
+      "قرطبة"
+    ],
+    "optionsEn": [
+      "Kufa",
+      "Damascus",
+      "Fustat",
+      "Córdoba"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "اتخذ معاوية بن أبي سفيان دمشق عاصمة للخلافة الأموية عام 661م، وشهدت فيها تشييد الجامع الأموي الكبير وتنظيم دواوين الدولة.",
+    "explanationEn": "Mu'awiya ibn Abi Sufyan established Damascus as the Umayyad capital in 661 CE, where the Great Umayyad Mosque was built and imperial administration flourished."
+  },
+  {
+    "id": "history_geo_medium_16",
+    "categoryId": "history_geo",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "ما اسم المؤسسة العلمية والمكتبة الكبرى التي ازدهرت في بغداد العباسية وبلغت ذروتها في عهد الخليفة المأمون بوصفها مركزاً عالمياً للترجمة والفلك والرياضيات؟",
+    "textEn": "What was the name of the famed Abbasid academy and library in Baghdad that reached its zenith under Caliph al-Ma'mun as a global center of translation, astronomy, and mathematics?",
+    "optionsAr": [
+      "المدرسة المستنصرية",
+      "دار الحكمة الفاطمية",
+      "بيت الحكمة",
+      "المدرسة النظامية"
+    ],
+    "optionsEn": [
+      "Mustansiriya Madrasa",
+      "Fatimid Dar al-Hikma",
+      "House of Wisdom (Bayt al-Hikma)",
+      "Nizamiyya Madrasa"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "احتضن بيت الحكمة في بغداد أعلاماً مثل الخوارزمي وبني موسى وحنين بن إسحاق، وأسهم في حفظ وتطوير علوم الإغريق والهند والفرس وإنتاج معارف جديدة.",
+    "explanationEn": "Baghdad's House of Wisdom gathered polymaths such as al-Khwarizmi, the Banu Musa brothers, and Hunayn ibn Ishaq, translating and advancing Greek, Indian, and Persian sciences."
+  },
+  {
+    "id": "history_geo_medium_17",
+    "categoryId": "history_geo",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "ما اسم المضيق البحري الاستراتيجي الذي يربط بين البحر الأحمر وخليج عدن، ويفصل بين شبه الجزيرة العربية (اليمن) والقرن الأفريقي؟",
+    "textEn": "Which strategic maritime strait connects the Red Sea to the Gulf of Aden, separating the Arabian Peninsula (Yemen) from the Horn of Africa?",
+    "optionsAr": [
+      "مضيق باب المندب",
+      "مضيق البوسفور",
+      "مضيق ملقا",
+      "مضيق الدردنيل"
+    ],
+    "optionsEn": [
+      "Bab el-Mandeb",
+      "Bosphorus Strait",
+      "Strait of Malacca",
+      "Dardanelles"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "يبلغ عرض مضيق باب المندب نحو 30 كيلومتراً فقط، ويُعد شرياناً حيوياً للتجارة البحرية العالمية المتجهة عبر البحر الأحمر وقناة السويس.",
+    "explanationEn": "Only about 30 kilometers wide, the Bab el-Mandeb strait is a vital choke point for global maritime trade transiting the Red Sea and Suez Canal."
+  },
+  {
+    "id": "history_geo_medium_18",
+    "categoryId": "history_geo",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "أين تقع أخفض نقطة يابسة مكشوفة على سطح كوكب الأرض، إذ تنخفض بأكثر من 430 متراً تحت مستوى سطح البحر؟",
+    "textEn": "Where is the lowest dry land elevation on Earth's surface located, sitting more than 430 meters below sea level?",
+    "optionsAr": [
+      "وادي الموت في كاليفورنيا",
+      "منخفض القطارة في مصر",
+      "منخفض توربان في الصين",
+      "ساحل البحر الميت في غور الأردن"
+    ],
+    "optionsEn": [
+      "Death Valley in California",
+      "Qattara Depression in Egypt",
+      "Turpan Depression in China",
+      "The Dead Sea shoreline in the Jordan Rift Valley"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "يقع البحر الميت ضمن أخدود وادي الأردن الصدعي، وتجعله ملوحته الفائقة وانخفاضه الجغرافي الفريد أخفض منطقة يابسة غير مغطاة بالجليد على سطح الأرض.",
+    "explanationEn": "Situated in the Jordan Rift Valley, the hypersaline Dead Sea's shoreline forms the lowest exposed land elevation on Earth."
+  },
+  {
+    "id": "history_geo_medium_19",
+    "categoryId": "history_geo",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "من هو الملك الآشوري الذي أسّس في القرن السابع قبل الميلاد مكتبة «نينوى» الشهيرة التي ضمّت عشرات الآلاف من الألواح المسمارية وحفظت للبشرية ملحمة جلجامش؟",
+    "textEn": "Which 7th-century BCE Assyrian king assembled the famed Royal Library at Nineveh, preserving tens of thousands of cuneiform tablets including the Epic of Gilgamesh?",
+    "optionsAr": [
+      "سرجون الثاني",
+      "آشوربانيبال",
+      "سنحاريب",
+      "شلمنصر الثالث"
+    ],
+    "optionsEn": [
+      "Sargon II",
+      "Ashurbanipal",
+      "Sennacherib",
+      "Shalmaneser III"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "كان آشوربانيبال (حكم 668–627 ق.م) ملكاً مثقفاً يجيد القراءة والكتابة المسمارية، وأرسل كتّابه لجمع ونسخ النصوص الأدبية والطبية والفلكية من أنحاء بلاد الرافدين.",
+    "explanationEn": "Ashurbanipal (reigned 668–627 BCE) was famously literate in cuneiform and dispatched scribes across Mesopotamia to collect and copy literary, medical, and astronomical texts."
+  },
+  {
+    "id": "history_geo_medium_20",
+    "categoryId": "history_geo",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "في أي دولة عربية معاصرة تقع أطلال مدينة «قرطاج» الفينيقية التاريخية التي أسستها الملكة أليسا (ديدو) وتحدّت هيمنة روما في المتوسط؟",
+    "textEn": "In which modern-day country are the ruins of ancient Carthage—the Phoenician maritime power that rivaled Rome across the Mediterranean—located?",
+    "optionsAr": [
+      "لبنان",
+      "الجزائر",
+      "تونس",
+      "ليبيا"
+    ],
+    "optionsEn": [
+      "Lebanon",
+      "Algeria",
+      "Tunisia",
+      "Libya"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "تقع قرطاج الأثرية اليوم على الساحل الشمالي لتونس قرب العاصمة تونس، وقد تأسست أواخر القرن التاسع قبل الميلاد على يد مهاجرين فينيقيين من مدينة صور.",
+    "explanationEn": "Located on the Gulf of Tunis near modern Tunisia's capital, Carthage was founded by Phoenician settlers from Tyre in the late 9th century BCE."
+  },
+  {
+    "id": "history_geo_very_hard_16",
+    "categoryId": "history_geo",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "ما اسم المئذنة الحلزونية الأيقونية التي شُيّدت في القرن التاسع الميلادي في مدينة سامراء العراقية بأمر الخليفة العباسي المتوكل على الله؟",
+    "textEn": "What is the name of the iconic 9th-century spiral-ramped minaret built in Samarra, Iraq, under the Abbasid Caliph al-Mutawakkil?",
+    "optionsAr": [
+      "المئذنة الملوية",
+      "المنارة الحدباء",
+      "مئذنة الكتبية",
+      "مئذنة جام"
+    ],
+    "optionsEn": [
+      "The Malwiya Minaret",
+      "Al-Hadba Minaret",
+      "Koutoubia Minaret",
+      "Minaret of Jam"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "ترتفع المئذنة الملوية نحو 52 متراً إلى الشمال من الجامع الكبير في سامراء (بُنيت بين 848 و851م)، وتستلهم بتصميمها المخروطي الحلزوني إرث الزقورات الرافدينية القديمة.",
+    "explanationEn": "Standing 52 meters tall beside the Great Mosque of Samarra (built 848–851 CE), the Malwiya Minaret's unique ascending spiral ramp echoes ancient Mesopotamian ziggurats."
+  },
+  {
+    "id": "history_geo_very_hard_17",
+    "categoryId": "history_geo",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "أي معركة شهيرة دارت نحو عام 1274 ق.م بين الملك المصري رمسيس الثاني والإمبراطورية الحيثية ومهّدت لاحقاً لتوقيع أقدم معاهدة سلام مكتوبة باقية في التاريخ؟",
+    "textEn": "Which famous battle fought around 1274 BCE between Pharaoh Ramesses II of Egypt and the Hittite Empire later paved the way for the oldest surviving written peace treaty in history?",
+    "optionsAr": [
+      "معركة مجدو",
+      "معركة قرقر",
+      "معركة كركميش",
+      "معركة قادش"
+    ],
+    "optionsEn": [
+      "Battle of Megiddo",
+      "Battle of Qarqar",
+      "Battle of Carchemish",
+      "Battle of Kadesh"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "دارت معركة قادش قرب نهر العاصي بين رمسيس الثاني ومواتالي الثاني الحيثي وكانت من أضخم معارك العربات الحربية، ثم أعقبها نحو عام 1259 ق.م توقيع معاهدة السلام المصرية–الحيثية بين رمسيس الثاني وخاتوشيلي الثالث.",
+    "explanationEn": "Fought near the Orontes River between Ramesses II and Muwatalli II, the massive chariot Battle of Kadesh led about 15 years later (c. 1259 BCE) to the historic Egyptian–Hittite Peace Treaty with Hattusili III."
+  },
+  {
+    "id": "history_geo_very_hard_18",
+    "categoryId": "history_geo",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "ما اسم الصحراء الواقعة في شمال دولة تشيلي والتي تُصنّف علمياً بأنها أكثر الصحارى غير القطبية جفافاً على وجه الأرض؟",
+    "textEn": "Which desert in northern Chile is scientifically recognized as the driest non-polar desert on Earth?",
+    "optionsAr": [
+      "صحراء جوبي",
+      "صحراء أتاكاما",
+      "صحراء ناميب",
+      "صحراء الربع الخالي"
+    ],
+    "optionsEn": [
+      "Gobi Desert",
+      "Atacama Desert",
+      "Namib Desert",
+      "Rub' al Khali"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "تقع صحراء أتاكاما في ظل المطر بين جبال الأنديز وتيار همبولت البارد في المحيط الهادئ، ما يجعل سماءها شديدة الصفاء وموطناً لأضخم المراصد الفلكية في العالم.",
+    "explanationEn": "Trapped in a double rain shadow between the Andes and the cold Humboldt Current, the hyper-arid Atacama Desert offers crystal-clear skies ideal for major astronomical observatories."
+  },
+  {
+    "id": "history_geo_very_hard_19",
+    "categoryId": "history_geo",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "من هو القائد والملك الرافديني القديم الذي وحّد نحو عام 2334 ق.م دويلات المدن السومرية وأسّس «الإمبراطورية الأكدية»، التي يراها المؤرخون أول إمبراطورية موحّدة معروفة في التاريخ؟",
+    "textEn": "Which ancient Mesopotamian ruler united the Sumerian city-states around 2334 BCE to establish the Akkadian Empire, widely considered the world's first known empire?",
+    "optionsAr": [
+      "نارام سين",
+      "أور نمو",
+      "سرجون الأكدي",
+      "كورش الكبير"
+    ],
+    "optionsEn": [
+      "Naram-Sin",
+      "Ur-Nammu",
+      "Sargon of Akkad",
+      "Cyrus the Great"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "بسط سرجون الأكدي (شاروم كين) سلطانه من الخليج العربي حتى البحر المتوسط، وعيّن ابنته الشاعرة الكاهنة «إنخيدوانا» — أقدم مؤلفة معروفة الاسم في التاريخ — في مدينة أور.",
+    "explanationEn": "Sargon of Akkad extended his rule from the Persian Gulf toward the Mediterranean and appointed his daughter Enheduanna—the earliest named author in history—as high priestess at Ur."
+  },
+  {
+    "id": "history_geo_very_hard_20",
+    "categoryId": "history_geo",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "ما اسم المعاهدة التي وُقّعت عام 1494 بين إسبانيا والبرتغال لتقسيم مناطق النفوذ والأراضي المكتشفة حديثاً خارج أوروبا على طول خط طول محدد في المحيط الأطلسي؟",
+    "textEn": "What was the name of the 1494 treaty signed between Spain and Portugal dividing newly discovered lands outside Europe along a meridian in the Atlantic Ocean?",
+    "optionsAr": [
+      "معاهدة تورديسياس (Treaty of Tordesillas)",
+      "معاهدة أوترخت",
+      "معاهدة فيرساي",
+      "معاهدة برست ليتوفسك"
+    ],
+    "optionsEn": [
+      "Treaty of Tordesillas",
+      "Treaty of Utrecht",
+      "Treaty of Versailles",
+      "Treaty of Brest-Litovsk"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "منحت معاهدة تورديسياس معظم الأمريكتين لإسبانيا، بينما أدى وقوع الطرف الشرقي لأمريكا الجنوبية شرق خط التقسيم إلى خضوع البرازيل للنفوذ البرتغالي وتحدثها البرتغالية حتى اليوم.",
+    "explanationEn": "The Treaty of Tordesillas awarded most of the Americas to Spain while placing eastern South America on Portugal's side of the meridian—explaining why Brazil became Portuguese-speaking."
   }
 ]

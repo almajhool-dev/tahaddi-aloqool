@@ -23,6 +23,8 @@ import androidx.navigation.compose.rememberNavController
 import com.tahaddi.aloqool.service.NotificationHelper
 import com.tahaddi.aloqool.ui.GameViewModel
 import com.tahaddi.aloqool.ui.screens.*
+import com.tahaddi.aloqool.ui.theme.ForceUpdateOverlay3D
+import com.tahaddi.aloqool.ui.theme.MaintenanceOverlay3D
 import com.tahaddi.aloqool.ui.theme.TahaddiTheme
 import com.tahaddi.aloqool.ui.theme.tr
 
@@ -101,6 +103,27 @@ class MainActivity : ComponentActivity() {
             val showBottomBar = route in setOf("home", "friends", "challenges", "leaderboard", "profile")
 
             TahaddiTheme(darkTheme = state.isDarkTheme, language = state.language) {
+                if (state.forceUpdateRequired) {
+                    val lang = state.language
+                    ForceUpdateOverlay3D(
+                        language = lang,
+                        latestVersion = state.remoteConfig["appLatestVersionName"] ?: "2.0.0",
+                        message = if (lang == "en") state.remoteConfig["appUpdateMessageEn"].orEmpty()
+                        else state.remoteConfig["appUpdateMessageAr"].orEmpty(),
+                        updateUrl = state.remoteConfig["appUpdateUrl"].orEmpty()
+                    )
+                    return@TahaddiTheme
+                }
+                if (state.maintenanceMode) {
+                    val lang = state.language
+                    MaintenanceOverlay3D(
+                        language = lang,
+                        message = if (lang == "en") state.remoteConfig["maintenanceMessageEn"].orEmpty()
+                        else state.remoteConfig["maintenanceMessageAr"].orEmpty()
+                    )
+                    return@TahaddiTheme
+                }
+
                 Scaffold(
                     snackbarHost = { SnackbarHost(snackbarHostState) },
                     bottomBar = {

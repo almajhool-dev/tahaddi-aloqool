@@ -34,7 +34,11 @@ class ApiClient(private val session: SessionStore) {
         retried: Boolean = false
     ): JsonObject = withContext(Dispatchers.IO) {
         val url = "${session.serverUrl}$path"
-        val builder = Request.Builder().url(url)
+        val builder = Request.Builder()
+            .url(url)
+            .header("X-Client-Version", com.tahaddi.aloqool.BuildConfig.VERSION_CODE.toString())
+            .header("X-Request-Timestamp", System.currentTimeMillis().toString())
+            .header("X-Request-Nonce", java.util.UUID.randomUUID().toString())
         if (auth && session.accessToken.isNotBlank()) {
             builder.header("Authorization", "Bearer ${session.accessToken}")
         }
@@ -334,5 +338,15 @@ class ApiClient(private val session: SessionStore) {
             "/api/reports",
             mapOf("targetType" to targetType, "targetId" to targetId, "reason" to reason, "details" to details)
         )
+    }
+
+    suspend fun fetchPublicConfig(): Map<String, String> {
+        val obj = requestJson("GET", "/api/config/public", auth = false)
+        val settingsObj = obj.getAsJsonObject("settings") ?: return emptyMap()
+        val result = mutableMapOf<String, String>()
+        settingsObj.entrySet().forEach { (k, v) ->
+            if (!v.isJsonNull) result[k] = v.asString
+        }
+        return result
     }
 }

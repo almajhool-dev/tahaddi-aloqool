@@ -35,39 +35,31 @@ import com.tahaddi.aloqool.ui.theme.*
 fun SplashScreen(language: String) {
     val infiniteTransition = rememberInfiniteTransition(label = "splash")
     val pulse by infiniteTransition.animateFloat(
-        initialValue = 0.94f,
-        targetValue = 1.06f,
-        animationSpec = infiniteRepeatable(tween(900), RepeatMode.Reverse),
+        initialValue = 0.95f,
+        targetValue = 1.05f,
+        animationSpec = infiniteRepeatable(tween(950), RepeatMode.Reverse),
         label = "pulse"
     )
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(RoyalNavy, Color(0xFF1E3A8A), RoyalNavy))),
+            .background(Brush.verticalGradient(listOf(RoyalNavy, Color(0xFF172554), RoyalNavy))),
         contentAlignment = Alignment.Center
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Box(
-                modifier = Modifier
-                    .size(112.dp)
-                    .scale(pulse)
-                    .clip(CircleShape)
-                    .background(RoyalGold.copy(alpha = 0.18f))
-                    .border(3.dp, RoyalGold, CircleShape),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(Icons.Default.EmojiEvents, contentDescription = null, tint = RoyalGold, modifier = Modifier.size(62.dp))
+            Box(modifier = Modifier.scale(pulse)) {
+                AppLogo3D(size = 132.dp)
             }
-            Spacer(Modifier.height(20.dp))
+            Spacer(Modifier.height(22.dp))
             Text(
                 text = tr(language, "تحدّي العقول", "Mind Challenge"),
-                fontSize = 32.sp,
+                fontSize = 34.sp,
                 fontWeight = FontWeight.ExtraBold,
                 color = Color.White
             )
             Spacer(Modifier.height(6.dp))
             Text(
-                text = tr(language, "ساحة الذكاء والمنافسة الاجتماعية المباشرة", "Live Social Trivia & Mind Battles"),
+                text = tr(language, "ساحة الذكاء والمنافسة 3D", "3D Live Mind Arena"),
                 color = RoyalGoldLight,
                 fontSize = 14.sp
             )
@@ -81,9 +73,6 @@ fun SplashScreen(language: String) {
 fun LoginScreen(state: UiState, vm: GameViewModel, onOpenInstantLocal: () -> Unit = {}) {
     val context = LocalContext.current
     val lang = state.language
-    var showServerBox by remember { mutableStateOf(false) }
-    var serverInput by remember(state.serverUrl) { mutableStateOf(state.serverUrl) }
-    var customClientId by remember { mutableStateOf("") }
 
     Box(
         modifier = Modifier
@@ -92,132 +81,68 @@ fun LoginScreen(state: UiState, vm: GameViewModel, onOpenInstantLocal: () -> Uni
             .padding(24.dp),
         contentAlignment = Alignment.Center
     ) {
-        Card(
-            shape = RoundedCornerShape(28.dp),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.96f)),
-            modifier = Modifier.fillMaxWidth()
-        ) {
+        GameCard3D(accent = RoyalGold, modifier = Modifier.fillMaxWidth()) {
             Column(
-                modifier = Modifier.padding(24.dp),
+                modifier = Modifier.fillMaxWidth(),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                Box(
-                    modifier = Modifier
-                        .size(84.dp)
-                        .clip(CircleShape)
-                        .background(RoyalGold.copy(alpha = 0.2f))
-                        .border(2.dp, RoyalGold, CircleShape),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(Icons.Default.Psychology, contentDescription = null, tint = RoyalGold, modifier = Modifier.size(48.dp))
-                }
-                Spacer(Modifier.height(16.dp))
+                AppLogo3D(size = 114.dp)
+                Spacer(Modifier.height(18.dp))
                 Text(
                     text = tr(lang, "تحدّي العقول", "Mind Challenge"),
-                    fontSize = 28.sp,
+                    fontSize = 30.sp,
                     fontWeight = FontWeight.ExtraBold
                 )
                 Text(
                     text = tr(
                         lang,
-                        "تحدّ أصدقاءك في غرف مباشرة بالصوت والأسئلة غير المحدودة ∞ وارتقِ حتى المستوى 100",
-                        "Challenge friends in live voice rooms with unlimited questions ∞ and climb to Level 100"
+                        "تحدّ أصدقاءك بالصوت والأسئلة الاحترافية وارتقِ للمستوى 100",
+                        "Challenge friends with voice & pro trivia up to Level 100"
                     ),
                     textAlign = TextAlign.Center,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 13.sp,
-                    modifier = Modifier.padding(top = 6.dp, bottom = 20.dp)
+                    modifier = Modifier.padding(top = 6.dp, bottom = 26.dp)
                 )
 
-                Button(
-                    onClick = { vm.signInWithGoogle(context, customClientId.ifBlank { null }) },
+                GameButton3D(
+                    text = if (state.loading) tr(lang, "جاري الاتصال...", "Signing in...")
+                    else tr(lang, "تسجيل الدخول بواسطة Google", "Sign in with Google"),
+                    icon = Icons.Default.AccountCircle,
+                    topColor = Color(0xFFFBBF24),
+                    bottomColor = Color(0xFFD97706),
+                    lipColor = Color(0xFF92400E),
+                    textColor = Color(0xFF111827),
                     enabled = !state.loading,
-                    shape = RoundedCornerShape(16.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = RoyalGold, contentColor = Color(0xFF111827)),
-                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 14.dp),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 56.dp)
-                ) {
-                    if (state.loading) {
-                        CircularProgressIndicator(modifier = Modifier.size(22.dp), strokeWidth = 2.dp)
-                    } else {
-                        Icon(Icons.Default.AccountCircle, contentDescription = null)
-                        Spacer(Modifier.width(8.dp))
-                        Text(
-                            text = tr(lang, "تسجيل الدخول بـ Google (أونلاين)", "Sign in with Google (Online)"),
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 15.sp,
-                            maxLines = 1
-                        )
-                    }
-                }
+                    onClick = { vm.signInWithGoogle(context) },
+                    modifier = Modifier.fillMaxWidth()
+                )
 
-                Spacer(Modifier.height(10.dp))
+                Spacer(Modifier.height(14.dp))
 
-                OutlinedButton(
+                GameButton3D(
+                    text = tr(lang, "العب الآن — تحدّي العقول 3D", "Play Now — 3D Arena"),
+                    icon = Icons.Default.PlayArrow,
+                    topColor = Color(0xFF34D399),
+                    bottomColor = Color(0xFF059669),
+                    lipColor = Color(0xFF065F46),
+                    textColor = Color.White,
                     onClick = onOpenInstantLocal,
-                    shape = RoundedCornerShape(16.dp),
-                    border = androidx.compose.foundation.BorderStroke(1.5.dp, RoyalEmerald),
-                    contentPadding = PaddingValues(horizontal = 14.dp, vertical = 12.dp),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 52.dp)
-                ) {
-                    Icon(Icons.Default.AllInclusive, contentDescription = null, tint = RoyalEmerald)
-                    Spacer(Modifier.width(8.dp))
-                    Text(
-                        text = tr(lang, "العب الآن مباشرة (أسئلة غير محدودة ∞)", "Play Instantly Now (Unlimited ∞)"),
-                        color = RoyalEmerald,
-                        fontWeight = FontWeight.ExtraBold,
-                        fontSize = 14.sp,
-                        maxLines = 1
-                    )
-                }
+                    modifier = Modifier.fillMaxWidth()
+                )
 
-                Spacer(Modifier.height(16.dp))
-                TextButton(onClick = { showServerBox = !showServerBox }) {
-                    Icon(Icons.Default.SettingsEthernet, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Spacer(Modifier.width(6.dp))
-                    Text(tr(lang, "إعدادات اتصال السيرفر و Google Client ID", "Server & Google Client Settings"))
-                }
+                Spacer(Modifier.height(20.dp))
 
-                if (showServerBox) {
-                    OutlinedTextField(
-                        value = serverInput,
-                        onValueChange = { serverInput = it },
-                        label = { Text(tr(lang, "رابط السيرفر (Server URL)", "Backend Server URL")) },
-                        singleLine = true,
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                    Spacer(Modifier.height(8.dp))
-                    OutlinedTextField(
-                        value = customClientId,
-                        onValueChange = { customClientId = it },
-                        label = { Text("Google Web Client ID (Optional)") },
-                        singleLine = true,
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                    Spacer(Modifier.height(8.dp))
-                    OutlinedButton(
-                        onClick = { vm.updateServerUrl(serverInput) },
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Text(tr(lang, "حفظ رابط السيرفر", "Save Server URL"))
-                    }
-                }
-
-                Spacer(Modifier.height(8.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     FilterChip(
                         selected = lang == "ar",
                         onClick = { vm.updatePreferences(language = "ar") },
-                        label = { Text("العربية") }
+                        label = { Text("العربية", fontWeight = FontWeight.Bold) }
                     )
                     FilterChip(
                         selected = lang == "en",
                         onClick = { vm.updatePreferences(language = "en") },
-                        label = { Text("English") }
+                        label = { Text("English", fontWeight = FontWeight.Bold) }
                     )
                 }
             }
@@ -345,6 +270,21 @@ fun HomeScreen(
             verticalArrangement = Arrangement.spacedBy(14.dp),
             contentPadding = PaddingValues(vertical = 12.dp)
         ) {
+            // Live Admin Announcement Banner (updated in real time from Admin Dashboard)
+            val announcement = if (lang == "en") state.remoteConfig["liveAnnouncementEn"].orEmpty()
+            else state.remoteConfig["liveAnnouncementAr"].orEmpty()
+            if (announcement.isNotBlank()) {
+                item {
+                    GameCard3D(accent = RoyalGold, modifier = Modifier.fillMaxWidth()) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(Icons.Default.Campaign, contentDescription = null, tint = RoyalGold)
+                            Spacer(Modifier.width(10.dp))
+                            Text(announcement, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                        }
+                    }
+                }
+            }
+
             // Player Royal Header Card
             item {
                 Card(

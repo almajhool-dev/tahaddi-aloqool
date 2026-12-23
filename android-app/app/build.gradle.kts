@@ -25,7 +25,7 @@ if (localPropsFile.exists()) {
 
 val defaultServerUrl = localProps.getProperty("SERVER_URL")
     ?: project.findProperty("SERVER_URL")?.toString()
-    ?: "http://10.0.2.2:8080"
+    ?: "https://tahaddi-aloqool-server.onrender.com"
 
 val googleWebClientId = localProps.getProperty("GOOGLE_WEB_CLIENT_ID")
     ?: project.findProperty("GOOGLE_WEB_CLIENT_ID")?.toString()
@@ -39,8 +39,8 @@ android {
         applicationId = "com.tahaddi.aloqool"
         minSdk = 23
         targetSdk = 35
-        versionCode = 2
-        versionName = "1.1.0"
+        versionCode = 3
+        versionName = "2.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {

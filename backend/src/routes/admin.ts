@@ -356,7 +356,7 @@ export function registerAdminRoutes(
     return reply.send({ ok: true, sentCount });
   });
 
-  // 8. Global Game Settings
+  // 8. Global Game Settings + Live Remote Config Push (Force Update, Maintenance, Announcements)
   app.get('/api/admin/settings', { preHandler: requireAdmin }, async () => {
     const rows = db.prepare('SELECT key, value, updated_at FROM game_settings ORDER BY key ASC').all();
     return { settings: rows };
@@ -374,7 +374,29 @@ export function registerAdminRoutes(
       for (const [k, v] of Object.entries(parsed.data)) {
         stmt.run(k, v, now);
       }
+      db.prepare(
+        `INSERT INTO admin_audit_logs (id, admin_id, action, target, metadata, created_at) VALUES (?, ?, 'UPDATE_SETTINGS', 'game_settings', ?, ?)`
+      ).run(`aud_${crypto.randomUUID()}`, request.authUser!.id, JSON.stringify(parsed.data), now);
     })();
-    return reply.send({ ok: true });
+
+    // Push updated config live to ALL connected phones immediately!
+    const allRows = db.prepare('SELECT key, value FROM game_settings').all() as Array<{ key: string; value: string }>;
+    const settingsMap: Record<string, string> = {};
+    for (const r of allRows) settingsMap[r.key] = r.value;
+    getIo()?.emit('app:config_updated', { settings: settingsMap, updatedAt: now });
+
+    return reply.send({ ok: true, settings: settingsMap });
+  });
+
+  // 9. Security Audit Logs
+  app.get('/api/admin/audit-logs', { preHandler: requireAdmin }, async () => {
+    const rows = db
+      .prepare(
+        `SELECT a.id, a.action, a.target, a.metadata, a.created_at, u.display_name AS admin_name, u.email AS admin_email
+         FROM admin_audit_logs a JOIN users u ON u.id = a.admin_id
+         ORDER BY a.created_at DESC LIMIT 100`
+      )
+      .all();
+    return { logs: rows };
   });
 }

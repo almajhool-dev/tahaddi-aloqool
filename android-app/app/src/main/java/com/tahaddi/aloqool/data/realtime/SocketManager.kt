@@ -44,6 +44,7 @@ sealed interface RealtimeEvent {
     data class MatchStateSync(val matches: List<MatchSnapshotDto>) : RealtimeEvent
     data class PlayerConnection(val userId: String, val connected: Boolean) : RealtimeEvent
     data class NotificationArrived(val notification: NotificationDto) : RealtimeEvent
+    data class AppConfigUpdated(val settings: Map<String, String>) : RealtimeEvent
     data class VoicePeerJoined(val roomId: String, val userId: String, val displayName: String) : RealtimeEvent
     data class VoicePeerLeft(val roomId: String, val userId: String) : RealtimeEvent
     data class WebRtcOffer(val roomId: String, val fromUserId: String, val sdp: JSONObject) : RealtimeEvent
@@ -201,6 +202,18 @@ class SocketManager(private val session: SessionStore) {
             val obj = args.firstOrNull()?.toString() ?: return@on
             runCatching { gson.fromJson(obj, NotificationDto::class.java) }
                 .onSuccess { _events.tryEmit(RealtimeEvent.NotificationArrived(it)) }
+        }
+
+        s.on("app:config_updated") { args ->
+            val json = args.firstOrNull() as? JSONObject ?: return@on
+            val settingsObj = json.optJSONObject("settings") ?: return@on
+            val map = mutableMapOf<String, String>()
+            val keys = settingsObj.keys()
+            while (keys.hasNext()) {
+                val k = keys.next()
+                map[k] = settingsObj.optString(k)
+            }
+            _events.tryEmit(RealtimeEvent.AppConfigUpdated(map))
         }
 
         // WebRTC Voice Signaling

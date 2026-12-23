@@ -73,8 +73,20 @@ data class UiState(
     val tieBreakerBannerRound: Int = 0,
     val turnRemainingSeconds: Int = 0,
     val matchEnded: MatchEndedDto? = null,
-    val navigationTrigger: String? = null
-)
+    val navigationTrigger: String? = null,
+    val remoteConfig: Map<String, String> = emptyMap()
+) {
+    val forceUpdateRequired: Boolean
+        get() {
+            val minVer = remoteConfig["appMinVersionCode"]?.toIntOrNull() ?: 0
+            val forced = remoteConfig["forceUpdate"] == "true"
+            return (minVer > com.tahaddi.aloqool.BuildConfig.VERSION_CODE) ||
+                (forced && (remoteConfig["appLatestVersionName"]?.isNotBlank() == true) &&
+                    remoteConfig["appLatestVersionName"] != com.tahaddi.aloqool.BuildConfig.VERSION_NAME)
+        }
+    val maintenanceMode: Boolean
+        get() = remoteConfig["maintenanceMode"] == "true"
+}
 
 class GameViewModel(application: Application) : AndroidViewModel(application) {
     val session = SessionStore(application)
@@ -107,6 +119,10 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
 
     private fun bootstrap() {
         viewModelScope.launch {
+            // Always check live Remote Config & Force Update status from production server
+            runCatching { api.fetchPublicConfig() }
+                .onSuccess { cfg -> _state.update { it.copy(remoteConfig = cfg) } }
+
             if (session.accessToken.isNotBlank()) {
                 runCatching { api.fetchMe() }
                     .onSuccess { user ->
@@ -290,6 +306,9 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                             if (isEn) n.bodyEn else n.bodyAr
                         )
                     }
+                    is RealtimeEvent.AppConfigUpdated -> {
+                        _state.update { it.copy(remoteConfig = event.settings) }
+                    }
                     is RealtimeEvent.VoicePeerJoined -> Unit
                     is RealtimeEvent.VoicePeerLeft -> voice.handlePeerLeft(event.userId)
                     is RealtimeEvent.WebRtcOffer -> voice.handleIncomingOffer(event.roomId, event.fromUserId, event.sdp)
@@ -322,18 +341,10 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         _state.update { it.copy(error = null, info = null) }
     }
 
-    fun updateServerUrl(url: String) {
-        val clean = url.trim().trimEnd('/')
-        if (clean.isBlank()) return
-        session.serverUrl = clean
-        _state.update { it.copy(serverUrl = clean, info = if (it.language == "en") "Server URL saved" else "تم حفظ رابط السيرفر") }
-        if (session.accessToken.isNotBlank()) socket.connect()
-    }
-
-    fun signInWithGoogle(activityContext: Context, customWebClientId: String? = null) {
+    fun signInWithGoogle(activityContext: Context) {
         viewModelScope.launch {
             _state.update { it.copy(loading = true, error = null) }
-            val tokenResult = GoogleAuthHelper(activityContext).signInAndGetIdToken(customWebClientId)
+            val tokenResult = GoogleAuthHelper(activityContext).signInAndGetIdToken(null)
             tokenResult.fold(
                 onSuccess = { idToken ->
                     runCatching { api.signInWithGoogle(idToken) }
@@ -349,11 +360,21 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                             refreshHomeData()
                         }
                         .onFailure { err ->
-                            _state.update { it.copy(loading = false, error = err.message) }
+                            val msg = if (_state.value.language == "en") {
+                                "Could not reach game server. Try Instant 3D Mode or retry shortly."
+                            } else {
+                                "تعذّر الاتصال بالسيرفر الآن — يمكنك اللعب فوراً في وضع التحدّي 3D أو المحاولة بعد ثوانٍ."
+                            }
+                            _state.update { it.copy(loading = false, error = err.message?.takeIf { it.contains("BANNED") } ?: msg) }
                         }
                 },
-                onFailure = { err ->
-                    _state.update { it.copy(loading = false, error = err.message) }
+                onFailure = {
+                    val friendly = if (_state.value.language == "en") {
+                        "Google Sign-In is being activated on this build. Use Play Now 3D right away!"
+                    } else {
+                        "تسجيل Google بانتظار ربط OAuth Client ID في لوحة Google — يمكنك الضغط على (العب الآن 3D) فوراً!"
+                    }
+                    _state.update { it.copy(loading = false, error = friendly) }
                 }
             )
         }

@@ -497,7 +497,6 @@ fun LeaderboardScreen(state: UiState, vm: GameViewModel) {
 @Composable
 fun SettingsScreen(state: UiState, vm: GameViewModel, onBack: () -> Unit) {
     val lang = state.language
-    var serverInput by remember(state.serverUrl) { mutableStateOf(state.serverUrl) }
     var reportReason by remember { mutableStateOf("") }
     var reportDetails by remember { mutableStateOf("") }
     var showReportDialog by remember { mutableStateOf(false) }
@@ -506,17 +505,17 @@ fun SettingsScreen(state: UiState, vm: GameViewModel, onBack: () -> Unit) {
         modifier = Modifier
             .fillMaxSize()
             .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+        verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) { Icon(Icons.Default.ArrowBack, contentDescription = null) }
             Text(tr(lang, "الإعدادات", "Settings"), fontSize = 22.sp, fontWeight = FontWeight.ExtraBold)
         }
 
-        Card(shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth()) {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        GameCard3D(accent = RoyalGold, modifier = Modifier.fillMaxWidth()) {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                    Text(tr(lang, "اللغة (عربي / English)", "Language (AR / EN)"), fontWeight = FontWeight.Bold)
+                    Text(tr(lang, "اللغة", "Language"), fontWeight = FontWeight.Bold)
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         FilterChip(selected = lang == "ar", onClick = { vm.updatePreferences(language = "ar") }, label = { Text("العربية") })
                         FilterChip(selected = lang == "en", onClick = { vm.updatePreferences(language = "en") }, label = { Text("EN") })
@@ -531,7 +530,7 @@ fun SettingsScreen(state: UiState, vm: GameViewModel, onBack: () -> Unit) {
                     Switch(checked = state.soundEnabled, onCheckedChange = { vm.updatePreferences(soundEnabled = it) })
                 }
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                    Text(tr(lang, "تفعيل الأسئلة المحرجة", "Allow Embarrassing Questions"), fontWeight = FontWeight.Bold)
+                    Text(tr(lang, "الأسئلة المحرجة", "Bold Debate Questions"), fontWeight = FontWeight.Bold)
                     Switch(
                         checked = state.user?.allowEmbarrassing == true,
                         onCheckedChange = { vm.updatePreferences(allowEmbarrassing = it) }
@@ -540,31 +539,22 @@ fun SettingsScreen(state: UiState, vm: GameViewModel, onBack: () -> Unit) {
             }
         }
 
-        Card(shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth()) {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(tr(lang, "رابط السيرفر", "Backend Server URL"), fontWeight = FontWeight.Bold)
-                OutlinedTextField(value = serverInput, onValueChange = { serverInput = it }, singleLine = true, modifier = Modifier.fillMaxWidth())
-                Button(onClick = { vm.updateServerUrl(serverInput) }, modifier = Modifier.fillMaxWidth()) {
-                    Text(tr(lang, "تحديث رابط السيرفر", "Update Server URL"))
-                }
-            }
-        }
-
-        OutlinedButton(onClick = { showReportDialog = true }, modifier = Modifier.fillMaxWidth()) {
+        OutlinedButton(onClick = { showReportDialog = true }, shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth()) {
             Icon(Icons.Default.Flag, contentDescription = null)
             Spacer(Modifier.width(8.dp))
-            Text(tr(lang, "إرسال بلاغ أو ملاحظة للإدارة", "Submit Report to Admins"))
+            Text(tr(lang, "إرسال بلاغ للإدارة", "Send Report to Admin"))
         }
 
-        Button(
+        GameButton3D(
+            text = tr(lang, "تسجيل الخروج", "Sign Out"),
+            icon = Icons.Default.Logout,
+            topColor = Color(0xFFF87171),
+            bottomColor = Color(0xFFDC2626),
+            lipColor = Color(0xFF7F1D1D),
+            textColor = Color.White,
             onClick = { vm.logout() },
-            colors = ButtonDefaults.buttonColors(containerColor = RoyalCrimson),
             modifier = Modifier.fillMaxWidth()
-        ) {
-            Icon(Icons.Default.Logout, contentDescription = null)
-            Spacer(Modifier.width(8.dp))
-            Text(tr(lang, "تسجيل الخروج", "Sign Out"), fontWeight = FontWeight.Bold)
-        }
+        )
     }
 
     if (showReportDialog) {

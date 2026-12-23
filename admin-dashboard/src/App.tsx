@@ -898,28 +898,104 @@ export default function App() {
           </form>
         )}
 
-        {/* SETTINGS */}
+        {/* SETTINGS & FORCE UPDATE REMOTE CONTROL */}
         {activeTab === 'settings' && (
-          <form onSubmit={handleSaveSettings} className="max-w-2xl bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
-            {Object.entries(settings).map(([k, v]) => (
-              <div key={k} className="flex items-center justify-between gap-4">
-                <label className="text-sm font-semibold text-slate-300" dir="ltr">
-                  {k}
+          <form onSubmit={handleSaveSettings} className="max-w-3xl space-y-6">
+            <div className="bg-slate-900 border border-amber-500/40 rounded-2xl p-6 space-y-4">
+              <h3 className="text-lg font-extrabold text-amber-400">التحديث الإجباري داخل التطبيق (Force Update)</h3>
+              <p className="text-xs text-slate-400">
+                أي تغيير هنا يصل فوراً إلى جميع هواتف اللاعبين المتصلين. عند تفعيل التحديث الإجباري أو رفع الحد الأدنى لرقم الإصدار (appMinVersionCode)، سيظهر للمستخدمين إشعار إجباري بالتحديث داخل التطبيق.
+              </p>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <label className="flex items-center justify-between bg-slate-950 p-3 rounded-xl border border-slate-800">
+                  <span className="text-sm font-bold">تفعيل التحديث الإجباري</span>
+                  <input
+                    type="checkbox"
+                    checked={settings.forceUpdate === 'true'}
+                    onChange={(e) => setSettings({ ...settings, forceUpdate: e.target.checked ? 'true' : 'false' })}
+                    className="w-5 h-5 accent-amber-500"
+                  />
                 </label>
+                <label className="flex items-center justify-between bg-slate-950 p-3 rounded-xl border border-slate-800">
+                  <span className="text-sm font-bold text-rose-400">وضع الصيانة الشامل</span>
+                  <input
+                    type="checkbox"
+                    checked={settings.maintenanceMode === 'true'}
+                    onChange={(e) => setSettings({ ...settings, maintenanceMode: e.target.checked ? 'true' : 'false' })}
+                    className="w-5 h-5 accent-rose-500"
+                  />
+                </label>
+                <div>
+                  <label className="block text-xs text-slate-400 mb-1">أقل رقم إصدار مسموح (appMinVersionCode)</label>
+                  <input
+                    type="number"
+                    value={settings.appMinVersionCode || '3'}
+                    onChange={(e) => setSettings({ ...settings, appMinVersionCode: e.target.value })}
+                    dir="ltr"
+                    className="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs text-slate-400 mb-1">اسم أحدث إصدار (appLatestVersionName)</label>
+                  <input
+                    value={settings.appLatestVersionName || '2.0.0'}
+                    onChange={(e) => setSettings({ ...settings, appLatestVersionName: e.target.value })}
+                    dir="ltr"
+                    className="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-sm"
+                  />
+                </div>
+              </div>
+              <div>
+                <label className="block text-xs text-slate-400 mb-1">رابط تحميل التحديث المباشر (APK أو Google Play)</label>
                 <input
-                  value={v}
-                  onChange={(e) => setSettings({ ...settings, [k]: e.target.value })}
+                  value={settings.appUpdateUrl || ''}
+                  onChange={(e) => setSettings({ ...settings, appUpdateUrl: e.target.value })}
+                  placeholder="https://github.com/.../releases/latest/download/Tahaddi-Aloqool.apk"
                   dir="ltr"
-                  className="w-48 rounded-xl bg-slate-950 border border-slate-700 px-3 py-1.5 text-sm"
+                  className="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-sm"
                 />
               </div>
-            ))}
-            <button
-              type="submit"
-              className="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm cursor-pointer"
-            >
-              حفظ الإعدادات
-            </button>
+              <div>
+                <label className="block text-xs text-slate-400 mb-1">رسالة التحديث للمستخدمين (عربي)</label>
+                <input
+                  value={settings.appUpdateMessageAr || ''}
+                  onChange={(e) => setSettings({ ...settings, appUpdateMessageAr: e.target.value })}
+                  className="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs text-slate-400 mb-1">شريط إعلان حيّ أعلى التطبيق (اتركه فارغاً لإخفائه)</label>
+                <input
+                  value={settings.liveAnnouncementAr || ''}
+                  onChange={(e) => setSettings({ ...settings, liveAnnouncementAr: e.target.value })}
+                  placeholder="مثال: بطولة الجمعة تبدأ الساعة 9 مساءً بضعف نقاط الخبرة!"
+                  className="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-sm"
+                />
+              </div>
+            </div>
+
+            <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-3">
+              <h3 className="text-base font-bold text-slate-200">كافة إعدادات اللعبة المتقدمة</h3>
+              {Object.entries(settings).map(([k, v]) => (
+                <div key={k} className="flex items-center justify-between gap-4">
+                  <label className="text-xs font-semibold text-slate-400" dir="ltr">
+                    {k}
+                  </label>
+                  <input
+                    value={v}
+                    onChange={(e) => setSettings({ ...settings, [k]: e.target.value })}
+                    dir="ltr"
+                    className="w-64 rounded-xl bg-slate-950 border border-slate-700 px-3 py-1.5 text-xs"
+                  />
+                </div>
+              ))}
+              <button
+                type="submit"
+                className="mt-4 px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm cursor-pointer"
+              >
+                حفظ وبث التعديلات فوراً لجميع المستخدمين
+              </button>
+            </div>
           </form>
         )}
       </main>

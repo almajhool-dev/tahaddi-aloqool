@@ -6,8 +6,18 @@
     "questionType": "objective",
     "textAr": "ما هي العملة الرسمية لدولة اليابان؟",
     "textEn": "What is the official currency of Japan?",
-    "optionsAr": ["الوون", "الين", "اليوان", "الباهت"],
-    "optionsEn": ["Won", "Yen", "Yuan", "Baht"],
+    "optionsAr": [
+      "الوون",
+      "الين",
+      "اليوان",
+      "الباهت"
+    ],
+    "optionsEn": [
+      "Won",
+      "Yen",
+      "Yuan",
+      "Baht"
+    ],
     "correctIndex": 1,
     "explanationAr": "الين الياباني (JPY) هو العملة الرسمية المعتمدة في اليابان منذ عام 1871.",
     "explanationEn": "The Japanese Yen (JPY) has been Japan's official currency since 1871."
@@ -19,8 +29,18 @@
     "questionType": "objective",
     "textAr": "ما هو أكبر محيط على وجه الأرض من حيث المساحة؟",
     "textEn": "What is the largest ocean on Earth by area?",
-    "optionsAr": ["المحيط الأطلسي", "المحيط الهندي", "المحيط الهادئ", "المحيط المتجمد الشمالي"],
-    "optionsEn": ["Atlantic Ocean", "Indian Ocean", "Pacific Ocean", "Arctic Ocean"],
+    "optionsAr": [
+      "المحيط الأطلسي",
+      "المحيط الهندي",
+      "المحيط الهادئ",
+      "المحيط المتجمد الشمالي"
+    ],
+    "optionsEn": [
+      "Atlantic Ocean",
+      "Indian Ocean",
+      "Pacific Ocean",
+      "Arctic Ocean"
+    ],
     "correctIndex": 2,
     "explanationAr": "يغطي المحيط الهادئ نحو ثلث سطح الكرة الأرضية، وهو الأكبر والأعمق بين جميع المحيطات.",
     "explanationEn": "The Pacific Ocean covers roughly one-third of Earth's surface, making it the largest and deepest ocean."
@@ -32,8 +52,18 @@
     "questionType": "objective",
     "textAr": "من هو الفنان الذي رسم لوحة الموناليزا الشهيرة؟",
     "textEn": "Who painted the famous Mona Lisa?",
-    "optionsAr": ["ليوناردو دا فينشي", "مايكل أنجلو", "فنسنت فان جوخ", "بابلو بيكاسو"],
-    "optionsEn": ["Leonardo da Vinci", "Michelangelo", "Vincent van Gogh", "Pablo Picasso"],
+    "optionsAr": [
+      "ليوناردو دا فينشي",
+      "مايكل أنجلو",
+      "فنسنت فان جوخ",
+      "بابلو بيكاسو"
+    ],
+    "optionsEn": [
+      "Leonardo da Vinci",
+      "Michelangelo",
+      "Vincent van Gogh",
+      "Pablo Picasso"
+    ],
     "correctIndex": 0,
     "explanationAr": "رسم الفنان الإيطالي ليوناردو دا فينشي لوحة الموناليزا في مطلع القرن السادس عشر، وتُعرض في متحف اللوفر بباريس.",
     "explanationEn": "Italian Renaissance master Leonardo da Vinci painted the Mona Lisa in the early 16th century; it is displayed at the Louvre in Paris."
@@ -45,8 +75,18 @@
     "questionType": "objective",
     "textAr": "كم عدد الأوتار في آلة الغيتار الصوتي القياسية؟",
     "textEn": "How many strings does a standard acoustic guitar have?",
-    "optionsAr": ["4 أوتار", "5 أوتار", "8 أوتار", "6 أوتار"],
-    "optionsEn": ["4 strings", "5 strings", "8 strings", "6 strings"],
+    "optionsAr": [
+      "4 أوتار",
+      "5 أوتار",
+      "8 أوتار",
+      "6 أوتار"
+    ],
+    "optionsEn": [
+      "4 strings",
+      "5 strings",
+      "8 strings",
+      "6 strings"
+    ],
     "correctIndex": 3,
     "explanationAr": "يتكون الغيتار القياسي من 6 أوتار مضبوطة عادةً على النغمات E وA وD وG وB وE.",
     "explanationEn": "A standard guitar has 6 strings, typically tuned to E, A, D, G, B, and E."
@@ -58,8 +98,18 @@
     "questionType": "objective",
     "textAr": "ما هي عاصمة أستراليا؟",
     "textEn": "What is the capital city of Australia?",
-    "optionsAr": ["سيدني", "ملبورن", "كانبرا", "بيرث"],
-    "optionsEn": ["Sydney", "Melbourne", "Canberra", "Perth"],
+    "optionsAr": [
+      "سيدني",
+      "ملبورن",
+      "كانبرا",
+      "بيرث"
+    ],
+    "optionsEn": [
+      "Sydney",
+      "Melbourne",
+      "Canberra",
+      "Perth"
+    ],
     "correctIndex": 2,
     "explanationAr": "اختيرت كانبرا عاصمةً لأستراليا عام 1908 كحل وسط بين أكبر مدينتين في البلاد: سيدني وملبورن.",
     "explanationEn": "Canberra was chosen as Australia's capital in 1908 as a compromise between rivals Sydney and Melbourne."
@@ -71,8 +121,18 @@
     "questionType": "objective",
     "textAr": "ما هو الرمز الكيميائي لعنصر الذهب؟",
     "textEn": "What is the chemical symbol for gold?",
-    "optionsAr": ["Au", "Ag", "Gd", "Go"],
-    "optionsEn": ["Au", "Ag", "Gd", "Go"],
+    "optionsAr": [
+      "Au",
+      "Ag",
+      "Gd",
+      "Go"
+    ],
+    "optionsEn": [
+      "Au",
+      "Ag",
+      "Gd",
+      "Go"
+    ],
     "correctIndex": 0,
     "explanationAr": "يرمز للذهب بالرمز Au نسبةً إلى اسمه اللاتيني Aurum.",
     "explanationEn": "Gold's chemical symbol is Au, derived from its Latin name, Aurum."
@@ -84,8 +144,18 @@
     "questionType": "objective",
     "textAr": "ما هو أسرع حيوان بري على وجه الأرض؟",
     "textEn": "What is the fastest land animal on Earth?",
-    "optionsAr": ["الأسد", "الفهد", "الغزال", "الحصان"],
-    "optionsEn": ["Lion", "Cheetah", "Gazelle", "Horse"],
+    "optionsAr": [
+      "الأسد",
+      "الفهد",
+      "الغزال",
+      "الحصان"
+    ],
+    "optionsEn": [
+      "Lion",
+      "Cheetah",
+      "Gazelle",
+      "Horse"
+    ],
     "correctIndex": 1,
     "explanationAr": "يستطيع الفهد الصياد بلوغ سرعة تتجاوز 100 كيلومتر في الساعة لمسافات قصيرة.",
     "explanationEn": "The cheetah can reach speeds exceeding 100 km/h (60 mph) in short bursts."
@@ -97,8 +167,18 @@
     "questionType": "objective",
     "textAr": "من هو مؤلف مسرحية «روميو وجولييت»؟",
     "textEn": "Who wrote the play 'Romeo and Juliet'?",
-    "optionsAr": ["تشارلز ديكنز", "فيكتور هوغو", "أوسكار وايلد", "ويليام شكسبير"],
-    "optionsEn": ["Charles Dickens", "Victor Hugo", "Oscar Wilde", "William Shakespeare"],
+    "optionsAr": [
+      "تشارلز ديكنز",
+      "فيكتور هوغو",
+      "أوسكار وايلد",
+      "ويليام شكسبير"
+    ],
+    "optionsEn": [
+      "Charles Dickens",
+      "Victor Hugo",
+      "Oscar Wilde",
+      "William Shakespeare"
+    ],
     "correctIndex": 3,
     "explanationAr": "كتب الكاتب المسرحي الإنجليزي ويليام شكسبير تراجيديا «روميو وجولييت» في أواخر القرن السادس عشر.",
     "explanationEn": "English playwright William Shakespeare wrote the tragedy 'Romeo and Juliet' in the late 16th century."
@@ -110,8 +190,18 @@
     "questionType": "objective",
     "textAr": "أي قارة تضم أكبر عدد من الدول المستقلة في العالم؟",
     "textEn": "Which continent has the largest number of independent countries?",
-    "optionsAr": ["آسيا", "أفريقيا", "أوروبا", "أمريكا الشمالية"],
-    "optionsEn": ["Asia", "Africa", "Europe", "North America"],
+    "optionsAr": [
+      "آسيا",
+      "أفريقيا",
+      "أوروبا",
+      "أمريكا الشمالية"
+    ],
+    "optionsEn": [
+      "Asia",
+      "Africa",
+      "Europe",
+      "North America"
+    ],
     "correctIndex": 1,
     "explanationAr": "تضم قارة أفريقيا 54 دولة معترفاً بها في الأمم المتحدة، وهو العدد الأكبر بين جميع القارات.",
     "explanationEn": "Africa has 54 UN-recognized sovereign countries, more than any other continent."
@@ -123,8 +213,18 @@
     "questionType": "objective",
     "textAr": "ما هي أكبر صحراء حارة في العالم؟",
     "textEn": "What is the largest hot desert in the world?",
-    "optionsAr": ["الصحراء الكبرى", "صحراء الربع الخالي", "صحراء غوبي", "صحراء كالاهاري"],
-    "optionsEn": ["Sahara Desert", "Rub' al Khali", "Gobi Desert", "Kalahari Desert"],
+    "optionsAr": [
+      "الصحراء الكبرى",
+      "صحراء الربع الخالي",
+      "صحراء غوبي",
+      "صحراء كالاهاري"
+    ],
+    "optionsEn": [
+      "Sahara Desert",
+      "Rub' al Khali",
+      "Gobi Desert",
+      "Kalahari Desert"
+    ],
     "correctIndex": 0,
     "explanationAr": "تغطي الصحراء الكبرى في شمال أفريقيا نحو 9 ملايين كيلومتر مربع، مما يجعلها أكبر صحراء حارة على الأرض.",
     "explanationEn": "The Sahara in North Africa spans around 9 million square kilometers, making it the largest hot desert on Earth."
@@ -136,8 +236,18 @@
     "questionType": "objective",
     "textAr": "كم عدد لاعبي الفريق الواحد داخل الملعب في مباراة كرة قدم رسمية؟",
     "textEn": "How many players from one team are on the field in an official football (soccer) match?",
-    "optionsAr": ["9 لاعبين", "10 لاعبين", "11 لاعباً", "12 لاعباً"],
-    "optionsEn": ["9 players", "10 players", "11 players", "12 players"],
+    "optionsAr": [
+      "9 لاعبين",
+      "10 لاعبين",
+      "11 لاعباً",
+      "12 لاعباً"
+    ],
+    "optionsEn": [
+      "9 players",
+      "10 players",
+      "11 players",
+      "12 players"
+    ],
     "correctIndex": 2,
     "explanationAr": "يتكون كل فريق كرة قدم داخل الملعب من 11 لاعباً، أحدهم حارس المرمى.",
     "explanationEn": "Each football team fields 11 players at a time, including one goalkeeper."
@@ -149,8 +259,18 @@
     "questionType": "objective",
     "textAr": "ما هي اللغة الرسمية لدولة البرازيل؟",
     "textEn": "What is the official language of Brazil?",
-    "optionsAr": ["الإسبانية", "الفرنسية", "الإيطالية", "البرتغالية"],
-    "optionsEn": ["Spanish", "French", "Italian", "Portuguese"],
+    "optionsAr": [
+      "الإسبانية",
+      "الفرنسية",
+      "الإيطالية",
+      "البرتغالية"
+    ],
+    "optionsEn": [
+      "Spanish",
+      "French",
+      "Italian",
+      "Portuguese"
+    ],
     "correctIndex": 3,
     "explanationAr": "البرازيل هي الدولة الوحيدة الناطقة بالبرتغالية في قارة أمريكا الجنوبية وأكبر دولة ناطقة بها في العالم.",
     "explanationEn": "Brazil is the only Portuguese-speaking country in South America and the largest Lusophone nation in the world."
@@ -162,8 +282,18 @@
     "questionType": "objective",
     "textAr": "أي مدينة أوروبية تُعرف بلقب «مدينة النور»؟",
     "textEn": "Which European city is famously known as the 'City of Light'?",
-    "optionsAr": ["روما", "باريس", "فيينا", "لندن"],
-    "optionsEn": ["Rome", "Paris", "Vienna", "London"],
+    "optionsAr": [
+      "روما",
+      "باريس",
+      "فيينا",
+      "لندن"
+    ],
+    "optionsEn": [
+      "Rome",
+      "Paris",
+      "Vienna",
+      "London"
+    ],
     "correctIndex": 1,
     "explanationAr": "تُلقب باريس بمدينة النور لدورها الريادي في عصر التنوير ولكونها من أوائل المدن التي أضاءت شوارعها.",
     "explanationEn": "Paris is called the City of Light due to its central role in the Age of Enlightenment and its early adoption of street lighting."
@@ -175,8 +305,18 @@
     "questionType": "objective",
     "textAr": "أي طائر يُعد رمزاً عالمياً للسلام؟",
     "textEn": "Which bird is universally recognized as a symbol of peace?",
-    "optionsAr": ["الحمامة", "النسر", "الطاووس", "البجعة"],
-    "optionsEn": ["Dove", "Eagle", "Peacock", "Swan"],
+    "optionsAr": [
+      "الحمامة",
+      "النسر",
+      "الطاووس",
+      "البجعة"
+    ],
+    "optionsEn": [
+      "Dove",
+      "Eagle",
+      "Peacock",
+      "Swan"
+    ],
     "correctIndex": 0,
     "explanationAr": "ترمز الحمامة البيضاء، ولا سيما حين تحمل غصن زيتون، إلى السلام في ثقافات وتقاليد متعددة حول العالم.",
     "explanationEn": "The white dove, especially carrying an olive branch, is a widely recognized symbol of peace across cultures."
@@ -188,8 +328,18 @@
     "questionType": "objective",
     "textAr": "في أي دولة تقع أهرامات الجيزة الشهيرة؟",
     "textEn": "In which country are the famous Pyramids of Giza located?",
-    "optionsAr": ["السودان", "العراق", "مصر", "المكسيك"],
-    "optionsEn": ["Sudan", "Iraq", "Egypt", "Mexico"],
+    "optionsAr": [
+      "السودان",
+      "العراق",
+      "مصر",
+      "المكسيك"
+    ],
+    "optionsEn": [
+      "Sudan",
+      "Iraq",
+      "Egypt",
+      "Mexico"
+    ],
     "correctIndex": 2,
     "explanationAr": "تقع أهرامات الجيزة في مصر بالقرب من القاهرة، ويُعد الهرم الأكبر الوحيد الباقي من عجائب الدنيا السبع القديمة.",
     "explanationEn": "The Pyramids of Giza are located in Egypt near Cairo; the Great Pyramid is the only surviving wonder of the ancient world."
@@ -201,8 +351,18 @@
     "questionType": "objective",
     "textAr": "من هو أول كاتب عربي يفوز بجائزة نوبل في الأدب؟",
     "textEn": "Who was the first Arab writer to win the Nobel Prize in Literature?",
-    "optionsAr": ["طه حسين", "توفيق الحكيم", "نجيب محفوظ", "جبران خليل جبران"],
-    "optionsEn": ["Taha Hussein", "Tawfiq al-Hakim", "Naguib Mahfouz", "Kahlil Gibran"],
+    "optionsAr": [
+      "طه حسين",
+      "توفيق الحكيم",
+      "نجيب محفوظ",
+      "جبران خليل جبران"
+    ],
+    "optionsEn": [
+      "Taha Hussein",
+      "Tawfiq al-Hakim",
+      "Naguib Mahfouz",
+      "Kahlil Gibran"
+    ],
     "correctIndex": 2,
     "explanationAr": "فاز الأديب المصري نجيب محفوظ بجائزة نوبل في الأدب عام 1988 تقديراً لأعماله الروائية مثل الثلاثية.",
     "explanationEn": "Egyptian novelist Naguib Mahfouz won the Nobel Prize in Literature in 1988 for his rich body of Arabic narrative art."
@@ -214,8 +374,18 @@
     "questionType": "objective",
     "textAr": "ما هو أطول نهر في قارة أمريكا الجنوبية؟",
     "textEn": "What is the longest river in South America?",
-    "optionsAr": ["نهر الأمازون", "نهر بارانا", "نهر أورينوكو", "نهر ساو فرانسيسكو"],
-    "optionsEn": ["Amazon River", "Paraná River", "Orinoco River", "São Francisco River"],
+    "optionsAr": [
+      "نهر الأمازون",
+      "نهر بارانا",
+      "نهر أورينوكو",
+      "نهر ساو فرانسيسكو"
+    ],
+    "optionsEn": [
+      "Amazon River",
+      "Paraná River",
+      "Orinoco River",
+      "São Francisco River"
+    ],
     "correctIndex": 0,
     "explanationAr": "نهر الأمازون هو أطول نهر في أمريكا الجنوبية وأكبر أنهار العالم من حيث حجم التدفق المائي.",
     "explanationEn": "The Amazon River is the longest river in South America and the largest in the world by water discharge volume."
@@ -227,8 +397,18 @@
     "questionType": "objective",
     "textAr": "كم عدد المفاتيح في آلة البيانو القياسية الحديثة؟",
     "textEn": "How many keys are on a standard modern piano?",
-    "optionsAr": ["72 مفتاحاً", "76 مفتاحاً", "84 مفتاحاً", "88 مفتاحاً"],
-    "optionsEn": ["72 keys", "76 keys", "84 keys", "88 keys"],
+    "optionsAr": [
+      "72 مفتاحاً",
+      "76 مفتاحاً",
+      "84 مفتاحاً",
+      "88 مفتاحاً"
+    ],
+    "optionsEn": [
+      "72 keys",
+      "76 keys",
+      "84 keys",
+      "88 keys"
+    ],
     "correctIndex": 3,
     "explanationAr": "يحتوي البيانو القياسي على 88 مفتاحاً: 52 مفتاحاً أبيض و36 مفتاحاً أسود.",
     "explanationEn": "A standard modern piano has 88 keys: 52 white keys and 36 black keys."
@@ -240,8 +420,18 @@
     "questionType": "objective",
     "textAr": "في لعبة الشطرنج، ما هي القطعة الوحيدة التي يمكنها القفز فوق القطع الأخرى؟",
     "textEn": "In chess, which piece is the only one that can jump over other pieces?",
-    "optionsAr": ["القلعة", "الحصان", "الفيل", "الوزير"],
-    "optionsEn": ["Rook", "Knight", "Bishop", "Queen"],
+    "optionsAr": [
+      "القلعة",
+      "الحصان",
+      "الفيل",
+      "الوزير"
+    ],
+    "optionsEn": [
+      "Rook",
+      "Knight",
+      "Bishop",
+      "Queen"
+    ],
     "correctIndex": 1,
     "explanationAr": "يتحرك الحصان على شكل حرف L ويمكنه تخطي القطع الصديقة والمعادية في طريقه.",
     "explanationEn": "The knight moves in an L-shape and is the only standard piece able to leap over other pieces."
@@ -253,8 +443,18 @@
     "questionType": "objective",
     "textAr": "أي دولة أهدت تمثال الحرية إلى الولايات المتحدة الأمريكية؟",
     "textEn": "Which country gifted the Statue of Liberty to the United States?",
-    "optionsAr": ["بريطانيا", "إسبانيا", "فرنسا", "هولندا"],
-    "optionsEn": ["United Kingdom", "Spain", "France", "Netherlands"],
+    "optionsAr": [
+      "بريطانيا",
+      "إسبانيا",
+      "فرنسا",
+      "هولندا"
+    ],
+    "optionsEn": [
+      "United Kingdom",
+      "Spain",
+      "France",
+      "Netherlands"
+    ],
     "correctIndex": 2,
     "explanationAr": "أهدت فرنسا تمثال الحرية للولايات المتحدة عام 1886 احتفاءً بالصداقة بين البلدين وذكرى الاستقلال الأمريكي.",
     "explanationEn": "France gifted the Statue of Liberty to the United States in 1886 to commemorate their alliance and American independence."
@@ -266,8 +466,18 @@
     "questionType": "objective",
     "textAr": "ماذا يُسمى العلم المختص بدراسة الأعلام والرايات وتاريخها؟",
     "textEn": "What is the study of flags and their history called?",
-    "optionsAr": ["علم الرايات (الفيكسيلولوجيا)", "علم المسكوكات", "علم الأنساب", "علم الخرائط"],
-    "optionsEn": ["Vexillology", "Numismatics", "Genealogy", "Cartography"],
+    "optionsAr": [
+      "علم الرايات (الفيكسيلولوجيا)",
+      "علم المسكوكات",
+      "علم الأنساب",
+      "علم الخرائط"
+    ],
+    "optionsEn": [
+      "Vexillology",
+      "Numismatics",
+      "Genealogy",
+      "Cartography"
+    ],
     "correctIndex": 0,
     "explanationAr": "تُشتق كلمة فيكسيلولوجيا (Vexillology) من الكلمة اللاتينية vexillum التي تعني الراية أو العلم.",
     "explanationEn": "Vexillology comes from the Latin word 'vexillum', meaning flag or banner."
@@ -279,8 +489,18 @@
     "questionType": "objective",
     "textAr": "في أي مدينة هندية يقع ضريح تاج محل الشهير؟",
     "textEn": "In which Indian city is the Taj Mahal located?",
-    "optionsAr": ["نيودلهي", "مومباي", "جايبور", "أغرا"],
-    "optionsEn": ["New Delhi", "Mumbai", "Jaipur", "Agra"],
+    "optionsAr": [
+      "نيودلهي",
+      "مومباي",
+      "جايبور",
+      "أغرا"
+    ],
+    "optionsEn": [
+      "New Delhi",
+      "Mumbai",
+      "Jaipur",
+      "Agra"
+    ],
     "correctIndex": 3,
     "explanationAr": "يقع تاج محل في مدينة أغرا بولاية أوتار براديش الهندية، وقد بناه الإمبراطور المغولي شاه جهان.",
     "explanationEn": "The Taj Mahal stands in Agra, Uttar Pradesh, commissioned by Mughal Emperor Shah Jahan."
@@ -292,8 +512,18 @@
     "questionType": "objective",
     "textAr": "من هو المؤلف الموسيقي لمقطوعة «سوناتا ضوء القمر»؟",
     "textEn": "Who composed the 'Moonlight Sonata'?",
-    "optionsAr": ["فولفغانغ أماديوس موزارت", "لودفيغ فان بيتهوفن", "فريدريك شوبان", "يوهان سباستيان باخ"],
-    "optionsEn": ["Wolfgang Amadeus Mozart", "Ludwig van Beethoven", "Frédéric Chopin", "Johann Sebastian Bach"],
+    "optionsAr": [
+      "فولفغانغ أماديوس موزارت",
+      "لودفيغ فان بيتهوفن",
+      "فريدريك شوبان",
+      "يوهان سباستيان باخ"
+    ],
+    "optionsEn": [
+      "Wolfgang Amadeus Mozart",
+      "Ludwig van Beethoven",
+      "Frédéric Chopin",
+      "Johann Sebastian Bach"
+    ],
     "correctIndex": 1,
     "explanationAr": "أكمل لودفيغ فان بيتهوفن سوناتا البيانو رقم 14، المعروفة بسوناتا ضوء القمر، عام 1801.",
     "explanationEn": "Ludwig van Beethoven completed Piano Sonata No. 14, popularly known as the Moonlight Sonata, in 1801."
@@ -305,8 +535,18 @@
     "questionType": "objective",
     "textAr": "ما هي العملة الرسمية المعتمدة في سويسرا؟",
     "textEn": "What is the official currency of Switzerland?",
-    "optionsAr": ["اليورو", "الكرونة", "الفرنك السويسري", "المارك"],
-    "optionsEn": ["Euro", "Krone", "Swiss Franc", "Mark"],
+    "optionsAr": [
+      "اليورو",
+      "الكرونة",
+      "الفرنك السويسري",
+      "المارك"
+    ],
+    "optionsEn": [
+      "Euro",
+      "Krone",
+      "Swiss Franc",
+      "Mark"
+    ],
     "correctIndex": 2,
     "explanationAr": "رغم وقوعها في قلب أوروبا، ليست سويسرا عضواً في منطقة اليورو وتستخدم الفرنك السويسري (CHF).",
     "explanationEn": "Switzerland is not part of the Eurozone and uses the Swiss Franc (CHF) as its official currency."
@@ -318,8 +558,18 @@
     "questionType": "objective",
     "textAr": "أي مكتبة عريقة في العالم القديم اشتهرت بضم مئات الآلاف من اللفائف في مصر؟",
     "textEn": "Which renowned ancient library in Egypt housed hundreds of thousands of scrolls?",
-    "optionsAr": ["مكتبة الإسكندرية", "مكتبة بيرغامون", "مكتبة أفسس", "مكتبة آشور بانيبال"],
-    "optionsEn": ["Library of Alexandria", "Library of Pergamum", "Library of Celsus", "Library of Ashurbanipal"],
+    "optionsAr": [
+      "مكتبة الإسكندرية",
+      "مكتبة بيرغامون",
+      "مكتبة أفسس",
+      "مكتبة آشور بانيبال"
+    ],
+    "optionsEn": [
+      "Library of Alexandria",
+      "Library of Pergamum",
+      "Library of Celsus",
+      "Library of Ashurbanipal"
+    ],
     "correctIndex": 0,
     "explanationAr": "تأسست مكتبة الإسكندرية في العصر البطلمي وكانت أكبر مركز للعلم والمعرفة في العالم القديم.",
     "explanationEn": "Founded during the Ptolemaic dynasty, the Library of Alexandria was the preeminent center of scholarship in antiquity."
@@ -331,8 +581,18 @@
     "questionType": "objective",
     "textAr": "في أي مدينة يقع المقر الرئيسي لمنظمة اليونسكو (UNESCO)؟",
     "textEn": "In which city is the headquarters of UNESCO located?",
-    "optionsAr": ["جنيف", "نيويورك", "فيينا", "باريس"],
-    "optionsEn": ["Geneva", "New York", "Vienna", "Paris"],
+    "optionsAr": [
+      "جنيف",
+      "نيويورك",
+      "فيينا",
+      "باريس"
+    ],
+    "optionsEn": [
+      "Geneva",
+      "New York",
+      "Vienna",
+      "Paris"
+    ],
     "correctIndex": 3,
     "explanationAr": "يقع المقر الرئيسي لمنظمة الأمم المتحدة للتربية والعلم والثقافة (اليونسكو) في العاصمة الفرنسية باريس.",
     "explanationEn": "The United Nations Educational, Scientific and Cultural Organization (UNESCO) is headquartered in Paris, France."
@@ -344,8 +604,18 @@
     "questionType": "objective",
     "textAr": "في أي رياضة يُستخدم مصطلح «Love» للإشارة إلى النتيجة صفر؟",
     "textEn": "In which sport is the term 'love' used to indicate a score of zero?",
-    "optionsAr": ["الغولف", "التنس", "الاسكواش", "الكريكيت"],
-    "optionsEn": ["Golf", "Tennis", "Squash", "Cricket"],
+    "optionsAr": [
+      "الغولف",
+      "التنس",
+      "الاسكواش",
+      "الكريكيت"
+    ],
+    "optionsEn": [
+      "Golf",
+      "Tennis",
+      "Squash",
+      "Cricket"
+    ],
     "correctIndex": 1,
     "explanationAr": "يُستخدم مصطلح Love في التنس للدلالة على عدم تسجيل أي نقطة في الشوط.",
     "explanationEn": "In tennis scoring, 'love' signifies a score of zero points in a game."
@@ -357,8 +627,18 @@
     "questionType": "objective",
     "textAr": "من هو مؤلف الرواية الروسية الملحمية «الحرب والسلام»؟",
     "textEn": "Who authored the epic Russian novel 'War and Peace'?",
-    "optionsAr": ["فيودور دوستويفسكي", "أنطون تشيخوف", "ليو تولستوي", "ألكسندر بوشكين"],
-    "optionsEn": ["Fyodor Dostoevsky", "Anton Chekhov", "Leo Tolstoy", "Alexander Pushkin"],
+    "optionsAr": [
+      "فيودور دوستويفسكي",
+      "أنطون تشيخوف",
+      "ليو تولستوي",
+      "ألكسندر بوشكين"
+    ],
+    "optionsEn": [
+      "Fyodor Dostoevsky",
+      "Anton Chekhov",
+      "Leo Tolstoy",
+      "Alexander Pushkin"
+    ],
     "correctIndex": 2,
     "explanationAr": "نشر الكاتب الروسي ليو تولستوي رواية «الحرب والسلام» كاملة عام 1869 متناولاً المجتمع الروسي خلال الحروب النابليونية.",
     "explanationEn": "Leo Tolstoy published 'War and Peace' in full in 1869, chronicling Russian society during the Napoleonic era."
@@ -370,8 +650,18 @@
     "questionType": "objective",
     "textAr": "ما هو أصلب معدن طبيعي معروف على مقياس موس للصلابة؟",
     "textEn": "What is the hardest naturally occurring mineral on the Mohs scale?",
-    "optionsAr": ["الألماس", "الكوارتز", "التوباز", "الياقوت"],
-    "optionsEn": ["Diamond", "Quartz", "Topaz", "Corundum (Ruby/Sapphire)"],
+    "optionsAr": [
+      "الألماس",
+      "الكوارتز",
+      "التوباز",
+      "الياقوت"
+    ],
+    "optionsEn": [
+      "Diamond",
+      "Quartz",
+      "Topaz",
+      "Corundum (Ruby/Sapphire)"
+    ],
     "correctIndex": 0,
     "explanationAr": "يحتل الألماس الدرجة القصوى (10) على مقياس موس لصلابة المعادن الطبيعية.",
     "explanationEn": "Diamond holds the top rating of 10 on the Mohs scale of mineral hardness."
@@ -383,8 +673,18 @@
     "questionType": "objective",
     "textAr": "في أي دولة عربية تقع المدينة الأثرية الوردية «البتراء»؟",
     "textEn": "In which Arab country is the ancient rose-red city of Petra located?",
-    "optionsAr": ["سوريا", "عُمان", "تونس", "الأردن"],
-    "optionsEn": ["Syria", "Oman", "Tunisia", "Jordan"],
+    "optionsAr": [
+      "سوريا",
+      "عُمان",
+      "تونس",
+      "الأردن"
+    ],
+    "optionsEn": [
+      "Syria",
+      "Oman",
+      "Tunisia",
+      "Jordan"
+    ],
     "correctIndex": 3,
     "explanationAr": "تقع البتراء في جنوب الأردن، وكانت عاصمة مملكة الأنباط وأُدرجت ضمن عجائب الدنيا السبع الجديدة.",
     "explanationEn": "Petra lies in southern Jordan; it was the capital of the Nabataean Kingdom and is one of the New Seven Wonders of the World."
@@ -396,8 +696,18 @@
     "questionType": "objective",
     "textAr": "من هو الروائي الكولومبي الذي ألّف رائعة الواقعية السحرية «مئة عام من العزلة»؟",
     "textEn": "Which Colombian novelist wrote the magical realist masterpiece 'One Hundred Years of Solitude'?",
-    "optionsAr": ["خورخي لويس بورخيس", "غابرييل غارسيا ماركيز", "ماريو فارغاس يوسا", "بابلو نيرودا"],
-    "optionsEn": ["Jorge Luis Borges", "Gabriel García Márquez", "Mario Vargas Llosa", "Pablo Neruda"],
+    "optionsAr": [
+      "خورخي لويس بورخيس",
+      "غابرييل غارسيا ماركيز",
+      "ماريو فارغاس يوسا",
+      "بابلو نيرودا"
+    ],
+    "optionsEn": [
+      "Jorge Luis Borges",
+      "Gabriel García Márquez",
+      "Mario Vargas Llosa",
+      "Pablo Neruda"
+    ],
     "correctIndex": 1,
     "explanationAr": "أصدر غابرييل غارسيا ماركيز الرواية عام 1967 وحصل على جائزة نوبل في الأدب عام 1982.",
     "explanationEn": "Gabriel García Márquez published the novel in 1967 and received the Nobel Prize in Literature in 1982."
@@ -409,8 +719,18 @@
     "questionType": "objective",
     "textAr": "ما اسم الفن الياباني التقليدي لإصلاح الفخار المكسور بطلاء ممزوج بمسحوق الذهب؟",
     "textEn": "What is the traditional Japanese art of repairing broken pottery with gold-dusted lacquer called?",
-    "optionsAr": ["أوريغامي", "إيكيبانا", "كينتسوغي", "بونساي"],
-    "optionsEn": ["Origami", "Ikebana", "Kintsugi", "Bonsai"],
+    "optionsAr": [
+      "أوريغامي",
+      "إيكيبانا",
+      "كينتسوغي",
+      "بونساي"
+    ],
+    "optionsEn": [
+      "Origami",
+      "Ikebana",
+      "Kintsugi",
+      "Bonsai"
+    ],
     "correctIndex": 2,
     "explanationAr": "يعني مصطلح كينتسوغي «الوصل الذهبي»، ويعكس فلسفة تحتفي بالكسور كجزء من تاريخ القطعة لا كعيب يُخفى.",
     "explanationEn": "Kintsugi means 'golden joinery' and reflects a philosophy that treats breakage and repair as part of an object's history."
@@ -422,8 +742,18 @@
     "questionType": "objective",
     "textAr": "إلى أي عائلة لغوية تنتمي اللغة المجرية (الهنغارية)؟",
     "textEn": "To which language family does the Hungarian language belong?",
-    "optionsAr": ["العائلة الأورالية", "العائلة الهندو-أوروبية", "العائلة التركية", "العائلة السلافية"],
-    "optionsEn": ["Uralic", "Indo-European", "Turkic", "Slavic"],
+    "optionsAr": [
+      "العائلة الأورالية",
+      "العائلة الهندو-أوروبية",
+      "العائلة التركية",
+      "العائلة السلافية"
+    ],
+    "optionsEn": [
+      "Uralic",
+      "Indo-European",
+      "Turkic",
+      "Slavic"
+    ],
     "correctIndex": 0,
     "explanationAr": "خلافاً لمعظم لغات أوروبا الوسطى، تنتمي المجرية إلى العائلة الأورالية إلى جانب الفنلندية والإستونية.",
     "explanationEn": "Unlike most surrounding European languages, Hungarian belongs to the Uralic family alongside Finnish and Estonian."
@@ -435,8 +765,18 @@
     "questionType": "objective",
     "textAr": "من هو المهندس المعماري الذي صمم الهرم الزجاجي الشهير في ساحة متحف اللوفر بباريس؟",
     "textEn": "Which architect designed the iconic glass pyramid at the Louvre Museum in Paris?",
-    "optionsAr": ["زها حديد", "فرانك غيري", "نورمان فوستر", "آي إم باي"],
-    "optionsEn": ["Zaha Hadid", "Frank Gehry", "Norman Foster", "I. M. Pei"],
+    "optionsAr": [
+      "زها حديد",
+      "فرانك غيري",
+      "نورمان فوستر",
+      "آي إم باي"
+    ],
+    "optionsEn": [
+      "Zaha Hadid",
+      "Frank Gehry",
+      "Norman Foster",
+      "I. M. Pei"
+    ],
     "correctIndex": 3,
     "explanationAr": "صمم المعماري الصيني-الأمريكي آي إم باي هرم اللوفر الزجاجي الذي افتُتح عام 1989.",
     "explanationEn": "Chinese-American architect I. M. Pei designed the Louvre Pyramid, which opened in 1989."
@@ -448,8 +788,18 @@
     "questionType": "objective",
     "textAr": "ما هو العمل الأدبي الرافديني القديم الذي يُعد من أقدم الملاحم الشعرية الباقية في تاريخ البشرية؟",
     "textEn": "Which ancient Mesopotamian literary work is considered one of the oldest surviving epic poems in history?",
-    "optionsAr": ["الإلياذة", "ملحمة جلجامش", "المهابهاراتا", "الإنيادة"],
-    "optionsEn": ["The Iliad", "The Epic of Gilgamesh", "The Mahabharata", "The Aeneid"],
+    "optionsAr": [
+      "الإلياذة",
+      "ملحمة جلجامش",
+      "المهابهاراتا",
+      "الإنيادة"
+    ],
+    "optionsEn": [
+      "The Iliad",
+      "The Epic of Gilgamesh",
+      "The Mahabharata",
+      "The Aeneid"
+    ],
     "correctIndex": 1,
     "explanationAr": "دُوّنت ملحمة جلجامش بالخط المسماري على ألواح طينية في بلاد الرافدين وتتناول رحلة ملك أوروك بحثاً عن الخلود.",
     "explanationEn": "Written in cuneiform on clay tablets in Mesopotamia, the Epic of Gilgamesh recounts the king of Uruk's quest for immortality."
@@ -461,8 +811,18 @@
     "questionType": "objective",
     "textAr": "ما هي الدولة الوحيدة في العالم التي لا يتخذ علمها الوطني شكلاً مستطيلاً أو مربعاً؟",
     "textEn": "Which is the only country in the world whose national flag is neither rectangular nor square?",
-    "optionsAr": ["سويسرا", "بوتان", "نيبال", "الفاتيكان"],
-    "optionsEn": ["Switzerland", "Bhutan", "Nepal", "Vatican City"],
+    "optionsAr": [
+      "سويسرا",
+      "بوتان",
+      "نيبال",
+      "الفاتيكان"
+    ],
+    "optionsEn": [
+      "Switzerland",
+      "Bhutan",
+      "Nepal",
+      "Vatican City"
+    ],
     "correctIndex": 2,
     "explanationAr": "يتكون علم نيبال من مثلثين متراكبين يرمزان إلى جبال الهيمالايا وديانتين رئيسيتين في البلاد.",
     "explanationEn": "Nepal's flag consists of two stacked triangular pennants, making it the only non-quadrilateral national flag."
@@ -474,8 +834,18 @@
     "questionType": "objective",
     "textAr": "من هو الرسام السريالي الذي أبدع لوحة «إصرار الذاكرة» التي تضم ساعات ذائبة؟",
     "textEn": "Which surrealist painter created 'The Persistence of Memory', famous for its melting clocks?",
-    "optionsAr": ["سلفادور دالي", "رينيه ماغريت", "خوان ميرو", "ماكس إرنست"],
-    "optionsEn": ["Salvador Dalí", "René Magritte", "Joan Miró", "Max Ernst"],
+    "optionsAr": [
+      "سلفادور دالي",
+      "رينيه ماغريت",
+      "خوان ميرو",
+      "ماكس إرنست"
+    ],
+    "optionsEn": [
+      "Salvador Dalí",
+      "René Magritte",
+      "Joan Miró",
+      "Max Ernst"
+    ],
     "correctIndex": 0,
     "explanationAr": "رسم الفنان الإسباني سلفادور دالي لوحة «إصرار الذاكرة» عام 1931، وهي محفوظة في متحف الفن الحديث بنيويورك.",
     "explanationEn": "Spanish surrealist Salvador Dalí painted 'The Persistence of Memory' in 1931; it is held at MoMA in New York."
@@ -487,8 +857,18 @@
     "questionType": "objective",
     "textAr": "في التدوين الموسيقي، ماذا يشير المصطلح الإيطالي «Fortissimo» المختصر بـ (ff)؟",
     "textEn": "In musical notation, what does the Italian term 'fortissimo' (ff) instruct performers to do?",
-    "optionsAr": ["العزف ببطء شديد", "العزف بصوت خافت جداً", "التوقف المفاجئ", "العزف بصوت عالٍ جداً"],
-    "optionsEn": ["Play very slowly", "Play very softly", "Stop abruptly", "Play very loudly"],
+    "optionsAr": [
+      "العزف ببطء شديد",
+      "العزف بصوت خافت جداً",
+      "التوقف المفاجئ",
+      "العزف بصوت عالٍ جداً"
+    ],
+    "optionsEn": [
+      "Play very slowly",
+      "Play very softly",
+      "Stop abruptly",
+      "Play very loudly"
+    ],
     "correctIndex": 3,
     "explanationAr": "تعني كلمة fortissimo في الإيطالية «قوي جداً»، وتُستخدم لتوجيه العازف إلى أداء المقطع بصوت عالٍ جداً.",
     "explanationEn": "Fortissimo is Italian for 'very strong' and instructs musicians to play a passage very loudly."
@@ -500,8 +880,18 @@
     "questionType": "objective",
     "textAr": "من هو العالم اللغوي الذي ألّف «كتاب العين»، أول معجم شامل في اللغة العربية؟",
     "textEn": "Which classical Arab philologist compiled 'Kitab al-Ayn', the first comprehensive Arabic dictionary?",
-    "optionsAr": ["سيبويه", "الخليل بن أحمد الفراهيدي", "ابن منظور", "الفيروزآبادي"],
-    "optionsEn": ["Sibawayh", "Al-Khalil ibn Ahmad al-Farahidi", "Ibn Manzur", "Al-Firuzabadi"],
+    "optionsAr": [
+      "سيبويه",
+      "الخليل بن أحمد الفراهيدي",
+      "ابن منظور",
+      "الفيروزآبادي"
+    ],
+    "optionsEn": [
+      "Sibawayh",
+      "Al-Khalil ibn Ahmad al-Farahidi",
+      "Ibn Manzur",
+      "Al-Firuzabadi"
+    ],
     "correctIndex": 1,
     "explanationAr": "رتّب الخليل بن أحمد الفراهيدي معجمه وفق مخارج الحروف بدءاً بحرف العين، كما يُعد مؤسس علم العروض.",
     "explanationEn": "Al-Khalil ibn Ahmad al-Farahidi arranged 'Kitab al-Ayn' phonetically starting from the throat letter 'Ayn; he also founded Arabic prosody."
@@ -513,8 +903,18 @@
     "questionType": "objective",
     "textAr": "ما اسم الأوبرا الشهيرة لجوزيبي فيردي التي عُرضت لأول مرة في دار الأوبرا الخديوية بالقاهرة عام 1871؟",
     "textEn": "Which famous opera by Giuseppe Verdi had its world premiere in Cairo in 1871?",
-    "optionsAr": ["لا ترافياتا", "ريغوليتو", "عايدة", "توسكا"],
-    "optionsEn": ["La Traviata", "Rigoletto", "Aida", "Tosca"],
+    "optionsAr": [
+      "لا ترافياتا",
+      "ريغوليتو",
+      "عايدة",
+      "توسكا"
+    ],
+    "optionsEn": [
+      "La Traviata",
+      "Rigoletto",
+      "Aida",
+      "Tosca"
+    ],
     "correctIndex": 2,
     "explanationAr": "أُلفت أوبرا «عايدة» بأحداث تدور في مصر القديمة وعُرضت للمرة الأولى في القاهرة في ديسمبر 1871.",
     "explanationEn": "Set in ancient Egypt, Verdi's opera 'Aida' premiered at the Khedivial Opera House in Cairo in December 1871."
@@ -526,8 +926,18 @@
     "questionType": "objective",
     "textAr": "ما هي أقدم جامعة ما زالت تعمل بشكل مستمر في العالم وفق اليونسكو وموسوعة غينيس؟",
     "textEn": "What is the oldest continuously operating higher-education institution in the world according to UNESCO and Guinness World Records?",
-    "optionsAr": ["جامعة القرويين في فاس", "جامعة بولونيا في إيطاليا", "جامعة أكسفورد في إنجلترا", "جامعة سالامانكا في إسبانيا"],
-    "optionsEn": ["University of al-Qarawiyyin in Fez", "University of Bologna in Italy", "University of Oxford in England", "University of Salamanca in Spain"],
+    "optionsAr": [
+      "جامعة القرويين في فاس",
+      "جامعة بولونيا في إيطاليا",
+      "جامعة أكسفورد في إنجلترا",
+      "جامعة سالامانكا في إسبانيا"
+    ],
+    "optionsEn": [
+      "University of al-Qarawiyyin in Fez",
+      "University of Bologna in Italy",
+      "University of Oxford in England",
+      "University of Salamanca in Spain"
+    ],
     "correctIndex": 0,
     "explanationAr": "أسست فاطمة الفهرية جامع وجامعة القرويين في مدينة فاس المغربية عام 859 ميلادية.",
     "explanationEn": "Founded by Fatima al-Fihri in Fez, Morocco in 859 CE, al-Qarawiyyin is recognized as the oldest continuously operating university."
@@ -539,8 +949,18 @@
     "questionType": "objective",
     "textAr": "أي فئة من جوائز نوبل لم ترد في وصية ألفريد نوبل الأصلية عام 1895؟",
     "textEn": "Which Nobel Prize category was NOT included in Alfred Nobel's original 1895 will?",
-    "optionsAr": ["الفيزياء", "الكيمياء", "الأدب", "العلوم الاقتصادية"],
-    "optionsEn": ["Physics", "Chemistry", "Literature", "Economic Sciences"],
+    "optionsAr": [
+      "الفيزياء",
+      "الكيمياء",
+      "الأدب",
+      "العلوم الاقتصادية"
+    ],
+    "optionsEn": [
+      "Physics",
+      "Chemistry",
+      "Literature",
+      "Economic Sciences"
+    ],
     "correctIndex": 3,
     "explanationAr": "أُنشئت جائزة العلوم الاقتصادية في ذكرى ألفريد نوبل عام 1968 بمبادرة وتمويل من البنك المركزي السويدي.",
     "explanationEn": "The Prize in Economic Sciences in Memory of Alfred Nobel was established in 1968 by Sweden's central bank, Sveriges Riksbank."
@@ -552,8 +972,18 @@
     "questionType": "objective",
     "textAr": "ما هي أندر فصيلة دم بين فصائل نظام ABO وعامل ريسوس (Rh) عالمياً؟",
     "textEn": "Which is the rarest major blood type in the ABO and Rh system worldwide?",
-    "optionsAr": ["O سالب", "AB سالب", "B سالب", "A سالب"],
-    "optionsEn": ["O negative", "AB negative", "B negative", "A negative"],
+    "optionsAr": [
+      "O سالب",
+      "AB سالب",
+      "B سالب",
+      "A سالب"
+    ],
+    "optionsEn": [
+      "O negative",
+      "AB negative",
+      "B negative",
+      "A negative"
+    ],
     "correctIndex": 1,
     "explanationAr": "تُعد فصيلة الدم AB سالب الأندر بين الفصائل الثماني الرئيسية، إذ لا يحملها سوى أقل من 1% من سكان العالم.",
     "explanationEn": "AB negative is the rarest of the eight main blood types, found in less than 1% of the global population."
@@ -565,8 +995,18 @@
     "questionType": "objective",
     "textAr": "في أي عام أُقيمت أول دورة للألعاب الأولمبية الحديثة في أثينا؟",
     "textEn": "In what year were the first modern Olympic Games held in Athens?",
-    "optionsAr": ["1888", "1892", "1896", "1900"],
-    "optionsEn": ["1888", "1892", "1896", "1900"],
+    "optionsAr": [
+      "1888",
+      "1892",
+      "1896",
+      "1900"
+    ],
+    "optionsEn": [
+      "1888",
+      "1892",
+      "1896",
+      "1900"
+    ],
     "correctIndex": 2,
     "explanationAr": "انطلقت أول دورة أولمبية حديثة في أثينا باليونان في أبريل عام 1896 بمبادرة من البارون بيير دي كوبرتان.",
     "explanationEn": "The inaugural modern Olympic Games took place in Athens, Greece in April 1896 under the initiative of Baron Pierre de Coubertin."
@@ -578,10 +1018,365 @@
     "questionType": "objective",
     "textAr": "من هو المفكر والمؤرخ الذي ألّف «المقدمة» وأرسى قواعد علم العمران البشري؟",
     "textEn": "Which 14th-century scholar authored 'Al-Muqaddimah', laying foundations for sociology and historiography?",
-    "optionsAr": ["ابن خلدون", "ابن بطوطة", "المسعودي", "الطبري"],
-    "optionsEn": ["Ibn Khaldun", "Ibn Battuta", "Al-Mas'udi", "Al-Tabari"],
+    "optionsAr": [
+      "ابن خلدون",
+      "ابن بطوطة",
+      "المسعودي",
+      "الطبري"
+    ],
+    "optionsEn": [
+      "Ibn Khaldun",
+      "Ibn Battuta",
+      "Al-Mas'udi",
+      "Al-Tabari"
+    ],
     "correctIndex": 0,
     "explanationAr": "كتب عبد الرحمن بن خلدون «المقدمة» عام 1377م لتكون فاتحة كتابه «العبر»، وتُعد عملاً تأسيسياً في علم الاجتماع والتاريخ.",
     "explanationEn": "Ibn Khaldun wrote 'Al-Muqaddimah' in 1377 CE as the prolegomena to his universal history, pioneering sociology and economic analysis."
+  },
+  {
+    "id": "general_culture_easy_16",
+    "categoryId": "general_culture",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "من هو الرسام الهولندي ما بعد الانطباعي الذي أبدع اللوحة الشهيرة «ليلة النجوم» (The Starry Night) عام 1889؟",
+    "textEn": "Which Dutch Post-Impressionist painter created the iconic 1889 masterpiece 'The Starry Night'?",
+    "optionsAr": [
+      "كلود مونيه",
+      "بابلو بيكاسو",
+      "فينسنت فان غوخ",
+      "بول سيزان"
+    ],
+    "optionsEn": [
+      "Claude Monet",
+      "Pablo Picasso",
+      "Vincent van Gogh",
+      "Paul Cézanne"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "رسم فينسنت فان غوخ «ليلة النجوم» من نافذة غرفته في مصحة سان ريمي دو بروفانس في فرنسا، وهي معروضة اليوم في متحف الفن الحديث بنيويورك.",
+    "explanationEn": "Vincent van Gogh painted 'The Starry Night' from his asylum window in Saint-Rémy-de-Provence, France; it now resides in New York's Museum of Modern Art."
+  },
+  {
+    "id": "general_culture_easy_17",
+    "categoryId": "general_culture",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "من هو الأديب الإسباني الذي ألّف الرواية العالمية الشهيرة «دون كيشوت»، التي تُعدّ في نظر كثير من النقاد أول رواية أوروبية حديثة؟",
+    "textEn": "Who wrote the classic Spanish novel 'Don Quixote,' widely regarded as the first modern European novel?",
+    "optionsAr": [
+      "ميغيل دي ثيربانتس",
+      "فيديريكو غارثيا لوركا",
+      "خورخي لويس بورخيس",
+      "فيكتور هوغو"
+    ],
+    "optionsEn": [
+      "Miguel de Cervantes",
+      "Federico García Lorca",
+      "Jorge Luis Borges",
+      "Victor Hugo"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "نشر ميغيل دي ثيربانتس رواية «دون كيشوت» في جزأين عامي 1605 و1615، وسخر فيها بعبقرية أدبية من روايات الفروسية التقليدية.",
+    "explanationEn": "Published in two parts in 1605 and 1615, Miguel de Cervantes' 'Don Quixote' brilliantly satirized chivalric romances and reshaped Western fiction."
+  },
+  {
+    "id": "general_culture_easy_18",
+    "categoryId": "general_culture",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "ما اسم القصر الأندلسي الشهير في مدينة غرناطة الإسبانية، والذي يُعدّ ذروة العمارة الإسلامية النصريّة بفناء الأسود وزخارفه الجصية البديعة؟",
+    "textEn": "What is the name of the famous Andalusian palace complex in Granada, Spain, celebrated as the pinnacle of Nasrid Islamic architecture with its Court of the Lions?",
+    "optionsAr": [
+      "قصر الزهراء",
+      "قصر الجعفرية",
+      "قصر طوب قابي",
+      "قصر الحمراء"
+    ],
+    "optionsEn": [
+      "Medina Azahara",
+      "Aljafería Palace",
+      "Topkapi Palace",
+      "The Alhambra"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "شُيّد قصر الحمراء في غرناطة على يد ملوك بني نصر بين القرنين الثالث عشر والرابع عشر، وهو مدرج ضمن مواقع التراث العالمي لليونسكو.",
+    "explanationEn": "Built by the Nasrid emirs in Granada during the 13th and 14th centuries, the Alhambra is a UNESCO World Heritage masterpiece of Islamic art and architecture."
+  },
+  {
+    "id": "general_culture_easy_19",
+    "categoryId": "general_culture",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "من هو المؤلف الموسيقي الإيطالي من عصر الباروك الذي ألّف مجموعة كونشيرتات الكمان الشهيرة «الفصول الأربعة»؟",
+    "textEn": "Which Italian Baroque composer wrote the celebrated set of violin concertos known as 'The Four Seasons'?",
+    "optionsAr": [
+      "جواكينو روسيني",
+      "أنطونيو فيفالدي",
+      "جوزيبي فيردي",
+      "جياكومو بوتشيني"
+    ],
+    "optionsEn": [
+      "Gioachino Rossini",
+      "Antonio Vivaldi",
+      "Giuseppe Verdi",
+      "Giacomo Puccini"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "نشر أنطونيو فيفالدي «الفصول الأربعة» عام 1725 في أمستردام، وجسّد فيها موسيقياً أجواء الربيع والصيف والخريف والشتاء بإبداع تصويري فريد.",
+    "explanationEn": "Published in 1725, Antonio Vivaldi's 'The Four Seasons' vividly depicts spring, summer, autumn, and winter through expressive programmatic violin writing."
+  },
+  {
+    "id": "general_culture_easy_20",
+    "categoryId": "general_culture",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "ما اسم الشكل الشعري الياباني التقليدي الموجز الذي يتألف من ثلاثة أسطر وفق إيقاع مقطعي قياسي (5–7–5 مقاطع)؟",
+    "textEn": "What is the name of the traditional Japanese short poetic form consisting of three lines following a 5–7–5 syllable pattern?",
+    "optionsAr": [
+      "الكابوكي",
+      "الأوريغامي",
+      "الهايكو",
+      "السونيتة"
+    ],
+    "optionsEn": [
+      "Kabuki",
+      "Origami",
+      "Haiku",
+      "Sonnet"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "يركز شعر الهايكو التقليدي على التقاط لحظة عابرة من الطبيعة وتغيّر الفصول بإيجاز شديد، ومن أشهر أعلامه الشاعر الياباني ماتسوو باشو.",
+    "explanationEn": "Traditional haiku captures a fleeting moment in nature and seasonal imagery with extreme brevity, famously perfected by poet Matsuo Bashō."
+  },
+  {
+    "id": "general_culture_medium_16",
+    "categoryId": "general_culture",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "من هي المهندسة المعمارية العراقية–البريطانية الراحلة التي أصبحت عام 2004 أول امرأة في التاريخ تفوز بجائزة «بريتزكر» العالمية للعمارة؟",
+    "textEn": "Who was the renowned Iraqi-born British architect who in 2004 became the first woman in history to win the prestigious Pritzker Architecture Prize?",
+    "optionsAr": [
+      "رفعت الجادرجي",
+      "زها حديد",
+      "نورمان فوستر",
+      "فرانك غيري"
+    ],
+    "optionsEn": [
+      "Rifat Chadirji",
+      "Zaha Hadid",
+      "Norman Foster",
+      "Frank Gehry"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "عُرفت زها حديد (1950–2016) بلقب «ملكة المنحنيات» لعمارتها التفكيكية الانسيابية حول العالم، ومن أبرز تصاميمها مركز حيدر علييف في باكو ودار أوبرا غوانغتشو.",
+    "explanationEn": "Known as the 'Queen of the Curve,' Zaha Hadid (1950–2016) pioneered fluid neo-futurist architecture worldwide, including the Heydar Aliyev Center in Baku and Guangzhou Opera House."
+  },
+  {
+    "id": "general_culture_medium_17",
+    "categoryId": "general_culture",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "من هو الشاعر العباسي الكبير صاحب البيت الذائع الصيت: «الخَيْلُ وَاللّيْلُ وَالبَيْداءُ تَعرِفُني / وَالسّيفُ وَالرّمحُ وَالقرْطاسُ وَالقَلَمُ»؟",
+    "textEn": "Which celebrated Abbasid-era Arab poet authored the iconic verse 'The horses, the night, and the desert know me / As do the sword, the spear, the parchment, and the pen'?",
+    "optionsAr": [
+      "أبو الطيب المتنبي",
+      "أبو تمام",
+      "البحتري",
+      "امرؤ القيس"
+    ],
+    "optionsEn": [
+      "Abu al-Tayyib al-Mutanabbi",
+      "Abu Tammam",
+      "Al-Buhturi",
+      "Imru' al-Qais"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "وُلد أبو الطيب المتنبي في الكوفة بالعراق عام 915م، وبلغ شعره في الفخر والحكمة والبطولة منزلة فريدة في تاريخ الأدب العربي.",
+    "explanationEn": "Born in Kufa, Iraq in 915 CE, Abu al-Tayyib al-Mutanabbi is widely regarded as one of the greatest poets of the Arabic language, famed for his aphorisms and heroic verse."
+  },
+  {
+    "id": "general_culture_medium_18",
+    "categoryId": "general_culture",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "من هو الفنان التشكيلي النرويجي التعبيري الذي رسم اللوحة الأيقونية «الصرخة» (The Scream) عام 1893؟",
+    "textEn": "Which Norwegian Expressionist painter created the iconic 1893 artwork 'The Scream'?",
+    "optionsAr": [
+      "غوستاف كليمت",
+      "فاسيلي كاندينسكي",
+      "هنري ماتيس",
+      "إدفارد مونش"
+    ],
+    "optionsEn": [
+      "Gustav Klimt",
+      "Wassily Kandinsky",
+      "Henri Matisse",
+      "Edvard Munch"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "أبدع إدفارد مونش أربع نسخ من «الصرخة»، معبّراً فيها عن القلق الوجودي الحديث عبر خطوط متموجة وسماء حمراء ملتهبة فوق خليج أوسلو.",
+    "explanationEn": "Edvard Munch created four versions of 'The Scream,' capturing modern existential dread through swirling lines and a blood-red sky over the Oslo fjord."
+  },
+  {
+    "id": "general_culture_medium_19",
+    "categoryId": "general_culture",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "أي عبقري موسيقي نمساوي من العصر الكلاسيكي ألّف أوبرا «زواج فيغارو» و«الناي السحري» والقداس الجنائزي غير المكتمل «الريكويم» في سلم ري الصغير؟",
+    "textEn": "Which Austrian Classical-era prodigy composed the operas 'The Marriage of Figaro' and 'The Magic Flute,' along with the unfinished 'Requiem' in D minor?",
+    "optionsAr": [
+      "جوزيف هايدن",
+      "فرانز شوبرت",
+      "فولفغانغ أماديوس موزارت",
+      "يوهانس برامز"
+    ],
+    "optionsEn": [
+      "Joseph Haydn",
+      "Franz Schubert",
+      "Wolfgang Amadeus Mozart",
+      "Johannes Brahms"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "رغم رحيله في الخامسة والثلاثين عام 1791، ترك موزارت أكثر من 600 عمل موسيقي بلغت ذروة التوازن والصفاء في السيمفونية والكونشيرتو والأوبرا.",
+    "explanationEn": "Despite dying at age 35 in 1791, Mozart left over 600 works representing the summit of Classical elegance across symphonies, concertos, and opera."
+  },
+  {
+    "id": "general_culture_medium_20",
+    "categoryId": "general_culture",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "أي لغة أوروبية حيّة — يُتحدّث بها في شمال إسبانيا وجنوب غرب فرنسا — تُصنّف لغوياً بوصفها «لغة معزولة» لا تنتمي إلى العائلة الهندو–أوروبية أو أي عائلة لغوية معروفة؟",
+    "textEn": "Which living European language—spoken in northern Spain and southwestern France—is classified as a 'language isolate' unrelated to Indo-European or any other known language family?",
+    "optionsAr": [
+      "اللغة الكتالونية",
+      "اللغة الباسكية (إيوسكارا)",
+      "اللغة الويلزية",
+      "اللغة الأيسلندية"
+    ],
+    "optionsEn": [
+      "Catalan",
+      "Basque (Euskara)",
+      "Welsh",
+      "Icelandic"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "تسبق اللغة الباسكية (Euskara) وصول اللغات الهندو–أوروبية إلى غرب أوروبا بآلاف السنين، وما تزال جذورها اللغوية الفريدة لغزاً يثير اهتمام علماء اللسانيات.",
+    "explanationEn": "Basque (Euskara) predates the arrival of Indo-European languages in Western Europe and remains the continent's most famous surviving language isolate."
+  },
+  {
+    "id": "general_culture_very_hard_16",
+    "categoryId": "general_culture",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "من هو المعماري الكتالوني الإسباني العبقري الذي صمّم كاتدرائية «ساغرادا فاميليا» (العائلة المقدسة) الشهيرة في برشلونة التي بدأ بناؤها عام 1882 ولم تكتمل بالكامل لأكثر من قرن؟",
+    "textEn": "Which visionary Spanish Catalan architect designed Barcelona's monumental basilica 'La Sagrada Família,' under construction since 1882?",
+    "optionsAr": [
+      "أنطوني غاودي",
+      "لو كوربوزييه",
+      "سانتياغو كالاترافا",
+      "رينزو بيانو"
+    ],
+    "optionsEn": [
+      "Antoni Gaudí",
+      "Le Corbusier",
+      "Santiago Calatrava",
+      "Renzo Piano"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "كرّس أنطوني غاودي (1852–1926) سنوات حياته الأخيرة لساغرادا فاميليا، مازجاً القوطية المتأخرة بالخطوط العضوية المستوحاة من الهندسة الطبيعية للأشجار والأصداف.",
+    "explanationEn": "Antoni Gaudí (1852–1926) devoted his final decades to La Sagrada Família, fusing Gothic ambition with organic Art Nouveau forms inspired by natural geometry."
+  },
+  {
+    "id": "general_culture_very_hard_17",
+    "categoryId": "general_culture",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "من هو الأديب والشاعر الفيلسوف الذي ألّف «رسالة الغفران» في القرن الحادي عشر الميلادي، متخيلاً فيها رحلة أدبية نقدية عبر الجنة والنار قبل «الكوميديا الإلهية» لدانتي بنحو ثلاثة قرون؟",
+    "textEn": "Which 11th-century classical Arabic poet and thinker wrote 'Risalat al-Ghufran' (The Epistle of Forgiveness), imagining a literary journey through Paradise and Hell nearly three centuries before Dante's 'Divine Comedy'?",
+    "optionsAr": [
+      "الجاحظ",
+      "بديع الزمان الهمذاني",
+      "ابن المقفع",
+      "أبو العلاء المعري"
+    ],
+    "optionsEn": [
+      "Al-Jahiz",
+      "Badi' al-Zaman al-Hamadhani",
+      "Ibn al-Muqaffa'",
+      "Abu al-Ala al-Ma'arri"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "كتب أبو العلاء المعري «رسالة الغفران» نحو عام 1033م ردّاً على رسالة ابن القارح، وحشد فيها سعة لغوية ونقدية مذهلة مع حوارات ساخرة مع شعراء الجاهلية والإسلام.",
+    "explanationEn": "Composed around 1033 CE by the blind poet-philosopher Abu al-Ala al-Ma'arri, 'Risalat al-Ghufran' stages witty literary dialogues with classical Arab poets in the afterlife."
+  },
+  {
+    "id": "general_culture_very_hard_18",
+    "categoryId": "general_culture",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "في فنون عصر النهضة الإيطالي، ما المصطلح الإيطالي الذي يصف تقنية التدرّج الضبابي الناعم للألوان والظلال دون حدود خطّية حادة، والتي برع فيها ليوناردو دا فينشي في الموناليزا؟",
+    "textEn": "In Italian Renaissance painting, what Italian term describes the smoky, seamless blending of tones and shadows without harsh outlines, famously perfected by Leonardo da Vinci in the Mona Lisa?",
+    "optionsAr": [
+      "الفريسكو (Fresco)",
+      "الكولاج (Collage)",
+      "السفوماتو (Sfumato)",
+      "الإمباستو (Impasto)"
+    ],
+    "optionsEn": [
+      "Fresco",
+      "Collage",
+      "Sfumato",
+      "Impasto"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "تُشتق كلمة «Sfumato» من الإيطالية بمعنى «المتلاشي كالدخان»، وبفضل طبقات الطلاء الشفافة المتراكمة فيها تبدو ابتسامة الموناليزا حية وغامضة.",
+    "explanationEn": "Derived from the Italian word for 'vanished like smoke,' sfumato uses ultra-thin translucent glazes to eliminate hard edges, giving the Mona Lisa's expression its elusive lifelike quality."
+  },
+  {
+    "id": "general_culture_very_hard_19",
+    "categoryId": "general_culture",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "ما اسم عمل الباليه والموسيقى الأوركسترالية الثوري الذي ألّفه إيغور سترافينسكي وأثار عرضه الأول في باريس عام 1913 ضجة تاريخية صاخبة بسبب إيقاعاته الحادة وتنافراته الهارمونية الجريئة؟",
+    "textEn": "What revolutionary 1913 ballet and orchestral work by Igor Stravinsky provoked a famous uproar at its Paris premiere due to its fierce dissonances and primal, irregular rhythms?",
+    "optionsAr": [
+      "بحيرة البجع",
+      "طقوس الربيع (The Rite of Spring)",
+      "كسارة البندق",
+      "بوليرو"
+    ],
+    "optionsEn": [
+      "Swan Lake",
+      "The Rite of Spring (Le Sacre du printemps)",
+      "The Nutcracker",
+      "Boléro"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "مثّل عرض «طقوس الربيع» (Le Sacre du printemps) بمسرح الشانزليزيه عام 1913 نقطة تحوّل حاسمة أعلنت ولادة الحداثة الموسيقية في القرن العشرين.",
+    "explanationEn": "Premiered at Paris's Théâtre des Champs-Élysées in May 1913, Stravinsky's 'The Rite of Spring' shattered Romantic conventions and became a landmark of 20th-century musical modernism."
+  },
+  {
+    "id": "general_culture_very_hard_20",
+    "categoryId": "general_culture",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "من هو الأديب والمؤرخ الموسيقي في القرن العاشر الميلادي الذي ألّف الموسوعة الأدبية والتاريخية الضخمة «كتاب الأغاني»، وقيل إنه استغرق في جمعها وتأليفها قرابة خمسين عاماً؟",
+    "textEn": "Which 10th-century Arabic scholar and music historian authored the monumental literary and cultural encyclopedia 'Kitab al-Aghani' (The Book of Songs), reportedly spending nearly fifty years compiling it?",
+    "optionsAr": [
+      "أبو الفرج الأصفهاني",
+      "ابن عبد ربه الأندلسي",
+      "أبو حيان التوحيدي",
+      "ياقوت الحموي"
+    ],
+    "optionsEn": [
+      "Abu al-Faraj al-Isfahani",
+      "Ibn Abd Rabbih",
+      "Abu Hayyan al-Tawhidi",
+      "Yaqut al-Hamawi"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "يُعدّ «كتاب الأغاني» لأبي الفرج الأصفهاني ديواناً حياً لتاريخ الشعر والغناء والمجتمع العربي منذ الجاهلية حتى العصر العباسي، وأهدى سيف الدولة الحمداني مؤلفه ألف دينار تقديراً له.",
+    "explanationEn": "Abu al-Faraj al-Isfahani's 'Kitab al-Aghani' preserves an unmatched treasury of Arabic poetry, musical traditions, and biographies from pre-Islamic times through the Abbasid era."
   }
 ]

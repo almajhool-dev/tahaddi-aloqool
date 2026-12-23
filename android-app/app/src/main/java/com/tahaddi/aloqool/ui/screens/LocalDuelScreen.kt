@@ -42,13 +42,13 @@ fun LocalDuelScreen(
     onExit: () -> Unit
 ) {
     val context = LocalContext.current
-    val engine = remember { LocalUnlimitedQuestionEngine(context) }
+    val engine = remember { LocalUnlimitedQuestionEngine(context, vm.session) }
 
     var stage by remember { mutableStateOf("SETUP") } // SETUP | PLAYING | RESULT
     var isSoloEndless by remember { mutableStateOf(false) }
     var player1Name by remember { mutableStateOf(tr(language, "اللاعب 1", "Player 1")) }
     var player2Name by remember { mutableStateOf(tr(language, "اللاعب 2", "Player 2")) }
-    var selectedCategory by remember { mutableStateOf("general_culture") }
+    var selectedCategory by remember { mutableStateOf("religious_islamic") }
     var difficulty by remember { mutableStateOf("medium") }
     var roundsPerPlayer by remember { mutableStateOf(5) }
     var timeLimitSec by remember { mutableStateOf(25) }
@@ -56,7 +56,6 @@ fun LocalDuelScreen(
 
     // Match runtime state
     val usedIds = remember { mutableSetOf<String>() }
-    val usedTexts = remember { mutableSetOf<String>() }
     var currentQuestion by remember { mutableStateOf<LocalQuestion?>(null) }
     var currentPlayerIndex by remember { mutableStateOf(0) } // 0 = P1, 1 = P2
     var turnCount by remember { mutableStateOf(0) }
@@ -81,12 +80,11 @@ fun LocalDuelScreen(
     }
 
     fun loadNextQuestion() {
-        val next = engine.nextUnlimitedQuestion(
+        val next = engine.nextUniqueQuestion(
             categoryId = selectedCategory,
             difficulty = difficulty,
             isTieBreaker = isTieBreaker,
-            usedIds = usedIds,
-            usedTexts = usedTexts
+            usedInMatchIds = usedIds
         )
         currentQuestion = next
         secondsLeft = timeLimitSec
@@ -99,7 +97,6 @@ fun LocalDuelScreen(
 
     fun startDuel() {
         usedIds.clear()
-        usedTexts.clear()
         currentPlayerIndex = 0
         turnCount = 0
         p1Score = 0
@@ -323,16 +320,16 @@ fun LocalDuelScreen(
             }
 
             item {
-                Button(
+                GameButton3D(
+                    text = tr(language, "ابدأ التحدّي الآن!", "Start Challenge Now!"),
+                    icon = Icons.Default.PlayArrow,
+                    topColor = Color(0xFFFBBF24),
+                    bottomColor = Color(0xFFD97706),
+                    lipColor = Color(0xFF92400E),
+                    textColor = Color(0xFF111827),
                     onClick = { startDuel() },
-                    colors = ButtonDefaults.buttonColors(containerColor = RoyalGold, contentColor = Color(0xFF111827)),
-                    shape = RoundedCornerShape(16.dp),
-                    modifier = Modifier.fillMaxWidth().height(54.dp)
-                ) {
-                    Icon(Icons.Default.PlayArrow, contentDescription = null)
-                    Spacer(Modifier.width(8.dp))
-                    Text(tr(language, "ابدأ التحدي الآن!", "Start Challenge Now!"), fontWeight = FontWeight.ExtraBold, fontSize = 16.sp)
-                }
+                    modifier = Modifier.fillMaxWidth()
+                )
             }
         }
         return
@@ -420,24 +417,25 @@ fun LocalDuelScreen(
         }
 
         item {
-            Card(
-                shape = RoundedCornerShape(22.dp),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Column(Modifier.padding(18.dp)) {
-                    Text(tr(language, "الدور الآن: $activePlayerName", "Turn: $activePlayerName"), color = RoyalGold, fontWeight = FontWeight.ExtraBold)
-                    Spacer(Modifier.height(10.dp))
-                    Text(if (language == "en") q.textEn else q.textAr, fontSize = 19.sp, fontWeight = FontWeight.Bold)
-                }
+            GameCard3D(accent = RoyalGold, modifier = Modifier.fillMaxWidth()) {
+                Text(tr(language, "الدور الآن: $activePlayerName", "Turn: $activePlayerName"), color = RoyalGold, fontWeight = FontWeight.ExtraBold)
+                Spacer(Modifier.height(10.dp))
+                Text(if (language == "en") q.textEn else q.textAr, fontSize = 19.sp, fontWeight = FontWeight.Bold)
             }
         }
 
         if (q.questionType == "objective") {
             val opts = (if (language == "en") q.optionsEn else q.optionsAr) ?: emptyList()
+            val prefixes = listOf("أ", "ب", "ج", "د")
             items(opts.size) { idx ->
                 val isCorrectChoice = answeredThisTurn && idx == q.correctIndex
-                Button(
+                GameButton3D(
+                    text = "${prefixes.getOrElse(idx) { "${idx + 1}" }}.  ${opts[idx]}",
+                    topColor = if (isCorrectChoice) Color(0xFF34D399) else Color(0xFF253463),
+                    bottomColor = if (isCorrectChoice) Color(0xFF059669) else Color(0xFF182246),
+                    lipColor = if (isCorrectChoice) Color(0xFF065F46) else Color(0xFF0D142E),
+                    textColor = Color.White,
+                    enabled = !answeredThisTurn,
                     onClick = {
                         val right = idx == q.correctIndex
                         val speedBonus = ((secondsLeft.toFloat() / timeLimitSec) * 5).roundToInt()
@@ -445,16 +443,8 @@ fun LocalDuelScreen(
                         val exp = if (language == "en") q.explanationEn else q.explanationAr
                         recordOutcome(right, pts, exp)
                     },
-                    enabled = !answeredThisTurn,
-                    shape = RoundedCornerShape(16.dp),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = if (isCorrectChoice) RoyalEmerald else MaterialTheme.colorScheme.surfaceVariant,
-                        contentColor = if (isCorrectChoice) Color.White else MaterialTheme.colorScheme.onSurface
-                    ),
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)
-                ) {
-                    Text(opts[idx], modifier = Modifier.fillMaxWidth(), fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
-                }
+                    modifier = Modifier.fillMaxWidth()
+                )
             }
         } else {
             item {

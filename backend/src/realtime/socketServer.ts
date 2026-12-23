@@ -69,6 +69,22 @@ export function attachSocketServer(
     const u = socket.data.user as SocketUserData;
     socket.join(`user:${u.userId}`);
 
+    // Anti-flood / DoS protection per socket (max 45 events per 5s window)
+    let eventWindowStart = Date.now();
+    let eventCount = 0;
+    socket.use((_packet, next) => {
+      const now = Date.now();
+      if (now - eventWindowStart > 5000) {
+        eventWindowStart = now;
+        eventCount = 0;
+      }
+      eventCount++;
+      if (eventCount > 45) {
+        return next(new Error('RATE_LIMITED'));
+      }
+      return next();
+    });
+
     const prevCount = userSocketCount.get(u.userId) ?? 0;
     userSocketCount.set(u.userId, prevCount + 1);
 

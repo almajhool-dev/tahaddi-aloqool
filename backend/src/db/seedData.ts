@@ -45,6 +45,17 @@ export const SEED_CATEGORIES: SeedCategory[] = [
     sortOrder: 2
   },
   {
+    id: 'sports_football',
+    nameAr: 'الرياضة وكرة القدم',
+    nameEn: 'Sports & Football',
+    descriptionAr: 'كأس العالم، دوري الأبطال، البطولات العربية والآسيوية وأساطير الرياضة',
+    descriptionEn: 'World Cup, Champions League, Arab & Asian football, and sports legends',
+    icon: 'sports_soccer',
+    colorHex: '#16A34A',
+    isSensitive: false,
+    sortOrder: 3
+  },
+  {
     id: 'philosophy_deep',
     nameAr: 'الفلسفة والتفكير العميق',
     nameEn: 'Philosophy & Deep Thinking',
@@ -53,7 +64,7 @@ export const SEED_CATEGORIES: SeedCategory[] = [
     icon: 'psychology',
     colorHex: '#7C3AED',
     isSensitive: false,
-    sortOrder: 3
+    sortOrder: 4
   },
   {
     id: 'psychology',
@@ -64,7 +75,7 @@ export const SEED_CATEGORIES: SeedCategory[] = [
     icon: 'self_improvement',
     colorHex: '#DB2777',
     isSensitive: false,
-    sortOrder: 4
+    sortOrder: 5
   },
   {
     id: 'personal_life',
@@ -75,7 +86,7 @@ export const SEED_CATEGORIES: SeedCategory[] = [
     icon: 'favorite',
     colorHex: '#EA580C',
     isSensitive: false,
-    sortOrder: 5
+    sortOrder: 6
   },
   {
     id: 'logic_puzzles',
@@ -86,7 +97,7 @@ export const SEED_CATEGORIES: SeedCategory[] = [
     icon: 'extension',
     colorHex: '#D97706',
     isSensitive: false,
-    sortOrder: 6
+    sortOrder: 7
   },
   {
     id: 'science_tech',
@@ -97,7 +108,7 @@ export const SEED_CATEGORIES: SeedCategory[] = [
     icon: 'science',
     colorHex: '#0891B2',
     isSensitive: false,
-    sortOrder: 7
+    sortOrder: 8
   },
   {
     id: 'history_geo',
@@ -108,7 +119,7 @@ export const SEED_CATEGORIES: SeedCategory[] = [
     icon: 'explore',
     colorHex: '#B45309',
     isSensitive: false,
-    sortOrder: 8
+    sortOrder: 9
   },
   {
     id: 'open_ended',
@@ -119,7 +130,7 @@ export const SEED_CATEGORIES: SeedCategory[] = [
     icon: 'forum',
     colorHex: '#4F46E5',
     isSensitive: false,
-    sortOrder: 9
+    sortOrder: 10
   },
   {
     id: 'embarrassing_debate',
@@ -130,7 +141,7 @@ export const SEED_CATEGORIES: SeedCategory[] = [
     icon: 'local_fire_department',
     colorHex: '#DC2626',
     isSensitive: true,
-    sortOrder: 10
+    sortOrder: 11
   }
 ];
 
@@ -248,14 +259,25 @@ export const SEED_BADGES: SeedBadge[] = [
 ];
 
 export const DEFAULT_GAME_SETTINGS: Record<string, string> = {
+  appNameAr: 'تحدّي العقول',
+  appNameEn: 'Mind Challenge',
   defaultRoundsPerPlayer: '5',
   defaultTimeLimitSeconds: '25',
   minTimeLimitSeconds: '10',
   maxTimeLimitSeconds: '90',
   disconnectGraceSeconds: '45',
+  xpMultiplier: '1',
   enableEmbarrassingGlobally: 'true',
   enableVoiceChatGlobally: 'true',
   maintenanceMode: 'false',
-  appMinVersionCode: '1',
-  appLatestVersionName: '1.0.0'
+  maintenanceMessageAr: 'التطبيق تحت الصيانة التطويرية حالياً — نعود خلال دقائق.',
+  maintenanceMessageEn: 'App is under maintenance — we will be right back.',
+  liveAnnouncementAr: '',
+  liveAnnouncementEn: '',
+  forceUpdate: 'false',
+  appMinVersionCode: '3',
+  appLatestVersionName: '2.0.0',
+  appUpdateUrl: '',
+  appUpdateMessageAr: 'يتوفر إصدار جديد أكثر أماناً وسرعة من تحدّي العقول — يرجى التحديث للمتابعة.',
+  appUpdateMessageEn: 'A new, faster and more secure version of Mind Challenge is required to continue.'
 };
