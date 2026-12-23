@@ -1,14 +1,13 @@
 package com.tahaddi.aloqool.ui.screens
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -20,20 +19,16 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.tahaddi.aloqool.BuildConfig
-import com.tahaddi.aloqool.data.model.AdminUserItem
+import com.tahaddi.aloqool.service.PerformanceMonitor
 import com.tahaddi.aloqool.ui.GameViewModel
 import com.tahaddi.aloqool.ui.UiState
 import com.tahaddi.aloqool.ui.theme.*
 import kotlin.random.Random
 
 /**
- * Full In-App Live Admin Studio — STRICTLY restricted to pendragonartoriasama@gmail.com
- * Features:
- * - Total Users Count, Emails, Last IPs, DOB, Warnings, Ban & Permanent Delete
- * - Live User Reports Moderation Queue (Warn / Ban / Delete / Resolve)
- * - 1,000 Modern Templates + iPhone iOS 18 Pro Mode + Per-Section Templates + 8 Fonts + 6 Dynamic Launcher Icons
- * - Custom Hero Logo & Background Gallery Upload + Live Previews + Home Layout Reordering
- * - Instant Maintenance Lock & Live In-App OTA Update Publisher
+ * Separate, Server-Verified Protected Admin Control Center.
+ * Completely removed from the Player Home Screen — accessible strictly from Profile/Settings
+ * only when BOTH owner email AND Firestore server-side authorization pass!
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -51,32 +46,39 @@ fun AdminStudioScreen(
 
     LaunchedEffect(Unit) { vm.loadAdminDashboardData() }
 
+    val perf by PerformanceMonitor.snapshot.collectAsState()
     var selectedTab by remember { mutableIntStateOf(0) }
     val cfg = state.remoteConfig
     val design = state.designConfig
+    val ota = state.otaConfig
 
-    // Tab 0: Control & OTA Update
+    // Tab 0: OTA & System Settings State
     var maintenanceOn by remember(cfg["maintenanceMode"]) { mutableStateOf(cfg["maintenanceMode"] == "true") }
     var maintenanceMsg by remember(cfg["maintenanceMessageAr"]) { mutableStateOf(cfg["maintenanceMessageAr"] ?: "اللعبة في صيانة سريعة وسنعود خلال دقائق.") }
-    var forceUpdateOn by remember(cfg["forceUpdate"]) { mutableStateOf(cfg["forceUpdate"] == "true") }
+    var otaEnabled by remember(cfg["appUpdateEnabled"]) { mutableStateOf(ota.enabled) }
+    var otaMode by remember(cfg["appUpdateMode"], cfg["forceUpdate"]) { mutableStateOf(ota.mode) }
     var latestVersion by remember(cfg["appLatestVersionName"]) { mutableStateOf(cfg["appLatestVersionName"] ?: BuildConfig.VERSION_NAME) }
+    var latestCode by remember(cfg["appLatestVersionCode"]) { mutableStateOf(cfg["appLatestVersionCode"] ?: BuildConfig.VERSION_CODE.toString()) }
     var minVersionCode by remember(cfg["appMinVersionCode"]) { mutableStateOf(cfg["appMinVersionCode"] ?: BuildConfig.VERSION_CODE.toString()) }
-    var updateUrl by remember(cfg["appUpdateUrl"]) { mutableStateOf(cfg["appUpdateUrl"] ?: "https://almajhool-dev.github.io/tahaddi-aloqool/tahaddi-latest.apk") }
-    var updateMsg by remember(cfg["appUpdateMessageAr"]) { mutableStateOf(cfg["appUpdateMessageAr"] ?: "يتوفر تحديث جديد بمزايا قوية — حدّث مباشرة من داخل التطبيق!") }
+    var releaseDate by remember(cfg["appUpdateReleaseDate"]) { mutableStateOf(cfg["appUpdateReleaseDate"] ?: "2026-12-23") }
+    var updateUrl by remember(cfg["appUpdateUrl"]) { mutableStateOf(cfg["appUpdateUrl"] ?: "https://almajhool-dev.github.io/tahaddi-aloqool/tahaddi-v6.0.0.apk") }
+    var updateSha256 by remember(cfg["appUpdateSha256"]) { mutableStateOf(cfg["appUpdateSha256"].orEmpty()) }
+    var updateMsg by remember(cfg["appUpdateMessageAr"]) { mutableStateOf(cfg["appUpdateMessageAr"] ?: "تحديث جديد بمزايا قوية — حدّث مباشرة من داخل التطبيق!") }
     var announcementAr by remember(cfg["liveAnnouncementAr"]) { mutableStateOf(cfg["liveAnnouncementAr"].orEmpty()) }
     var appTitleAr by remember(cfg["appTitleAr"]) { mutableStateOf(cfg["appTitleAr"] ?: "تحدّي العقول") }
 
-    // Tab 1: 1,000 Templates & Layout Order
+    // Tab 1: Visual Template Studio + Preview Dialog
     var presetInput by remember(design.templateNumber) { mutableStateOf(design.templateNumber.toString()) }
-    var layoutOrder by remember(state.homeSectionOrder) { mutableStateOf(state.homeSectionOrder) }
+    var previewingItem by remember { mutableStateOf<VisualTemplatePreviewItem?>(null) }
 
-    // Tab 2: Users & Reports Moderation Dialogs
+    // Tab 2: Users, Outdated Devices & Reports
     var userSearch by remember { mutableStateOf("") }
+    var showOutdatedOnly by remember { mutableStateOf(false) }
     var warnTargetUser by remember { mutableStateOf<Pair<String, String>?>(null) }
     var warnReasonInput by remember { mutableStateOf("مخالفة قوانين اللعب النظيف") }
     var deleteTargetUser by remember { mutableStateOf<Pair<String, String>?>(null) }
 
-    // Tab 3: Broadcast & Question Authoring
+    // Tab 3: Rooms, Questions & Broadcast
     var broadcastTitle by remember { mutableStateOf("") }
     var broadcastBody by remember { mutableStateOf("") }
     var qCat by remember { mutableStateOf("religious_islamic") }
@@ -89,112 +91,160 @@ fun AdminStudioScreen(
     var qCorrect by remember { mutableIntStateOf(0) }
     var qExplain by remember { mutableStateOf("") }
 
+    // Live Executive Analytics
+    val totalUsers = state.adminUsers.size
+    val totalWins = state.adminUsers.sumOf { it.wins }
+    val totalLosses = state.adminUsers.sumOf { it.losses }
+    val openReps = state.adminReports.count { it.status == "OPEN" }
+    val targetCode = (latestCode.toIntOrNull() ?: BuildConfig.VERSION_CODE).coerceAtLeast(BuildConfig.VERSION_CODE)
+    val updatedUsersCount = state.adminUsers.count { it.appVersionCode >= targetCode }
+    val outdatedUsersCount = (totalUsers - updatedUsersCount).coerceAtLeast(0)
+    val adoptionPct = if (totalUsers > 0) (updatedUsersCount * 100) / totalUsers else 100
+
     Scaffold(
         containerColor = Color.Transparent,
         contentColor = MaterialTheme.colorScheme.onBackground,
         topBar = {
             TopAppBar(
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
-                title = { Text("👑 استوديو المدير", fontWeight = FontWeight.ExtraBold, color = RoyalGold) },
-                navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.Default.ArrowBack, contentDescription = null) } },
+                title = {
+                    Column {
+                        Text("لوحة تحكم المدير المحمية", fontWeight = FontWeight.ExtraBold, color = RoyalGold, fontSize = 17.sp)
+                        Text("صلاحية موثّقة من السيرفر • v${BuildConfig.VERSION_NAME}", fontSize = 10.sp, color = RoyalEmerald)
+                    }
+                },
+                navigationIcon = {
+                    IconButton(onClick = onBack) {
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "رجوع")
+                    }
+                },
                 actions = {
                     IconButton(onClick = { vm.loadAdminDashboardData() }) {
-                        Icon(Icons.Default.Refresh, contentDescription = null, tint = RoyalGold)
+                        Icon(Icons.Default.Refresh, contentDescription = "تحديث", tint = RoyalGold)
                     }
                 }
             )
         }
     ) { padding ->
         Column(modifier = Modifier.fillMaxSize().padding(padding)) {
-            // Live KPI Overview Strip (Total Users, Active Rooms, Open Reports)
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 6.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                AdminKpiChip("👥 اللاعبون", "${state.adminUsers.size}", RoyalGold, Modifier.weight(1f))
-                AdminKpiChip("🎙 الغرف", "${state.adminRooms.size}", RoyalEmerald, Modifier.weight(1f))
-                val openReps = state.adminReports.count { it.status == "OPEN" }
-                AdminKpiChip("🚩 البلاغات", "$openReps", if (openReps > 0) RoyalCrimson else RoyalBlue, Modifier.weight(1f))
-            }
-
             ScrollableTabRow(selectedTabIndex = selectedTab, edgePadding = 8.dp) {
-                Tab(selected = selectedTab == 0, onClick = { selectedTab = 0 }, text = { Text("التحكم والتحديث", fontWeight = FontWeight.Bold, fontSize = 12.sp) })
-                Tab(selected = selectedTab == 1, onClick = { selectedTab = 1 }, text = { Text("الـ 1000 قالب و iOS", fontWeight = FontWeight.Bold, fontSize = 12.sp) })
-                Tab(selected = selectedTab == 2, onClick = { selectedTab = 2 }, text = { Text("المستخدمون والبلاغات", fontWeight = FontWeight.Bold, fontSize = 12.sp) })
+                Tab(selected = selectedTab == 0, onClick = { selectedTab = 0 }, text = { Text("الإحصائيات و OTA", fontWeight = FontWeight.Bold, fontSize = 12.sp) })
+                Tab(selected = selectedTab == 1, onClick = { selectedTab = 1 }, text = { Text("القوالب المصوّرة", fontWeight = FontWeight.Bold, fontSize = 12.sp) })
+                Tab(selected = selectedTab == 2, onClick = { selectedTab = 2 }, text = { Text("اللاعبون والبلاغات", fontWeight = FontWeight.Bold, fontSize = 12.sp) })
                 Tab(selected = selectedTab == 3, onClick = { selectedTab = 3 }, text = { Text("الغرف والأسئلة", fontWeight = FontWeight.Bold, fontSize = 12.sp) })
             }
 
             when (selectedTab) {
                 0 -> LazyColumn(
-                    modifier = Modifier.fillMaxSize().padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                    modifier = Modifier.fillMaxSize().padding(horizontal = 14.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                    contentPadding = PaddingValues(vertical = 12.dp)
                 ) {
+                    // Executive KPI Grid (Moved completely out of Player Home Screen!)
                     item {
-                        GameCard3D(accent = if (maintenanceOn) RoyalCrimson else RoyalEmerald, modifier = Modifier.fillMaxWidth()) {
-                            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-                                Column(Modifier.weight(1f)) {
-                                    Text("إغلاق اللعبة عن الجميع (وضع الصيانة)", fontWeight = FontWeight.ExtraBold, fontSize = 15.sp)
-                                    Text(
-                                        if (maintenanceOn) "🔒 مغلقة حالياً على اللاعبين (أنت تدخل فقط)" else "✅ مفتوحة وتعمل للجميع",
-                                        fontSize = 12.sp,
-                                        color = if (maintenanceOn) RoyalCrimson else RoyalEmerald
-                                    )
-                                }
-                                Switch(checked = maintenanceOn, onCheckedChange = { maintenanceOn = it })
+                        GameCard3D(accent = RoyalGold, modifier = Modifier.fillMaxWidth()) {
+                            Text("إحصائيات المنصة الحية", fontWeight = FontWeight.ExtraBold, color = RoyalGold, fontSize = 15.sp)
+                            Spacer(Modifier.height(10.dp))
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                AdminKpiChip("المسجلون", "$totalUsers", RoyalGold, Modifier.weight(1f))
+                                AdminKpiChip("الغرف النشطة", "${state.adminRooms.size}", RoyalEmerald, Modifier.weight(1f))
+                                AdminKpiChip("المباريات", "${state.adminTotalMatches}", RoyalBlue, Modifier.weight(1f))
                             }
                             Spacer(Modifier.height(8.dp))
-                            OutlinedTextField(value = maintenanceMsg, onValueChange = { maintenanceMsg = it }, label = { Text("رسالة الإغلاق للاعبين") }, modifier = Modifier.fillMaxWidth())
-                            Spacer(Modifier.height(10.dp))
-                            GameButton3D(
-                                text = if (maintenanceOn) "تأكيد إغلاق اللعبة الآن" else "حفظ وفتح اللعبة للجميع",
-                                topColor = if (maintenanceOn) RoyalCrimson else RoyalEmerald,
-                                bottomColor = if (maintenanceOn) Color(0xFFB91C1C) else Color(0xFF047857),
-                                lipColor = if (maintenanceOn) Color(0xFF7F1D1D) else Color(0xFF064E3B),
-                                textColor = Color.White,
-                                onClick = {
-                                    vm.adminSaveRemoteConfig(
-                                        mapOf("maintenanceMode" to maintenanceOn.toString(), "maintenanceMessageAr" to maintenanceMsg, "maintenanceMessageEn" to maintenanceMsg),
-                                        if (maintenanceOn) "تم إغلاق اللعبة فوراً عن جميع اللاعبين!" else "تم فتح اللعبة للجميع!"
-                                    )
-                                },
-                                modifier = Modifier.fillMaxWidth()
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                AdminKpiChip("الانتصارات", "$totalWins", RoyalEmerald, Modifier.weight(1f))
+                                AdminKpiChip("الخسائر", "$totalLosses", RoyalCrimson, Modifier.weight(1f))
+                                AdminKpiChip("بلاغات مفتوحة", "$openReps", if (openReps > 0) RoyalCrimson else RoyalPurple, Modifier.weight(1f))
+                            }
+                        }
+                    }
+
+                    // OTA Adoption & Quality Diagnostics Card
+                    item {
+                        GameCard3D(accent = RoyalEmerald, modifier = Modifier.fillMaxWidth()) {
+                            Text("إحصائيات التحديثات والإصدارات (OTA)", fontWeight = FontWeight.ExtraBold, color = RoyalEmerald, fontSize = 15.sp)
+                            Spacer(Modifier.height(8.dp))
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                                Text("حدّثوا إلى v$latestVersion+: $updatedUsersCount", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = RoyalEmerald)
+                                Text("أجهزة بإصدار قديم: $outdatedUsersCount", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = if (outdatedUsersCount > 0) RoyalCrimson else MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
+                            Spacer(Modifier.height(6.dp))
+                            LinearProgressIndicator(
+                                progress = { (adoptionPct / 100f).coerceIn(0f, 1f) },
+                                color = RoyalEmerald,
+                                modifier = Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(8.dp))
+                            )
+                            Spacer(Modifier.height(6.dp))
+                            Text("نسبة تبنّي آخر إصدار: $adoptionPct%", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            HorizontalDivider(Modifier.padding(vertical = 8.dp))
+                            Text("مراقبة الأداء والجودة (الذاكرة والسرعة)", fontWeight = FontWeight.Bold, fontSize = 13.sp, color = RoyalBlue)
+                            Spacer(Modifier.height(4.dp))
+                            Text(
+                                "الإقلاع: ${perf.startupMs}ms • استجابة الأزرار: ${perf.avgActionLatencyMs}ms • الذاكرة: ${perf.usedHeapMb}/${perf.maxHeapMb} MB • الشبكة: ${perf.networkType} • أخطاء: ${perf.errorCount}",
+                                fontSize = 11.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
                     }
 
+                    // Full OTA Release Control Center
                     item {
                         GameCard3D(accent = RoyalGold, modifier = Modifier.fillMaxWidth()) {
-                            Text("🚀 إطلاق تحديث مباشر داخل التطبيق (OTA)", fontWeight = FontWeight.ExtraBold, fontSize = 15.sp, color = RoyalGold)
-                            Text("الإصدار الحالي: v${BuildConfig.VERSION_NAME} (Code: ${BuildConfig.VERSION_CODE})", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text("مركز التحكم بالتحديثات (OTA)", fontWeight = FontWeight.ExtraBold, fontSize = 15.sp, color = RoyalGold)
                             Spacer(Modifier.height(8.dp))
                             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-                                Text("فرض التحديث المباشر على الجميع", fontWeight = FontWeight.Bold)
-                                Switch(checked = forceUpdateOn, onCheckedChange = { forceUpdateOn = it })
+                                Text("تفعيل نظام التحديث للمستخدمين", fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                                Switch(checked = otaEnabled, onCheckedChange = { otaEnabled = it })
+                            }
+                            Spacer(Modifier.height(6.dp))
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                FilterChip(
+                                    selected = otaMode == "MANDATORY",
+                                    onClick = { otaMode = "MANDATORY" },
+                                    label = { Text("تحديث إجباري (Mandatory)") }
+                                )
+                                FilterChip(
+                                    selected = otaMode == "OPTIONAL",
+                                    onClick = { otaMode = "OPTIONAL" },
+                                    label = { Text("تحديث اختياري (Optional)") }
+                                )
                             }
                             Spacer(Modifier.height(8.dp))
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                OutlinedTextField(value = latestVersion, onValueChange = { latestVersion = it }, label = { Text("الإصدار الجديد") }, singleLine = true, modifier = Modifier.weight(1f))
-                                OutlinedTextField(value = minVersionCode, onValueChange = { minVersionCode = it.filter { c -> c.isDigit() } }, label = { Text("أقل كود إصدار") }, singleLine = true, modifier = Modifier.weight(1f))
+                                OutlinedTextField(value = latestVersion, onValueChange = { latestVersion = it }, label = { Text("رقم الإصدار") }, singleLine = true, modifier = Modifier.weight(1f))
+                                OutlinedTextField(value = latestCode, onValueChange = { latestCode = it.filter { c -> c.isDigit() } }, label = { Text("كود الإصدار") }, singleLine = true, modifier = Modifier.weight(1f))
+                            }
+                            Spacer(Modifier.height(8.dp))
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                OutlinedTextField(value = minVersionCode, onValueChange = { minVersionCode = it.filter { c -> c.isDigit() } }, label = { Text("أقل كود مسموح") }, singleLine = true, modifier = Modifier.weight(1f))
+                                OutlinedTextField(value = releaseDate, onValueChange = { releaseDate = it }, label = { Text("تاريخ النشر") }, singleLine = true, modifier = Modifier.weight(1f))
                             }
                             Spacer(Modifier.height(8.dp))
                             OutlinedTextField(value = updateUrl, onValueChange = { updateUrl = it }, label = { Text("رابط APK المباشر (HTTPS)") }, singleLine = true, modifier = Modifier.fillMaxWidth())
                             Spacer(Modifier.height(8.dp))
-                            OutlinedTextField(value = updateMsg, onValueChange = { updateMsg = it }, label = { Text("رسالة التحديث") }, modifier = Modifier.fillMaxWidth())
+                            OutlinedTextField(value = updateSha256, onValueChange = { updateSha256 = it }, label = { Text("بصمة التحقق SHA-256 (اختياري)") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                            Spacer(Modifier.height(8.dp))
+                            OutlinedTextField(value = updateMsg, onValueChange = { updateMsg = it }, label = { Text("وصف الميزات والإصلاحات الجديدة") }, minLines = 2, modifier = Modifier.fillMaxWidth())
                             Spacer(Modifier.height(10.dp))
                             GameButton3D(
-                                text = "نشر التحديث المباشر الآن",
+                                text = "حفظ ونشر إعدادات التحديث الآن",
                                 icon = Icons.Default.SystemUpdate,
                                 onClick = {
                                     vm.adminSaveRemoteConfig(
                                         mapOf(
-                                            "forceUpdate" to forceUpdateOn.toString(),
+                                            "appUpdateEnabled" to otaEnabled.toString(),
+                                            "appUpdateMode" to otaMode,
+                                            "forceUpdate" to (otaEnabled && otaMode == "MANDATORY").toString(),
                                             "appLatestVersionName" to latestVersion.trim(),
+                                            "appLatestVersionCode" to (latestCode.toIntOrNull() ?: BuildConfig.VERSION_CODE).toString(),
                                             "appMinVersionCode" to (minVersionCode.toIntOrNull() ?: BuildConfig.VERSION_CODE).toString(),
+                                            "appUpdateReleaseDate" to releaseDate.trim(),
                                             "appUpdateUrl" to updateUrl.trim(),
+                                            "appUpdateSha256" to updateSha256.trim().lowercase(),
                                             "appUpdateMessageAr" to updateMsg.trim(),
                                             "appUpdateMessageEn" to updateMsg.trim()
                                         ),
-                                        "تم نشر التحديث المباشر لجميع اللاعبين!"
+                                        "تم نشر إعدادات التحديث OTA لجميع الأجهزة!"
                                     )
                                 },
                                 modifier = Modifier.fillMaxWidth()
@@ -202,53 +252,186 @@ fun AdminStudioScreen(
                         }
                     }
 
+                    // Maintenance Lock & Branding
                     item {
-                        GameCard3D(accent = RoyalBlue, modifier = Modifier.fillMaxWidth()) {
-                            Text("✏️ تغيير اسم اللعبة وشريط الإعلان الحي", fontWeight = FontWeight.ExtraBold, fontSize = 15.sp)
+                        GameCard3D(accent = if (maintenanceOn) RoyalCrimson else RoyalBlue, modifier = Modifier.fillMaxWidth()) {
+                            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+                                Text("وضع الصيانة (إغلاق اللعبة مؤقتاً)", fontWeight = FontWeight.ExtraBold, fontSize = 14.sp)
+                                Switch(checked = maintenanceOn, onCheckedChange = { maintenanceOn = it })
+                            }
+                            Spacer(Modifier.height(6.dp))
+                            OutlinedTextField(value = maintenanceMsg, onValueChange = { maintenanceMsg = it }, label = { Text("رسالة الصيانة") }, modifier = Modifier.fillMaxWidth())
                             Spacer(Modifier.height(8.dp))
-                            OutlinedTextField(value = appTitleAr, onValueChange = { appTitleAr = it }, label = { Text("اسم التطبيق (يظهر فوراً للجميع)") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                            OutlinedTextField(value = appTitleAr, onValueChange = { appTitleAr = it }, label = { Text("اسم التطبيق") }, singleLine = true, modifier = Modifier.fillMaxWidth())
                             Spacer(Modifier.height(8.dp))
-                            OutlinedTextField(value = announcementAr, onValueChange = { announcementAr = it }, label = { Text("شريط الإعلان أعلى الشاشة (فارغ للإخفاء)") }, modifier = Modifier.fillMaxWidth())
+                            OutlinedTextField(value = announcementAr, onValueChange = { announcementAr = it }, label = { Text("شريط الإعلان الحي (فارغ للإخفاء)") }, modifier = Modifier.fillMaxWidth())
                             Spacer(Modifier.height(10.dp))
-                            Button(
+                            GameButton3D(
+                                text = "حفظ إعدادات النظام والهوية",
+                                icon = Icons.Default.Save,
+                                topColor = RoyalBlue,
+                                bottomColor = Color(0xFF1D4ED8),
+                                lipColor = Color(0xFF1E3A8A),
+                                textColor = Color.White,
                                 onClick = {
                                     vm.adminSaveRemoteConfig(
-                                        mapOf("appTitleAr" to appTitleAr.trim(), "liveAnnouncementAr" to announcementAr.trim(), "liveAnnouncementEn" to announcementAr.trim()),
-                                        "تم تحديث اسم اللعبة والإعلان فوراً للجميع!"
+                                        mapOf(
+                                            "maintenanceMode" to maintenanceOn.toString(),
+                                            "maintenanceMessageAr" to maintenanceMsg.trim(),
+                                            "maintenanceMessageEn" to maintenanceMsg.trim(),
+                                            "appTitleAr" to appTitleAr.trim(),
+                                            "liveAnnouncementAr" to announcementAr.trim(),
+                                            "liveAnnouncementEn" to announcementAr.trim()
+                                        ),
+                                        "تم حفظ إعدادات النظام للجميع فوراً!"
                                     )
                                 },
                                 modifier = Modifier.fillMaxWidth()
-                            ) { Text("حفظ ونشر فوراً", fontWeight = FontWeight.Bold) }
+                            )
                         }
                     }
                 }
 
+                // Tab 1: REAL VISUAL PREVIEW TEMPLATE GALLERY (No Emoji-Only Chips!)
                 1 -> LazyColumn(
-                    modifier = Modifier.fillMaxSize().padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                    modifier = Modifier.fillMaxSize().padding(horizontal = 14.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                    contentPadding = PaddingValues(vertical = 12.dp)
                 ) {
-                    // 1-Tap iPhone iOS 18 Pro Mode + 1,000 Curated Modern Templates Picker!
-                    item {
-                        GameCard3D(accent = IosBlue, modifier = Modifier.fillMaxWidth()) {
-                            Text("🍎 نظام الآيفون iOS 18 Pro + مكتبة الـ 1,000 قالب حديث", fontWeight = FontWeight.ExtraBold, fontSize = 15.sp, color = RoyalGold)
-                            Spacer(Modifier.height(8.dp))
+                    if (state.previousDesignBackup != null) {
+                        item {
                             GameButton3D(
-                                text = if (design.isIosMode) "✅ وضع الآيفون iOS 18 مفعّل الآن" else "🍎 تفعيل نظام الآيفون (iOS 18) بضغطة واحدة",
-                                topColor = IosBlue,
-                                bottomColor = Color(0xFF0051B3),
-                                lipColor = Color(0xFF00387A),
-                                textColor = Color.White,
-                                onClick = { vm.adminApplyPresetNumber(1) },
+                                text = "استعادة التصميم السابق (تراجع فوري)",
+                                icon = Icons.Default.Undo,
+                                topColor = Color(0xFFFBBF24),
+                                bottomColor = Color(0xFFD97706),
+                                lipColor = Color(0xFF92400E),
+                                textColor = Color(0xFF111827),
+                                onClick = { vm.adminUndoLastDesign() },
                                 modifier = Modifier.fillMaxWidth()
                             )
-                            Spacer(Modifier.height(12.dp))
-                            Text("اختر أي قالب حديث من #1 إلى #1000 (ينعكس فوراً على كل اللعبة):", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+
+                    // 1. Visual Game Color Themes Gallery
+                    item {
+                        VisualGallerySection(
+                            title = "قوالب ألوان وهوية اللعبة (معاينة حقيقية)",
+                            subtitle = "اضغط أي تصميم لعرض معاينة كبيرة وتطبيقه فوراً",
+                            items = DesignStudioCatalog.palettes.map { (k, label, c) ->
+                                VisualTemplatePreviewItem("PALETTE", k, label, c)
+                            },
+                            selectedKey = design.paletteKey,
+                            onPreviewTap = { previewingItem = it }
+                        )
+                    }
+
+                    // 2. Visual Backgrounds Gallery
+                    item {
+                        VisualGallerySection(
+                            title = "قوالب الخلفيات المصوّرة",
+                            subtitle = "خلفيات ألعاب احترافية مصممة مع معاينة حية",
+                            items = DesignStudioCatalog.animatedBgs.map { (k, label) ->
+                                VisualTemplatePreviewItem("BG", k, label, RoyalBlue)
+                            },
+                            selectedKey = design.animatedBg,
+                            onPreviewTap = { previewingItem = it }
+                        )
+                    }
+
+                    // 3. Visual Question Card Styles Gallery
+                    item {
+                        VisualGallerySection(
+                            title = "قوالب بطاقات الأسئلة",
+                            subtitle = "معاينة بطاقة السؤال وأزرار الخيارات لكل تصميم",
+                            items = DesignStudioCatalog.questionStyles.map { (k, label) ->
+                                VisualTemplatePreviewItem("QUESTION", k, label, RoyalGold)
+                            },
+                            selectedKey = design.questionStyle,
+                            onPreviewTap = { previewingItem = it }
+                        )
+                    }
+
+                    // 4. Visual Profile Card Styles Gallery
+                    item {
+                        VisualGallerySection(
+                            title = "قوالب تصميم الملف الشخصي",
+                            subtitle = "معاينة بانر وإطار ملف اللاعب",
+                            items = DesignStudioCatalog.profileStyles.map { (k, label) ->
+                                VisualTemplatePreviewItem("PROFILE", k, label, RoyalPurple)
+                            },
+                            selectedKey = design.profileStyle,
+                            onPreviewTap = { previewingItem = it }
+                        )
+                    }
+
+                    // 5. Visual Button Styles Gallery
+                    item {
+                        VisualGallerySection(
+                            title = "قوالب أشكال الأزرار التفاعلية",
+                            subtitle = "معاينة شكل الأزرار واستجابتها داخل اللعبة",
+                            items = DesignStudioCatalog.buttonStyles.map { (k, label) ->
+                                VisualTemplatePreviewItem("BUTTON", k, label, RoyalEmerald)
+                            },
+                            selectedKey = design.buttonStyle,
+                            onPreviewTap = { previewingItem = it }
+                        )
+                    }
+
+                    // 6. Visual Typography Fonts Gallery
+                    item {
+                        VisualGallerySection(
+                            title = "قوالب الخطوط العربية",
+                            subtitle = "مثال حقيقي مكتوب بنفس الخط قبل التطبيق",
+                            items = DesignStudioCatalog.fontStyles.map { (k, label) ->
+                                VisualTemplatePreviewItem("FONT", k, label, RoyalGold)
+                            },
+                            selectedKey = design.fontStyle,
+                            onPreviewTap = { previewingItem = it }
+                        )
+                    }
+
+                    // Custom Gallery Logo / Wallpaper + Dynamic Launcher Icons + 1000 Presets
+                    item {
+                        GameCard3D(accent = RoyalGold, modifier = Modifier.fillMaxWidth()) {
+                            Text("الشعار والخلفية وأيقونة الهاتف + قوالب #1–#1000", fontWeight = FontWeight.ExtraBold, fontSize = 14.sp, color = RoyalGold)
+                            Spacer(Modifier.height(8.dp))
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                                AppLogo3D(size = 54.dp, customLogoUri = state.customLogoUri)
+                                Box(Modifier.weight(1f).height(54.dp).clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surface)) {
+                                    if (!state.customBgUri.isNullOrBlank()) {
+                                        SmartImage(source = state.customBgUri, contentDescription = null, modifier = Modifier.fillMaxSize())
+                                    } else {
+                                        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                                            Text("خلفية القالب النشط", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                        }
+                                    }
+                                }
+                            }
+                            Spacer(Modifier.height(8.dp))
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Button(onClick = onPickHeroLogo, enabled = !state.loading, modifier = Modifier.weight(1f)) { Text("رفع شعار", fontSize = 12.sp) }
+                                Button(onClick = onPickBackgroundImage, enabled = !state.loading, colors = ButtonDefaults.buttonColors(containerColor = RoyalEmerald), modifier = Modifier.weight(1f)) { Text("رفع خلفية", fontSize = 12.sp) }
+                                OutlinedButton(onClick = { vm.adminClearMedia(clearLogo = true, clearBg = true) }) { Text("افتراضي", fontSize = 11.sp) }
+                            }
+                            Spacer(Modifier.height(10.dp))
+                            Text("أيقونة التطبيق على شاشة الهاتف:", fontWeight = FontWeight.Bold, fontSize = 12.sp)
                             Spacer(Modifier.height(6.dp))
+                            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                items(DesignStudioCatalog.launcherIcons) { (key, label, _) ->
+                                    FilterChip(
+                                        selected = design.launcherIcon == key,
+                                        onClick = { vm.adminSaveRemoteConfig(mapOf("launcherIcon" to key), "تم تغيير أيقونة التطبيق!") },
+                                        label = { Text(label, fontSize = 11.sp) }
+                                    )
+                                }
+                            }
+                            Spacer(Modifier.height(10.dp))
                             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 OutlinedTextField(
                                     value = presetInput,
                                     onValueChange = { presetInput = it.filter { c -> c.isDigit() }.take(4) },
-                                    label = { Text("رقم القالب (1-1000)") },
+                                    label = { Text("توليفة سريعة (1-1000)") },
                                     singleLine = true,
                                     modifier = Modifier.weight(1f)
                                 )
@@ -257,204 +440,48 @@ fun AdminStudioScreen(
                                     presetInput = n.toString()
                                     vm.adminApplyPresetNumber(n)
                                 }) { Text("تطبيق") }
+                                OutlinedButton(onClick = {
+                                    val rnd = Random.nextInt(1, 1001)
+                                    presetInput = rnd.toString()
+                                    vm.adminApplyPresetNumber(rnd)
+                                }) { Text("عشوائي") }
                             }
-                            Spacer(Modifier.height(8.dp))
-                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
-                                OutlinedButton(
-                                    onClick = {
-                                        val next = (design.templateNumber - 1).coerceAtLeast(1)
-                                        presetInput = next.toString()
-                                        vm.adminApplyPresetNumber(next)
-                                    },
-                                    modifier = Modifier.weight(1f)
-                                ) { Text("◀ السابق", fontSize = 11.sp) }
-                                Button(
-                                    onClick = {
-                                        val rnd = Random.nextInt(1, 1001)
-                                        presetInput = rnd.toString()
-                                        vm.adminApplyPresetNumber(rnd)
-                                    },
-                                    colors = ButtonDefaults.buttonColors(containerColor = RoyalPurple),
-                                    modifier = Modifier.weight(1.3f)
-                                ) { Text("🎲 عشوائي", fontSize = 11.sp, fontWeight = FontWeight.Bold) }
-                                OutlinedButton(
-                                    onClick = {
-                                        val next = (design.templateNumber + 1).coerceAtMost(1000)
-                                        presetInput = next.toString()
-                                        vm.adminApplyPresetNumber(next)
-                                    },
-                                    modifier = Modifier.weight(1f)
-                                ) { Text("التالي ▶", fontSize = 11.sp) }
-                            }
-                        }
-                    }
-
-                    // Dynamic Home Screen Launcher Icons + Custom Logo & Background Gallery Upload
-                    item {
-                        GameCard3D(accent = RoyalGold, modifier = Modifier.fillMaxWidth()) {
-                            Text("🖼️ الشعار، الخلفية، وتغيير أيقونة التطبيق على الهاتف", fontWeight = FontWeight.ExtraBold, fontSize = 15.sp, color = RoyalGold)
-                            Spacer(Modifier.height(10.dp))
-                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                                AppLogo3D(size = 60.dp, customLogoUri = state.customLogoUri)
-                                Box(Modifier.weight(1f).height(60.dp).clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surface)) {
-                                    if (!state.customBgUri.isNullOrBlank()) {
-                                        SmartImage(source = state.customBgUri, contentDescription = null, modifier = Modifier.fillMaxSize())
-                                    } else {
-                                        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                                            Text("الخلفية الافتراضية", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                        }
-                                    }
-                                }
-                            }
-                            Spacer(Modifier.height(8.dp))
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Button(onClick = onPickHeroLogo, enabled = !state.loading, modifier = Modifier.weight(1f)) { Text("تغيير الشعار", fontSize = 12.sp) }
-                                OutlinedButton(onClick = { vm.adminClearMedia(clearLogo = true) }) { Text("افتراضي", fontSize = 11.sp) }
-                            }
-                            Spacer(Modifier.height(6.dp))
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Button(onClick = onPickBackgroundImage, enabled = !state.loading, colors = ButtonDefaults.buttonColors(containerColor = RoyalEmerald), modifier = Modifier.weight(1f)) { Text("تغيير الخلفية", fontSize = 12.sp) }
-                                OutlinedButton(onClick = { vm.adminClearMedia(clearBg = true) }) { Text("إزالة", fontSize = 11.sp) }
-                            }
-                            Spacer(Modifier.height(10.dp))
-                            Text("📱 أيقونة التطبيق على شاشة الهاتف:", fontWeight = FontWeight.Bold, fontSize = 13.sp)
-                            Spacer(Modifier.height(6.dp))
-                            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                items(DesignStudioCatalog.launcherIcons) { (key, label, _) ->
-                                    FilterChip(
-                                        selected = design.launcherIcon == key,
-                                        onClick = { vm.adminSaveRemoteConfig(mapOf("launcherIcon" to key), "تم تغيير أيقونة التطبيق على شاشة الهاتف!") },
-                                        label = { Text(label, fontSize = 11.sp) }
-                                    )
-                                }
-                            }
-                        }
-                    }
-
-                    // Per-Part Modular Selectors (Colors, Fonts, Questions, Profile, Rooms, Backgrounds)
-                    item {
-                        ModularChipSelectorCard(
-                            title = "🎨 لوحات الألوان الحديثة (12 لوحة)",
-                            options = DesignStudioCatalog.palettes.map { it.first to it.second },
-                            selectedKey = design.paletteKey,
-                            onSelect = { key -> vm.adminSaveRemoteConfig(mapOf("uiTemplate" to key, "iosMode" to (key == "IOS_IPHONE").toString())) }
-                        )
-                    }
-                    item {
-                        ModularChipSelectorCard(
-                            title = "🔤 خطوط التطبيق الحديثة (8 خطوط)",
-                            options = DesignStudioCatalog.fontStyles,
-                            selectedKey = design.fontStyle,
-                            onSelect = { key -> vm.adminSaveRemoteConfig(mapOf("fontStyle" to key)) }
-                        )
-                    }
-                    item {
-                        ModularChipSelectorCard(
-                            title = "❓ قوالب بطاقات الأسئلة (10 قوالب)",
-                            options = DesignStudioCatalog.questionStyles,
-                            selectedKey = design.questionStyle,
-                            onSelect = { key -> vm.adminSaveRemoteConfig(mapOf("questionTemplate" to key)) }
-                        )
-                    }
-                    item {
-                        ModularChipSelectorCard(
-                            title = "👤 قوالب الملف الشخصي (8 قوالب)",
-                            options = DesignStudioCatalog.profileStyles,
-                            selectedKey = design.profileStyle,
-                            onSelect = { key -> vm.adminSaveRemoteConfig(mapOf("profileTemplate" to key)) }
-                        )
-                    }
-                    item {
-                        ModularChipSelectorCard(
-                            title = "🎙️ قوالب الغرف (8 قوالب)",
-                            options = DesignStudioCatalog.roomStyles,
-                            selectedKey = design.roomStyle,
-                            onSelect = { key -> vm.adminSaveRemoteConfig(mapOf("roomTemplate" to key)) }
-                        )
-                    }
-                    item {
-                        ModularChipSelectorCard(
-                            title = "🎬 الخلفيات المتحركة (10 خلفيات)",
-                            options = DesignStudioCatalog.animatedBgs,
-                            selectedKey = design.animatedBg,
-                            onSelect = { key -> vm.adminSaveRemoteConfig(mapOf("animatedBg" to key)) }
-                        )
-                    }
-
-                    // Live Home Layout Reorderer
-                    item {
-                        val sectionLabels = mapOf(
-                            "ANNOUNCEMENT" to "📢 شريط الإعلانات",
-                            "PROFILE" to "👤 بطاقة اللاعب والمستوى",
-                            "ARENA" to "🎮 أزرار الساحة والغرف",
-                            "SPECTATE" to "👁 المباريات المتاحة للمشاهدة",
-                            "CHALLENGES" to "⚡ التحديات والغرفة النشطة"
-                        )
-                        GameCard3D(accent = RoyalEmerald, modifier = Modifier.fillMaxWidth()) {
-                            Text("🧩 ترتيب أقسام الصفحة الرئيسية للجميع", fontWeight = FontWeight.ExtraBold, fontSize = 15.sp)
-                            Spacer(Modifier.height(8.dp))
-                            layoutOrder.forEachIndexed { idx, key ->
-                                Surface(shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.surface, modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp)) {
-                                    Row(Modifier.padding(horizontal = 10.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                                        Text("${idx + 1}. ${sectionLabels[key] ?: key}", fontWeight = FontWeight.Bold, fontSize = 13.sp, modifier = Modifier.weight(1f))
-                                        IconButton(onClick = {
-                                            if (idx > 0) {
-                                                val m = layoutOrder.toMutableList(); val t = m[idx - 1]; m[idx - 1] = m[idx]; m[idx] = t; layoutOrder = m
-                                            }
-                                        }, enabled = idx > 0) { Icon(Icons.Default.KeyboardArrowUp, contentDescription = null) }
-                                        IconButton(onClick = {
-                                            if (idx < layoutOrder.lastIndex) {
-                                                val m = layoutOrder.toMutableList(); val t = m[idx + 1]; m[idx + 1] = m[idx]; m[idx] = t; layoutOrder = m
-                                            }
-                                        }, enabled = idx < layoutOrder.lastIndex) { Icon(Icons.Default.KeyboardArrowDown, contentDescription = null) }
-                                    }
-                                }
-                            }
-                            Spacer(Modifier.height(8.dp))
-                            Button(
-                                onClick = { vm.adminSaveRemoteConfig(mapOf("homeLayoutOrder" to layoutOrder.joinToString(",")), "تم تحديث ترتيب اللعبة للجميع!") },
-                                modifier = Modifier.fillMaxWidth()
-                            ) { Text("حفظ ترتيب الصفحة الرئيسية للجميع", fontWeight = FontWeight.Bold) }
                         }
                     }
                 }
 
+                // Tab 2: Users, Outdated Devices & Reports Queue
                 2 -> LazyColumn(
-                    modifier = Modifier.fillMaxSize().padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                    modifier = Modifier.fillMaxSize().padding(horizontal = 14.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                    contentPadding = PaddingValues(vertical = 12.dp)
                 ) {
-                    // 1. Live Reports Queue (Warn / Ban / Delete Target User directly!)
-                    item {
-                        Text("🚩 البلاغات الواردة (${state.adminReports.size})", fontWeight = FontWeight.ExtraBold, fontSize = 16.sp, color = RoyalCrimson)
-                    }
-                    if (state.adminReports.isEmpty()) {
-                        item { Text("لا توجد بلاغات حالياً — المجتمع نظيف!", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant) }
-                    } else {
+                    if (state.adminReports.isNotEmpty()) {
+                        item {
+                            Text("طابور البلاغات الواردة (${openReps} مفتوح)", fontWeight = FontWeight.ExtraBold, color = RoyalCrimson, fontSize = 15.sp)
+                        }
                         items(state.adminReports, key = { it.id }) { rep ->
-                            Card(shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth()) {
-                                Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                                        Text("${rep.targetType} • ${rep.reason}", fontWeight = FontWeight.ExtraBold, fontSize = 14.sp)
-                                        Text(rep.status, fontSize = 11.sp, fontWeight = FontWeight.Bold, color = if (rep.status == "OPEN") RoyalCrimson else RoyalEmerald)
+                            GameCard3D(accent = if (rep.status == "OPEN") RoyalCrimson else RoyalEmerald, modifier = Modifier.fillMaxWidth()) {
+                                Text("النوع: ${rep.targetType} • الحالة: ${rep.status}", fontWeight = FontWeight.Bold, fontSize = 12.sp, color = RoyalGold)
+                                Text("السبب: ${rep.reason}", fontWeight = FontWeight.ExtraBold, fontSize = 14.sp)
+                                if (rep.details.isNotBlank()) Text(rep.details, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Spacer(Modifier.height(8.dp))
+                                Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
+                                    if (rep.targetType == "USER" && rep.targetId.isNotBlank()) {
+                                        Button(
+                                            onClick = { warnTargetUser = rep.targetId to rep.targetId },
+                                            colors = ButtonDefaults.buttonColors(containerColor = RoyalGold),
+                                            modifier = Modifier.weight(1f)
+                                        ) { Text("تحذير", fontSize = 11.sp, color = Color.Black, fontWeight = FontWeight.Bold) }
+                                        Button(
+                                            onClick = { deleteTargetUser = rep.targetId to rep.targetId },
+                                            colors = ButtonDefaults.buttonColors(containerColor = RoyalCrimson),
+                                            modifier = Modifier.weight(1f)
+                                        ) { Text("حذف الحساب", fontSize = 11.sp, color = Color.White, fontWeight = FontWeight.Bold) }
                                     }
-                                    if (rep.details.isNotBlank()) Text(rep.details, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                    Text("المُبلَّغ عنه: ${rep.targetId}", fontSize = 11.sp, color = RoyalGold)
-                                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                        if (rep.targetType == "USER" && rep.targetId.isNotBlank()) {
-                                            OutlinedButton(
-                                                onClick = { warnTargetUser = rep.targetId to rep.targetId },
-                                                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp)
-                                            ) { Text("⚠️ تحذير", fontSize = 11.sp) }
-                                            Button(
-                                                onClick = { deleteTargetUser = rep.targetId to rep.targetId },
-                                                colors = ButtonDefaults.buttonColors(containerColor = RoyalCrimson),
-                                                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp)
-                                            ) { Text("🗑️ حذف", fontSize = 11.sp) }
-                                        }
-                                        if (rep.status == "OPEN") {
-                                            TextButton(onClick = { vm.adminResolveReport(rep.id, "RESOLVED") }) {
-                                                Text("✅ إغلاق", fontSize = 11.sp, color = RoyalEmerald)
-                                            }
+                                    if (rep.status == "OPEN") {
+                                        OutlinedButton(onClick = { vm.adminResolveReport(rep.id, "RESOLVED") }, modifier = Modifier.weight(1f)) {
+                                            Text("إغلاق البلاغ", fontSize = 11.sp)
                                         }
                                     }
                                 }
@@ -462,71 +489,88 @@ fun AdminStudioScreen(
                         }
                     }
 
-                    // 2. Full Users Directory (Count, Email, IP, DOB, Warnings, Warn / Ban / Delete)
                     item {
-                        Spacer(Modifier.height(6.dp))
-                        Text("👥 جميع مستخدمي اللعبة (${state.adminUsers.size})", fontWeight = FontWeight.ExtraBold, fontSize = 16.sp, color = RoyalGold)
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                            Text("اللاعبون والأجهزة ($totalUsers)", fontWeight = FontWeight.ExtraBold, color = RoyalGold, fontSize = 15.sp)
+                            FilterChip(
+                                selected = showOutdatedOnly,
+                                onClick = { showOutdatedOnly = !showOutdatedOnly },
+                                label = { Text("إصدار قديم فقط ($outdatedUsersCount)", fontSize = 11.sp) }
+                            )
+                        }
                         Spacer(Modifier.height(6.dp))
                         OutlinedTextField(
                             value = userSearch,
                             onValueChange = { userSearch = it },
-                            placeholder = { Text("بحث بالاسم، اليوزر، الإيميل، أو الـ IP...") },
+                            leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
+                            placeholder = { Text("ابحث بالاسم، اليوزر، الإيميل، IP أو الجهاز...") },
                             singleLine = true,
+                            shape = RoundedCornerShape(14.dp),
                             modifier = Modifier.fillMaxWidth()
                         )
                     }
+
                     val filteredUsers = state.adminUsers.filter { u ->
-                        val q = userSearch.trim().lowercase()
-                        q.isBlank() || u.displayName.lowercase().contains(q) ||
-                            (u.username?.lowercase()?.contains(q) == true) ||
-                            u.email.lowercase().contains(q) || u.lastIp.contains(q)
+                        val matchesOutdated = !showOutdatedOnly || u.appVersionCode < targetCode
+                        val q = userSearch.trim()
+                        val matchesQuery = q.isBlank() ||
+                            u.displayName.contains(q, ignoreCase = true) ||
+                            (u.username?.contains(q, ignoreCase = true) == true) ||
+                            u.email.contains(q, ignoreCase = true) ||
+                            u.lastIp.contains(q, ignoreCase = true) ||
+                            u.deviceModel.contains(q, ignoreCase = true)
+                        matchesOutdated && matchesQuery
                     }
-                    items(filteredUsers, key = { it.uid }) { u: AdminUserItem ->
-                        val isOwner = u.email.equals("pendragonartoriasama@gmail.com", ignoreCase = true)
-                        Card(shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth()) {
-                            Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-                                    Text("${u.displayName} (@${u.username ?: "-"})", fontWeight = FontWeight.ExtraBold, fontSize = 14.sp)
-                                    Text("Lv.${u.level} • ${u.wins}W/${u.losses}L", fontSize = 11.sp, color = RoyalGold, fontWeight = FontWeight.Bold)
+
+                    items(filteredUsers, key = { it.uid }) { u ->
+                        val isOutdated = u.appVersionCode < targetCode
+                        GameCard3D(accent = if (u.isBanned) RoyalCrimson else if (isOutdated) RoyalGold else RoyalEmerald, modifier = Modifier.fillMaxWidth()) {
+                            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                                Column(Modifier.weight(1f)) {
+                                    Text(u.displayName, fontWeight = FontWeight.ExtraBold, fontSize = 15.sp)
+                                    Text("@${u.username ?: "..."} • Lv.${u.level} • ${u.wins} فوز / ${u.losses} خسارة", fontSize = 12.sp, color = RoyalGold)
+                                    if (u.email.isNotBlank()) Text("البريد: ${u.email}", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    if (u.lastIp.isNotBlank()) Text("IP: ${u.lastIp}", fontSize = 11.sp, color = RoyalBlue)
+                                    Text(
+                                        "الإصدار: ${if (u.appVersionName.isNotBlank()) "v${u.appVersionName} (${u.appVersionCode})" else "قديم/غير مسجل"} • الجهاز: ${u.deviceModel.ifBlank { "Android" }}",
+                                        fontSize = 11.sp,
+                                        color = if (isOutdated) RoyalCrimson else RoyalEmerald,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                    if (u.birthDate.isNotBlank()) Text("الميلاد: ${u.birthDate} • تحذيرات: ${u.warningsCount}", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 }
-                                Text("📧 ${u.email.ifBlank { "غير مسجل بعد" }}", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                Text(
-                                    "🌐 IP: ${u.lastIp.ifBlank { "—" }} • 🎂 ${u.birthDate.ifBlank { "—" }} • ⚠️ تحذيرات: ${u.warningsCount}",
-                                    fontSize = 11.sp,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                                if (!isOwner) {
-                                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(top = 6.dp)) {
-                                        OutlinedButton(
-                                            onClick = { warnTargetUser = u.uid to u.displayName },
-                                            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)
-                                        ) { Text("⚠️ تحذير", fontSize = 11.sp) }
-                                        Button(
-                                            onClick = { vm.adminToggleBan(u.uid, !u.isBanned, "مخالفة قوانين اللعبة") },
-                                            colors = ButtonDefaults.buttonColors(containerColor = if (u.isBanned) RoyalEmerald else RoyalGold, contentColor = Color(0xFF111827)),
-                                            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)
-                                        ) { Text(if (u.isBanned) "فك حظر" else "حظر", fontSize = 11.sp, fontWeight = FontWeight.Bold) }
-                                        Button(
-                                            onClick = { deleteTargetUser = u.uid to u.displayName },
-                                            colors = ButtonDefaults.buttonColors(containerColor = RoyalCrimson),
-                                            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)
-                                        ) { Text("🗑️ حذف", fontSize = 11.sp) }
-                                    }
+                            }
+                            Spacer(Modifier.height(8.dp))
+                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
+                                OutlinedButton(onClick = { warnTargetUser = u.uid to u.displayName }, modifier = Modifier.weight(1f)) {
+                                    Text("تحذير", fontSize = 11.sp, color = RoyalGold)
                                 }
+                                Button(
+                                    onClick = { vm.adminToggleBan(u.uid, !u.isBanned, "تم الحظر من قبل إدارة اللعبة") },
+                                    colors = ButtonDefaults.buttonColors(containerColor = if (u.isBanned) RoyalEmerald else RoyalBlue),
+                                    modifier = Modifier.weight(1f)
+                                ) { Text(if (u.isBanned) "فك حظر" else "حظر", fontSize = 11.sp, color = Color.White) }
+                                Button(
+                                    onClick = { deleteTargetUser = u.uid to u.displayName },
+                                    colors = ButtonDefaults.buttonColors(containerColor = RoyalCrimson),
+                                    modifier = Modifier.weight(1f)
+                                ) { Text("حذف", fontSize = 11.sp, color = Color.White) }
                             }
                         }
                     }
                 }
 
+                // Tab 3: Broadcast, Questions & Active Rooms
                 3 -> LazyColumn(
-                    modifier = Modifier.fillMaxSize().padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                    modifier = Modifier.fillMaxSize().padding(horizontal = 14.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                    contentPadding = PaddingValues(vertical = 12.dp)
                 ) {
                     item {
                         GameCard3D(accent = RoyalGold, modifier = Modifier.fillMaxWidth()) {
-                            Text("📣 إرسال إشعار فوري لجميع اللاعبين", fontWeight = FontWeight.ExtraBold, fontSize = 15.sp)
-                            Spacer(Modifier.height(6.dp))
-                            OutlinedTextField(value = broadcastTitle, onValueChange = { broadcastTitle = it }, label = { Text("عنوان الإشعار") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                            Text("إرسال إشعار فوري لجميع اللاعبين", fontWeight = FontWeight.ExtraBold, fontSize = 15.sp, color = RoyalGold)
+                            Spacer(Modifier.height(8.dp))
+                            OutlinedTextField(value = broadcastTitle, onValueChange = { broadcastTitle = it }, label = { Text("عنوان الإشعار") }, modifier = Modifier.fillMaxWidth())
                             Spacer(Modifier.height(6.dp))
                             OutlinedTextField(value = broadcastBody, onValueChange = { broadcastBody = it }, label = { Text("نص الإشعار") }, modifier = Modifier.fillMaxWidth())
                             Spacer(Modifier.height(8.dp))
@@ -534,57 +578,66 @@ fun AdminStudioScreen(
                                 onClick = {
                                     if (broadcastTitle.isNotBlank() && broadcastBody.isNotBlank()) {
                                         vm.adminBroadcast(broadcastTitle, broadcastBody)
-                                        broadcastTitle = ""; broadcastBody = ""
+                                        broadcastTitle = ""
+                                        broadcastBody = ""
                                     }
                                 },
                                 modifier = Modifier.fillMaxWidth()
-                            ) { Text("إرسال للجميع الآن", fontWeight = FontWeight.Bold) }
+                            ) { Text("إرسال للجميع الآن") }
                         }
                     }
 
                     item {
                         GameCard3D(accent = RoyalEmerald, modifier = Modifier.fillMaxWidth()) {
-                            Text("➕ إضافة سؤال حي فوري (${state.adminQuestions.size} مضاف)", fontWeight = FontWeight.ExtraBold, fontSize = 15.sp)
+                            Text("إضافة سؤال جديد إلى السحابة فوراً", fontWeight = FontWeight.ExtraBold, fontSize = 15.sp, color = RoyalEmerald)
                             Spacer(Modifier.height(6.dp))
-                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                val cats = listOf("religious_islamic", "sports_football", "general_culture", "philosophy_deep", "psychology", "science_tech", "history_geo", "logic_puzzles")
+                                items(cats) { c ->
+                                    FilterChip(selected = qCat == c, onClick = { qCat = c }, label = { Text(DesignStudioCatalog.arabicCategoryName(c), fontSize = 11.sp) })
+                                }
+                            }
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 listOf("easy" to "سهل", "medium" to "متوسط", "very_hard" to "صعب جداً").forEach { (d, lbl) ->
                                     FilterChip(selected = qDiff == d, onClick = { qDiff = d }, label = { Text(lbl, fontSize = 11.sp) })
                                 }
                             }
-                            Spacer(Modifier.height(6.dp))
-                            OutlinedTextField(value = qCat, onValueChange = { qCat = it }, label = { Text("القسم (religious_islamic / sports_football...)") }, singleLine = true, modifier = Modifier.fillMaxWidth())
                             OutlinedTextField(value = qText, onValueChange = { qText = it }, label = { Text("نص السؤال") }, modifier = Modifier.fillMaxWidth())
-                            OutlinedTextField(value = qOpt0, onValueChange = { qOpt0 = it }, label = { Text("الخيار 1") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-                            OutlinedTextField(value = qOpt1, onValueChange = { qOpt1 = it }, label = { Text("الخيار 2") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-                            OutlinedTextField(value = qOpt2, onValueChange = { qOpt2 = it }, label = { Text("الخيار 3") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-                            OutlinedTextField(value = qOpt3, onValueChange = { qOpt3 = it }, label = { Text("الخيار 4") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                Text("الصحيح:", fontWeight = FontWeight.Bold, fontSize = 12.sp)
-                                (0..3).forEach { i -> FilterChip(selected = qCorrect == i, onClick = { qCorrect = i }, label = { Text("${i + 1}") }) }
+                            OutlinedTextField(value = qOpt0, onValueChange = { qOpt0 = it }, label = { Text("خيار 1") }, modifier = Modifier.fillMaxWidth())
+                            OutlinedTextField(value = qOpt1, onValueChange = { qOpt1 = it }, label = { Text("خيار 2") }, modifier = Modifier.fillMaxWidth())
+                            OutlinedTextField(value = qOpt2, onValueChange = { qOpt2 = it }, label = { Text("خيار 3") }, modifier = Modifier.fillMaxWidth())
+                            OutlinedTextField(value = qOpt3, onValueChange = { qOpt3 = it }, label = { Text("خيار 4") }, modifier = Modifier.fillMaxWidth())
+                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                                Text("الصحيح:", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                                (0..3).forEach { idx ->
+                                    FilterChip(selected = qCorrect == idx, onClick = { qCorrect = idx }, label = { Text("${idx + 1}") })
+                                }
                             }
-                            OutlinedTextField(value = qExplain, onValueChange = { qExplain = it }, label = { Text("التفسير (اختياري)") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                            OutlinedTextField(value = qExplain, onValueChange = { qExplain = it }, label = { Text("تفسير الإجابة") }, modifier = Modifier.fillMaxWidth())
                             Spacer(Modifier.height(8.dp))
                             Button(
                                 onClick = {
                                     if (qText.isNotBlank() && qOpt0.isNotBlank() && qOpt1.isNotBlank()) {
-                                        vm.adminAddQuestion(qCat.trim(), qDiff, qText, listOf(qOpt0, qOpt1, qOpt2, qOpt3), qCorrect, qExplain)
+                                        vm.adminAddQuestion(qCat, qDiff, qText, listOf(qOpt0, qOpt1, qOpt2.ifBlank { "—" }, qOpt3.ifBlank { "—" }), qCorrect, qExplain)
                                         qText = ""; qOpt0 = ""; qOpt1 = ""; qOpt2 = ""; qOpt3 = ""; qExplain = ""
                                     }
                                 },
                                 modifier = Modifier.fillMaxWidth()
-                            ) { Text("نشر السؤال فوراً", fontWeight = FontWeight.Bold) }
+                            ) { Text("نشر السؤال في بنك الأسئلة") }
                         }
                     }
 
-                    item { Text("🎙 الغرف النشطة (${state.adminRooms.size})", fontWeight = FontWeight.ExtraBold, fontSize = 15.sp, color = RoyalGold) }
+                    item { Text("الغرف النشطة (${state.adminRooms.size})", fontWeight = FontWeight.ExtraBold, color = RoyalGold) }
                     items(state.adminRooms, key = { it.id }) { room ->
-                        Card(shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth()) {
-                            Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                        GameCard3D(accent = RoyalBlue, modifier = Modifier.fillMaxWidth()) {
+                            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                                 Column(Modifier.weight(1f)) {
                                     Text("${room.name} (${room.code})", fontWeight = FontWeight.Bold)
-                                    Text("${room.members.size}/${room.maxPlayers} لاعب • 👁 ${room.spectatorIds.size}", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    Text("${room.members.size}/${room.maxPlayers} لاعب • ${DesignStudioCatalog.arabicCategoryName(room.categoryId)}", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 }
-                                TextButton(onClick = { vm.adminCloseRoom(room.id) }) { Text("إغلاق", color = RoyalCrimson, fontWeight = FontWeight.Bold) }
+                                Button(onClick = { vm.adminCloseRoom(room.id) }, colors = ButtonDefaults.buttonColors(containerColor = RoyalCrimson)) {
+                                    Text("إغلاق", color = Color.White, fontSize = 11.sp)
+                                }
                             }
                         }
                     }
@@ -593,43 +646,57 @@ fun AdminStudioScreen(
         }
     }
 
-    // Warn User Dialog
+    // Large Visual Template Preview Dialog
+    previewingItem?.let { item ->
+        VisualTemplatePreviewDialog(
+            item = item,
+            canUndo = state.previousDesignBackup != null,
+            onApply = {
+                val updates: Map<String, Any> = when (item.category) {
+                    "PALETTE" -> mapOf("uiTemplate" to item.key, "iosMode" to (item.key == "IOS_IPHONE").toString())
+                    "BG" -> mapOf("animatedBg" to item.key)
+                    "QUESTION" -> mapOf("questionTemplate" to item.key)
+                    "PROFILE" -> mapOf("profileTemplate" to item.key)
+                    "BUTTON" -> mapOf("buttonStyle" to item.key)
+                    "FONT" -> mapOf("fontStyle" to item.key)
+                    else -> emptyMap()
+                }
+                if (updates.isNotEmpty()) {
+                    vm.adminSaveRemoteConfig(updates, "تم تطبيق القالب (${item.title}) فوراً على اللعبة!")
+                }
+            },
+            onUndo = { vm.adminUndoLastDesign() },
+            onDismiss = { previewingItem = null }
+        )
+    }
+
     warnTargetUser?.let { (uid, name) ->
         AlertDialog(
             onDismissRequest = { warnTargetUser = null },
-            title = { Text("⚠️ إرسال تحذير رسمي إلى $name") },
+            title = { Text("إرسال تحذير رسمي إلى $name") },
             text = {
-                OutlinedTextField(
-                    value = warnReasonInput,
-                    onValueChange = { warnReasonInput = it },
-                    label = { Text("سبب التحذير") },
-                    modifier = Modifier.fillMaxWidth()
-                )
+                OutlinedTextField(value = warnReasonInput, onValueChange = { warnReasonInput = it }, label = { Text("سبب التحذير") }, modifier = Modifier.fillMaxWidth())
             },
             confirmButton = {
                 Button(onClick = {
                     vm.adminWarnUser(uid, warnReasonInput)
                     warnTargetUser = null
-                }) { Text("إرسال التحذير") }
+                }, colors = ButtonDefaults.buttonColors(containerColor = RoyalGold)) { Text("إرسال التحذير", color = Color.Black, fontWeight = FontWeight.Bold) }
             },
             dismissButton = { TextButton(onClick = { warnTargetUser = null }) { Text("إلغاء") } }
         )
     }
 
-    // Confirm Delete User Dialog
     deleteTargetUser?.let { (uid, name) ->
         AlertDialog(
             onDismissRequest = { deleteTargetUser = null },
-            title = { Text("🗑️ تأكيد حذف الحساب نهائياً") },
-            text = { Text("هل أنت متأكد من حذف حساب ($name) نهائياً من اللعبة؟ لا يمكن التراجع عن هذا الإجراء.") },
+            title = { Text("حذف حساب نهائي") },
+            text = { Text("هل أنت متأكد من حذف حساب ($name) نهائياً؟ لا يمكن التراجع عن هذا الإجراء.") },
             confirmButton = {
-                Button(
-                    colors = ButtonDefaults.buttonColors(containerColor = RoyalCrimson),
-                    onClick = {
-                        vm.adminDeleteUser(uid)
-                        deleteTargetUser = null
-                    }
-                ) { Text("حذف نهائياً") }
+                Button(onClick = {
+                    vm.adminDeleteUser(uid)
+                    deleteTargetUser = null
+                }, colors = ButtonDefaults.buttonColors(containerColor = RoyalCrimson)) { Text("حذف نهائي", color = Color.White, fontWeight = FontWeight.Bold) }
             },
             dismissButton = { TextButton(onClick = { deleteTargetUser = null }) { Text("إلغاء") } }
         )
@@ -640,35 +707,13 @@ fun AdminStudioScreen(
 private fun AdminKpiChip(label: String, value: String, color: Color, modifier: Modifier = Modifier) {
     Surface(
         shape = RoundedCornerShape(14.dp),
-        color = color.copy(alpha = 0.16f),
-        border = BorderStroke(1.dp, color.copy(alpha = 0.55f)),
+        color = color.copy(alpha = 0.14f),
+        border = androidx.compose.foundation.BorderStroke(1.dp, color.copy(alpha = 0.45f)),
         modifier = modifier
     ) {
-        Column(Modifier.padding(vertical = 8.dp, horizontal = 6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(value, fontWeight = FontWeight.ExtraBold, fontSize = 18.sp, color = color)
-            Text(label, fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurface)
-        }
-    }
-}
-
-@Composable
-private fun ModularChipSelectorCard(
-    title: String,
-    options: List<Pair<String, String>>,
-    selectedKey: String,
-    onSelect: (String) -> Unit
-) {
-    GameCard3D(accent = MaterialTheme.colorScheme.primary, modifier = Modifier.fillMaxWidth()) {
-        Text(title, fontWeight = FontWeight.ExtraBold, fontSize = 14.sp)
-        Spacer(Modifier.height(8.dp))
-        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            items(options, key = { it.first }) { (key, label) ->
-                FilterChip(
-                    selected = selectedKey == key,
-                    onClick = { onSelect(key) },
-                    label = { Text(label, fontSize = 11.sp, fontWeight = if (selectedKey == key) FontWeight.Bold else FontWeight.Normal) }
-                )
-            }
+        Column(modifier = Modifier.padding(vertical = 8.dp, horizontal = 6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(value, fontWeight = FontWeight.ExtraBold, fontSize = 17.sp, color = color)
+            Text(label, fontSize = 10.sp, fontWeight = FontWeight.Bold)
         }
     }
 }

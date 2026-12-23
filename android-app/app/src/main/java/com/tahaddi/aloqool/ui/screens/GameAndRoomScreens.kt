@@ -5,6 +5,7 @@ import android.content.ClipboardManager
 import android.content.Context
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -816,26 +817,55 @@ fun MatchScreen(state: UiState, vm: GameViewModel, onRequestMicPermission: () ->
             }
         }
 
-        // Scoreboard Header
-        Card(shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth()) {
+        // Scoreboard Arena VS Header (Avatars + Level Badges + Glowing Active Turn Indicator)
+        Card(
+            shape = RoundedCornerShape(20.dp),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f)),
+            border = BorderStroke(1.2.dp, RoyalGold.copy(alpha = 0.45f)),
+            modifier = Modifier.fillMaxWidth()
+        ) {
             Row(
-                modifier = Modifier.fillMaxWidth().padding(12.dp),
-                horizontalArrangement = Arrangement.SpaceEvenly
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 12.dp),
+                horizontalArrangement = Arrangement.SpaceEvenly,
+                verticalAlignment = Alignment.CenterVertically
             ) {
                 match.players.forEach { p ->
                     val active = turn?.playerId == p.userId
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Box(
-                            modifier = Modifier
-                                .clip(CircleShape)
-                                .background(if (active) RoyalGold.copy(alpha = 0.25f) else Color.Transparent)
-                                .padding(3.dp)
-                        ) {
-                            PlayerAvatar(p.photoUrl, p.displayName, 44)
+                    Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.weight(1f)) {
+                        Box(contentAlignment = Alignment.BottomCenter) {
+                            Box(
+                                modifier = Modifier
+                                    .clip(CircleShape)
+                                    .background(if (active) RoyalGold.copy(alpha = 0.28f) else Color.Transparent)
+                                    .border(if (active) 2.5.dp else 1.dp, if (active) RoyalGold else Color.Gray.copy(alpha = 0.4f), CircleShape)
+                                    .padding(3.dp)
+                            ) {
+                                PlayerAvatar(p.photoUrl, p.displayName, if (active) 50 else 44)
+                            }
+                            Surface(
+                                shape = RoundedCornerShape(8.dp),
+                                color = if (active) RoyalGold else MaterialTheme.colorScheme.surfaceVariant
+                            ) {
+                                Text(
+                                    "Lv.${p.level}",
+                                    fontSize = 9.sp,
+                                    fontWeight = FontWeight.ExtraBold,
+                                    color = if (active) Color.Black else MaterialTheme.colorScheme.onSurface,
+                                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp)
+                                )
+                            }
                         }
+                        Spacer(Modifier.height(4.dp))
                         Text(p.displayName, fontWeight = FontWeight.Bold, fontSize = 12.sp, maxLines = 1)
-                        Text("${p.score} pts", fontWeight = FontWeight.ExtraBold, fontSize = 16.sp, color = RoyalGold)
-                        if (!p.connected) {
+                        Text("${p.score} ${tr(lang, "نقطة", "pts")}", fontWeight = FontWeight.ExtraBold, fontSize = 16.sp, color = if (active) RoyalGold else RoyalEmerald)
+                        if (active) {
+                            Text(
+                                tr(lang, "الدور الحالي", "ACTIVE TURN"),
+                                fontSize = 9.sp,
+                                fontWeight = FontWeight.ExtraBold,
+                                color = RoyalGold
+                            )
+                        } else if (!p.connected) {
                             Text(tr(lang, "منقطع...", "Offline..."), fontSize = 10.sp, color = RoyalCrimson)
                         }
                     }
@@ -843,48 +873,90 @@ fun MatchScreen(state: UiState, vm: GameViewModel, onRequestMicPermission: () ->
             }
         }
 
-        // Countdown Timer Bar
+        // Countdown Timer Bar + Round & Category Info
         val progress = (state.turnRemainingSeconds.toFloat() / match.timeLimitSeconds.coerceAtLeast(1)).coerceIn(0f, 1f)
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text(
-                "${tr(lang, "الجولة", "Round")} ${turn?.roundNumber ?: match.roundNumber}/${match.roundsPerPlayer}",
-                fontWeight = FontWeight.Bold
-            )
-            Text(
-                "⏱ ${state.turnRemainingSeconds}s",
-                fontWeight = FontWeight.ExtraBold,
-                color = if (state.turnRemainingSeconds <= 5) RoyalCrimson else RoyalGold
-            )
+        val timerColor = when {
+            state.turnRemainingSeconds <= 5 -> RoyalCrimson
+            state.turnRemainingSeconds <= 10 -> RoyalGold
+            else -> RoyalEmerald
+        }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                Surface(shape = RoundedCornerShape(10.dp), color = MaterialTheme.colorScheme.surfaceVariant) {
+                    Text(
+                        "${tr(lang, "الجولة", "Round")} ${turn?.roundNumber ?: match.roundNumber}/${match.roundsPerPlayer}",
+                        fontWeight = FontWeight.ExtraBold,
+                        fontSize = 12.sp,
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                    )
+                }
+                Surface(shape = RoundedCornerShape(10.dp), color = RoyalBlue.copy(alpha = 0.18f)) {
+                    Text(
+                        DesignStudioCatalog.arabicCategoryName(match.categoryId),
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 11.sp,
+                        color = RoyalBlue,
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                    )
+                }
+            }
+            Surface(
+                shape = RoundedCornerShape(12.dp),
+                color = timerColor.copy(alpha = 0.18f),
+                border = BorderStroke(1.dp, timerColor)
+            ) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    Icon(Icons.Default.Timer, contentDescription = null, tint = timerColor, modifier = Modifier.size(15.dp))
+                    Text("${state.turnRemainingSeconds}s", fontWeight = FontWeight.ExtraBold, color = timerColor, fontSize = 14.sp)
+                }
+            }
         }
         LinearProgressIndicator(
             progress = { progress },
-            color = if (state.turnRemainingSeconds <= 5) RoyalCrimson else RoyalEmerald,
-            modifier = Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(8.dp))
+            color = timerColor,
+            trackColor = MaterialTheme.colorScheme.surfaceVariant,
+            modifier = Modifier.fillMaxWidth().height(9.dp).clip(RoundedCornerShape(8.dp))
         )
 
-        // Active Question Card
+        // Active Question Card (Styled by Active Design Template)
         if (turn != null) {
             val activePlayerName = match.players.find { it.userId == turn.playerId }?.displayName ?: ""
-            Card(
-                shape = RoundedCornerShape(22.dp),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Column(Modifier.padding(18.dp)) {
+            val qAccent = when (state.designConfig.questionStyle) {
+                "MILLIONAIRE_STAGE" -> Color(0xFF38BDF8)
+                "NEON_BORDER" -> Color(0xFF22D3EE)
+                "ESPORTS_HUD" -> Color(0xFFF43F5E)
+                else -> if (isMyTurn) RoyalGold else RoyalBlue
+            }
+            GameCard3D(accent = qAccent, modifier = Modifier.fillMaxWidth()) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         text = if (isMyTurn) tr(lang, "دورك الآن للإجابة!", "YOUR TURN TO ANSWER!")
                         else tr(lang, "دور اللاعب: $activePlayerName", "Waiting for $activePlayerName..."),
                         color = if (isMyTurn) RoyalGold else RoyalBlue,
                         fontWeight = FontWeight.ExtraBold,
-                        fontSize = 14.sp
+                        fontSize = 13.sp
                     )
-                    Spacer(Modifier.height(10.dp))
-                    Text(
-                        text = if (lang == "en") turn.question.textEn else turn.question.textAr,
-                        fontSize = 19.sp,
-                        fontWeight = FontWeight.Bold
-                    )
+                    Surface(shape = RoundedCornerShape(8.dp), color = qAccent.copy(alpha = 0.18f)) {
+                        Text(
+                            DesignStudioCatalog.arabicDifficultyName(turn.question.difficulty),
+                            color = qAccent,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 11.sp,
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
+                        )
+                    }
                 }
+                Spacer(Modifier.height(10.dp))
+                Text(
+                    text = if (lang == "en") turn.question.textEn else turn.question.textAr,
+                    fontSize = 19.sp,
+                    lineHeight = 27.sp,
+                    fontWeight = FontWeight.ExtraBold
+                )
             }
 
             // Objective 4-option buttons OR Open-ended input/voting
@@ -912,12 +984,12 @@ fun MatchScreen(state: UiState, vm: GameViewModel, onRequestMicPermission: () ->
                                     }
                                 }
                             }
-                            Button(
+                            GameButton3D(
+                                text = tr(lang, "تأكيد التقييم", "Submit Rating"),
                                 onClick = { vm.submitOpenVote(voteScores.toMap()) },
-                                modifier = Modifier.fillMaxWidth()
-                            ) {
-                                Text(tr(lang, "تأكيد التقييم", "Submit Rating"), fontWeight = FontWeight.Bold)
-                            }
+                                modifier = Modifier.fillMaxWidth(),
+                                height = 50.dp
+                            )
                         } else {
                             Text(tr(lang, "بانتظار تقييم الخصم لإجابتك...", "Waiting for opponent rating..."), color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
@@ -925,24 +997,38 @@ fun MatchScreen(state: UiState, vm: GameViewModel, onRequestMicPermission: () ->
                 }
             } else if (turn.question.questionType == "objective") {
                 val options = (if (lang == "en") turn.question.optionsEn else turn.question.optionsAr) ?: emptyList()
+                val letters = listOf("أ", "ب", "ج", "د")
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     options.forEachIndexed { idx, optText ->
-                        Button(
-                            onClick = {
-                                if (isMyTurn && !submittedTurn) {
+                        val enabledOpt = isMyTurn && !submittedTurn
+                        Surface(
+                            shape = RoundedCornerShape(16.dp),
+                            color = if (enabledOpt) MaterialTheme.colorScheme.surfaceVariant else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.65f),
+                            border = BorderStroke(1.3.dp, if (enabledOpt) qAccent.copy(alpha = 0.6f) else Color.Gray.copy(alpha = 0.25f)),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(min = 56.dp)
+                                .clickable(enabled = enabledOpt) {
                                     submittedTurn = true
                                     vm.submitObjectiveAnswer(idx)
                                 }
-                            },
-                            enabled = isMyTurn && !submittedTurn,
-                            shape = RoundedCornerShape(16.dp),
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = MaterialTheme.colorScheme.surfaceVariant,
-                                contentColor = MaterialTheme.colorScheme.onSurface
-                            ),
-                            modifier = Modifier.fillMaxWidth().heightIn(min = 54.dp)
                         ) {
-                            Text(optText, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.fillMaxWidth())
+                            Row(
+                                modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 12.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(30.dp)
+                                        .clip(CircleShape)
+                                        .background(qAccent.copy(alpha = 0.22f)),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Text(letters.getOrElse(idx) { "${idx + 1}" }, color = qAccent, fontWeight = FontWeight.ExtraBold, fontSize = 13.sp)
+                                }
+                                Spacer(Modifier.width(12.dp))
+                                Text(optText, fontSize = 15.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                            }
                         }
                     }
                 }
@@ -956,17 +1042,17 @@ fun MatchScreen(state: UiState, vm: GameViewModel, onRequestMicPermission: () ->
                         minLines = 3,
                         modifier = Modifier.fillMaxWidth()
                     )
-                    Button(
+                    GameButton3D(
+                        text = tr(lang, "إرسال الإجابة للتقييم", "Submit Answer for Rating"),
                         onClick = {
                             if (openAnswerInput.trim().length >= 3) {
                                 submittedTurn = true
                                 vm.submitOpenAnswer(openAnswerInput.trim())
                             }
                         },
-                        modifier = Modifier.fillMaxWidth().height(50.dp)
-                    ) {
-                        Text(tr(lang, "إرسال الإجابة للتقييم", "Submit Answer for Rating"), fontWeight = FontWeight.Bold)
-                    }
+                        modifier = Modifier.fillMaxWidth(),
+                        height = 50.dp
+                    )
                 } else {
                     Text(
                         tr(lang, "بانتظار إجابة اللاعب...", "Waiting for player's answer..."),
@@ -977,23 +1063,34 @@ fun MatchScreen(state: UiState, vm: GameViewModel, onRequestMicPermission: () ->
             }
         }
 
-        // Latest Turn Result Feedback Banner
+        // Latest Turn Result Feedback Banner (Correct / Wrong + Points Delta)
         state.lastTurnResult?.let { res ->
             Card(
-                shape = RoundedCornerShape(14.dp),
+                shape = RoundedCornerShape(16.dp),
                 colors = CardDefaults.cardColors(
-                    containerColor = if (res.isCorrect) RoyalEmerald.copy(alpha = 0.2f) else RoyalCrimson.copy(alpha = 0.2f)
+                    containerColor = if (res.isCorrect) RoyalEmerald.copy(alpha = 0.22f) else RoyalCrimson.copy(alpha = 0.22f)
                 ),
+                border = BorderStroke(1.2.dp, if (res.isCorrect) RoyalEmerald else RoyalCrimson),
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Column(Modifier.padding(12.dp)) {
-                    Text(
-                        if (res.isCorrect) tr(lang, "✔ إجابة صحيحة! (+${res.pointsAwarded} نقطة)", "✔ Correct! (+${res.pointsAwarded} pts)")
-                        else tr(lang, "✖ إجابة غير صحيحة أو انتهى الوقت", "✖ Incorrect or Time Expired"),
-                        fontWeight = FontWeight.Bold
+                Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Icon(
+                        if (res.isCorrect) Icons.Default.CheckCircle else Icons.Default.Cancel,
+                        contentDescription = null,
+                        tint = if (res.isCorrect) RoyalEmerald else RoyalCrimson,
+                        modifier = Modifier.size(26.dp)
                     )
-                    val exp = if (lang == "en") res.explanationEn else res.explanationAr
-                    if (exp.isNotBlank()) Text(exp, fontSize = 12.sp)
+                    Spacer(Modifier.width(10.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(
+                            if (res.isCorrect) tr(lang, "إجابة صحيحة! (+${res.pointsAwarded} نقطة)", "Correct! (+${res.pointsAwarded} pts)")
+                            else tr(lang, "إجابة غير صحيحة أو انتهى الوقت", "Incorrect or Time Expired"),
+                            fontWeight = FontWeight.ExtraBold,
+                            color = if (res.isCorrect) RoyalEmerald else RoyalCrimson
+                        )
+                        val exp = if (lang == "en") res.explanationEn else res.explanationAr
+                        if (exp.isNotBlank()) Text(exp, fontSize = 12.sp)
+                    }
                 }
             }
         }
@@ -1007,85 +1104,119 @@ fun MatchResultScreen(state: UiState, onBackToRoom: () -> Unit, onBackHome: () -
     val myId = state.user?.id ?: ""
     val iWon = ended.winnerId == myId
 
-    LazyColumn(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(20.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(14.dp)
-    ) {
-        item {
-            Spacer(Modifier.height(16.dp))
-            Icon(
-                if (iWon) Icons.Default.EmojiEvents else Icons.Default.SentimentDissatisfied,
-                contentDescription = null,
-                tint = if (iWon) RoyalGold else RoyalCrimson,
-                modifier = Modifier.size(84.dp)
-            )
-            Text(
-                text = if (iWon) tr(lang, "مبارك! أنت الفائز!", "VICTORY! YOU WON!") else tr(lang, "حظاً أوفر في الجولة القادمة", "DEFEAT — TRY AGAIN!"),
-                fontSize = 28.sp,
-                fontWeight = FontWeight.ExtraBold,
-                color = if (iWon) RoyalGold else RoyalCrimson,
-                textAlign = TextAlign.Center
-            )
-            if (ended.tieBreakerRounds > 0) {
-                Text(
-                    tr(lang, "حُسمت المباراة بعد ${ended.tieBreakerRounds} جولة كسر تعادل!", "Decided after ${ended.tieBreakerRounds} tie-breaker round(s)!"),
-                    color = RoyalGoldLight,
-                    fontWeight = FontWeight.Bold
-                )
+    Box(modifier = Modifier.fillMaxSize()) {
+        // Animated Victory Sparkles Celebration Canvas when player wins!
+        if (iWon) {
+            androidx.compose.foundation.Canvas(modifier = Modifier.fillMaxSize()) {
+                val w = size.width
+                val h = size.height
+                val colors = listOf(RoyalGold, RoyalEmerald, RoyalBlue, RoyalPurple, RoyalGoldLight)
+                for (i in 0 until 28) {
+                    val x = ((i * 67 + 23) % 100) / 100f * w
+                    val y = ((i * 39 + 15) % 60) / 100f * h
+                    drawCircle(
+                        color = colors[i % colors.size].copy(alpha = 0.45f),
+                        radius = (3 + (i % 5)).toFloat(),
+                        center = androidx.compose.ui.geometry.Offset(x, y)
+                    )
+                }
             }
         }
 
-        if (iWon && ended.winnerAward != null) {
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(20.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(14.dp)
+        ) {
             item {
-                Card(
-                    shape = RoundedCornerShape(18.dp),
-                    colors = CardDefaults.cardColors(containerColor = RoyalGold.copy(alpha = 0.18f)),
-                    border = BorderStroke(1.5.dp, RoyalGold),
-                    modifier = Modifier.fillMaxWidth()
+                Spacer(Modifier.height(14.dp))
+                Box(
+                    modifier = Modifier
+                        .size(104.dp)
+                        .clip(CircleShape)
+                        .background(if (iWon) RoyalGold.copy(alpha = 0.2f) else RoyalCrimson.copy(alpha = 0.16f))
+                        .border(2.5.dp, if (iWon) RoyalGold else RoyalCrimson, CircleShape),
+                    contentAlignment = Alignment.Center
                 ) {
-                    Column(Modifier.padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text("+${ended.winnerAward.xpEarned} XP", fontSize = 26.sp, fontWeight = FontWeight.ExtraBold, color = RoyalGold)
-                        if (ended.winnerAward.leveledUp) {
-                            Text(
-                                tr(lang, "🎉 ترقيت إلى المستوى ${ended.winnerAward.newLevel}!", "🎉 Leveled up to Lv.${ended.winnerAward.newLevel}!"),
-                                fontWeight = FontWeight.Bold,
-                                color = RoyalEmerald
-                            )
-                        }
-                        ended.winnerAward.newBadges.forEach { b ->
-                            Text("🏅 ${if (lang == "en") b.nameEn else b.nameAr}", fontWeight = FontWeight.Bold)
+                    Icon(
+                        if (iWon) Icons.Default.EmojiEvents else Icons.Default.SentimentDissatisfied,
+                        contentDescription = null,
+                        tint = if (iWon) RoyalGold else RoyalCrimson,
+                        modifier = Modifier.size(62.dp)
+                    )
+                }
+                Spacer(Modifier.height(10.dp))
+                Text(
+                    text = if (iWon) tr(lang, "انتصار مستحق! أنت الفائز!", "VICTORY! YOU WON!") else tr(lang, "حظاً أوفر في الجولة القادمة", "DEFEAT — TRY AGAIN!"),
+                    fontSize = 26.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = if (iWon) RoyalGold else RoyalCrimson,
+                    textAlign = TextAlign.Center
+                )
+                if (ended.tieBreakerRounds > 0) {
+                    Text(
+                        tr(lang, "حُسمت المباراة بعد ${ended.tieBreakerRounds} جولة كسر تعادل!", "Decided after ${ended.tieBreakerRounds} tie-breaker round(s)!"),
+                        color = RoyalGoldLight,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            }
+
+            if (iWon && ended.winnerAward != null) {
+                item {
+                    GameCard3D(accent = RoyalGold, modifier = Modifier.fillMaxWidth()) {
+                        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+                            Text("+${ended.winnerAward.xpEarned} XP", fontSize = 28.sp, fontWeight = FontWeight.ExtraBold, color = RoyalGold)
+                            if (ended.winnerAward.leveledUp) {
+                                Text(
+                                    tr(lang, "ترقيت إلى المستوى ${ended.winnerAward.newLevel}!", "Leveled up to Lv.${ended.winnerAward.newLevel}!"),
+                                    fontWeight = FontWeight.ExtraBold,
+                                    color = RoyalEmerald,
+                                    fontSize = 15.sp
+                                )
+                            }
+                            ended.winnerAward.newBadges.forEach { b ->
+                                Text(if (lang == "en") b.nameEn else b.nameAr, fontWeight = FontWeight.Bold, color = RoyalGoldLight)
+                            }
                         }
                     }
                 }
             }
-        }
 
-        items(ended.standings) { st ->
-            Card(shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth()) {
-                Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text(if (st.isWinner) "🏆" else "🎮", fontSize = 22.sp)
-                    Spacer(Modifier.width(10.dp))
-                    Column(Modifier.weight(1f)) {
-                        Text(st.displayName, fontWeight = FontWeight.Bold)
-                        Text("${st.correctAnswers}/${st.totalAnswers} ${tr(lang, "إجابات صحيحة", "correct")}", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            items(ended.standings) { st ->
+                GameCard3D(accent = if (st.isWinner) RoyalGold else RoyalBlue, modifier = Modifier.fillMaxWidth()) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(
+                            if (st.isWinner) Icons.Default.EmojiEvents else Icons.Default.SportsEsports,
+                            contentDescription = null,
+                            tint = if (st.isWinner) RoyalGold else MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.size(28.dp)
+                        )
+                        Spacer(Modifier.width(12.dp))
+                        Column(Modifier.weight(1f)) {
+                            Text(st.displayName, fontWeight = FontWeight.ExtraBold, fontSize = 15.sp)
+                            Text("${st.correctAnswers}/${st.totalAnswers} ${tr(lang, "إجابات صحيحة", "correct")}", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        Text("${st.score} ${tr(lang, "نقطة", "pts")}", fontWeight = FontWeight.ExtraBold, fontSize = 18.sp, color = RoyalGold)
                     }
-                    Text("${st.score} pts", fontWeight = FontWeight.ExtraBold, fontSize = 18.sp, color = RoyalGold)
                 }
             }
-        }
 
-        item {
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
-                if (state.activeRoom != null) {
-                    Button(onClick = onBackToRoom, modifier = Modifier.weight(1f).height(50.dp)) {
-                        Text(tr(lang, "العودة للغرفة", "Back to Room"), fontWeight = FontWeight.Bold)
+            item {
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
+                    if (state.activeRoom != null) {
+                        GameButton3D(
+                            text = tr(lang, "العودة للغرفة", "Back to Room"),
+                            onClick = onBackToRoom,
+                            modifier = Modifier.weight(1f),
+                            height = 50.dp
+                        )
                     }
-                }
-                OutlinedButton(onClick = onBackHome, modifier = Modifier.weight(1f).height(50.dp)) {
-                    Text(tr(lang, "الصفحة الرئيسية", "Home"))
+                    OutlinedButton(onClick = onBackHome, shape = RoundedCornerShape(16.dp), modifier = Modifier.weight(1f).height(52.dp)) {
+                        Text(tr(lang, "الصفحة الرئيسية", "Home"), fontWeight = FontWeight.Bold)
+                    }
                 }
             }
         }

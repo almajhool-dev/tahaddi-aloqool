@@ -33,6 +33,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -316,47 +317,80 @@ fun GameButton3D(
     textColor: Color = Color(0xFF111827),
     icon: ImageVector? = null,
     enabled: Boolean = true,
-    height: Dp = 58.dp
+    loading: Boolean = false,
+    height: Dp = 56.dp
 ) {
+    val design = LocalDesignConfig.current
+    val haptic = androidx.compose.ui.platform.LocalHapticFeedback.current
     val interactionSource = remember { MutableInteractionSource() }
     val pressed by interactionSource.collectIsPressedAsState()
-    val topOffset by animateDpAsState(targetValue = if (pressed || !enabled) 5.dp else 0.dp, label = "btn3dOff")
+    var lastTapMs by remember { mutableLongStateOf(0L) }
+    val isInteractive = enabled && !loading
+
+    val corner = when (design.buttonStyle) {
+        "PILL_GRADIENT" -> 50.dp
+        "ESPORTS_SHARP" -> 10.dp
+        "IOS_GLASS" -> 16.dp
+        "SOFT_FLAT" -> 18.dp
+        else -> 20.dp
+    }
+    val has3dLip = design.buttonStyle == "3D_BEVEL" || design.buttonStyle == "ESPORTS_SHARP"
+    val isOutlineNeon = design.buttonStyle == "NEON_OUTLINE"
+    val topOffset by animateDpAsState(targetValue = if (has3dLip && (pressed || !isInteractive)) 4.dp else 0.dp, label = "btn3dOff")
+    val scale by animateFloatAsState(targetValue = if (pressed && isInteractive) 0.97f else 1f, label = "btnScale")
 
     Box(
         modifier = modifier
-            .height(height + 6.dp)
+            .height(if (has3dLip) height + 5.dp else height)
+            .graphicsLayer {
+                scaleX = scale
+                scaleY = scale
+            }
             .clickable(
                 interactionSource = interactionSource,
                 indication = null,
-                enabled = enabled,
-                onClick = onClick
+                enabled = isInteractive,
+                onClick = {
+                    val now = System.currentTimeMillis()
+                    if (now - lastTapMs < 420L) return@clickable
+                    lastTapMs = now
+                    val t0 = System.currentTimeMillis()
+                    haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove)
+                    onClick()
+                    com.tahaddi.aloqool.service.PerformanceMonitor.recordActionLatency(System.currentTimeMillis() - t0)
+                }
             )
     ) {
-        // 3D Base / Lip (lightweight 2dp shadow for silky 60/120fps scrolling)
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(height)
-                .align(Alignment.BottomCenter)
-                .shadow(2.dp, RoundedCornerShape(20.dp))
-                .clip(RoundedCornerShape(20.dp))
-                .background(if (enabled) lipColor else Color(0xFF334155))
-        )
-        // Raised Glossy Face
+        if (has3dLip) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(height)
+                    .align(Alignment.BottomCenter)
+                    .shadow(2.dp, RoundedCornerShape(corner))
+                    .clip(RoundedCornerShape(corner))
+                    .background(if (isInteractive) lipColor else Color(0xFF334155))
+            )
+        }
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(height)
                 .offset(y = topOffset)
-                .clip(RoundedCornerShape(20.dp))
+                .clip(RoundedCornerShape(corner))
                 .background(
-                    if (enabled) Brush.verticalGradient(listOf(topColor, bottomColor))
-                    else Brush.verticalGradient(listOf(Color(0xFF475569), Color(0xFF334155)))
+                    when {
+                        !isInteractive -> Brush.verticalGradient(listOf(Color(0xFF475569), Color(0xFF334155)))
+                        isOutlineNeon -> Brush.verticalGradient(listOf(topColor.copy(alpha = 0.22f), bottomColor.copy(alpha = 0.14f)))
+                        design.buttonStyle == "IOS_GLASS" -> Brush.verticalGradient(listOf(topColor.copy(alpha = 0.92f), bottomColor.copy(alpha = 0.96f)))
+                        else -> Brush.verticalGradient(listOf(topColor, bottomColor))
+                    }
                 )
                 .border(
-                    width = 1.5.dp,
-                    brush = Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.55f), Color.Transparent)),
-                    shape = RoundedCornerShape(20.dp)
+                    width = if (isOutlineNeon) 2.dp else 1.2.dp,
+                    brush = if (isOutlineNeon) Brush.horizontalGradient(listOf(topColor, bottomColor))
+                    else Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.45f), Color.Transparent)),
+                    shape = RoundedCornerShape(corner)
                 ),
             contentAlignment = Alignment.Center
         ) {
@@ -365,13 +399,25 @@ fun GameButton3D(
                 horizontalArrangement = Arrangement.Center,
                 modifier = Modifier.padding(horizontal = 16.dp)
             ) {
-                if (icon != null) {
-                    Icon(icon, contentDescription = null, tint = textColor, modifier = Modifier.size(22.dp))
+                val effectiveTextColor = when {
+                    !isInteractive -> Color(0xFFCBD5E1)
+                    isOutlineNeon -> topColor
+                    else -> textColor
+                }
+                if (loading) {
+                    androidx.compose.material3.CircularProgressIndicator(
+                        color = effectiveTextColor,
+                        strokeWidth = 2.5.dp,
+                        modifier = Modifier.size(20.dp)
+                    )
                     Spacer(Modifier.width(10.dp))
+                } else if (icon != null) {
+                    Icon(icon, contentDescription = null, tint = effectiveTextColor, modifier = Modifier.size(21.dp))
+                    Spacer(Modifier.width(8.dp))
                 }
                 Text(
                     text = text,
-                    color = if (enabled) textColor else Color(0xFFCBD5E1),
+                    color = effectiveTextColor,
                     fontWeight = FontWeight.ExtraBold,
                     fontSize = 15.sp,
                     maxLines = 1
@@ -463,15 +509,21 @@ fun AppLogo3D(size: Dp = 116.dp, customLogoUri: String? = null) {
 }
 
 /**
- * Real In-App Mandatory Auto-Updater Overlay (downloads APK with 0..100% progress bar & launches native installer).
+ * Real In-App Mandatory / Optional OTA Update UI (supports SHA-256 + Digital Signing Certificate Verification
+ * and Android Package Installer via FileProvider).
  */
 @Composable
 fun ForceUpdateOverlay3D(
     language: String,
+    currentVersion: String,
     latestVersion: String,
+    releaseDate: String,
     message: String,
     updateUrl: String,
+    expectedSha256: String = "",
+    isMandatory: Boolean = true,
     isAdmin: Boolean = false,
+    onDismissOptional: (() -> Unit)? = null,
     onAdminBypass: (() -> Unit)? = null
 ) {
     val context = LocalContext.current
@@ -484,31 +536,99 @@ fun ForceUpdateOverlay3D(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(RoyalNavy, Color(0xFF172554), RoyalNavy)))
-            .padding(24.dp),
+            .background(
+                if (isMandatory) Brush.verticalGradient(listOf(RoyalNavy, Color(0xFF172554), RoyalNavy))
+                else Brush.verticalGradient(listOf(Color.Black.copy(alpha = 0.78f), Color.Black.copy(alpha = 0.85f)))
+            )
+            .padding(22.dp),
         contentAlignment = Alignment.Center
     ) {
         GameCard3D(accent = RoyalGold, modifier = Modifier.fillMaxWidth()) {
             Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
-                Icon(Icons.Default.SystemUpdate, contentDescription = null, tint = RoyalGold, modifier = Modifier.size(64.dp))
-                Spacer(Modifier.height(14.dp))
+                Box(
+                    modifier = Modifier
+                        .size(72.dp)
+                        .clip(CircleShape)
+                        .background(Brush.radialGradient(listOf(RoyalGold.copy(alpha = 0.28f), Color.Transparent)))
+                        .border(1.5.dp, RoyalGold, CircleShape),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(Icons.Default.SystemUpdate, contentDescription = null, tint = RoyalGold, modifier = Modifier.size(40.dp))
+                }
+                Spacer(Modifier.height(12.dp))
                 Text(
-                    text = tr(language, "تحديث جديد جاهز ($latestVersion)", "New Update Ready ($latestVersion)"),
-                    fontSize = 22.sp,
+                    text = if (isMandatory) tr(language, "تحديث إجباري جديد", "Mandatory Update Ready")
+                    else tr(language, "تحديث جديد متوفر", "New Update Available"),
+                    fontSize = 21.sp,
                     fontWeight = FontWeight.ExtraBold,
                     textAlign = TextAlign.Center
                 )
-                Spacer(Modifier.height(10.dp))
-                Text(
-                    text = message.ifBlank {
-                        tr(language, "يتوفر إصدار جديد بمزايا وأمان أقوى — اضغط تحديث للتنزيل والتثبيت المباشر من داخل التطبيق.", "A new update is ready — tap Update to download & install directly inside the app.")
-                    },
-                    textAlign = TextAlign.Center,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    fontSize = 14.sp
-                )
+                Spacer(Modifier.height(8.dp))
+                // Current Version -> New Version Pill
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    androidx.compose.material3.Surface(
+                        shape = RoundedCornerShape(10.dp),
+                        color = MaterialTheme.colorScheme.surfaceVariant
+                    ) {
+                        Text(
+                            "v$currentVersion",
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Bold,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                        )
+                    }
+                    Text("←", fontWeight = FontWeight.ExtraBold, color = RoyalGold)
+                    androidx.compose.material3.Surface(
+                        shape = RoundedCornerShape(10.dp),
+                        color = RoyalEmerald.copy(alpha = 0.2f),
+                        border = androidx.compose.foundation.BorderStroke(1.dp, RoyalEmerald)
+                    ) {
+                        Text(
+                            "v$latestVersion",
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.ExtraBold,
+                            color = RoyalEmerald,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                        )
+                    }
+                }
+                if (releaseDate.isNotBlank()) {
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        tr(language, "تاريخ النشر: $releaseDate", "Released: $releaseDate"),
+                        fontSize = 11.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                Spacer(Modifier.height(12.dp))
+                androidx.compose.material3.Surface(
+                    shape = RoundedCornerShape(14.dp),
+                    color = MaterialTheme.colorScheme.surface.copy(alpha = 0.7f),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Column(Modifier.padding(12.dp)) {
+                        Text(
+                            tr(language, "ما الجديد في هذا الإصدار:", "What's New:"),
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 12.sp,
+                            color = RoyalGold
+                        )
+                        Spacer(Modifier.height(4.dp))
+                        Text(
+                            text = message.ifBlank {
+                                tr(language, "مزايا وتحسينات جديدة في الأداء والأمان — اضغط تحديث الآن للتنزيل والتثبيت المباشر من داخل التطبيق.", "New performance and security improvements — tap Update Now to install in-app.")
+                            },
+                            color = MaterialTheme.colorScheme.onSurface,
+                            fontSize = 13.sp,
+                            lineHeight = 19.sp
+                        )
+                    }
+                }
                 if (downloading || progress > 0) {
-                    Spacer(Modifier.height(16.dp))
+                    Spacer(Modifier.height(14.dp))
                     androidx.compose.material3.LinearProgressIndicator(
                         progress = { (progress / 100f).coerceIn(0f, 1f) },
                         color = RoyalEmerald,
@@ -521,29 +641,34 @@ fun ForceUpdateOverlay3D(
                         },
                         fontWeight = FontWeight.Bold,
                         color = RoyalGold,
-                        fontSize = 13.sp,
+                        fontSize = 12.sp,
                         textAlign = TextAlign.Center
                     )
                 }
                 if (!statusError.isNullOrBlank()) {
-                    Spacer(Modifier.height(10.dp))
+                    Spacer(Modifier.height(8.dp))
                     Text(statusError!!, color = RoyalCrimson, fontSize = 12.sp, textAlign = TextAlign.Center)
                 }
-                Spacer(Modifier.height(20.dp))
+                Spacer(Modifier.height(16.dp))
                 GameButton3D(
                     text = when {
-                        downloading -> tr(language, "جاري التنزيل ($progress%)...", "Downloading ($progress%)...")
+                        downloading -> tr(language, "جاري التحديث ($progress%)...", "Updating ($progress%)...")
                         progress == 100 -> tr(language, "تثبيت التحديث الآن", "Install Update Now")
-                        else -> tr(language, "تحديث مباشر من داخل التطبيق", "Update Now In-App")
+                        else -> tr(language, "تحديث الآن", "Update Now")
                     },
                     icon = Icons.Default.SystemUpdate,
                     enabled = !downloading,
+                    loading = downloading,
                     onClick = {
-                        val target = updateUrl.ifBlank { "https://almajhool-dev.github.io/tahaddi-aloqool/tahaddi-v5.0.1.apk" }
+                        val target = updateUrl.ifBlank { "https://almajhool-dev.github.io/tahaddi-aloqool/tahaddi-v6.0.0.apk" }
                         downloading = true
                         statusError = null
                         scope.launch {
-                            val res = com.tahaddi.aloqool.service.InAppUpdater.downloadAndInstall(context, target) { pct, label ->
+                            val res = com.tahaddi.aloqool.service.InAppUpdater.downloadAndInstall(
+                                context = context,
+                                apkUrl = target,
+                                expectedSha256 = expectedSha256
+                            ) { pct, label ->
                                 progress = pct
                                 statusLabel = label
                             }
@@ -555,16 +680,20 @@ fun ForceUpdateOverlay3D(
                     },
                     modifier = Modifier.fillMaxWidth()
                 )
-                Spacer(Modifier.height(8.dp))
-                androidx.compose.material3.TextButton(
-                    onClick = {
-                        val target = updateUrl.ifBlank { "https://almajhool-dev.github.io/tahaddi-aloqool/tahaddi-v5.0.1.apk" }
-                        runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(target))) }
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    tr(language, "يتم التحقق تلقائياً من سلامة الملف والتوقيع الرقمي قبل التثبيت مع حفظ جميع بياناتك", "File integrity & signing certificate are verified automatically; all user data is preserved"),
+                    fontSize = 10.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center
+                )
+                if (!isMandatory && onDismissOptional != null) {
+                    Spacer(Modifier.height(4.dp))
+                    androidx.compose.material3.TextButton(onClick = onDismissOptional) {
+                        Text(tr(language, "تأجيل لاحقاً", "Remind Me Later"), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
-                ) {
-                    Text(tr(language, "أو فتح رابط التنزيل بالمتصفح", "Or open download link in browser"), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
-                if (isAdmin && onAdminBypass != null) {
+                if (isMandatory && isAdmin && onAdminBypass != null) {
                     androidx.compose.material3.TextButton(onClick = onAdminBypass) {
                         Text(tr(language, "دخول مؤقت للوحة المدير", "Temporary Admin Access"), fontSize = 11.sp, color = RoyalGold)
                     }

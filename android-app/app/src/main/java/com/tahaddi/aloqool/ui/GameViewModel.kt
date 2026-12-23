@@ -92,11 +92,19 @@ data class UiState(
     val adminRooms: List<RoomDto> = emptyList(),
     val adminQuestions: List<AdminQuestionItem> = emptyList(),
     val adminReports: List<AdminReportItem> = emptyList(),
+    val adminTotalMatches: Int = 0,
     val inspectedPlayer: PlayerSummary? = null,
-    val adminBypassedUpdateOnce: Boolean = false
+    val isServerVerifiedAdmin: Boolean = false,
+    val adminBypassedUpdateOnce: Boolean = false,
+    val optionalUpdateDismissed: Boolean = false,
+    val previousDesignBackup: Map<String, String>? = null
 ) {
+    /**
+     * Strictly requires BOTH the authorized owner identity AND server-verified Firestore admin check.
+     */
     val isAdmin: Boolean
-        get() = user?.email?.equals(FirebaseGameService.OWNER_ADMIN_EMAIL, ignoreCase = true) == true
+        get() = isServerVerifiedAdmin &&
+            user?.email?.equals(FirebaseGameService.OWNER_ADMIN_EMAIL, ignoreCase = true) == true
 
     val designConfig: com.tahaddi.aloqool.ui.theme.DesignThemeConfig
         get() = com.tahaddi.aloqool.ui.theme.DesignStudioCatalog.resolveFromConfig(remoteConfig)
@@ -121,17 +129,20 @@ data class UiState(
     val rawMaintenanceEnabled: Boolean
         get() = remoteConfig["maintenanceMode"] == "true"
 
+    val otaConfig: OtaUpdateConfig
+        get() = OtaUpdateConfig.fromRemoteConfig(remoteConfig)
+
+    val otaDecision: OtaDecision
+        get() = otaConfig.evaluate(BuildConfig.VERSION_CODE, BuildConfig.VERSION_NAME)
+
     val updateAvailableNow: Boolean
-        get() {
-            val minVer = remoteConfig["appMinVersionCode"]?.toIntOrNull() ?: 0
-            val forced = remoteConfig["forceUpdate"] == "true"
-            return (minVer > BuildConfig.VERSION_CODE) ||
-                (forced && !remoteConfig["appLatestVersionName"].isNullOrBlank() &&
-                    remoteConfig["appLatestVersionName"] != BuildConfig.VERSION_NAME)
-        }
+        get() = otaDecision != OtaDecision.NONE
 
     val forceUpdateRequired: Boolean
-        get() = updateAvailableNow && !(isAdmin && adminBypassedUpdateOnce)
+        get() = otaDecision == OtaDecision.MANDATORY && !(isAdmin && adminBypassedUpdateOnce)
+
+    val showOptionalUpdateDialog: Boolean
+        get() = otaDecision == OtaDecision.OPTIONAL && !optionalUpdateDismissed
 
     val maintenanceMode: Boolean
         get() = !isAdmin && rawMaintenanceEnabled
@@ -223,6 +234,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     private var lastObservedTurnKey: String = ""
 
     init {
+        com.tahaddi.aloqool.service.PerformanceMonitor.initNetworkObserver(application)
         configListener = firebase.observeRemoteConfig { cfg ->
             _state.update { it.copy(remoteConfig = cfg) }
             val iconKey = cfg["launcherIcon"]
@@ -234,6 +246,13 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             _state.update { it.copy(customLogoUri = logo, customBgUri = bg) }
         }
         bootstrap()
+    }
+
+    private fun verifyAdminInBackground() {
+        viewModelScope.launch {
+            val verified = firebase.verifyAdminServerSide()
+            _state.update { it.copy(isServerVerifiedAdmin = verified) }
+        }
     }
 
     private fun bootstrap() {
@@ -251,7 +270,9 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                     socketConnected = true
                 )
             }
+            com.tahaddi.aloqool.service.PerformanceMonitor.markHomeReady()
             attachUserListeners()
+            verifyAdminInBackground()
             viewModelScope.launch {
                 runCatching { firebase.recordPrivateSessionTelemetry() }
                 runCatching { firebase.fetchMe() }.onSuccess { fresh ->
@@ -275,10 +296,14 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                                 socketConnected = true
                             )
                         }
+                        com.tahaddi.aloqool.service.PerformanceMonitor.markHomeReady()
                         attachUserListeners()
+                        verifyAdminInBackground()
+                        launchSafe { firebase.recordPrivateSessionTelemetry() }
                         refreshHomeData()
                     }
                     .onFailure {
+                        com.tahaddi.aloqool.service.PerformanceMonitor.recordError()
                         _state.update { it.copy(initialized = true, user = null) }
                     }
             } else {
@@ -348,6 +373,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                     )
                 }
                 attachUserListeners()
+                verifyAdminInBackground()
                 launchSafe { firebase.recordPrivateSessionTelemetry() }
                 refreshHomeData()
             }.onFailure { err ->
@@ -1014,7 +1040,60 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         _state.update { it.copy(info = if (it.language == "en") "Report sent" else "تم إرسال البلاغ للإدارة") }
     }
 
-    // --- In-App Admin Studio Controls (Strictly for pendragonartoriasama@gmail.com) ---
+    fun dismissOptionalUpdate() {
+        _state.update { it.copy(optionalUpdateDismissed = true) }
+    }
+
+    /**
+     * Smart Fair Matchmaking (Skill-Banded Quick Play):
+     * Joins an existing open public room whose host is close to the player's level (±10),
+     * or automatically opens a fair skill-matched public arena if none is waiting!
+     */
+    fun startFairQuickMatch() {
+        val me = _state.value.user ?: return
+        viewModelScope.launch {
+            _state.update { it.copy(loading = true, error = null) }
+            runCatching {
+                val publicRooms = firebase.getPublicRooms()
+                val fairRoom = publicRooms
+                    .filter { it.status == "WAITING" && it.members.size < it.maxPlayers && it.hostId != me.id }
+                    .minByOrNull { r ->
+                        val hostLevel = r.members.firstOrNull()?.level ?: me.level
+                        kotlin.math.abs(hostLevel - me.level)
+                    }
+                if (fairRoom != null && kotlin.math.abs((fairRoom.members.firstOrNull()?.level ?: me.level) - me.level) <= 12) {
+                    firebase.joinRoom(fairRoom.id, me)
+                } else {
+                    val bandLabel = when {
+                        me.level < 5 -> "ساحة المبتدئين"
+                        me.level < 20 -> "ساحة المحترفين"
+                        else -> "ساحة النخبة"
+                    }
+                    firebase.createRoom(
+                        host = me,
+                        name = "$bandLabel • Lv.${me.level}",
+                        visibility = "PUBLIC",
+                        maxPlayers = 2,
+                        categoryId = "general_culture",
+                        difficulty = if (me.level >= 15) "very_hard" else "medium",
+                        roundsPerPlayer = 5,
+                        timeLimitSeconds = 25,
+                        allowEmbarrassing = false,
+                        voiceEnabled = true,
+                        allowSpectators = true
+                    )
+                }
+            }.onSuccess { room ->
+                enterRoom(room, asSpectator = false)
+                _state.update { it.copy(loading = false, isSpectating = false, navigationTrigger = "room_lobby") }
+            }.onFailure { err ->
+                com.tahaddi.aloqool.service.PerformanceMonitor.recordError()
+                _state.update { it.copy(loading = false, error = err.message) }
+            }
+        }
+    }
+
+    // --- In-App Admin Studio Controls (Server-verified & strictly restricted to pendragonartoriasama@gmail.com) ---
     fun dismissUpdateForAdminSession() {
         if (!_state.value.isAdmin) return
         _state.update { it.copy(adminBypassedUpdateOnce = true) }
@@ -1026,7 +1105,16 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         val rooms = firebase.adminListActiveRooms()
         val qs = firebase.adminListCustomQuestions()
         val reports = firebase.adminListReports()
-        _state.update { it.copy(adminUsers = users, adminRooms = rooms, adminQuestions = qs, adminReports = reports) }
+        val matchCount = firebase.adminCountMatches()
+        _state.update {
+            it.copy(
+                adminUsers = users,
+                adminRooms = rooms,
+                adminQuestions = qs,
+                adminReports = reports,
+                adminTotalMatches = matchCount
+            )
+        }
     }
 
     fun adminApplyPresetNumber(num: Int) {
@@ -1040,6 +1128,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                 "profileTemplate" to preset.profileStyle,
                 "roomTemplate" to preset.roomStyle,
                 "homeStyle" to preset.homeStyle,
+                "buttonStyle" to preset.buttonStyle,
                 "fontStyle" to preset.fontStyle,
                 "animatedBg" to preset.animatedBg,
                 "launcherIcon" to preset.launcherIcon,
@@ -1049,18 +1138,25 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         )
     }
 
+    fun adminUndoLastDesign() {
+        if (!_state.value.isAdmin) return
+        val backup = _state.value.previousDesignBackup ?: return
+        _state.update { it.copy(previousDesignBackup = null) }
+        adminSaveRemoteConfig(backup, "تمت استعادة التصميم السابق بنجاح!")
+    }
+
     fun adminWarnUser(uid: String, reason: String) = launchSafe {
         if (!_state.value.isAdmin) return@launchSafe
         firebase.adminWarnUser(uid, reason)
         loadAdminDashboardData()
-        _state.update { it.copy(info = "⚠️ تم إرسال التحذير الرسمي لحساب اللاعب!") }
+        _state.update { it.copy(info = "تم إرسال التحذير الرسمي لحساب اللاعب!") }
     }
 
     fun adminDeleteUser(uid: String) = launchSafe {
         if (!_state.value.isAdmin) return@launchSafe
         firebase.adminDeleteUserAccount(uid)
         loadAdminDashboardData()
-        _state.update { it.copy(info = "🗑️ تم حذف حساب اللاعب نهائياً") }
+        _state.update { it.copy(info = "تم حذف حساب اللاعب نهائياً") }
     }
 
     fun adminResolveReport(reportId: String, status: String) = launchSafe {
@@ -1070,15 +1166,33 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         _state.update { it.copy(info = "تم تحديث حالة البلاغ") }
     }
 
+    private val designKeys = setOf(
+        "designPresetNumber", "uiTemplate", "questionTemplate", "profileTemplate",
+        "roomTemplate", "homeStyle", "buttonStyle", "fontStyle", "animatedBg",
+        "launcherIcon", "iosMode"
+    )
+
     fun adminSaveRemoteConfig(updates: Map<String, Any>, successMsg: String = "تم الحفظ ونشر التغييرات فوراً لجميع اللاعبين!") {
         if (!_state.value.isAdmin) return
+        val isDesignUpdate = updates.keys.any { it in designKeys }
+        val prevSnapshot = if (isDesignUpdate) {
+            _state.value.remoteConfig.filterKeys { it in designKeys }
+        } else null
         // Apply immediately in 0ms on UI, then sync to Firestore live for all users!
         val optimistic = updates.mapValues { it.value.toString() }
-        _state.update { it.copy(remoteConfig = it.remoteConfig + optimistic) }
+        _state.update {
+            it.copy(
+                remoteConfig = it.remoteConfig + optimistic,
+                previousDesignBackup = prevSnapshot ?: it.previousDesignBackup
+            )
+        }
         viewModelScope.launch {
             runCatching { firebase.adminSaveRemoteConfig(updates) }
                 .onSuccess { _state.update { it.copy(info = successMsg) } }
-                .onFailure { err -> _state.update { it.copy(error = err.message ?: "فشل حفظ الإعدادات") } }
+                .onFailure { err ->
+                    com.tahaddi.aloqool.service.PerformanceMonitor.recordError()
+                    _state.update { it.copy(error = err.message ?: "فشل حفظ الإعدادات") }
+                }
         }
     }
 
@@ -1183,6 +1297,8 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         _state.update {
             it.copy(
                 user = null,
+                isServerVerifiedAdmin = false,
+                adminBypassedUpdateOnce = false,
                 activeRoom = null,
                 isSpectating = false,
                 activeMatch = null,
@@ -1195,6 +1311,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     private fun launchSafe(block: suspend () -> Unit) {
         viewModelScope.launch {
             runCatching { block() }.onFailure { err ->
+                com.tahaddi.aloqool.service.PerformanceMonitor.recordError()
                 _state.update { it.copy(error = err.message) }
             }
         }

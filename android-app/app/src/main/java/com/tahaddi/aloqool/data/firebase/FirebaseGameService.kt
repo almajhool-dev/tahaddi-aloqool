@@ -208,7 +208,7 @@ class FirebaseGameService(
     }
 
     /**
-     * Non-blocking private IP & email telemetry stored strictly in owner+admin-only /users/{uid}/private/account.
+     * Non-blocking private IP, email, and app version telemetry stored strictly in owner+admin-only /users/{uid}/private/account.
      */
     suspend fun recordPrivateSessionTelemetry() {
         val uid = currentUid() ?: return
@@ -224,13 +224,31 @@ class FirebaseGameService(
                 }
             }.getOrDefault("")
         }
-        val payload = mutableMapOf<String, Any>("updatedAt" to nowIso())
+        val deviceModel = "${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}".trim()
+        val payload = mutableMapOf<String, Any>(
+            "updatedAt" to nowIso(),
+            "appVersionCode" to com.tahaddi.aloqool.BuildConfig.VERSION_CODE,
+            "appVersionName" to com.tahaddi.aloqool.BuildConfig.VERSION_NAME,
+            "deviceModel" to deviceModel
+        )
         if (email.isNotBlank()) payload["email"] = email
         if (ip.isNotBlank()) payload["lastIp"] = ip
         runCatching {
             db.collection("users").document(uid).collection("private").document("account")
                 .set(payload, SetOptions.merge()).await()
         }
+    }
+
+    /**
+     * Server-side Admin authorization check enforced directly by Firestore Security Rules (/audit_logs).
+     * Cannot be bypassed by modifying client UI state.
+     */
+    suspend fun verifyAdminServerSide(): Boolean {
+        if (!isCurrentUserAdmin()) return false
+        return runCatching {
+            db.collection("audit_logs").limit(1).get().await()
+            true
+        }.getOrDefault(false)
     }
 
     suspend fun linkOrUpdatePassword(newPassword: String) {
@@ -1380,10 +1398,20 @@ class FirebaseGameService(
                     losses = (d.getLong("losses") ?: 0L).toInt(),
                     warningsCount = (d.getLong("warningsCount") ?: 0L).toInt(),
                     isBanned = d.getBoolean("isBanned") == true,
-                    banReason = d.getString("banReason").orEmpty()
+                    banReason = d.getString("banReason").orEmpty(),
+                    appVersionCode = (priv?.getLong("appVersionCode") ?: 0L).toInt(),
+                    appVersionName = priv?.getString("appVersionName").orEmpty(),
+                    deviceModel = priv?.getString("deviceModel").orEmpty()
                 )
             }
         }.awaitAll().sortedByDescending { it.level }
+    }
+
+    suspend fun adminCountMatches(): Int {
+        if (!isCurrentUserAdmin()) return 0
+        return runCatching {
+            db.collection("matches").limit(500).get().await().size()
+        }.getOrDefault(0)
     }
 
     suspend fun adminSetBan(targetUid: String, banned: Boolean, reason: String) {

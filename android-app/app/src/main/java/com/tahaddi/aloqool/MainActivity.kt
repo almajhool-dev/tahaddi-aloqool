@@ -123,19 +123,28 @@ class MainActivity : ComponentActivity() {
             val route = backStack?.destination?.route ?: "splash"
             val showBottomBar = route in setOf("home", "friends", "challenges", "leaderboard", "profile")
 
+            LaunchedEffect(route) {
+                val t0 = System.currentTimeMillis()
+                com.tahaddi.aloqool.service.PerformanceMonitor.recordScreenTransition(route, System.currentTimeMillis() - t0)
+            }
+
             TahaddiTheme(
                 darkTheme = state.isDarkTheme,
                 language = state.language,
                 designConfig = state.designConfig
             ) {
+                val ota = state.otaConfig
                 if (state.forceUpdateRequired) {
                     val lang = state.language
                     ForceUpdateOverlay3D(
                         language = lang,
-                        latestVersion = state.remoteConfig["appLatestVersionName"] ?: BuildConfig.VERSION_NAME,
-                        message = if (lang == "en") state.remoteConfig["appUpdateMessageEn"].orEmpty()
-                        else state.remoteConfig["appUpdateMessageAr"].orEmpty(),
-                        updateUrl = state.remoteConfig["appUpdateUrl"].orEmpty(),
+                        currentVersion = BuildConfig.VERSION_NAME,
+                        latestVersion = ota.latestVersionName.ifBlank { BuildConfig.VERSION_NAME },
+                        releaseDate = ota.releaseDate,
+                        message = if (lang == "en") ota.changelogEn else ota.changelogAr,
+                        updateUrl = ota.apkUrl,
+                        expectedSha256 = ota.sha256,
+                        isMandatory = true,
                         isAdmin = state.isAdmin,
                         onAdminBypass = { vm.dismissUpdateForAdminSession() }
                     )
@@ -247,7 +256,14 @@ class MainActivity : ComponentActivity() {
                                         photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
                                     }
                                 }
-                                composable("settings") { SettingsScreen(state, vm) { navController.popBackStack() } }
+                                composable("settings") {
+                                    SettingsScreen(
+                                        state = state,
+                                        vm = vm,
+                                        onBack = { navController.popBackStack() },
+                                        onOpenAdmin = { navController.navigate("admin_studio") }
+                                    )
+                                }
                                 composable("admin_studio") {
                                     AdminStudioScreen(
                                         state = state,
@@ -321,6 +337,23 @@ class MainActivity : ComponentActivity() {
                                 }
                             }
                         }
+                    }
+
+                    // Optional In-App OTA Update Modal (when Admin publishes an OPTIONAL update)
+                    if (state.showOptionalUpdateDialog) {
+                        val lang = state.language
+                        ForceUpdateOverlay3D(
+                            language = lang,
+                            currentVersion = BuildConfig.VERSION_NAME,
+                            latestVersion = ota.latestVersionName.ifBlank { BuildConfig.VERSION_NAME },
+                            releaseDate = ota.releaseDate,
+                            message = if (lang == "en") ota.changelogEn else ota.changelogAr,
+                            updateUrl = ota.apkUrl,
+                            expectedSha256 = ota.sha256,
+                            isMandatory = false,
+                            isAdmin = state.isAdmin,
+                            onDismissOptional = { vm.dismissOptionalUpdate() }
+                        )
                     }
 
                     state.inspectedPlayer?.let { player ->

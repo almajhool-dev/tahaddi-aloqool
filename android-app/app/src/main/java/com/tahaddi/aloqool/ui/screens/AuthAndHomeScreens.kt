@@ -1,15 +1,20 @@
 package com.tahaddi.aloqool.ui.screens
 
 import androidx.compose.animation.core.*
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -19,14 +24,19 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
+import com.tahaddi.aloqool.R
+import com.tahaddi.aloqool.service.PerformanceMonitor
 import com.tahaddi.aloqool.ui.GameViewModel
 import com.tahaddi.aloqool.ui.UiState
 import com.tahaddi.aloqool.ui.theme.*
@@ -251,10 +261,22 @@ fun HomeScreen(
 ) {
     val lang = state.language
     val user = state.user
+    val perf by PerformanceMonitor.snapshot.collectAsState()
     var showJoinDialog by remember { mutableStateOf(false) }
     var showNotifSheet by remember { mutableStateOf(false) }
     var roomCodeInput by remember { mutableStateOf("") }
     val unreadCount = state.notifications.count { !it.isRead }
+    val pendingIncoming = state.challenges.count { it.direction == "INCOMING" && it.status == "PENDING" }
+    val announcement = if (lang == "en") state.remoteConfig["liveAnnouncementEn"].orEmpty()
+    else state.remoteConfig["liveAnnouncementAr"].orEmpty()
+
+    // Determine unlocked player title & frame ring from real player stats
+    val playerWins = user?.wins ?: 0
+    val playerLevel = user?.level ?: 1
+    val earnedTitle = DesignStudioCatalog.unlockableTitles.lastOrNull { playerWins >= it.minWins }
+        ?: DesignStudioCatalog.unlockableTitles.first()
+    val earnedFrame = DesignStudioCatalog.unlockableFrames.lastOrNull { playerLevel >= it.minLevel }
+        ?: DesignStudioCatalog.unlockableFrames.first()
 
     Scaffold(
         containerColor = Color.Transparent,
@@ -264,27 +286,35 @@ fun HomeScreen(
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
                 title = {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        AppLogo3D(size = 32.dp, customLogoUri = state.customLogoUri)
-                        Spacer(Modifier.width(8.dp))
-                        Text(
-                            text = state.customAppTitle ?: tr(lang, "تحدّي العقول", "Mind Challenge"),
-                            fontWeight = FontWeight.ExtraBold
-                        )
-                        Spacer(Modifier.width(8.dp))
-                        Box(
-                            modifier = Modifier
-                                .size(10.dp)
-                                .clip(CircleShape)
-                                .background(if (state.socketConnected) RoyalEmerald else RoyalCrimson)
-                        )
+                        AppLogo3D(size = 34.dp, customLogoUri = state.customLogoUri)
+                        Spacer(Modifier.width(10.dp))
+                        Column {
+                            Text(
+                                text = state.customAppTitle ?: tr(lang, "تحدّي العقول", "Mind Challenge"),
+                                fontWeight = FontWeight.ExtraBold,
+                                fontSize = 18.sp,
+                                maxLines = 1
+                            )
+                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(7.dp)
+                                        .clip(CircleShape)
+                                        .background(if (perf.isNetworkOnline && state.socketConnected) RoyalEmerald else RoyalCrimson)
+                                )
+                                Text(
+                                    text = if (perf.isNetworkOnline && state.socketConnected)
+                                        tr(lang, "متصل مباشر • ${perf.networkType}", "Live • ${perf.networkType}")
+                                    else tr(lang, "جارٍ إعادة الاتصال...", "Reconnecting..."),
+                                    fontSize = 10.sp,
+                                    color = if (perf.isNetworkOnline) RoyalEmerald else RoyalCrimson,
+                                    fontWeight = FontWeight.Bold
+                                )
+                            }
+                        }
                     }
                 },
                 actions = {
-                    if (state.isAdmin) {
-                        IconButton(onClick = { onNavigate("admin_studio") }) {
-                            Icon(Icons.Default.AdminPanelSettings, contentDescription = "Admin Studio", tint = RoyalGold)
-                        }
-                    }
                     IconButton(onClick = {
                         vm.refreshNotifications()
                         showNotifSheet = true
@@ -292,29 +322,25 @@ fun HomeScreen(
                         BadgedBox(badge = {
                             if (unreadCount > 0) Badge { Text("$unreadCount") }
                         }) {
-                            Icon(Icons.Default.Notifications, contentDescription = null)
+                            Icon(Icons.Default.Notifications, contentDescription = "الإشعارات")
                         }
                     }
                     IconButton(onClick = { onNavigate("settings") }) {
-                        Icon(Icons.Default.Settings, contentDescription = null)
+                        Icon(Icons.Default.Settings, contentDescription = "الإعدادات")
                     }
                 }
             )
         }
     ) { padding ->
-        val announcement = if (lang == "en") state.remoteConfig["liveAnnouncementEn"].orEmpty()
-        else state.remoteConfig["liveAnnouncementAr"].orEmpty()
-        val pendingIncoming = state.challenges.count { it.direction == "INCOMING" && it.status == "PENDING" }
-
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding)
-                .padding(horizontal = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
-            contentPadding = PaddingValues(vertical = 12.dp)
+                .padding(horizontal = 14.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+            contentPadding = PaddingValues(top = 6.dp, bottom = 20.dp)
         ) {
-            // Official Admin Warning Banner if player received a warning
+            // Official Admin Warning Banner if player received a moderation warning
             if ((user?.warningsCount ?: 0) > 0 && !user?.lastWarning.isNullOrBlank()) {
                 item(key = "user_warning_banner") {
                     GameCard3D(accent = RoyalCrimson, modifier = Modifier.fillMaxWidth()) {
@@ -322,7 +348,7 @@ fun HomeScreen(
                             Icon(Icons.Default.Warning, contentDescription = null, tint = RoyalCrimson)
                             Spacer(Modifier.width(10.dp))
                             Column(Modifier.weight(1f)) {
-                                Text("⚠️ تنبيه رسمي من الإدارة (${user?.warningsCount})", fontWeight = FontWeight.ExtraBold, color = RoyalCrimson, fontSize = 13.sp)
+                                Text(tr(lang, "تنبيه رسمي من الإدارة (${user?.warningsCount})", "Official Notice (${user?.warningsCount})"), fontWeight = FontWeight.ExtraBold, color = RoyalCrimson, fontSize = 13.sp)
                                 Text(user?.lastWarning.orEmpty(), fontSize = 12.sp)
                             }
                         }
@@ -330,277 +356,263 @@ fun HomeScreen(
                 }
             }
 
-            // Admin-only 1-tap In-App OTA Update Banner (when a newer version is live, even Admin can update in-app without being locked out)
-            if (state.isAdmin && state.updateAvailableNow) {
-                item(key = "admin_ota_update_card") {
-                    val ctx = LocalContext.current
-                    val scope = rememberCoroutineScope()
-                    var downloading by remember { mutableStateOf(false) }
-                    var progress by remember { mutableIntStateOf(0) }
-                    var statusLabel by remember { mutableStateOf("") }
-                    var otaErr by remember { mutableStateOf<String?>(null) }
-                    val latestName = state.remoteConfig["appLatestVersionName"].orEmpty().ifBlank { "جديد" }
-                    val targetUrl = state.remoteConfig["appUpdateUrl"].orEmpty()
-                        .ifBlank { "https://almajhool-dev.github.io/tahaddi-aloqool/tahaddi-v5.0.1.apk" }
-                    GameCard3D(accent = RoyalEmerald, modifier = Modifier.fillMaxWidth()) {
-                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Icon(Icons.Default.SystemUpdate, contentDescription = null, tint = RoyalEmerald, modifier = Modifier.size(28.dp))
-                                Spacer(Modifier.width(10.dp))
-                                Column(Modifier.weight(1f)) {
-                                    Text("🚀 تحديث جاهز ($latestName)", fontWeight = FontWeight.ExtraBold, color = RoyalEmerald, fontSize = 14.sp)
-                                    Text("اضغط للتنزيل والتثبيت المباشر من داخل التطبيق", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                }
-                            }
-                            if (downloading || progress > 0) {
-                                LinearProgressIndicator(
-                                    progress = { (progress / 100f).coerceIn(0f, 1f) },
-                                    color = RoyalEmerald,
-                                    modifier = Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(8.dp))
-                                )
-                                Text(statusLabel.ifBlank { "جاري التنزيل... $progress%" }, fontSize = 12.sp, color = RoyalGold, fontWeight = FontWeight.Bold)
-                            }
-                            if (!otaErr.isNullOrBlank()) {
-                                Text(otaErr!!, fontSize = 11.sp, color = RoyalCrimson)
-                            }
-                            GameButton3D(
-                                text = when {
-                                    downloading -> "جاري التنزيل ($progress%)..."
-                                    progress == 100 -> "تثبيت التحديث الآن ($latestName)"
-                                    else -> "تحديث التطبيق الآن ($latestName)"
-                                },
-                                icon = Icons.Default.Download,
-                                enabled = !downloading,
-                                topColor = Color(0xFF34D399),
-                                bottomColor = Color(0xFF059669),
-                                lipColor = Color(0xFF065F46),
-                                textColor = Color.White,
-                                onClick = {
-                                    downloading = true
-                                    otaErr = null
-                                    scope.launch {
-                                        val res = com.tahaddi.aloqool.service.InAppUpdater.downloadAndInstall(ctx, targetUrl) { pct, label ->
-                                            progress = pct
-                                            statusLabel = label
-                                        }
-                                        downloading = false
-                                        res.onFailure { otaErr = it.message ?: "تعذّر التحديث المباشر" }
-                                    }
-                                },
-                                modifier = Modifier.fillMaxWidth()
-                            )
-                        }
-                    }
-                }
-            }
-
-            // Admin-only quick entry & maintenance/update bar (100% invisible to regular players!)
-            if (state.isAdmin) {
-                item(key = "admin_quick_bar") {
-                    GameCard3D(accent = if (state.rawMaintenanceEnabled) RoyalCrimson else RoyalGold, modifier = Modifier.fillMaxWidth()) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth().clickable { onNavigate("admin_studio") },
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Icon(Icons.Default.AdminPanelSettings, contentDescription = null, tint = RoyalGold, modifier = Modifier.size(28.dp))
+            if (announcement.isNotBlank()) {
+                item(key = "sec_announcement") {
+                    GameCard3D(accent = RoyalGold, modifier = Modifier.fillMaxWidth()) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(Icons.Default.Campaign, contentDescription = null, tint = RoyalGold)
                             Spacer(Modifier.width(10.dp))
-                            Column(Modifier.weight(1f)) {
-                                Text("👑 استوديو المدير (1,000 قالب + iOS + مستخدمين)", fontWeight = FontWeight.ExtraBold, color = RoyalGold, fontSize = 13.sp)
-                                Text(
-                                    if (state.rawMaintenanceEnabled) "🔒 اللعبة مغلقة حالياً على اللاعبين — اضغط لإدارتها"
-                                    else "إغلاق/تحديث OTA، الأيقونة، الـ 1000 قالب، الـ IP والبلاغات",
-                                    fontSize = 11.sp,
-                                    color = if (state.rawMaintenanceEnabled) RoyalCrimson else MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-                            Icon(Icons.Default.ArrowForward, contentDescription = null, tint = RoyalGold)
+                            Text(announcement, fontWeight = FontWeight.Bold, fontSize = 13.sp)
                         }
                     }
                 }
             }
 
-            // Dynamic sections ordered live by Admin Studio (state.homeSectionOrder)
-            state.homeSectionOrder.forEach { sectionKey ->
-                when (sectionKey) {
-                    "ANNOUNCEMENT" -> {
-                        if (announcement.isNotBlank()) {
-                            item(key = "sec_announcement") {
-                                GameCard3D(accent = RoyalGold, modifier = Modifier.fillMaxWidth()) {
-                                    Row(verticalAlignment = Alignment.CenterVertically) {
-                                        Icon(Icons.Default.Campaign, contentDescription = null, tint = RoyalGold)
-                                        Spacer(Modifier.width(10.dp))
-                                        Text(announcement, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+            // 1. Return to Active Room Banner (if player is currently in a live room/match)
+            if (state.activeRoom != null) {
+                item(key = "sec_active_room") {
+                    GameButton3D(
+                        text = tr(lang, "العودة إلى الغرفة النشطة (${state.activeRoom.code})", "Return to Active Room (${state.activeRoom.code})"),
+                        icon = Icons.Default.PlayArrow,
+                        topColor = Color(0xFF34D399),
+                        bottomColor = Color(0xFF059669),
+                        lipColor = Color(0xFF065F46),
+                        textColor = Color.White,
+                        onClick = { onNavigate(if (state.activeMatch != null) "match" else "room_lobby") },
+                        modifier = Modifier.fillMaxWidth(),
+                        height = 50.dp
+                    )
+                }
+            }
+
+            // 2. Player Hero HUD Card (Avatar + Frame + Level + Title + XP Bar + Wins + Rank)
+            item(key = "hero_player_hud") {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(22.dp))
+                        .background(
+                            Brush.linearGradient(
+                                listOf(
+                                    MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.96f),
+                                    MaterialTheme.colorScheme.surface.copy(alpha = 0.92f)
+                                )
+                            )
+                        )
+                        .border(1.4.dp, earnedFrame.ringColor.copy(alpha = 0.55f), RoundedCornerShape(22.dp))
+                        .clickable { onNavigate("profile") }
+                        .padding(14.dp)
+                ) {
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Box(
+                                modifier = Modifier
+                                    .clip(CircleShape)
+                                    .border(2.5.dp, Brush.linearGradient(listOf(earnedFrame.ringColor, earnedFrame.glowColor)), CircleShape)
+                                    .padding(3.dp)
+                            ) {
+                                PlayerAvatar(photoUrl = user?.photoUrl, name = user?.displayName ?: "?", size = 56)
+                            }
+                            Spacer(Modifier.width(12.dp))
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    user?.displayName ?: "",
+                                    fontWeight = FontWeight.ExtraBold,
+                                    fontSize = 18.sp,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                    Text("@${user?.username ?: "..."}", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
+                                    Surface(
+                                        shape = RoundedCornerShape(8.dp),
+                                        color = earnedTitle.badgeColor.copy(alpha = 0.18f)
+                                    ) {
+                                        Text(
+                                            if (lang == "en") earnedTitle.labelEn else earnedTitle.labelAr,
+                                            color = earnedTitle.badgeColor,
+                                            fontSize = 10.sp,
+                                            fontWeight = FontWeight.ExtraBold,
+                                            modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp)
+                                        )
                                     }
                                 }
                             }
+                            Surface(
+                                shape = RoundedCornerShape(14.dp),
+                                color = RoyalGold.copy(alpha = 0.18f),
+                                border = BorderStroke(1.2.dp, RoyalGold)
+                            ) {
+                                Column(
+                                    modifier = Modifier.padding(horizontal = 11.dp, vertical = 5.dp),
+                                    horizontalAlignment = Alignment.CenterHorizontally
+                                ) {
+                                    Text("Lv.$playerLevel", color = RoyalGold, fontWeight = FontWeight.ExtraBold, fontSize = 15.sp)
+                                    Text("${user?.xp ?: 0} XP", fontSize = 9.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                }
+                            }
                         }
-                    }
-                    "PROFILE" -> {
-                        item(key = "sec_profile") {
-                            Card(
-                                shape = RoundedCornerShape(24.dp),
-                                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.92f)),
+
+                        // Sleek XP Progress Bar + Wins / Rank Stats Row
+                        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            LinearProgressIndicator(
+                                progress = { (user?.levelProgressPercent ?: 0) / 100f },
+                                color = RoyalGold,
+                                trackColor = RoyalNavy.copy(alpha = 0.45f),
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .clickable { onNavigate("profile") }
+                                    .height(7.dp)
+                                    .clip(RoundedCornerShape(8.dp))
+                            )
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                                    Icon(Icons.Default.EmojiEvents, contentDescription = null, tint = RoyalEmerald, modifier = Modifier.size(14.dp))
+                                    Text("${tr(lang, "الانتصارات", "Wins")}: $playerWins", fontSize = 12.sp, color = RoyalEmerald, fontWeight = FontWeight.Bold)
+                                }
+                                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                                    Icon(Icons.Default.Leaderboard, contentDescription = null, tint = RoyalGold, modifier = Modifier.size(14.dp))
+                                    Text("${tr(lang, "الترتيب العالمي", "Rank")}: #${user?.globalRank ?: 1}", fontSize = 12.sp, color = RoyalGold, fontWeight = FontWeight.Bold)
+                                }
+                                Text("${user?.levelProgressPercent ?: 0}%", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, fontWeight = FontWeight.Bold)
+                            }
+                        }
+                    }
+                }
+            }
+
+            // 3. Fair Matchmaking Instant Quick Play Button
+            item(key = "quick_play_cta") {
+                GameButton3D(
+                    text = tr(lang, "مباراة سريعة عادلة (حسب مستواك)", "Fair Quick Match (Skill Matched)"),
+                    icon = Icons.Default.Bolt,
+                    loading = state.loading,
+                    onClick = { vm.startFairQuickMatch() },
+                    modifier = Modifier.fillMaxWidth(),
+                    height = 54.dp
+                )
+            }
+
+            // 4. Pending Incoming Challenges Alert (Compact & Interactive)
+            if (pendingIncoming > 0) {
+                item(key = "sec_challenges_alert") {
+                    Surface(
+                        shape = RoundedCornerShape(16.dp),
+                        color = RoyalCrimson.copy(alpha = 0.22f),
+                        border = BorderStroke(1.2.dp, RoyalCrimson.copy(alpha = 0.7f)),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { onNavigate("challenges") }
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 11.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(Icons.Default.LocalFireDepartment, contentDescription = null, tint = RoyalGold)
+                            Spacer(Modifier.width(10.dp))
+                            Text(
+                                text = tr(lang, "لديك $pendingIncoming طلب تحدي بانتظار ردك الآن!", "$pendingIncoming incoming challenge(s) waiting!"),
+                                fontWeight = FontWeight.ExtraBold,
+                                fontSize = 13.sp,
+                                modifier = Modifier.weight(1f)
+                            )
+                            Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, tint = RoyalGold)
+                        }
+                    }
+                }
+            }
+
+            // 5. Primary 2x2 Illustrated Arena Grid (Bespoke AAA Game Artwork — Zero Emojis!)
+            item(key = "arena_grid_row_1") {
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
+                    IllustratedGameCard(
+                        title = tr(lang, "إنشاء غرفة خاصة", "Private Room"),
+                        subtitle = tr(lang, "غرفة مغلقة بكود للأصدقاء", "Play with friends by code"),
+                        artworkRes = R.drawable.art_private_room,
+                        accent = RoyalGold,
+                        modifier = Modifier.weight(1f),
+                        onClick = { vm.startCreateRoomFlow("PRIVATE") }
+                    )
+                    IllustratedGameCard(
+                        title = tr(lang, "الانضمام إلى غرفة", "Join Room"),
+                        subtitle = tr(lang, "أدخل كود الغرفة فوراً", "Enter room invite code"),
+                        artworkRes = R.drawable.art_join_room,
+                        accent = Color(0xFF38BDF8),
+                        modifier = Modifier.weight(1f),
+                        onClick = { showJoinDialog = true }
+                    )
+                }
+            }
+
+            item(key = "arena_grid_row_2") {
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
+                    IllustratedGameCard(
+                        title = tr(lang, "تحدّي صديق", "Challenge Friend"),
+                        subtitle = tr(lang, "مواجهة 1 ضد 1 بلا تعادل", "1v1 No-Tie Duel"),
+                        artworkRes = R.drawable.art_challenge_duel,
+                        accent = RoyalCrimson,
+                        badgeText = if (pendingIncoming > 0) "$pendingIncoming" else null,
+                        modifier = Modifier.weight(1f),
+                        onClick = { onNavigate("friends") }
+                    )
+                    IllustratedGameCard(
+                        title = tr(lang, "الغرف العامة", "Public Rooms"),
+                        subtitle = tr(lang, "صوت مباشر ومشاهدة حية", "Live Voice & Spectate"),
+                        artworkRes = R.drawable.art_public_rooms,
+                        accent = RoyalEmerald,
+                        modifier = Modifier.weight(1f),
+                        onClick = {
+                            vm.refreshPublicRooms()
+                            onNavigate("rooms_browser")
+                        }
+                    )
+                }
+            }
+
+            // 6. Illustrated Social & Global Ranking Row (Friends + Leaderboard)
+            item(key = "social_grid_row") {
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
+                    IllustratedBannerTile(
+                        title = tr(lang, "الأصدقاء", "Friends"),
+                        subtitle = tr(lang, "${state.friendsPayload.friends.size} صديق", "${state.friendsPayload.friends.size} friends"),
+                        artworkRes = R.drawable.art_friends_squad,
+                        accent = RoyalBlue,
+                        modifier = Modifier.weight(1f),
+                        onClick = { onNavigate("friends") }
+                    )
+                    IllustratedBannerTile(
+                        title = tr(lang, "ترتيب اللاعبين", "Leaderboard"),
+                        subtitle = tr(lang, "قمة التصنيف العالمي", "Top Global Ranks"),
+                        artworkRes = R.drawable.art_leaderboard_trophy,
+                        accent = RoyalGold,
+                        modifier = Modifier.weight(1f),
+                        onClick = { onNavigate("leaderboard") }
+                    )
+                }
+            }
+
+            // 7. Live Spectatable Matches Card (Only when active live matches allow spectators)
+            if (state.spectatableRooms.isNotEmpty()) {
+                item(key = "sec_spectate_live") {
+                    GameCard3D(accent = RoyalPurple, modifier = Modifier.fillMaxWidth()) {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Icon(Icons.Default.Visibility, contentDescription = null, tint = RoyalGold, modifier = Modifier.size(18.dp))
+                            Text(tr(lang, "مباريات متاحة للمشاهدة الحية الآن", "Live Matches Available to Watch"), fontWeight = FontWeight.ExtraBold, fontSize = 14.sp, color = RoyalGold)
+                        }
+                        Spacer(Modifier.height(8.dp))
+                        state.spectatableRooms.take(3).forEach { r ->
+                            Row(
+                                Modifier.fillMaxWidth().padding(vertical = 4.dp),
+                                verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Column(modifier = Modifier.padding(18.dp)) {
-                                    Row(verticalAlignment = Alignment.CenterVertically) {
-                                        PlayerAvatar(photoUrl = user?.photoUrl, name = user?.displayName ?: "?", size = 60)
-                                        Spacer(Modifier.width(14.dp))
-                                        Column(modifier = Modifier.weight(1f)) {
-                                            Text(user?.displayName ?: "", fontWeight = FontWeight.ExtraBold, fontSize = 19.sp)
-                                            Text("@${user?.username ?: "..."}", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)
-                                        }
-                                        Surface(
-                                            shape = RoundedCornerShape(14.dp),
-                                            color = RoyalGold.copy(alpha = 0.2f),
-                                            border = androidx.compose.foundation.BorderStroke(1.dp, RoyalGold)
-                                        ) {
-                                            Text(
-                                                text = "Lv.${user?.level ?: 1}",
-                                                color = RoyalGold,
-                                                fontWeight = FontWeight.ExtraBold,
-                                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
-                                            )
-                                        }
-                                    }
-                                    Spacer(Modifier.height(12.dp))
-                                    LinearProgressIndicator(
-                                        progress = { (user?.levelProgressPercent ?: 0) / 100f },
-                                        color = RoyalGold,
-                                        trackColor = RoyalNavy.copy(alpha = 0.35f),
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .height(8.dp)
-                                            .clip(RoundedCornerShape(8.dp))
-                                    )
-                                    Spacer(Modifier.height(8.dp))
-                                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                                        Text("${tr(lang, "انتصارات", "Wins")}: ${user?.wins ?: 0}", fontSize = 12.sp, color = RoyalEmerald, fontWeight = FontWeight.Bold)
-                                        Text("${tr(lang, "الترتيب العالمي", "Global Rank")}: #${user?.globalRank ?: 1}", fontSize = 12.sp, color = RoyalGold, fontWeight = FontWeight.Bold)
-                                        Text("${user?.xp ?: 0} XP", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                    }
+                                Column(Modifier.weight(1f)) {
+                                    Text(r.name, fontWeight = FontWeight.Bold, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                    Text("${r.members.size} لاعب • ${r.spectatorIds.size} مشاهد", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 }
-                            }
-                        }
-                    }
-                    "ARENA" -> {
-                        item(key = "sec_arena_row1") {
-                            Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
-                                ArenaActionCard(
-                                    title = tr(lang, "إنشاء غرفة خاصة", "Private Room"),
-                                    subtitle = tr(lang, "العب مع أصدقائك بكود", "Play with friends by code"),
-                                    icon = Icons.Default.Lock,
-                                    accent = RoyalGold,
-                                    modifier = Modifier.weight(1f),
-                                    onClick = { vm.startCreateRoomFlow("PRIVATE") }
-                                )
-                                ArenaActionCard(
-                                    title = tr(lang, "انضمام بكود", "Join by Code"),
-                                    subtitle = tr(lang, "أدخل كود الغرفة", "Enter 6-char room code"),
-                                    icon = Icons.Default.Pin,
-                                    accent = RoyalBlue,
-                                    modifier = Modifier.weight(1f),
-                                    onClick = { showJoinDialog = true }
-                                )
-                            }
-                        }
-                        item(key = "sec_arena_row2") {
-                            Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
-                                ArenaActionCard(
-                                    title = tr(lang, "تحدّي صديق", "Challenge Friend"),
-                                    subtitle = tr(lang, "مواجهة 1 ضد 1 بلا تعادل", "1v1 No-Tie Duel"),
-                                    icon = Icons.Default.FlashOn,
-                                    accent = RoyalCrimson,
-                                    modifier = Modifier.weight(1f),
-                                    onClick = { onNavigate("friends") }
-                                )
-                                ArenaActionCard(
-                                    title = tr(lang, "الغرف والمشاهدة الحية", "Live Rooms & Watch"),
-                                    subtitle = tr(lang, "صوت HD ومشاهدة المباريات", "HD Voice & Spectate"),
-                                    icon = Icons.Default.RecordVoiceOver,
-                                    accent = RoyalEmerald,
-                                    modifier = Modifier.weight(1f),
-                                    onClick = {
-                                        vm.refreshPublicRooms()
-                                        onNavigate("rooms_browser")
-                                    }
-                                )
-                            }
-                        }
-                    }
-                    "SPECTATE" -> {
-                        if (state.spectatableRooms.isNotEmpty()) {
-                            item(key = "sec_spectate") {
-                                GameCard3D(accent = RoyalPurple, modifier = Modifier.fillMaxWidth()) {
-                                    Text(tr(lang, "👁 مباريات متاحة للمشاهدة الآن (بلا صوت/دردشة)", "👁 Live Matches to Watch (View-Only)"), fontWeight = FontWeight.ExtraBold, fontSize = 14.sp, color = RoyalGold)
-                                    Spacer(Modifier.height(8.dp))
-                                    state.spectatableRooms.take(3).forEach { r ->
-                                        Row(
-                                            Modifier.fillMaxWidth().padding(vertical = 4.dp),
-                                            verticalAlignment = Alignment.CenterVertically
-                                        ) {
-                                            Column(Modifier.weight(1f)) {
-                                                Text(r.name, fontWeight = FontWeight.Bold, fontSize = 13.sp)
-                                                Text("${r.members.size} لاعب • 👁 ${r.spectatorIds.size}", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                            }
-                                            OutlinedButton(
-                                                onClick = { vm.watchRoomAsSpectator(r.id) },
-                                                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)
-                                            ) {
-                                                Text(tr(lang, "مشاهدة", "Watch"), fontSize = 12.sp)
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    "CHALLENGES" -> {
-                        if (pendingIncoming > 0) {
-                            item(key = "sec_challenges") {
-                                Card(
-                                    shape = RoundedCornerShape(18.dp),
-                                    colors = CardDefaults.cardColors(containerColor = RoyalCrimson.copy(alpha = 0.24f)),
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .clickable { onNavigate("challenges") }
+                                OutlinedButton(
+                                    onClick = { vm.watchRoomAsSpectator(r.id) },
+                                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp)
                                 ) {
-                                    Row(
-                                        modifier = Modifier.padding(16.dp),
-                                        verticalAlignment = Alignment.CenterVertically
-                                    ) {
-                                        Icon(Icons.Default.LocalFireDepartment, contentDescription = null, tint = RoyalGold)
-                                        Spacer(Modifier.width(12.dp))
-                                        Text(
-                                            text = tr(
-                                                lang,
-                                                "لديك $pendingIncoming طلب تحدي بانتظار ردك الآن!",
-                                                "You have $pendingIncoming incoming challenge(s)!"
-                                            ),
-                                            fontWeight = FontWeight.Bold,
-                                            modifier = Modifier.weight(1f)
-                                        )
-                                        Icon(Icons.Default.ArrowForward, contentDescription = null)
-                                    }
-                                }
-                            }
-                        }
-                        if (state.activeRoom != null) {
-                            item(key = "sec_active_room") {
-                                Button(
-                                    onClick = { onNavigate(if (state.activeMatch != null) "match" else "room_lobby") },
-                                    shape = RoundedCornerShape(16.dp),
-                                    colors = ButtonDefaults.buttonColors(containerColor = RoyalEmerald),
-                                    modifier = Modifier.fillMaxWidth()
-                                ) {
-                                    Icon(Icons.Default.PlayArrow, contentDescription = null)
-                                    Spacer(Modifier.width(8.dp))
-                                    Text(
-                                        tr(lang, "العودة إلى الغرفة النشطة (${state.activeRoom.code})", "Return to Active Room (${state.activeRoom.code})"),
-                                        fontWeight = FontWeight.Bold
-                                    )
+                                    Text(tr(lang, "مشاهدة", "Watch"), fontSize = 12.sp, fontWeight = FontWeight.Bold)
                                 }
                             }
                         }
@@ -665,41 +677,137 @@ fun HomeScreen(
 }
 
 @Composable
-fun ArenaActionCard(
+fun IllustratedGameCard(
     title: String,
     subtitle: String,
-    icon: ImageVector,
+    artworkRes: Int,
+    accent: Color,
+    badgeText: String? = null,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit
+) {
+    val interactionSource = remember { MutableInteractionSource() }
+    val pressed by interactionSource.collectIsPressedAsState()
+    val scale by animateFloatAsState(targetValue = if (pressed) 0.96f else 1f, label = "cardScale")
+
+    Box(
+        modifier = modifier
+            .height(152.dp)
+            .graphicsLayer {
+                scaleX = scale
+                scaleY = scale
+            }
+            .clip(RoundedCornerShape(22.dp))
+            .border(1.5.dp, accent.copy(alpha = 0.65f), RoundedCornerShape(22.dp))
+            .clickable(interactionSource = interactionSource, indication = null, onClick = onClick)
+    ) {
+        Image(
+            painter = painterResource(id = artworkRes),
+            contentDescription = title,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.fillMaxSize()
+        )
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(
+                    Brush.verticalGradient(
+                        0.0f to Color.Black.copy(alpha = 0.08f),
+                        0.45f to Color.Black.copy(alpha = 0.25f),
+                        1.0f to Color(0xFF060B1E).copy(alpha = 0.94f)
+                    )
+                )
+        )
+        if (!badgeText.isNullOrBlank()) {
+            Surface(
+                shape = CircleShape,
+                color = RoyalCrimson,
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .padding(10.dp)
+            ) {
+                Text(
+                    badgeText,
+                    color = Color.White,
+                    fontWeight = FontWeight.ExtraBold,
+                    fontSize = 11.sp,
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                )
+            }
+        }
+        Column(
+            modifier = Modifier
+                .align(Alignment.BottomStart)
+                .fillMaxWidth()
+                .padding(12.dp)
+        ) {
+            Text(
+                title,
+                color = Color.White,
+                fontWeight = FontWeight.ExtraBold,
+                fontSize = 15.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            Text(
+                subtitle,
+                color = Color(0xFFE2E8F0),
+                fontSize = 11.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+    }
+}
+
+@Composable
+fun IllustratedBannerTile(
+    title: String,
+    subtitle: String,
+    artworkRes: Int,
     accent: Color,
     modifier: Modifier = Modifier,
     onClick: () -> Unit
 ) {
-    Card(
-        shape = RoundedCornerShape(22.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
-        border = androidx.compose.foundation.BorderStroke(1.5.dp, accent.copy(alpha = 0.55f)),
+    val interactionSource = remember { MutableInteractionSource() }
+    val pressed by interactionSource.collectIsPressedAsState()
+    val scale by animateFloatAsState(targetValue = if (pressed) 0.96f else 1f, label = "bannerScale")
+
+    Box(
         modifier = modifier
-            .height(142.dp)
-            .clickable(onClick = onClick)
+            .height(94.dp)
+            .graphicsLayer {
+                scaleX = scale
+                scaleY = scale
+            }
+            .clip(RoundedCornerShape(20.dp))
+            .border(1.3.dp, accent.copy(alpha = 0.6f), RoundedCornerShape(20.dp))
+            .clickable(interactionSource = interactionSource, indication = null, onClick = onClick)
     ) {
-        Column(
+        Image(
+            painter = painterResource(id = artworkRes),
+            contentDescription = title,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.fillMaxSize()
+        )
+        Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(14.dp),
-            verticalArrangement = Arrangement.SpaceBetween
+                .background(
+                    Brush.verticalGradient(
+                        0.0f to Color.Black.copy(alpha = 0.12f),
+                        1.0f to Color(0xFF060B1E).copy(alpha = 0.90f)
+                    )
+                )
+        )
+        Column(
+            modifier = Modifier
+                .align(Alignment.BottomStart)
+                .fillMaxWidth()
+                .padding(10.dp)
         ) {
-            Box(
-                modifier = Modifier
-                    .size(44.dp)
-                    .clip(RoundedCornerShape(14.dp))
-                    .background(accent.copy(alpha = 0.2f)),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(icon, contentDescription = null, tint = accent, modifier = Modifier.size(26.dp))
-            }
-            Column {
-                Text(title, fontWeight = FontWeight.ExtraBold, fontSize = 15.sp, maxLines = 1)
-                Text(subtitle, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2)
-            }
+            Text(title, color = Color.White, fontWeight = FontWeight.ExtraBold, fontSize = 14.sp, maxLines = 1)
+            Text(subtitle, color = accent, fontWeight = FontWeight.Bold, fontSize = 11.sp, maxLines = 1)
         }
     }
 }

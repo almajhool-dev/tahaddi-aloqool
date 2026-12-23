@@ -162,8 +162,64 @@ data class AdminUserItem(
     val losses: Int = 0,
     val warningsCount: Int = 0,
     val isBanned: Boolean = false,
-    val banReason: String = ""
+    val banReason: String = "",
+    val appVersionCode: Int = 0,
+    val appVersionName: String = "",
+    val deviceModel: String = ""
 )
+
+enum class OtaDecision { NONE, OPTIONAL, MANDATORY }
+
+data class OtaUpdateConfig(
+    val enabled: Boolean = true,
+    val latestVersionCode: Int = 0,
+    val latestVersionName: String = "",
+    val minVersionCode: Int = 0,
+    val mode: String = "MANDATORY",
+    val apkUrl: String = "",
+    val sha256: String = "",
+    val releaseDate: String = "",
+    val changelogAr: String = "",
+    val changelogEn: String = ""
+) {
+    companion object {
+        fun fromRemoteConfig(cfg: Map<String, String>): OtaUpdateConfig {
+            val enabledRaw = cfg["appUpdateEnabled"]
+            val enabled = if (enabledRaw.isNullOrBlank()) {
+                cfg["forceUpdate"] == "true" || (cfg["appMinVersionCode"]?.toIntOrNull() ?: 0) > 0
+            } else {
+                enabledRaw.equals("true", ignoreCase = true)
+            }
+            val minCode = cfg["appMinVersionCode"]?.toIntOrNull() ?: 0
+            val latestCode = cfg["appLatestVersionCode"]?.toIntOrNull() ?: minCode
+            val modeRaw = cfg["appUpdateMode"]?.uppercase()?.takeIf { it == "MANDATORY" || it == "OPTIONAL" }
+                ?: if (cfg["forceUpdate"] == "true") "MANDATORY" else "OPTIONAL"
+            return OtaUpdateConfig(
+                enabled = enabled,
+                latestVersionCode = latestCode,
+                latestVersionName = cfg["appLatestVersionName"].orEmpty().trim(),
+                minVersionCode = minCode,
+                mode = modeRaw,
+                apkUrl = cfg["appUpdateUrl"].orEmpty().trim(),
+                sha256 = cfg["appUpdateSha256"].orEmpty().trim().lowercase(),
+                releaseDate = cfg["appUpdateReleaseDate"].orEmpty().trim(),
+                changelogAr = cfg["appUpdateMessageAr"].orEmpty().trim(),
+                changelogEn = cfg["appUpdateMessageEn"].orEmpty().trim()
+            )
+        }
+    }
+
+    fun evaluate(currentVersionCode: Int, currentVersionName: String): OtaDecision {
+        if (!enabled) return OtaDecision.NONE
+        if (currentVersionCode < minVersionCode) return OtaDecision.MANDATORY
+        val hasNewerCode = latestVersionCode > currentVersionCode
+        val hasNewerName = latestVersionName.isNotBlank() &&
+            latestVersionName != currentVersionName &&
+            latestVersionCode >= currentVersionCode
+        if (!hasNewerCode && !hasNewerName) return OtaDecision.NONE
+        return if (mode == "MANDATORY") OtaDecision.MANDATORY else OtaDecision.OPTIONAL
+    }
+}
 
 data class AdminReportItem(
     val id: String = "",

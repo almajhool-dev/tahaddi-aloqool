@@ -656,7 +656,12 @@ fun LeaderboardScreen(state: UiState, vm: GameViewModel) {
 }
 
 @Composable
-fun SettingsScreen(state: UiState, vm: GameViewModel, onBack: () -> Unit) {
+fun SettingsScreen(
+    state: UiState,
+    vm: GameViewModel,
+    onBack: () -> Unit,
+    onOpenAdmin: (() -> Unit)? = null
+) {
     val lang = state.language
     val user = state.user
     val clipboard = LocalClipboardManager.current
@@ -689,6 +694,31 @@ fun SettingsScreen(state: UiState, vm: GameViewModel, onBack: () -> Unit) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 IconButton(onClick = onBack) { Icon(Icons.Default.ArrowBack, contentDescription = null) }
                 Text(tr(lang, "الإعدادات والأمان", "Settings & Security"), fontSize = 22.sp, fontWeight = FontWeight.ExtraBold)
+            }
+        }
+
+        // Protected Server-Verified Admin Portal (strictly invisible to all non-admin users & removed from Home Screen!)
+        if (state.isAdmin && onOpenAdmin != null) {
+            item {
+                GameCard3D(accent = RoyalGold, modifier = Modifier.fillMaxWidth()) {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(Icons.Default.AdminPanelSettings, contentDescription = null, tint = RoyalGold, modifier = Modifier.size(26.dp))
+                            Spacer(Modifier.width(10.dp))
+                            Column(Modifier.weight(1f)) {
+                                Text("لوحة تحكم المدير المحمية", fontWeight = FontWeight.ExtraBold, color = RoyalGold, fontSize = 15.sp)
+                                Text("الإحصائيات، التحديثات OTA، القوالب المصوّرة، المستخدمون والبلاغات", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
+                        }
+                        GameButton3D(
+                            text = "فتح لوحة التحكم الإدارية",
+                            icon = Icons.Default.Dashboard,
+                            onClick = onOpenAdmin,
+                            modifier = Modifier.fillMaxWidth(),
+                            height = 48.dp
+                        )
+                    }
+                }
             }
         }
 
