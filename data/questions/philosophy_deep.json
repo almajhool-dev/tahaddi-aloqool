@@ -1,0 +1,617 @@
+[
+  {
+    "id": "philosophy_deep_easy_01",
+    "categoryId": "philosophy_deep",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "أي فيلسوف يوناني اشتهر بمنهج الحوار القائم على طرح الأسئلة المتتالية لكشف التناقضات، وبعبارة «أعرف أنني لا أعرف شيئاً»؟",
+    "textEn": "Which Greek philosopher is famous for the method of inquiry based on probing questions to uncover contradictions, and for the statement 'I know that I know nothing'?",
+    "optionsAr": ["أرسطو", "سقراط", "أبيقور", "هيراقليطس"],
+    "optionsEn": ["Aristotle", "Socrates", "Epicurus", "Heraclitus"],
+    "correctIndex": 1,
+    "explanationAr": "اشتهر سقراط بالمنهج السقراطي القائم على المساءلة النقدية والتوليد الفكري، معتبراً أن الاعتراف بالجهل هو الخطوة الأولى نحو الحكمة الحقيقية.",
+    "explanationEn": "Socrates became renowned for the Socratic method of critical questioning, holding that recognizing one's own ignorance is the first step toward true wisdom."
+  },
+  {
+    "id": "philosophy_deep_easy_02",
+    "categoryId": "philosophy_deep",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "من صاحب المقولة الفلسفية الشهيرة «أنا أفكر، إذن أنا موجود» التي أسست للشك المنهجي في الفلسفة الحديثة؟",
+    "textEn": "Who authored the famous philosophical dictum 'I think, therefore I am' (Cogito, ergo sum), laying the foundation for methodical doubt in modern philosophy?",
+    "optionsAr": ["جون لوك", "فرانسيس بيكون", "رينيه ديكارت", "بليز باسكال"],
+    "optionsEn": ["John Locke", "Francis Bacon", "René Descartes", "Blaise Pascal"],
+    "correctIndex": 2,
+    "explanationAr": "صاغ الفيلسوف الفرنسي رينيه ديكارت هذه العبارة في كتابه «مقال عن المنهج» بوصفها الحقيقة اليقينية الأولى التي لا يمكن للشك أن ينال منها.",
+    "explanationEn": "French philosopher René Descartes formulated this statement in his 'Discourse on the Method' as the first indubitable truth resistant to radical doubt."
+  },
+  {
+    "id": "philosophy_deep_easy_03",
+    "categoryId": "philosophy_deep",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "في أي كتاب عرض أفلاطون «أسطورة الكهف» الشهيرة للتمييز بين عالم المحسوسات وعالم المُثُل؟",
+    "textEn": "In which work did Plato present the famous 'Allegory of the Cave' to distinguish between the sensible world and the realm of Forms?",
+    "optionsAr": ["الجمهورية", "المأدبة", "فيدون", "القوانين"],
+    "optionsEn": ["The Republic", "The Symposium", "Phaedo", "Laws"],
+    "correctIndex": 0,
+    "explanationAr": "وردت أسطورة الكهف في الكتاب السابع من «الجمهورية» لتوضيح رحلة العقل من الظلال والأوهام الحسية إلى نور المعرفة الفلسفية.",
+    "explanationEn": "The Allegory of the Cave appears in Book VII of 'The Republic' to illustrate the mind's ascent from sensory illusions to philosophical enlightenment."
+  },
+  {
+    "id": "philosophy_deep_easy_04",
+    "categoryId": "philosophy_deep",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "وفقاً لأرسطو في «الأخلاق النيقوماخية»، أين تكمن الفضيلة الأخلاقية مثل الشجاعة والكرم؟",
+    "textEn": "According to Aristotle in the 'Nicomachean Ethics', where does moral virtue such as courage or generosity lie?",
+    "optionsAr": ["في الالتزام الحرفي بالقوانين المكتوبة", "في إنكار الرغبات الجسدية تماماً", "في تعظيم اللذة الحسية المباشرة", "في الوسط الذهبي بين الإفراط والتفريط"],
+    "optionsEn": ["In strict adherence to written laws", "In complete denial of bodily desires", "In maximizing immediate sensory pleasure", "In the Golden Mean between excess and deficiency"],
+    "correctIndex": 3,
+    "explanationAr": "يرى أرسطو أن الفضيلة وسط ذهبي بين رذيلتين؛ فالشجاعة مثلاً وسط بين التهور (الإفراط) والجبن (التفريط).",
+    "explanationEn": "Aristotle defines virtue as a Golden Mean between two vices: for example, courage sits between recklessness (excess) and cowardice (deficiency)."
+  },
+  {
+    "id": "philosophy_deep_easy_05",
+    "categoryId": "philosophy_deep",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "من الفيلسوف المسلم الذي ابتكر تجربة «الإنسان الطائر» الفكرية لإثبات وعي النفس بذاتها بمعزل عن الحواس؟",
+    "textEn": "Which Muslim philosopher devised the 'Floating Man' thought experiment to demonstrate the soul's self-awareness independent of sensory experience?",
+    "optionsAr": ["الفارابي", "ابن سينا", "الكندي", "ابن طفيل"],
+    "optionsEn": ["Al-Farabi", "Ibn Sina (Avicenna)", "Al-Kindi", "Ibn Tufail"],
+    "correctIndex": 1,
+    "explanationAr": "تخيّل ابن سينا إنساناً خُلق دفعة واحدة معلقاً في الفضاء بلا أي إدراك حسي، مؤكداً أنه سيظل يدرك وجود ذاته، وهو ما يسبق الكوجيتو الديكارتي بقرون.",
+    "explanationEn": "Ibn Sina imagined a human created fully formed suspended in mid-air with zero sensory input, arguing that they would still affirm their own existence—anticipating Descartes by centuries."
+  },
+  {
+    "id": "philosophy_deep_easy_06",
+    "categoryId": "philosophy_deep",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "من مؤسس المدرسة الفلسفية الرواقية في أثينا التي تدعو إلى تقبّل ما لا نتحكم فيه والتركيز على الفضيلة؟",
+    "textEn": "Who founded the Stoic school of philosophy in Athens, teaching acceptance of what lies outside our control and devotion to virtue?",
+    "optionsAr": ["زينون الرواقي", "ديموقريطس", "بارمنيدس", "ديوجين الكلبي"],
+    "optionsEn": ["Zeno of Citium", "Democritus", "Parmenides", "Diogenes of Sinope"],
+    "correctIndex": 0,
+    "explanationAr": "أسس زينون الكيتيومي الرواقية نحو عام 300 ق.م، وسُمّيت بهذا الاسم نسبةً إلى «الرواق الملوّن» (ستوا بويكيلي) الذي كان يعلّم فيه بأثينا.",
+    "explanationEn": "Zeno of Citium founded Stoicism around 300 BCE; the school took its name from the 'Stoa Poikile' (Painted Porch) in Athens where he taught."
+  },
+  {
+    "id": "philosophy_deep_easy_07",
+    "categoryId": "philosophy_deep",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "ما الفرع الفلسفي الذي يدرس طبيعة المعرفة ومصادرها وحدودها وشروط تبريرها؟",
+    "textEn": "Which branch of philosophy studies the nature, sources, limits, and justification of knowledge?",
+    "optionsAr": ["الأنطولوجيا (علم الوجود)", "الأكسيولوجيا (علم القيم)", "الإبستمولوجيا (نظرية المعرفة)", "الجماليات (الإستطيقا)"],
+    "optionsEn": ["Ontology", "Axiology", "Epistemology", "Aesthetics"],
+    "correctIndex": 2,
+    "explanationAr": "تُعنى الإبستمولوجيا بأسئلة مثل: ما المعرفة؟ كيف نعرف أن ما نعتقده صحيح؟ وما الفرق بين المعرفة والظن؟",
+    "explanationEn": "Epistemology addresses questions such as: What is knowledge? How are beliefs justified? And what distinguishes genuine knowledge from mere opinion?"
+  },
+  {
+    "id": "philosophy_deep_easy_08",
+    "categoryId": "philosophy_deep",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "ما المبدأ الأساسي الذي تقوم عليه الفلسفة النفعية كما طرحها جيريمي بنثام وجون ستيوارت ميل؟",
+    "textEn": "What is the foundational principle of Utilitarianism as articulated by Jeremy Bentham and John Stuart Mill?",
+    "optionsAr": ["الأخلاق تعتمد فقط على النوايا دون النتائج", "العدالة تعني المساواة المطلقة في الدخل", "المعرفة الأخلاقية فطرية لا تتأثر بالواقع", "الفعل الصحيح هو الذي يحقق أكبر قدر من السعادة لأكبر عدد ممكن"],
+    "optionsEn": ["Morality depends solely on intentions, not outcomes", "Justice means absolute equality of income", "Moral knowledge is innate and untouched by reality", "The right action produces the greatest happiness for the greatest number"],
+    "correctIndex": 3,
+    "explanationAr": "النفعية مذهب عواقبي يقيّم صواب الأفعال بناءً على مقدار ما تنتجه من منفعة أو سعادة صافية وتقليل للمعاناة.",
+    "explanationEn": "Utilitarianism is a consequentialist ethics that judges actions by the net happiness or well-being they generate and the suffering they prevent."
+  },
+  {
+    "id": "philosophy_deep_easy_09",
+    "categoryId": "philosophy_deep",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "أي فيلسوف أندلسي عُرف في أوروبا في العصور الوسطى بلقب «الشارح الأعظم» لشروحه العميقة على مؤلفات أرسطو؟",
+    "textEn": "Which Andalusian philosopher was known in medieval Europe as 'The Commentator' for his influential commentaries on Aristotle?",
+    "optionsAr": ["ابن باجة", "ابن رشد", "ابن حزم", "ابن مسرة"],
+    "optionsEn": ["Ibn Bajjah", "Ibn Rushd (Averroes)", "Ibn Hazm", "Ibn Masarra"],
+    "correctIndex": 1,
+    "explanationAr": "أثّرت شروح ابن رشد على أرسطو تأثيراً عميقاً في الفلسفة المدرسية الأوروبية، ودافع عن التوافق بين العقل الفلسفي والنص الديني في «فصل المقال».",
+    "explanationEn": "Ibn Rushd's commentaries deeply shaped European Scholasticism, and in 'The Decisive Treatise' he argued for harmony between philosophical reason and revelation."
+  },
+  {
+    "id": "philosophy_deep_easy_10",
+    "categoryId": "philosophy_deep",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "أي فيلسوف ألماني قدّم مفهوم «الإنسان الأعلى» (Übermensch) في كتابه «هكذا تكلم زرادشت»؟",
+    "textEn": "Which German philosopher introduced the concept of the 'Übermensch' (Overman) in his work 'Thus Spoke Zarathustra'?",
+    "optionsAr": ["آرثر شوبنهاور", "إيمانويل كانط", "فريدريك نيتشه", "كارل ماركس"],
+    "optionsEn": ["Arthur Schopenhauer", "Immanuel Kant", "Friedrich Nietzsche", "Karl Marx"],
+    "correctIndex": 2,
+    "explanationAr": "طرح نيتشه مفهوم الإنسان الأعلى بوصفه نموذجاً لتجاوز القيم التقليدية السلبية وخلق قيم جديدة تعانق الحياة والإبداع.",
+    "explanationEn": "Nietzsche presented the Übermensch as an ideal of overcoming passive inherited values and actively creating life-affirming meaning."
+  },
+  {
+    "id": "philosophy_deep_easy_11",
+    "categoryId": "philosophy_deep",
+    "difficulty": "easy",
+    "questionType": "open",
+    "textAr": "تقول مفارقة «سفينة ثيسيوس»: إذا استبدلنا كل لوح خشبي في سفينة على مدار السنين حتى لم يبقَ فيها قطعة أصلية، هل تظل السفينة نفسها؟ وكيف ينطبق هذا السؤال على هويتك الشخصية عبر مراحل حياتك؟",
+    "textEn": "The Ship of Theseus paradox asks: if every wooden plank of a ship is gradually replaced until no original part remains, is it still the same ship? How does this question apply to your personal identity across the stages of your life?",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على وضوح الموقف من استمرارية الهوية، وربط المفارقة الفلسفية بتغير الجسد والذاكرة والقيم لدى الإنسان.",
+    "explanationEn": "Evaluated on clarity of stance regarding continuity of identity and how thoughtfully the paradox is connected to human memory, values, and change."
+  },
+  {
+    "id": "philosophy_deep_easy_12",
+    "categoryId": "philosophy_deep",
+    "difficulty": "easy",
+    "questionType": "open",
+    "textAr": "لو كان عليك الاختيار بين حياة مريحة وسعيدة لكنها بلا أثر أو غاية كبيرة، وبين حياة شاقة ومضطربة لكنها مليئة بالمعنى العميق؛ أيهما تختار ولماذا؟",
+    "textEn": "If you had to choose between a comfortable, happy life with little lasting purpose, or a difficult, turbulent life filled with deep meaning, which would you choose and why?",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على التمييز الواعي بين السعادة والمعنى، وتبرير الاختيار بحجة متماسكة وغير سطحية.",
+    "explanationEn": "Evaluated on the distinction drawn between happiness and meaning, and the coherence and honesty of the philosophical justification."
+  },
+  {
+    "id": "philosophy_deep_easy_13",
+    "categoryId": "philosophy_deep",
+    "difficulty": "easy",
+    "questionType": "open",
+    "textAr": "في عصرنا الحديث، ما هي «الظلال على جدار الكهف» (على غرار أسطورة أفلاطون) التي تجعل الناس يظنون أنهم يرون الحقيقة بينما هم أسرى للأوهام؟",
+    "textEn": "In our modern era, what are the 'shadows on the cave wall' (as in Plato's allegory) that lead people to believe they see reality while remaining trapped in illusion?",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على أصالة الأمثلة المعاصرة، والعمق النقدي في تحليل كيفية التحرر من تلك الأوهام.",
+    "explanationEn": "Evaluated on the insightfulness of modern analogies and the depth of reflection on how individuals can step beyond illusion."
+  },
+  {
+    "id": "philosophy_deep_easy_14",
+    "categoryId": "philosophy_deep",
+    "difficulty": "easy",
+    "questionType": "open",
+    "textAr": "في «خاتم غيغيس» الذي يرويه أفلاطون، لو امتلك الإنسان خاتماً يجعله خفياً تماماً ولا يمكن محاسبته على أي فعل، هل يظل للأخلاق قيمة حقيقية أم أنها مجرد خوف من العقاب والسمعة؟",
+    "textEn": "In Plato's story of the Ring of Gyges, if a person possessed a ring granting total invisibility and immunity from punishment, would morality still hold genuine value, or is it merely fear of consequences and reputation?",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على استكشاف الدافع الداخلي للأخلاق مقابل الردع الخارجي، مع تقديم حجة مقنعة.",
+    "explanationEn": "Evaluated on how thoughtfully the answer explores intrinsic moral motivation versus external enforcement."
+  },
+  {
+    "id": "philosophy_deep_easy_15",
+    "categoryId": "philosophy_deep",
+    "difficulty": "easy",
+    "questionType": "open",
+    "textAr": "هل معرفتنا بأن الحياة مؤقتة ومحدودة هي ما يمنحها قيمتها وجمالها، أم أن الخلود كان سيجعل الوجود الإنساني أعمق وأكثر ثراءً؟",
+    "textEn": "Does knowing that life is finite give it its value and urgency, or would immortality make human existence richer and deeper?",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على عمق التأمل في علاقة الزمن والندرة بالقيمة والمعنى.",
+    "explanationEn": "Evaluated on the depth of reflection regarding time, scarcity, boredom, and human purpose."
+  },
+  {
+    "id": "philosophy_deep_medium_01",
+    "categoryId": "philosophy_deep",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "ما الجوهر الأساسي لـ«الأمر الأخلاقي المطلق» (Categorical Imperative) عند إيمانويل كانط؟",
+    "textEn": "What is the core idea of Immanuel Kant's 'Categorical Imperative'?",
+    "optionsAr": ["تصرّف فقط وفق قاعدة يمكنك أن تريدها أن تصبح قانوناً كونياً عاماً", "تصرّف دائماً بما يحقق أكبر منفعة اقتصادية للمجتمع", "تصرّف وفق ما تمليه عواطفك الفورية تجاه الآخرين", "اتّبع الأعراف المحلية لأن الأخلاق نسبية بالكامل"],
+    "optionsEn": ["Act only according to a maxim you can simultaneously will to become a universal law", "Always act to maximize the society's economic utility", "Act according to your immediate emotional impulses toward others", "Follow local customs because morality is wholly relative"],
+    "correctIndex": 0,
+    "explanationAr": "يربط كانط الأخلاق بالواجب والعقل لا بالنتائج؛ كما يؤكد صيغة أخرى مفادها معاملة الإنسانية بوصفها غاية في ذاتها لا مجرد وسيلة.",
+    "explanationEn": "Kant grounds ethics in rational duty rather than consequences, also emphasizing treating humanity always as an end in itself, never merely as a means."
+  },
+  {
+    "id": "philosophy_deep_medium_02",
+    "categoryId": "philosophy_deep",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "في كتابه «تهافت الفلاسفة»، ما الاعتراض الشهير الذي وجّهه أبو حامد الغزالي لمفهوم السببية الضرورية؟",
+    "textEn": "In 'The Incoherence of the Philosophers', what famous critique did Al-Ghazali level against necessary causality?",
+    "optionsAr": ["أن السببية موجودة فقط في الرياضيات لا في الطبيعة", "أن الحواس لا يمكنها إدراك الزمن إطلاقاً", "أن الأسباب المادية هي التي تخلق الوعي الإنساني", "أن الاقتران المعتاد بين السبب والمسبب لا يعني وجود ضرورة منطقية حتمية بينهما"],
+    "optionsEn": ["That causality exists only in mathematics, not in nature", "That the senses cannot perceive time at all", "That material causes alone generate human consciousness", "That habitual conjunction between cause and effect does not entail logical necessity"],
+    "correctIndex": 3,
+    "explanationAr": "بيّن الغزالي أن احتراق القطن عند ملامسة النار هو اقتران تجريبي متكرر وليس لزوماً منطقياً ضرورياً، وهي حجة تتقاطع لاحقاً مع نقد ديفيد هيوم للسببية.",
+    "explanationEn": "Al-Ghazali argued that cotton burning when touching fire reflects habitual observation rather than logical necessity—an argument later echoed in David Hume's critique of causality."
+  },
+  {
+    "id": "philosophy_deep_medium_03",
+    "categoryId": "philosophy_deep",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "ماذا يعني شعار جان بول سارتر الوجودي الشهير «الوجود يسبق الماهية»؟",
+    "textEn": "What does Jean-Paul Sartre's famous existentialist slogan 'Existence precedes essence' mean?",
+    "optionsAr": ["أن المادة الفيزيائية أقدم من الكائنات الحية", "أن الإنسان يُوجد أولاً ثم يصنع هويته ومعناه عبر اختياراته الحرة", "أن الجوهر الروحي للإنسان محدد مسبقاً قبل ولادته", "أن اللغة تحدد طبيعة الواقع قبل أن ندركه"],
+    "optionsEn": ["That physical matter is older than living organisms", "That humans exist first and subsequently define their own nature and meaning through free choices", "That a person's spiritual essence is fixed before birth", "That language determines reality before we perceive it"],
+    "correctIndex": 1,
+    "explanationAr": "يرى سارتر أنه على عكس الأدوات المصنوعة لغرض محدد مسبقاً، لا يولد الإنسان بطبيعة ثابتة تحدّد مصيره، بل هو مسؤول عن تعريف نفسه بأفعاله.",
+    "explanationEn": "Unlike tools designed with a predetermined purpose, Sartre argues humans have no fixed pre-given nature and must define themselves through their actions."
+  },
+  {
+    "id": "philosophy_deep_medium_04",
+    "categoryId": "philosophy_deep",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "ما هي «مشكلة الاستقراء» التي أثارها الفيلسوف الاسكتلندي ديفيد هيوم؟",
+    "textEn": "What is the 'Problem of Induction' raised by Scottish philosopher David Hume?",
+    "optionsAr": ["صعوبة إثبات وجود العالم الخارجي خارج الذهن", "عجز المنطق الرياضي عن حساب اللانهاية", "عدم وجود مبرر منطقي قاطع يجزم بأن المستقبل سيشبه الماضي لمجرد تكرار التجربة", "استحالة ترجمة المفاهيم العلمية بين اللغات المختلفة"],
+    "optionsEn": ["The difficulty of proving an external world exists outside the mind", "The inability of mathematical logic to calculate infinity", "The lack of a strict logical guarantee that the future will resemble the past based solely on past observation", "The impossibility of translating scientific concepts across languages"],
+    "correctIndex": 2,
+    "explanationAr": "أوضح هيوم أن اعتقادنا بأن الشمس ستشرق غداً يقوم على العادة النفسية لا على برهان استنباطي، لأن افتراض انتظام الطبيعة هو نفسه افتراض استقرائي دائري.",
+    "explanationEn": "Hume showed that expecting the sun to rise tomorrow rests on psychological habit rather than deductive proof, because assuming nature's uniformity is itself circular."
+  },
+  {
+    "id": "philosophy_deep_medium_05",
+    "categoryId": "philosophy_deep",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "ما الهدف من تجربة «حجاب الجهل» (Veil of Ignorance) في كتاب «نظرية في العدالة» لجون رولز؟",
+    "textEn": "What is the purpose of the 'Veil of Ignorance' thought experiment in John Rawls's 'A Theory of Justice'?",
+    "optionsAr": ["تصميم مبادئ عدالة منصفة دون أن يعرف المرء موقعه الطبقي أو مواهبه أو ظروفه في المجتمع", "إثبات أن الجهل العلمي يمنع التقدم الأخلاقي", "تبرير الحكم المطلق للدولة لحماية المواطنين", "إلغاء الملكية الخاصة في المجتمعات الديمقراطية"],
+    "optionsEn": ["To design fair principles of justice without knowing one's own social status, talents, or circumstances in society", "To prove that scientific ignorance prevents moral progress", "To justify absolute state authority to protect citizens", "To abolish private property in democratic societies"],
+    "correctIndex": 0,
+    "explanationAr": "يفترض رولز أن الأفراد خلف حجاب الجهل سيختارون نظاماً يحمي الحريات الأساسية ويحسّن أوضاع الأقل حظاً، لأن أياً منهم قد يجد نفسه في تلك الفئة.",
+    "explanationEn": "Rawls argues that behind the veil of ignorance, rational agents would protect equal basic liberties and ensure inequalities benefit the least advantaged."
+  },
+  {
+    "id": "philosophy_deep_medium_06",
+    "categoryId": "philosophy_deep",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "وفقاً لفيلسوف العلم كارل بوبر، ما المعيار الحاسم الذي يميّز النظرية العلمية عن غير العلمية؟",
+    "textEn": "According to philosopher of science Karl Popper, what is the decisive criterion distinguishing a scientific theory from a non-scientific one?",
+    "optionsAr": ["إجماع العلماء عليها في مؤتمرات دولية", "إمكانية إثباتها بنسبة مئة بالمئة بالتجربة", "بساطتها اللغوية وخلوها من المعادلات", "قابليتها للتكذيب (التفنيد) عبر الملاحظة أو التجربة"],
+    "optionsEn": ["Consensus among scientists at international conferences", "Ability to be proven 100% true by experiment", "Linguistic simplicity without equations", "Falsifiability through observation or experiment"],
+    "correctIndex": 3,
+    "explanationAr": "يرى بوبر أن النظرية العلمية يجب أن تقدم تنبؤات مجازفة يمكن نظرياً دحضها؛ أما الفرضية التي تفسّر كل شيء ولا يمكن تفنيدها أبداً فليست علمية.",
+    "explanationEn": "Popper argued that genuine science makes risky, testable predictions that could in principle be refuted; a claim compatible with every possible observation is unfalsifiable."
+  },
+  {
+    "id": "philosophy_deep_medium_07",
+    "categoryId": "philosophy_deep",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "بأي مذهب ميتافيزيقي اشتهر الفيلسوف الهولندي باروخ سبينوزا في كتابه «الأخلاق»؟",
+    "textEn": "For which metaphysical doctrine is Dutch philosopher Baruch Spinoza best known in his 'Ethics'?",
+    "optionsAr": ["ثنائية العقل والجسد المنفصلين", "وحدة الجوهر (الله أو الطبيعة — Deus sive Natura)", "المثالية الذاتية التي تنكر وجود المادة", "النسبية اللغوية الكاملة"],
+    "optionsEn": ["Mind–body dualism", "Substance monism (God or Nature — Deus sive Natura)", "Subjective idealism denying matter", "Radical linguistic relativism"],
+    "correctIndex": 1,
+    "explanationAr": "رفض سبينوزا ثنائية ديكارت، ورأى أن الكون كله جوهر واحد لا نهائي، وأن الفكر والامتداد ليسا إلا صفتين لهذا الجوهر الواحد.",
+    "explanationEn": "Rejecting Cartesian dualism, Spinoza argued that there is only one infinite substance, with thought and extension being attributes of that single reality."
+  },
+  {
+    "id": "philosophy_deep_medium_08",
+    "categoryId": "philosophy_deep",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "كيف وصف توماس هوبز حياة الإنسان في «حالة الطبيعة» قبل قيام الدولة والعقد الاجتماعي في كتابه «اللفياثان»؟",
+    "textEn": "How did Thomas Hobbes describe human life in the 'state of nature' prior to the social contract in 'Leviathan'?",
+    "optionsAr": ["متناغمة ومسالمة بطبيعتها الفطرية", "قائمة على التعاون الطوعي دون نزاعات", "وحيدة، فقيرة، بغيضة، وحشية، وقصيرة", "خاضعة لحكم الفلاسفة الحكماء"],
+    "optionsEn": ["Naturally harmonious and peaceful", "Built on voluntary cooperation without conflict", "Solitary, poor, nasty, brutish, and short", "Governed by wise philosopher-kings"],
+    "correctIndex": 2,
+    "explanationAr": "اعتبر هوبز أن غياب سلطة عليا يؤدي إلى «حرب الجميع ضد الجميع»، ولذلك يتنازل الأفراد عن جزء من حريتهم لسلطة سيادية تضمن الأمن.",
+    "explanationEn": "Hobbes held that without a sovereign authority, humanity falls into a 'war of all against all,' motivating individuals to enter a social contract for security."
+  },
+  {
+    "id": "philosophy_deep_medium_09",
+    "categoryId": "philosophy_deep",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "ما المفهوم المحوري الذي استند إليه ابن خلدون في «المقدمة» لتفسير صعود الدول وسقوطها عبر الأجيال؟",
+    "textEn": "What central concept did Ibn Khaldun use in 'Al-Muqaddimah' to explain the cyclical rise and fall of dynasties?",
+    "optionsAr": ["العصبية", "الفيض العقلي", "العقد الاجتماعي", "الصراع الطبقي الصناعي"],
+    "optionsEn": ["Asabiyyah (social solidarity)", "Intellectual emanation", "The social contract", "Industrial class struggle"],
+    "correctIndex": 0,
+    "explanationAr": "فسّر ابن خلدون قيام الدول بقوة العصبية والتكاتف الاجتماعي، ثم تآكلها تدريجياً مع الترف والانقسام عبر أجيال متعاقبة.",
+    "explanationEn": "Ibn Khaldun explained how strong social cohesion (Asabiyyah) enables groups to establish states, before luxury and fragmentation erode that solidarity over generations."
+  },
+  {
+    "id": "philosophy_deep_medium_10",
+    "categoryId": "philosophy_deep",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "من الفيلسوفة الوجودية صاحبة العبارة الشهيرة «المرأة لا تولد امرأة، بل تصبح كذلك» في كتابها «الجنس الآخر»؟",
+    "textEn": "Which existentialist philosopher wrote the famous line 'One is not born, but rather becomes, a woman' in 'The Second Sex'?",
+    "optionsAr": ["حنة أرندت", "مارثا نوسباوم", "جوديث بتلر", "سيمون دي بوفوار"],
+    "optionsEn": ["Hannah Arendt", "Martha Nussbaum", "Judith Butler", "Simone de Beauvoir"],
+    "correctIndex": 3,
+    "explanationAr": "حلّلت سيمون دي بوفوار كيف تُبنى الأدوار الاجتماعية والجندرية ثقافياً وتاريخياً ولا تُختزل في الحتمية البيولوجية وحدها.",
+    "explanationEn": "Simone de Beauvoir analyzed how social and cultural norms construct gender roles rather than those roles being determined purely by biology."
+  },
+  {
+    "id": "philosophy_deep_medium_11",
+    "categoryId": "philosophy_deep",
+    "difficulty": "medium",
+    "questionType": "open",
+    "textAr": "إذا كانت جيناتنا وتربيتنا وتفاعلات أدمغتنا الكيميائية تشكّل كل قرار نتخذه، فهل نملك حقاً «إرادة حرة»؟ وإن لم نملكها، هل يبقى للثواب والعقاب الأخلاقي معنى؟",
+    "textEn": "If our genes, upbringing, and brain chemistry shape every decision we make, do we truly possess 'free will'? And if we don't, does moral praise or blame still make sense?",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على فهم التوتر بين الحتمية والإرادة الحرة، ومناقشة المسؤولية الأخلاقية بعمق ومنطقية.",
+    "explanationEn": "Evaluated on how clearly the tension between determinism and free will is unpacked, and how coherently moral responsibility is defended or reframed."
+  },
+  {
+    "id": "philosophy_deep_medium_12",
+    "categoryId": "philosophy_deep",
+    "difficulty": "medium",
+    "questionType": "open",
+    "textAr": "هل الحقائق الأخلاقية موضوعية ومكتَشفة مثل قوانين الرياضيات، أم أنها اختراع بشري يتغير بتغير الثقافات والعصور؟ دافع عن موقفك بأمثلة ملموسة.",
+    "textEn": "Are moral truths objective and discovered like mathematical laws, or are they human inventions that shift across cultures and eras? Defend your stance with concrete examples.",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على القدرة على مناقشة النسبية الأخلاقية مقابل الواقعية الأخلاقية دون الوقوع في تناقض داخلي.",
+    "explanationEn": "Evaluated on the rigor of contrasting moral realism and relativism while addressing counterexamples thoughtfully."
+  },
+  {
+    "id": "philosophy_deep_medium_13",
+    "categoryId": "philosophy_deep",
+    "difficulty": "medium",
+    "questionType": "open",
+    "textAr": "في معضلة القطار الأخلاقية: متى — إن كان ذلك ممكناً أصلاً — يصبح التضحية بشخص بريء واحد لإنقاذ خمسة أشخاص أمراً مبرراً أخلاقياً؟ وهل يفرق بين «ترك الضرر يحدث» و«التسبب به مباشرة»؟",
+    "textEn": "In the Trolley Problem: when—if ever—is it morally justifiable to sacrifice one innocent person to save five? Does the distinction between 'allowing harm' and 'directly causing harm' matter?",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على الموازنة الفكرية بين أخلاق الواجب وأخلاق النتائج، ومعالجة الفارق بين الفعل والامتناع.",
+    "explanationEn": "Evaluated on weighing deontological ethics against consequentialism and articulating why agency and intention matter or do not."
+  },
+  {
+    "id": "philosophy_deep_medium_14",
+    "categoryId": "philosophy_deep",
+    "difficulty": "medium",
+    "questionType": "open",
+    "textAr": "في تجربة «آلة الخبرة» لروبرت نوزيك: لو عُرض عليك الدخول في محاكاة مثالية تمنحك حياة كاملة من السعادة والإنجاز والحب، بحيث تنسى أنك داخل آلة ولا تشعر بأي نقص، هل تدخلها أم ترفضها؟ ولماذا؟",
+    "textEn": "In Robert Nozick's 'Experience Machine' thought experiment: if you could plug into a simulation guaranteeing a full life of joy, achievement, and love—forgetting you ever plugged in—would you enter or refuse? Why?",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على تحليل ما إذا كانت القيمة تكمن في «الشعور الداخلي» وحده أم في «الارتباط بالواقع والأصالة».",
+    "explanationEn": "Evaluated on examining whether value lies purely in felt experience or requires authentic contact with reality."
+  },
+  {
+    "id": "philosophy_deep_medium_15",
+    "categoryId": "philosophy_deep",
+    "difficulty": "medium",
+    "questionType": "open",
+    "textAr": "لو طوّر البشر ذكاءً اصطناعياً يعبّر عن الألم، ويتأمل وجوده، ويخشى إطفاءه بشكل لا يمكن تمييزه عن الوعي البشري، هل يستحق حقوقاً أخلاقية وقانونية؟ وما المعيار الذي تحكم به؟",
+    "textEn": "If humans created an artificial intelligence that expressed pain, reflected on its existence, and feared shutdown indistinguishably from human consciousness, would it deserve moral and legal rights? What criterion should decide?",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على تحديد معيار واضح للمكانة الأخلاقية (مثل القدرة على المعاناة أو الوعي الذاتي) ومناقشة إشكالية المحاكاة مقابل الشعور الحقيقي.",
+    "explanationEn": "Evaluated on defining clear criteria for moral personhood (such as sentience or self-awareness) and addressing the gap between simulation and genuine experience."
+  },
+  {
+    "id": "philosophy_deep_very_hard_01",
+    "categoryId": "philosophy_deep",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "ما التعريف الكلاسيكي للمعرفة الذي هزّته «أمثلة غيتييه» (Gettier Problem) الشهيرة عام 1963؟",
+    "textEn": "Which classical definition of knowledge was challenged by Edmund Gettier's famous 1963 counterexamples?",
+    "optionsAr": ["المعرفة هي التطابق التام بين اللغة والواقع", "المعرفة هي الإدراك الحسي المباشر الخالي من الشك", "المعرفة هي الاعتقاد الصادق المبرَّر (Justified True Belief)", "المعرفة هي القدرة على التنبؤ بالظواهر المستقبلية"],
+    "optionsEn": ["Knowledge is exact correspondence between language and reality", "Knowledge is direct sensory perception free of doubt", "Knowledge is Justified True Belief (JTB)", "Knowledge is the ability to predict future phenomena"],
+    "correctIndex": 2,
+    "explanationAr": "أثبت إدموند غيتييه في ورقة من ثلاث صفحات أن المرء قد يحمل اعتقاداً صادقاً ومبرَّراً لكنه صادق بمحض المصادفة المعرفية، وبالتالي لا يُعد معرفة حقيقية.",
+    "explanationEn": "In a three-page paper, Edmund Gettier showed that a belief can be both true and justified purely by epistemic luck, proving JTB is insufficient for knowledge."
+  },
+  {
+    "id": "philosophy_deep_very_hard_02",
+    "categoryId": "philosophy_deep",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "في كتاب «تحقيقات فلسفية»، لماذا يجادل لودفيغ فيتغنشتاين ضد إمكانية وجود «لغة خاصة» لا يفهمها إلا شخص واحد فقط؟",
+    "textEn": "In 'Philosophical Investigations', why does Ludwig Wittgenstein argue against the possibility of a 'private language' understandable in principle by only one person?",
+    "optionsAr": ["لأنه لا يوجد معيار موضوعي مستقل للتمييز بين اتباع القاعدة اللغوية فعلاً وبين مجرد الظن باتباعها", "لأن الدماغ البشري لا يستطيع تخزين رموز دون نطقها بصوت مسموع", "لأن كل اللغات مشتقة تاريخياً من لغة أم واحدة", "لأن المشاعر الداخلية لا وجود لها على الإطلاق"],
+    "optionsEn": ["Because there is no independent criterion to distinguish actually following a linguistic rule from merely thinking one is following it", "Because the human brain cannot store symbols without vocalizing them", "Because all languages historically descend from a single proto-language", "Because internal sensations do not exist at all"],
+    "correctIndex": 0,
+    "explanationAr": "يوضح فيتغنشتاين أن المعنى اللغوي يعتمد على قواعد عامة قابلة للتصحيح ضمن ممارسة اجتماعية؛ وفي اللغة الخاصة الخالصة يتطابق «ما يبدو صواباً» مع «الصواب» فينهار مفهوم القاعدة.",
+    "explanationEn": "Wittgenstein argues that meaning requires public, checkable rules within a shared practice; in a purely private language, whatever seems right is right, collapsing the idea of correctness."
+  },
+  {
+    "id": "philosophy_deep_very_hard_03",
+    "categoryId": "philosophy_deep",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "ما المصطلح الذي يستخدمه مارتن هايدغر في كتابه «الكينونة والزمان» للإشارة إلى الكائن البشري بوصفه الكائن الذي يتساءل عن معنى وجوده؟",
+    "textEn": "What term does Martin Heidegger use in 'Being and Time' to refer to human existence as the being for whom its own Being is an issue?",
+    "optionsAr": ["النومينا (Noumena)", "الدازاين (Dasein)", "الموناد (Monad)", "الإيبوخيه (Epoché)"],
+    "optionsEn": ["Noumena", "Dasein", "Monad", "Epoché"],
+    "correctIndex": 1,
+    "explanationAr": "تعني كلمة Dasein حرفياً «الوجود-هناك»، ويستخدمها هايدغر لتجاوز ثنائية الذات والموضوع، مؤكداً أن الإنسان منغمس أصلاً في العالم والزمان.",
+    "explanationEn": "Literally 'being-there,' Dasein is Heidegger's way of bypassing traditional subject–object dualism, emphasizing our embeddedness in the world and temporality."
+  },
+  {
+    "id": "philosophy_deep_very_hard_04",
+    "categoryId": "philosophy_deep",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "في «جدلية السيد والعبد» عند هيغل في «فينومينولوجيا الروح»، لماذا ينتهي وعي السيد إلى مأزق وجودي؟",
+    "textEn": "In Hegel's 'Master–Slave dialectic' in the 'Phenomenology of Spirit', why does the Master's consciousness reach an existential impasse?",
+    "optionsAr": ["لأن السيد يفقد قدرته على استخدام اللغة الفلسفية", "لأن العبد يكتشف قوانين الطبيعة فيدمر النظام الاقتصادي", "لأن السيد يتنازل طوعاً عن سلطته بدافع الشفقة", "لأن الاعتراف الذي يحصل عليه السيد يأتي من عبدٍ لا يراه السيد نداً حراً، بينما يحقق العبد وعيه بذاته عبر العمل وتشكيل العالم"],
+    "optionsEn": ["Because the Master loses the ability to use philosophical language", "Because the Slave discovers natural laws that collapse the economy", "Because the Master voluntarily surrenders authority out of pity", "Because the Master's recognition comes from a subordinate he does not regard as an equal, while the Slave develops self-consciousness through labor"],
+    "correctIndex": 3,
+    "explanationAr": "يحتاج الوعي بالذات إلى اعتراف متبادل من ذات حرة مساوية؛ فالسيد يعتمد على العبد دون اعتراف حقيقي، بينما يتحرر العبد تدريجياً عبر علاقته الخلّاقة بالعمل والمادة.",
+    "explanationEn": "Self-consciousness requires mutual recognition from an equal free agent; the Master becomes dependent on unfree recognition, whereas the Slave achieves agency by transforming the material world through work."
+  },
+  {
+    "id": "philosophy_deep_very_hard_05",
+    "categoryId": "philosophy_deep",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "في مقالته المفصلية «عقيدتان للتجريبية» (1951)، ما التمييز الفلسفي الذي هاجمه الفيلسوف الأمريكي ويلارد فان أورمان كواين؟",
+    "textEn": "In his landmark 1951 essay 'Two Dogmas of Empiricism', which foundational philosophical distinction did W. V. O. Quine attack?",
+    "optionsAr": ["التمييز بين السبب والنتيجة في الفيزياء", "التمييز بين الأخلاق والسياسة", "التمييز الصارم بين القضايا التحليلية والقضايا التركيبية", "التمييز بين الذهن البشري والذكاء الحيواني"],
+    "optionsEn": ["The distinction between cause and effect in physics", "The distinction between ethics and politics", "The sharp boundary between analytic and synthetic statements", "The distinction between human and animal intelligence"],
+    "correctIndex": 2,
+    "explanationAr": "جادل كواين ضد إمكانية فصل القضايا الصادقة بالمعنى وحده عن القضايا الصادقة بالتجربة، مقترحاً «الكلّية التأكيدية» حيث تواجه شبكة معتقداتنا التجربة كوحدة واحدة.",
+    "explanationEn": "Quine argued that no sharp line separates truths of meaning from truths of fact, proposing confirmation holism in which our entire web of beliefs faces experience together."
+  },
+  {
+    "id": "philosophy_deep_very_hard_06",
+    "categoryId": "philosophy_deep",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "ما النقطة المركزية في مقال توماس ناغل الشهير «كيف يبدو الأمر أن تكون خفاشاً؟» (1974)؟",
+    "textEn": "What is the central thesis of Thomas Nagel's famous 1974 paper 'What Is It Like to Be a Bat?'?",
+    "optionsAr": ["أن الحيوانات لا تمتلك وعياً ذاتياً حقيقياً", "أن الخبرة الذاتية الواعية (الكواليا) تحمل منظوراً من ضمير المتكلم لا تستطيع الفيزيائية الاختزالية الموضوعية الإحاطة به بالكامل", "أن تحديد الموقع بالصدى يثبت خطأ نظرية التطور", "أن الوعي يمكن قياسه بدقة عبر مسح النشاط العصبي فقط"],
+    "optionsEn": ["That non-human animals lack genuine consciousness", "That conscious subjective experience has an irreducible first-person point of view that objective physical reductionism cannot fully capture", "That echolocation refutes evolutionary theory", "That consciousness can be fully explained by mapping neural activity alone"],
+    "correctIndex": 1,
+    "explanationAr": "حتى لو عرفنا كل تفصيل عصبي وفيزيائي عن دماغ الخفاش وقدرته على الصدى، فلن نعرف «كيف يبدو الإحساس من الداخل» أن تكون خفاشاً، مما يكشف فجوة تفسيرية في دراسة الوعي.",
+    "explanationEn": "Even complete neurophysiological knowledge of bat echolocation cannot tell us what it subjectively feels like to be a bat, highlighting the explanatory gap in consciousness studies."
+  },
+  {
+    "id": "philosophy_deep_very_hard_07",
+    "categoryId": "philosophy_deep",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "ما الذي هدفت إليه تجربة «الغرفة الصينية» للفيلسوف جون سيرل في فلسفة العقل والذكاء الاصطناعي؟",
+    "textEn": "What was philosopher John Searle's 'Chinese Room' thought experiment designed to prove in the philosophy of mind and AI?",
+    "optionsAr": ["أن المعالجة الصورية للرموز (النحو) لا تكفي وحدها لإنتاج الفهم الحقيقي أو المعنى (الدلالة)", "أن اللغة الصينية أصعب من أن تتعلمها الحواسيب", "أن اختبار تورينغ يثبت وجود الوعي لدى الآلات", "أن الدماغ البشري يعمل بالضبط كحاسوب رقمي كلاسيكي"],
+    "optionsEn": ["That formal symbol manipulation (syntax) alone is insufficient for genuine understanding or meaning (semantics)", "That the Chinese language is too complex for computers to process", "That passing the Turing Test proves a machine is conscious", "That the human brain operates strictly as a classical digital computer"],
+    "correctIndex": 0,
+    "explanationAr": "يتخيل سيرل شخصاً لا يعرف الصينية يتبع كتاب قواعد لمطابقة الرموز بدقة؛ ورغم إقناعه المتحدثين بالصينية خارج الغرفة، فإنه لا «يفهم» شيئاً—نقداً لفرضية «الذكاء الاصطناعي القوي».",
+    "explanationEn": "Searle imagines a non-Chinese speaker following a rulebook to output perfect Chinese replies; despite passing as fluent, no real understanding occurs—challenging 'Strong AI'."
+  },
+  {
+    "id": "philosophy_deep_very_hard_08",
+    "categoryId": "philosophy_deep",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "بأي أطروحتين فلسفيتين اشتهر الفيلسوف الإسلامي صدر الدين الشيرازي (الملا صدرا) في «الحكمة المتعالية»؟",
+    "textEn": "For which two metaphysical doctrines is Islamic philosopher Mulla Sadra (Sadr al-Din al-Shirazi) renowned in his 'Transcendent Theosophy'?",
+    "optionsAr": ["أصالة الماهية وسكون الجواهر", "نفي السببية ووحدة المنطق الصوري", "ثنائية المادة والصورة والشك المطلق", "أصالة الوجود والحركة الجوهرية"],
+    "optionsEn": ["Primacy of essence and static substances", "Denial of causality and formal monism", "Hylomorphic dualism and radical skepticism", "Primacy of existence (Asalat al-Wujud) and Substantial Motion (al-Haraka al-Jawhariyya)"],
+    "correctIndex": 3,
+    "explanationAr": "خالف الملا صدرا المدرسة الإشراقية بتقريره أن الوجود هو الحقيقة الأصيلة المتدرجة تشكيكياً، كما خالف أرسطو وابن سينا بإثبات الحركة في الجوهر نفسه لا في الأعراض فقط.",
+    "explanationEn": "Mulla Sadra argued that existence—not essence—is ontologically primary and graded in intensity, and broke with Aristotelian tradition by positing continuous motion within substance itself."
+  },
+  {
+    "id": "philosophy_deep_very_hard_09",
+    "categoryId": "philosophy_deep",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "في كتابه «أسباب وأشخاص» (1984)، ماذا استنتج ديريك بارفيت من مفارقة «الانتقال الآني» (Teletransportation) حول الهوية الشخصية؟",
+    "textEn": "In 'Reasons and Persons' (1984), what did Derek Parfit conclude from the 'Teletransportation' paradox regarding personal identity?",
+    "optionsAr": ["أن الروح اللامادية وحدها تضمن استمرار الشخص عبر الزمن", "أن الهوية الشخصية مطلقة ولا تقبل التدرج أو الانقسام", "أن ما يهم في البقاء ليس الهوية العددية الصارمة بل الاستمرارية والترابط النفسي (Relation R)", "أن فقدان الذاكرة القصيرة يُنهي الوجود القانوني للفرد"],
+    "optionsEn": ["That an immaterial soul alone guarantees persistence over time", "That personal identity is absolute and cannot branch or admit degrees", "That what matters in survival is not strict numerical identity, but psychological connectedness and continuity (Relation R)", "That short-term memory loss terminates a person's moral standing"],
+    "correctIndex": 2,
+    "explanationAr": "دافع بارفيت عن رؤية اختزالية للهوية الشخصية، معتبراً أن حالات الانقسام والنسخ تكشف أن اهتمامنا الحقيقي ينصب على استمرار الذكريات والنوايا والسمات لا على «أنا» ميتافيزيقية مستقلة.",
+    "explanationEn": "Parfit defended a reductionist view of personal identity, arguing that branching scenarios show our real concern is psychological continuity and connectedness rather than a separate 'further fact' of identity."
+  },
+  {
+    "id": "philosophy_deep_very_hard_10",
+    "categoryId": "philosophy_deep",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "في كتاب «التسمية والضرورة»، كيف أعاد سول كريبكي تشكيل العلاقة بين «الضرورة الميتافيزيقية» و«المعرفة القبلية» (a priori)؟",
+    "textEn": "In 'Naming and Necessity', how did Saul Kripke reshape the relationship between metaphysical necessity and a priori knowledge?",
+    "optionsAr": ["أثبت أن كل حقيقة ضرورية يجب أن تُعرف بالعقل وحده قبل التجربة", "أوضح وجود حقائق ضرورية ميتافيزيقياً لا نعرفها إلا بعدياً بالتجربة، مثل «الماء هو H2O»", "أنكر وجود أي حقائق ضرورية خارج المنطق الرياضي", "اعتبر أن أسماء الأعلام هي مجرد اختصارات لأوصاف متغيرة"],
+    "optionsEn": ["He proved every necessary truth must be known purely a priori", "He showed there are metaphysically necessary truths known only a posteriori through empirical discovery, such as 'Water is H2O'", "He denied any necessary truths exist outside formal logic", "He argued proper names are merely shorthand for shifting descriptions"],
+    "correctIndex": 1,
+    "explanationAr": "فصل كريبكي بين المفهوم الميتافيزيقي (الضروري) والمفهوم المعرفي (القبلي)، مقدّماً مفهوم «المعيّنات الصارمة» (Rigid Designators) التي تشير إلى الشيء نفسه في جميع العوالم الممكنة.",
+    "explanationEn": "Kripke separated metaphysical necessity from epistemic a priority, introducing 'rigid designators' that refer to the same entity across all possible worlds."
+  },
+  {
+    "id": "philosophy_deep_very_hard_11",
+    "categoryId": "philosophy_deep",
+    "difficulty": "very_hard",
+    "questionType": "open",
+    "textAr": "تُعرف «المشكلة الصعبة للوعي» (ديفيد تشالمرز) بالتساؤل: لماذا وكيف تؤدي العمليات الفيزيائية في الدماغ إلى خبرة ذاتية مُحَسّة أصلاً؟ هل تعتقد أن العلم المادي سيحل هذه المعضلة يوماً أم أنها تتجاوز حدود المنهج العلمي؟",
+    "textEn": "David Chalmers's 'Hard Problem of Consciousness' asks why and how physical brain processes give rise to subjective inner experience at all. Do you believe material science will eventually solve this, or does it lie beyond the limits of scientific explanation?",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على دقة فهم الفجوة بين الوصف الوظيفي للدماغ وبين الخبرة الذاتية، وتقديم حجة فلسفية متماسكة.",
+    "explanationEn": "Evaluated on accurately grasping the gap between functional brain mechanics and subjective experience, and building a rigorous philosophical argument."
+  },
+  {
+    "id": "philosophy_deep_very_hard_12",
+    "categoryId": "philosophy_deep",
+    "difficulty": "very_hard",
+    "questionType": "open",
+    "textAr": "إذا كان من المستحيل برهانياً إثبات أننا لا نعيش في محاكاة رقمية أو تحت خداع حسي شامل، فعلى أي أساس معرفي ينبغي أن نبني ثقتنا بالعقل والعلم وسعينا اليومي نحو الحقيقة؟",
+    "textEn": "If it is impossible to prove with absolute certainty that we are not living in a simulation or under total sensory deception, on what epistemic foundation should we ground our trust in reason, science, and the daily pursuit of truth?",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على التعامل الناضج مع الشكوكية الراديكالية وتقديم بديل معرفي مقنع (مثل البراغماتية أو التماسك أو الموثوقية).",
+    "explanationEn": "Evaluated on thoughtfully engaging radical skepticism and articulating a coherent epistemic foundation such as pragmatism, coherentism, or reliabilism."
+  },
+  {
+    "id": "philosophy_deep_very_hard_13",
+    "categoryId": "philosophy_deep",
+    "difficulty": "very_hard",
+    "questionType": "open",
+    "textAr": "تطرح «مشكلة اللاتطابق» عند ديريك بارفيت مفارقة غريبة: قراراتنا البيئية والسياسية الكبرى لا تغيّر فقط ظروف الأجيال القادمة، بل تغيّر «هوية الأشخاص الذين سيُولدون أصلاً». كيف يمكننا تبرير واجباتنا الأخلاقية تجاه أشخاص لم يُولدوا بعد؟",
+    "textEn": "Derek Parfit's 'Non-Identity Problem' poses a paradox: our major environmental and political choices don't just alter future conditions—they change which specific people will ever be born. How can we justify moral obligations toward future generations who do not yet exist?",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على استيعاب المفارقة الفلسفية للعدالة بين الأجيال وصياغة مبدأ أخلاقي لا يتهاوى أمام مشكلة اللاتطابق.",
+    "explanationEn": "Evaluated on grasping the paradox of intergenerational justice and proposing a principled ethical framework resilient to the Non-Identity Problem."
+  },
+  {
+    "id": "philosophy_deep_very_hard_14",
+    "categoryId": "philosophy_deep",
+    "difficulty": "very_hard",
+    "questionType": "open",
+    "textAr": "قال فيتغنشتاين: «حدود لغتي تعني حدود عالمي». هل اللغة مجرد وعاء ينقل أفكاراً موجودة مسبقاً، أم أنها تُشكّل حدود ما نستطيع التفكير فيه والشعور به؟ استشهد بتجربة فكرية أو مثال عميق.",
+    "textEn": "Wittgenstein wrote: 'The limits of my language mean the limits of my world.' Is language merely a vessel for pre-existing thoughts, or does it genuinely bound what we can think and feel? Support your argument with a deep example.",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على مناقشة العلاقة بين الفكر واللغة والخبرة غير اللفظية بعمق فلسفي وأمثلة حية.",
+    "explanationEn": "Evaluated on probing the interplay between thought, language, and pre-linguistic experience with original reasoning."
+  },
+  {
+    "id": "philosophy_deep_very_hard_15",
+    "categoryId": "philosophy_deep",
+    "difficulty": "very_hard",
+    "questionType": "open",
+    "textAr": "أمام صمت الكون وعبثيته كما وصفها ألبير كامو: هل صناعة الإنسان لمعناه الخاص هي أسمى أشكال التمرد والبطولة الوجودية، أم أنها مجرد وهم مريح نصنعه للهرب من الفراغ؟",
+    "textEn": "Confronted with an apparently silent, indifferent universe as described by Albert Camus, is creating one's own meaning the highest form of existential rebellion, or merely a comforting illusion built to escape the void?",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على الصدق الفلسفي، ومعالجة مسألة المعنى الذاتي مقابل المعنى المتعالي بأسلوب متماسك ومؤثر.",
+    "explanationEn": "Evaluated on philosophical honesty, nuance in addressing self-created versus transcendent meaning, and persuasive expression."
+  }
+]

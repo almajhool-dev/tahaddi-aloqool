@@ -1,0 +1,910 @@
+package com.tahaddi.aloqool.ui.screens
+
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.tahaddi.aloqool.ui.GameViewModel
+import com.tahaddi.aloqool.ui.UiState
+import com.tahaddi.aloqool.ui.theme.*
+import kotlin.math.roundToInt
+
+@Composable
+fun CategorySelectionScreen(
+    state: UiState,
+    vm: GameViewModel,
+    onBack: () -> Unit,
+    onNext: () -> Unit
+) {
+    val lang = state.language
+    val draft = state.setupDraft
+
+    LaunchedEffect(draft.allowEmbarrassing) {
+        vm.refreshCategories(includeSensitive = draft.allowEmbarrassing)
+    }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp)
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            IconButton(onClick = onBack) { Icon(Icons.Default.ArrowBack, contentDescription = null) }
+            Text(tr(lang, "اختر تصنيف الأسئلة", "Choose Question Category"), fontSize = 20.sp, fontWeight = FontWeight.ExtraBold)
+        }
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 8.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(tr(lang, "تضمين الأسئلة المحرجة والنقاشية", "Include Embarrassing & Debate"), fontSize = 13.sp)
+            Switch(
+                checked = draft.allowEmbarrassing,
+                onCheckedChange = { enabled ->
+                    vm.updateSetupDraft { it.copy(allowEmbarrassing = enabled) }
+                }
+            )
+        }
+
+        LazyVerticalGrid(
+            columns = GridCells.Fixed(2),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+            modifier = Modifier.weight(1f)
+        ) {
+            items(state.categories) { cat ->
+                val selected = draft.categoryId == cat.id
+                val accent = runCatching { Color(android.graphics.Color.parseColor(cat.colorHex)) }.getOrDefault(RoyalBlue)
+                Card(
+                    shape = RoundedCornerShape(18.dp),
+                    border = BorderStroke(if (selected) 2.5.dp else 1.dp, if (selected) RoyalGold else accent.copy(alpha = 0.4f)),
+                    colors = CardDefaults.cardColors(
+                        containerColor = if (selected) RoyalGold.copy(alpha = 0.16f) else MaterialTheme.colorScheme.surfaceVariant
+                    ),
+                    modifier = Modifier
+                        .height(124.dp)
+                        .clickable { vm.updateSetupDraft { it.copy(categoryId = cat.id) } }
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(12.dp),
+                        verticalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                            Box(
+                                modifier = Modifier
+                                    .size(12.dp)
+                                    .clip(CircleShape)
+                                    .background(accent)
+                            )
+                            Text("${cat.counts.total} ${tr(lang, "سؤال", "Q")}", fontSize = 11.sp, color = RoyalGold, fontWeight = FontWeight.Bold)
+                        }
+                        Text(
+                            if (lang == "en") cat.nameEn else cat.nameAr,
+                            fontWeight = FontWeight.ExtraBold,
+                            fontSize = 14.sp,
+                            maxLines = 2
+                        )
+                        Text(
+                            if (lang == "en") cat.descriptionEn else cat.descriptionAr,
+                            fontSize = 10.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 2
+                        )
+                    }
+                }
+            }
+        }
+
+        Spacer(Modifier.height(12.dp))
+        Button(
+            onClick = onNext,
+            shape = RoundedCornerShape(16.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(52.dp)
+        ) {
+            Text(tr(lang, "التالي: اختيار مستوى الصعوبة والإعدادات", "Next: Difficulty & Room Settings"), fontWeight = FontWeight.Bold)
+        }
+    }
+}
+
+@Composable
+fun DifficultySetupScreen(
+    state: UiState,
+    vm: GameViewModel,
+    onBack: () -> Unit
+) {
+    val lang = state.language
+    val draft = state.setupDraft
+
+    val difficulties = listOf(
+        Triple("easy", tr(lang, "سهل", "Easy"), tr(lang, "معلومات عامة سريعة (+10 نقاط)", "Quick general knowledge (+10 pts)")),
+        Triple("medium", tr(lang, "متوسط", "Medium"), tr(lang, "يحتاج تركيزاً ومعرفة (+20 نقطة)", "Requires focus & knowledge (+20 pts)")),
+        Triple("very_hard", tr(lang, "صعب جداً", "Very Hard"), tr(lang, "عميق ومعقد للخبراء (+35 نقطة)", "Deep analytical challenge (+35 pts)"))
+    )
+
+    LazyColumn(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        item {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                IconButton(onClick = onBack) { Icon(Icons.Default.ArrowBack, contentDescription = null) }
+                Text(tr(lang, "مستوى الصعوبة وإعدادات المباراة", "Difficulty & Match Setup"), fontSize = 20.sp, fontWeight = FontWeight.ExtraBold)
+            }
+        }
+
+        items(difficulties) { (key, title, desc) ->
+            val selected = draft.difficulty == key
+            Card(
+                shape = RoundedCornerShape(18.dp),
+                border = BorderStroke(if (selected) 2.5.dp else 1.dp, if (selected) RoyalGold else Color.Gray.copy(alpha = 0.3f)),
+                colors = CardDefaults.cardColors(
+                    containerColor = if (selected) RoyalGold.copy(alpha = 0.16f) else MaterialTheme.colorScheme.surfaceVariant
+                ),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { vm.updateSetupDraft { it.copy(difficulty = key) } }
+            ) {
+                Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                    RadioButton(selected = selected, onClick = { vm.updateSetupDraft { it.copy(difficulty = key) } })
+                    Spacer(Modifier.width(8.dp))
+                    Column {
+                        Text(title, fontWeight = FontWeight.ExtraBold, fontSize = 16.sp)
+                        Text(desc, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+            }
+        }
+
+        item {
+            Card(shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text("${tr(lang, "عدد الجولات لكل لاعب", "Rounds per player")}: ${draft.roundsPerPlayer}", fontWeight = FontWeight.Bold)
+                    Slider(
+                        value = draft.roundsPerPlayer.toFloat(),
+                        onValueChange = { v -> vm.updateSetupDraft { it.copy(roundsPerPlayer = v.roundToInt()) } },
+                        valueRange = 2f..10f,
+                        steps = 7
+                    )
+
+                    Text("${tr(lang, "وقت الإجابة", "Answer time limit")}: ${draft.timeLimitSeconds}s", fontWeight = FontWeight.Bold)
+                    Slider(
+                        value = draft.timeLimitSeconds.toFloat(),
+                        onValueChange = { v -> vm.updateSetupDraft { it.copy(timeLimitSeconds = v.roundToInt()) } },
+                        valueRange = 15f..60f,
+                        steps = 8
+                    )
+
+                    if (draft.mode != "CHALLENGE") {
+                        Text("${tr(lang, "أقصى عدد للاعبين بالغرفة", "Max Room Players")}: ${draft.maxPlayers}", fontWeight = FontWeight.Bold)
+                        Slider(
+                            value = draft.maxPlayers.toFloat(),
+                            onValueChange = { v -> vm.updateSetupDraft { it.copy(maxPlayers = v.roundToInt()) } },
+                            valueRange = 2f..6f,
+                            steps = 3
+                        )
+
+                        OutlinedTextField(
+                            value = draft.roomName,
+                            onValueChange = { v -> vm.updateSetupDraft { it.copy(roomName = v) } },
+                            label = { Text(tr(lang, "اسم الغرفة (اختياري)", "Room Name (optional)")) },
+                            singleLine = true,
+                            modifier = Modifier.fillMaxWidth()
+                        )
+
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                            Text(tr(lang, "تفعيل الدردشة الصوتية المباشرة", "Enable Live Voice Chat"), fontWeight = FontWeight.Bold)
+                            Switch(
+                                checked = draft.voiceEnabled,
+                                onCheckedChange = { v -> vm.updateSetupDraft { it.copy(voiceEnabled = v) } }
+                            )
+                        }
+                    }
+                }
+            }
+        }
+
+        item {
+            Button(
+                onClick = { vm.confirmSetupAndProceed() },
+                enabled = !state.loading,
+                shape = RoundedCornerShape(16.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = RoyalGold, contentColor = Color(0xFF111827)),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(54.dp)
+            ) {
+                Text(
+                    when (draft.mode) {
+                        "CHALLENGE" -> tr(lang, "إرسال طلب التحدي الآن", "Send Challenge Now")
+                        "EDIT_ROOM" -> tr(lang, "تحديث إعدادات الغرفة", "Save Room Settings")
+                        else -> tr(lang, "إنشاء الغرفة والبدء", "Create Room")
+                    },
+                    fontWeight = FontWeight.ExtraBold,
+                    fontSize = 16.sp
+                )
+            }
+        }
+    }
+}
+
+@Composable
+fun RoomsBrowserScreen(state: UiState, vm: GameViewModel, onBack: () -> Unit) {
+    val lang = state.language
+    LaunchedEffect(Unit) { vm.refreshPublicRooms() }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp)
+    ) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                IconButton(onClick = onBack) { Icon(Icons.Default.ArrowBack, contentDescription = null) }
+                Text(tr(lang, "غرف اللعب والصوت العامة", "Public Voice & Game Rooms"), fontSize = 19.sp, fontWeight = FontWeight.ExtraBold)
+            }
+            IconButton(onClick = { vm.refreshPublicRooms() }) { Icon(Icons.Default.Refresh, contentDescription = null) }
+        }
+
+        Spacer(Modifier.height(8.dp))
+        Button(
+            onClick = { vm.startCreateRoomFlow("PUBLIC") },
+            shape = RoundedCornerShape(14.dp),
+            colors = ButtonDefaults.buttonColors(containerColor = RoyalEmerald),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Icon(Icons.Default.Add, contentDescription = null)
+            Spacer(Modifier.width(6.dp))
+            Text(tr(lang, "إنشاء غرفة عامة مع دردشة صوتية", "Create Public Voice Room"), fontWeight = FontWeight.Bold)
+        }
+        Spacer(Modifier.height(12.dp))
+
+        if (state.publicRooms.isEmpty()) {
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                Text(tr(lang, "لا توجد غرف عامة حالياً — أنشئ أول غرفة!", "No public rooms yet — create the first one!"), color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        } else {
+            LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                items(state.publicRooms) { r ->
+                    Card(shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth()) {
+                        Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Column(Modifier.weight(1f)) {
+                                Text(r.name, fontWeight = FontWeight.ExtraBold, fontSize = 16.sp)
+                                Text(
+                                    "${tr(lang, "الكود", "Code")}: ${r.code} • ${r.members.size}/${r.maxPlayers} • ${r.difficulty}",
+                                    fontSize = 12.sp,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            Button(
+                                onClick = { vm.joinPublicRoom(r.id) },
+                                enabled = r.status == "WAITING" && r.members.size < r.maxPlayers
+                            ) {
+                                Text(tr(lang, "انضمام", "Join"))
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun RoomLobbyScreen(
+    state: UiState,
+    vm: GameViewModel,
+    onRequestMicPermission: () -> Unit,
+    onEditSettings: () -> Unit
+) {
+    val lang = state.language
+    val room = state.activeRoom ?: return
+    val myId = state.user?.id ?: ""
+    val isHost = room.hostId == myId
+    val inVoice by vm.inVoice.collectAsState()
+    val micMuted by vm.micMuted.collectAsState()
+    val locallyMutedPeers by vm.locallyMutedPeers.collectAsState()
+    val context = LocalContext.current
+
+    var chatInput by remember { mutableStateOf("") }
+    var showInviteDialog by remember { mutableStateOf(false) }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(14.dp)
+    ) {
+        // Room Header + Copy Code + Leave
+        Card(
+            shape = RoundedCornerShape(20.dp),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Column(Modifier.padding(14.dp)) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                    Column {
+                        Text(room.name, fontWeight = FontWeight.ExtraBold, fontSize = 18.sp)
+                        Text(
+                            "${room.categoryId} • ${room.difficulty} • ${room.roundsPerPlayer} ${tr(lang, "جولات", "rds")} • ${room.timeLimitSeconds}s",
+                            fontSize = 12.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    Surface(
+                        shape = RoundedCornerShape(12.dp),
+                        color = RoyalGold.copy(alpha = 0.2f),
+                        border = BorderStroke(1.dp, RoyalGold),
+                        modifier = Modifier.clickable {
+                            val cb = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                            cb.setPrimaryClip(ClipData.newPlainText("Room Code", room.code))
+                        }
+                    ) {
+                        Row(Modifier.padding(horizontal = 10.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Text(room.code, fontWeight = FontWeight.ExtraBold, color = RoyalGold)
+                            Spacer(Modifier.width(4.dp))
+                            Icon(Icons.Default.ContentCopy, contentDescription = null, tint = RoyalGold, modifier = Modifier.size(14.dp))
+                        }
+                    }
+                }
+                Spacer(Modifier.height(10.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedButton(onClick = { showInviteDialog = true }, modifier = Modifier.weight(1f)) {
+                        Icon(Icons.Default.PersonAdd, contentDescription = null, modifier = Modifier.size(16.dp))
+                        Spacer(Modifier.width(4.dp))
+                        Text(tr(lang, "دعوة صديق", "Invite"), fontSize = 12.sp)
+                    }
+                    if (isHost) {
+                        OutlinedButton(onClick = onEditSettings, modifier = Modifier.weight(1f)) {
+                            Icon(Icons.Default.Tune, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Spacer(Modifier.width(4.dp))
+                            Text(tr(lang, "الإعدادات", "Setup"), fontSize = 12.sp)
+                        }
+                    }
+                    OutlinedButton(
+                        onClick = { vm.leaveActiveRoom() },
+                        colors = ButtonDefaults.outlinedButtonColors(contentColor = RoyalCrimson)
+                    ) {
+                        Icon(Icons.Default.ExitToApp, contentDescription = null, modifier = Modifier.size(16.dp))
+                    }
+                }
+            }
+        }
+
+        Spacer(Modifier.height(10.dp))
+
+        // Real-Time WebRTC Voice Bar
+        if (room.voiceEnabled) {
+            Card(
+                shape = RoundedCornerShape(16.dp),
+                colors = CardDefaults.cardColors(containerColor = if (inVoice) RoyalEmerald.copy(alpha = 0.18f) else MaterialTheme.colorScheme.surfaceVariant),
+                border = BorderStroke(1.dp, if (inVoice) RoyalEmerald else Color.Gray.copy(alpha = 0.3f)),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Icon(
+                        if (inVoice) Icons.Default.GraphicEq else Icons.Default.HeadsetMic,
+                        contentDescription = null,
+                        tint = if (inVoice) RoyalEmerald else RoyalGold
+                    )
+                    Spacer(Modifier.width(10.dp))
+                    Text(
+                        if (inVoice) tr(lang, "الدردشة الصوتية المباشرة متصلة", "Live WebRTC Voice Connected")
+                        else tr(lang, "الدردشة الصوتية المباشرة للغرفة", "Room Live Voice Chat"),
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 13.sp,
+                        modifier = Modifier.weight(1f)
+                    )
+                    if (inVoice) {
+                        IconButton(onClick = { vm.toggleMicMute() }) {
+                            Icon(
+                                if (micMuted) Icons.Default.MicOff else Icons.Default.Mic,
+                                contentDescription = null,
+                                tint = if (micMuted) RoyalCrimson else RoyalEmerald
+                            )
+                        }
+                        IconButton(onClick = { vm.leaveRoomVoice() }) {
+                            Icon(Icons.Default.CallEnd, contentDescription = null, tint = RoyalCrimson)
+                        }
+                    } else {
+                        Button(
+                            onClick = onRequestMicPermission,
+                            colors = ButtonDefaults.buttonColors(containerColor = RoyalEmerald),
+                            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
+                        ) {
+                            Text(tr(lang, "انضمام للصوت", "Join Voice"), fontSize = 12.sp)
+                        }
+                    }
+                }
+            }
+            Spacer(Modifier.height(10.dp))
+        }
+
+        // Ludo King-Style Player Seats List (with per-player mute)
+        Text("${tr(lang, "اللاعبون في الغرفة", "Players")} (${room.members.size}/${room.maxPlayers})", fontWeight = FontWeight.Bold, fontSize = 14.sp)
+        Spacer(Modifier.height(6.dp))
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            room.members.forEach { member ->
+                val isLocallyMuted = locallyMutedPeers.contains(member.userId)
+                Card(shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth()) {
+                    Row(Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                        PlayerAvatar(member.photoUrl, member.displayName, 38)
+                        Spacer(Modifier.width(10.dp))
+                        Column(Modifier.weight(1f)) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Text(member.displayName, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                                if (member.role == "HOST") {
+                                    Spacer(Modifier.width(6.dp))
+                                    Text("👑", fontSize = 13.sp)
+                                }
+                            }
+                            Text("Lv.${member.level} • ${if (member.isReady) tr(lang, "جاهز", "Ready") else tr(lang, "ينتظر", "Waiting")}", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        if (member.inVoice) {
+                            Icon(
+                                if (member.isMicMuted) Icons.Default.MicOff else Icons.Default.Mic,
+                                contentDescription = null,
+                                tint = if (member.isMicMuted) RoyalCrimson else RoyalEmerald,
+                                modifier = Modifier.size(18.dp)
+                            )
+                            if (member.userId != myId) {
+                                IconButton(onClick = { vm.toggleMutePeer(member.userId) }) {
+                                    Icon(
+                                        if (isLocallyMuted) Icons.Default.VolumeOff else Icons.Default.VolumeUp,
+                                        contentDescription = null,
+                                        tint = if (isLocallyMuted) RoyalCrimson else MaterialTheme.colorScheme.onSurface
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        Spacer(Modifier.height(10.dp))
+
+        // Live Room Text Chat
+        Card(
+            shape = RoundedCornerShape(16.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .weight(1f)
+        ) {
+            Column(Modifier.fillMaxSize().padding(10.dp)) {
+                Text(tr(lang, "دردشة الغرفة", "Room Chat"), fontWeight = FontWeight.Bold, fontSize = 13.sp, color = RoyalGold)
+                LazyColumn(
+                    modifier = Modifier.weight(1f).padding(vertical = 6.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    items(state.roomMessages) { msg ->
+                        Text(
+                            text = "${msg.displayName}: ${msg.message}",
+                            fontSize = 13.sp
+                        )
+                    }
+                }
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    OutlinedTextField(
+                        value = chatInput,
+                        onValueChange = { chatInput = it },
+                        placeholder = { Text(tr(lang, "اكتب رسالة...", "Type message..."), fontSize = 13.sp) },
+                        singleLine = true,
+                        modifier = Modifier.weight(1f)
+                    )
+                    IconButton(onClick = {
+                        vm.sendRoomChat(chatInput)
+                        chatInput = ""
+                    }) {
+                        Icon(Icons.Default.Send, contentDescription = null, tint = RoyalGold)
+                    }
+                }
+            }
+        }
+
+        Spacer(Modifier.height(10.dp))
+
+        // Start Match / Ready CTA
+        if (isHost) {
+            Button(
+                onClick = { vm.startActiveRoomMatch() },
+                enabled = room.members.size >= 2 && !state.loading,
+                shape = RoundedCornerShape(16.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = RoyalGold, contentColor = Color(0xFF111827)),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(52.dp)
+            ) {
+                Icon(Icons.Default.PlayArrow, contentDescription = null)
+                Spacer(Modifier.width(8.dp))
+                Text(
+                    if (room.members.size < 2) tr(lang, "بانتظار انضمام لاعب ثانٍ...", "Waiting for at least 2 players...")
+                    else tr(lang, "ابدأ المباراة المباشرة الآن!", "Start Live Match!"),
+                    fontWeight = FontWeight.ExtraBold
+                )
+            }
+        } else {
+            Button(
+                onClick = { vm.toggleReady() },
+                shape = RoundedCornerShape(16.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(50.dp)
+            ) {
+                Text(tr(lang, "تبديل حالة الاستعداد (جاهز)", "Toggle Ready"), fontWeight = FontWeight.Bold)
+            }
+        }
+    }
+
+    if (showInviteDialog) {
+        AlertDialog(
+            onDismissRequest = { showInviteDialog = false },
+            title = { Text(tr(lang, "دعوة صديق إلى الغرفة", "Invite Friend to Room")) },
+            text = {
+                LazyColumn(modifier = Modifier.heightIn(max = 260.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    items(state.friendsPayload.friends) { f ->
+                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                            Text(f.displayName, modifier = Modifier.weight(1f), fontWeight = FontWeight.Bold)
+                            Button(onClick = {
+                                vm.inviteFriendToActiveRoom(f.id)
+                                showInviteDialog = false
+                            }) { Text(tr(lang, "دعوة", "Invite")) }
+                        }
+                    }
+                }
+            },
+            confirmButton = { TextButton(onClick = { showInviteDialog = false }) { Text(tr(lang, "إغلاق", "Close")) } }
+        )
+    }
+}
+
+@Composable
+fun MatchScreen(state: UiState, vm: GameViewModel) {
+    val lang = state.language
+    val match = state.activeMatch ?: return
+    val turn = match.currentTurn
+    val myId = state.user?.id ?: ""
+    val isMyTurn = turn?.playerId == myId
+    var openAnswerInput by remember(turn?.turnNumber) { mutableStateOf("") }
+    var submittedTurn by remember(turn?.turnNumber) { mutableStateOf(false) }
+
+    // Open-ended rubric vote state
+    val voteEvent = state.pendingOpenVote
+    val voteScores = remember(voteEvent?.turnNumber) {
+        mutableStateMapOf<String, Int>().apply {
+            voteEvent?.criteria?.forEach { put(it.key, 4) }
+        }
+    }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        // Sudden-Death Tie-Breaker Banner
+        if (match.status == "TIE_BREAKER" || state.tieBreakerBannerRound > 0) {
+            Card(
+                shape = RoundedCornerShape(16.dp),
+                colors = CardDefaults.cardColors(containerColor = RoyalCrimson),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(
+                    text = tr(
+                        lang,
+                        "⚡ جولة كسر التعادل الحاسمة #${match.tieBreakerRounds.coerceAtLeast(1)} — أسئلة أصعب، لا تعادل!",
+                        "⚡ SUDDEN-DEATH TIE-BREAKER #${match.tieBreakerRounds.coerceAtLeast(1)} — Harder Questions, No Ties!"
+                    ),
+                    color = Color.White,
+                    fontWeight = FontWeight.ExtraBold,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth().padding(10.dp)
+                )
+            }
+        }
+
+        // Scoreboard Header
+        Card(shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth()) {
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(12.dp),
+                horizontalArrangement = Arrangement.SpaceEvenly
+            ) {
+                match.players.forEach { p ->
+                    val active = turn?.playerId == p.userId
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Box(
+                            modifier = Modifier
+                                .clip(CircleShape)
+                                .background(if (active) RoyalGold.copy(alpha = 0.25f) else Color.Transparent)
+                                .padding(3.dp)
+                        ) {
+                            PlayerAvatar(p.photoUrl, p.displayName, 44)
+                        }
+                        Text(p.displayName, fontWeight = FontWeight.Bold, fontSize = 12.sp, maxLines = 1)
+                        Text("${p.score} pts", fontWeight = FontWeight.ExtraBold, fontSize = 16.sp, color = RoyalGold)
+                        if (!p.connected) {
+                            Text(tr(lang, "منقطع...", "Offline..."), fontSize = 10.sp, color = RoyalCrimson)
+                        }
+                    }
+                }
+            }
+        }
+
+        // Countdown Timer Bar
+        val progress = (state.turnRemainingSeconds.toFloat() / match.timeLimitSeconds.coerceAtLeast(1)).coerceIn(0f, 1f)
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Text(
+                "${tr(lang, "الجولة", "Round")} ${turn?.roundNumber ?: match.roundNumber}/${match.roundsPerPlayer}",
+                fontWeight = FontWeight.Bold
+            )
+            Text(
+                "⏱ ${state.turnRemainingSeconds}s",
+                fontWeight = FontWeight.ExtraBold,
+                color = if (state.turnRemainingSeconds <= 5) RoyalCrimson else RoyalGold
+            )
+        }
+        LinearProgressIndicator(
+            progress = { progress },
+            color = if (state.turnRemainingSeconds <= 5) RoyalCrimson else RoyalEmerald,
+            modifier = Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(8.dp))
+        )
+
+        // Active Question Card
+        if (turn != null) {
+            val activePlayerName = match.players.find { it.userId == turn.playerId }?.displayName ?: ""
+            Card(
+                shape = RoundedCornerShape(22.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(Modifier.padding(18.dp)) {
+                    Text(
+                        text = if (isMyTurn) tr(lang, "دورك الآن للإجابة!", "YOUR TURN TO ANSWER!")
+                        else tr(lang, "دور اللاعب: $activePlayerName", "Waiting for $activePlayerName..."),
+                        color = if (isMyTurn) RoyalGold else RoyalBlue,
+                        fontWeight = FontWeight.ExtraBold,
+                        fontSize = 14.sp
+                    )
+                    Spacer(Modifier.height(10.dp))
+                    Text(
+                        text = if (lang == "en") turn.question.textEn else turn.question.textAr,
+                        fontSize = 19.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            }
+
+            // Objective 4-option buttons OR Open-ended input/voting
+            if (voteEvent != null) {
+                Card(shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Text(tr(lang, "إجابة اللاعب:", "Player's Answer:"), fontWeight = FontWeight.Bold, color = RoyalGold)
+                        Text(voteEvent.openAnswerText, fontSize = 15.sp)
+                        if (voteEvent.playerId != myId) {
+                            Text(tr(lang, "قيّم الإجابة حسب المعايير (1 إلى 5):", "Rate answer by rubric (1 to 5):"), fontWeight = FontWeight.Bold)
+                            voteEvent.criteria.forEach { c ->
+                                val score = voteScores[c.key] ?: 3
+                                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+                                    Text(if (lang == "en") c.labelEn else c.labelAr, fontSize = 13.sp)
+                                    Row {
+                                        (1..c.maxScore).forEach { star ->
+                                            IconButton(onClick = { voteScores[c.key] = star }, modifier = Modifier.size(32.dp)) {
+                                                Icon(
+                                                    Icons.Default.Star,
+                                                    contentDescription = null,
+                                                    tint = if (star <= score) RoyalGold else Color.Gray
+                                                )
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                            Button(
+                                onClick = { vm.submitOpenVote(voteScores.toMap()) },
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Text(tr(lang, "تأكيد التقييم", "Submit Rating"), fontWeight = FontWeight.Bold)
+                            }
+                        } else {
+                            Text(tr(lang, "بانتظار تقييم الخصم لإجابتك...", "Waiting for opponent rating..."), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+                }
+            } else if (turn.question.questionType == "objective") {
+                val options = (if (lang == "en") turn.question.optionsEn else turn.question.optionsAr) ?: emptyList()
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    options.forEachIndexed { idx, optText ->
+                        Button(
+                            onClick = {
+                                if (isMyTurn && !submittedTurn) {
+                                    submittedTurn = true
+                                    vm.submitObjectiveAnswer(idx)
+                                }
+                            },
+                            enabled = isMyTurn && !submittedTurn,
+                            shape = RoundedCornerShape(16.dp),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                                contentColor = MaterialTheme.colorScheme.onSurface
+                            ),
+                            modifier = Modifier.fillMaxWidth().heightIn(min = 54.dp)
+                        ) {
+                            Text(optText, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.fillMaxWidth())
+                        }
+                    }
+                }
+            } else {
+                // Open-Ended Answer Input
+                if (isMyTurn && !submittedTurn) {
+                    OutlinedTextField(
+                        value = openAnswerInput,
+                        onValueChange = { openAnswerInput = it },
+                        label = { Text(tr(lang, "اكتب إجابتك بوضوح وعمق...", "Write a clear, thoughtful answer...")) },
+                        minLines = 3,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    Button(
+                        onClick = {
+                            if (openAnswerInput.trim().length >= 3) {
+                                submittedTurn = true
+                                vm.submitOpenAnswer(openAnswerInput.trim())
+                            }
+                        },
+                        modifier = Modifier.fillMaxWidth().height(50.dp)
+                    ) {
+                        Text(tr(lang, "إرسال الإجابة للتقييم", "Submit Answer for Rating"), fontWeight = FontWeight.Bold)
+                    }
+                } else {
+                    Text(
+                        tr(lang, "بانتظار إجابة اللاعب...", "Waiting for player's answer..."),
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
+            }
+        }
+
+        // Latest Turn Result Feedback Banner
+        state.lastTurnResult?.let { res ->
+            Card(
+                shape = RoundedCornerShape(14.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = if (res.isCorrect) RoyalEmerald.copy(alpha = 0.2f) else RoyalCrimson.copy(alpha = 0.2f)
+                ),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(Modifier.padding(12.dp)) {
+                    Text(
+                        if (res.isCorrect) tr(lang, "✔ إجابة صحيحة! (+${res.pointsAwarded} نقطة)", "✔ Correct! (+${res.pointsAwarded} pts)")
+                        else tr(lang, "✖ إجابة غير صحيحة أو انتهى الوقت", "✖ Incorrect or Time Expired"),
+                        fontWeight = FontWeight.Bold
+                    )
+                    val exp = if (lang == "en") res.explanationEn else res.explanationAr
+                    if (exp.isNotBlank()) Text(exp, fontSize = 12.sp)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun MatchResultScreen(state: UiState, onBackToRoom: () -> Unit, onBackHome: () -> Unit) {
+    val lang = state.language
+    val ended = state.matchEnded ?: return
+    val myId = state.user?.id ?: ""
+    val iWon = ended.winnerId == myId
+
+    LazyColumn(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(20.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(14.dp)
+    ) {
+        item {
+            Spacer(Modifier.height(16.dp))
+            Icon(
+                if (iWon) Icons.Default.EmojiEvents else Icons.Default.SentimentDissatisfied,
+                contentDescription = null,
+                tint = if (iWon) RoyalGold else RoyalCrimson,
+                modifier = Modifier.size(84.dp)
+            )
+            Text(
+                text = if (iWon) tr(lang, "مبارك! أنت الفائز!", "VICTORY! YOU WON!") else tr(lang, "حظاً أوفر في الجولة القادمة", "DEFEAT — TRY AGAIN!"),
+                fontSize = 28.sp,
+                fontWeight = FontWeight.ExtraBold,
+                color = if (iWon) RoyalGold else RoyalCrimson,
+                textAlign = TextAlign.Center
+            )
+            if (ended.tieBreakerRounds > 0) {
+                Text(
+                    tr(lang, "حُسمت المباراة بعد ${ended.tieBreakerRounds} جولة كسر تعادل!", "Decided after ${ended.tieBreakerRounds} tie-breaker round(s)!"),
+                    color = RoyalGoldLight,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+        }
+
+        if (iWon && ended.winnerAward != null) {
+            item {
+                Card(
+                    shape = RoundedCornerShape(18.dp),
+                    colors = CardDefaults.cardColors(containerColor = RoyalGold.copy(alpha = 0.18f)),
+                    border = BorderStroke(1.5.dp, RoyalGold),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Column(Modifier.padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text("+${ended.winnerAward.xpEarned} XP", fontSize = 26.sp, fontWeight = FontWeight.ExtraBold, color = RoyalGold)
+                        if (ended.winnerAward.leveledUp) {
+                            Text(
+                                tr(lang, "🎉 ترقيت إلى المستوى ${ended.winnerAward.newLevel}!", "🎉 Leveled up to Lv.${ended.winnerAward.newLevel}!"),
+                                fontWeight = FontWeight.Bold,
+                                color = RoyalEmerald
+                            )
+                        }
+                        ended.winnerAward.newBadges.forEach { b ->
+                            Text("🏅 ${if (lang == "en") b.nameEn else b.nameAr}", fontWeight = FontWeight.Bold)
+                        }
+                    }
+                }
+            }
+        }
+
+        items(ended.standings) { st ->
+            Card(shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth()) {
+                Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(if (st.isWinner) "🏆" else "🎮", fontSize = 22.sp)
+                    Spacer(Modifier.width(10.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(st.displayName, fontWeight = FontWeight.Bold)
+                        Text("${st.correctAnswers}/${st.totalAnswers} ${tr(lang, "إجابات صحيحة", "correct")}", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    Text("${st.score} pts", fontWeight = FontWeight.ExtraBold, fontSize = 18.sp, color = RoyalGold)
+                }
+            }
+        }
+
+        item {
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
+                if (state.activeRoom != null) {
+                    Button(onClick = onBackToRoom, modifier = Modifier.weight(1f).height(50.dp)) {
+                        Text(tr(lang, "العودة للغرفة", "Back to Room"), fontWeight = FontWeight.Bold)
+                    }
+                }
+                OutlinedButton(onClick = onBackHome, modifier = Modifier.weight(1f).height(50.dp)) {
+                    Text(tr(lang, "الصفحة الرئيسية", "Home"))
+                }
+            }
+        }
+    }
+}

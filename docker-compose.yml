@@ -1,0 +1,24 @@
+services:
+  tahaddi-server:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      NODE_ENV: production
+      PORT: 8080
+      HOST: 0.0.0.0
+      DATABASE_PATH: /data/tahaddi.db
+      UPLOAD_DIR: /data/uploads
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET}
+      GOOGLE_CLIENT_IDS: ${GOOGLE_CLIENT_IDS}
+      ADMIN_EMAILS: ${ADMIN_EMAILS}
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://localhost:8080}
+    volumes:
+      - tahaddi_data:/data
+    restart: unless-stopped
+
+volumes:
+  tahaddi_data:
