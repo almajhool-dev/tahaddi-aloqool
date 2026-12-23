@@ -231,6 +231,8 @@ fun HomeScreen(
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
                 title = {
                     Row(verticalAlignment = Alignment.CenterVertically) {
+                        AppLogo3D(size = 32.dp, customLogoUri = state.customLogoUri)
+                        Spacer(Modifier.width(8.dp))
                         Text(
                             text = state.customAppTitle ?: tr(lang, "تحدّي العقول", "Mind Challenge"),
                             fontWeight = FontWeight.ExtraBold

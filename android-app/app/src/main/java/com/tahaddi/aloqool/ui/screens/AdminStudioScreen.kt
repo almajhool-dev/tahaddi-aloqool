@@ -259,13 +259,40 @@ fun AdminStudioScreen(
                     modifier = Modifier.fillMaxSize().padding(14.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    // 1. Custom Hero Logo & Custom Background Image Upload
+                    // 1. Custom Hero Logo & Custom Background Image Upload (with LIVE visual previews!)
                     item {
                         GameCard3D(accent = RoyalGold, modifier = Modifier.fillMaxWidth()) {
                             Text("🖼️ تغيير صور الواجهة والخلفية (فوراً للجميع)", fontWeight = FontWeight.ExtraBold, fontSize = 15.sp, color = RoyalGold)
                             Spacer(Modifier.height(10.dp))
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                AppLogo3D(size = 64.dp, customLogoUri = state.customLogoUri)
+                                Box(
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .height(64.dp)
+                                        .clip(RoundedCornerShape(14.dp))
+                                        .background(MaterialTheme.colorScheme.surface)
+                                ) {
+                                    if (!state.customBgUri.isNullOrBlank()) {
+                                        SmartImage(
+                                            source = state.customBgUri,
+                                            contentDescription = "خلفية اللعبة",
+                                            modifier = Modifier.fillMaxSize()
+                                        )
+                                    } else {
+                                        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                                            Text("الخلفية الافتراضية", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                        }
+                                    }
+                                }
+                            }
+                            Spacer(Modifier.height(10.dp))
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Button(onClick = onPickHeroLogo, modifier = Modifier.weight(1f)) {
+                                Button(onClick = onPickHeroLogo, enabled = !state.loading, modifier = Modifier.weight(1f)) {
                                     Icon(Icons.Default.Image, contentDescription = null, modifier = Modifier.size(16.dp))
                                     Spacer(Modifier.width(4.dp))
                                     Text("تغيير الشعار", fontSize = 12.sp)
@@ -276,7 +303,7 @@ fun AdminStudioScreen(
                             }
                             Spacer(Modifier.height(8.dp))
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Button(onClick = onPickBackgroundImage, colors = ButtonDefaults.buttonColors(containerColor = RoyalEmerald), modifier = Modifier.weight(1f)) {
+                                Button(onClick = onPickBackgroundImage, enabled = !state.loading, colors = ButtonDefaults.buttonColors(containerColor = RoyalEmerald), modifier = Modifier.weight(1f)) {
                                     Icon(Icons.Default.Wallpaper, contentDescription = null, modifier = Modifier.size(16.dp))
                                     Spacer(Modifier.width(4.dp))
                                     Text("تغيير الخلفية", fontSize = 12.sp)

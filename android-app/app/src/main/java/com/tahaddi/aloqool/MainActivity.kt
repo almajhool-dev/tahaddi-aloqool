@@ -189,7 +189,14 @@ class MainActivity : ComponentActivity() {
                         }
                     ) { padding ->
                         Box(Modifier.padding(padding)) {
-                            NavHost(navController = navController, startDestination = "splash") {
+                            NavHost(
+                                navController = navController,
+                                startDestination = "splash",
+                                enterTransition = { androidx.compose.animation.EnterTransition.None },
+                                exitTransition = { androidx.compose.animation.ExitTransition.None },
+                                popEnterTransition = { androidx.compose.animation.EnterTransition.None },
+                                popExitTransition = { androidx.compose.animation.ExitTransition.None }
+                            ) {
                                 composable("splash") {
                                     SplashScreen(state.language, state.customLogoUri, state.customAppTitle)
                                 }

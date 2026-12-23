@@ -103,22 +103,88 @@ private fun darkPaletteForTemplate(template: String): ColorScheme = when (templa
     )
 }
 
-private val LightColors = lightColorScheme(
-    primary = Color(0xFF1D4ED8),
-    onPrimary = Color.White,
-    secondary = Color(0xFFD97706),
-    onSecondary = Color.White,
-    tertiary = Color(0xFF059669),
-    onTertiary = Color.White,
-    background = Color(0xFFF1F5F9),
-    onBackground = Color(0xFF0F172A),
-    surface = Color.White,
-    onSurface = Color(0xFF0F172A),
-    surfaceVariant = Color(0xFFE2E8F0),
-    onSurfaceVariant = Color(0xFF334155),
-    error = Color(0xFFDC2626),
-    onError = Color.White
-)
+private fun lightPaletteForTemplate(template: String): ColorScheme = when (template) {
+    "ESPORTS_PRO" -> lightColorScheme(
+        primary = Color(0xFFE11D48),
+        onPrimary = Color.White,
+        secondary = Color(0xFFD97706),
+        onSecondary = Color.White,
+        tertiary = Color(0xFF16A34A),
+        onTertiary = Color.White,
+        background = Color(0xFFFFF1F2),
+        onBackground = Color(0xFF18181B),
+        surface = Color.White,
+        onSurface = Color(0xFF18181B),
+        surfaceVariant = Color(0xFFFFE4E6),
+        onSurfaceVariant = Color(0xFF3F3F46),
+        error = Color(0xFFDC2626),
+        onError = Color.White
+    )
+    "CYBER_VIOLET" -> lightColorScheme(
+        primary = Color(0xFF7C3AED),
+        onPrimary = Color.White,
+        secondary = Color(0xFF0891B2),
+        onSecondary = Color.White,
+        tertiary = Color(0xFFDB2777),
+        onTertiary = Color.White,
+        background = Color(0xFFF5F3FF),
+        onBackground = Color(0xFF1E1B4B),
+        surface = Color.White,
+        onSurface = Color(0xFF1E1B4B),
+        surfaceVariant = Color(0xFFEDE9FE),
+        onSurfaceVariant = Color(0xFF4C1D95),
+        error = Color(0xFFE11D48),
+        onError = Color.White
+    )
+    "GOLD_MAJLIS" -> lightColorScheme(
+        primary = Color(0xFFB45309),
+        onPrimary = Color.White,
+        secondary = Color(0xFF047857),
+        onSecondary = Color.White,
+        tertiary = Color(0xFFD97706),
+        onTertiary = Color.White,
+        background = Color(0xFFECFDF5),
+        onBackground = Color(0xFF064E3B),
+        surface = Color.White,
+        onSurface = Color(0xFF064E3B),
+        surfaceVariant = Color(0xFFD1FAE5),
+        onSurfaceVariant = Color(0xFF065F46),
+        error = Color(0xFFDC2626),
+        onError = Color.White
+    )
+    "ULTRA_CLEAN" -> lightColorScheme(
+        primary = Color(0xFF0284C7),
+        onPrimary = Color.White,
+        secondary = Color(0xFF059669),
+        onSecondary = Color.White,
+        tertiary = Color(0xFFD97706),
+        onTertiary = Color.White,
+        background = Color(0xFFF0F9FF),
+        onBackground = Color(0xFF0F172A),
+        surface = Color.White,
+        onSurface = Color(0xFF0F172A),
+        surfaceVariant = Color(0xFFE0F2FE),
+        onSurfaceVariant = Color(0xFF334155),
+        error = Color(0xFFDC2626),
+        onError = Color.White
+    )
+    else -> lightColorScheme(
+        primary = Color(0xFF1D4ED8),
+        onPrimary = Color.White,
+        secondary = Color(0xFFD97706),
+        onSecondary = Color.White,
+        tertiary = Color(0xFF059669),
+        onTertiary = Color.White,
+        background = Color(0xFFF1F5F9),
+        onBackground = Color(0xFF0F172A),
+        surface = Color.White,
+        onSurface = Color(0xFF0F172A),
+        surfaceVariant = Color(0xFFE2E8F0),
+        onSurfaceVariant = Color(0xFF334155),
+        error = Color(0xFFDC2626),
+        onError = Color.White
+    )
+}
 
 @Composable
 fun TahaddiTheme(
@@ -130,7 +196,7 @@ fun TahaddiTheme(
     val direction = if (language == "en") LayoutDirection.Ltr else LayoutDirection.Rtl
     CompositionLocalProvider(LocalLayoutDirection provides direction) {
         MaterialTheme(
-            colorScheme = if (darkTheme) darkPaletteForTemplate(template) else LightColors,
+            colorScheme = if (darkTheme) darkPaletteForTemplate(template) else lightPaletteForTemplate(template),
             content = content
         )
     }

@@ -149,7 +149,7 @@ fun AnimatedGameBackground(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(bgBase.copy(alpha = 0.62f))
+                    .background(bgBase.copy(alpha = 0.36f))
             )
         }
 
@@ -308,13 +308,13 @@ fun GameButton3D(
                 onClick = onClick
             )
     ) {
-        // 3D Base / Lip
+        // 3D Base / Lip (lightweight 2dp shadow for silky 60/120fps scrolling)
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(height)
                 .align(Alignment.BottomCenter)
-                .shadow(8.dp, RoundedCornerShape(20.dp), ambientColor = lipColor, spotColor = lipColor)
+                .shadow(2.dp, RoundedCornerShape(20.dp))
                 .clip(RoundedCornerShape(20.dp))
                 .background(if (enabled) lipColor else Color(0xFF334155))
         )
@@ -358,7 +358,7 @@ fun GameButton3D(
 }
 
 /**
- * 3D Layered Glass-Bevel Royal Card.
+ * 3D Layered Glass-Bevel Royal Card (GPU-optimized for zero scroll lag).
  */
 @Composable
 fun GameCard3D(
@@ -368,7 +368,7 @@ fun GameCard3D(
 ) {
     Box(
         modifier = modifier
-            .shadow(14.dp, RoundedCornerShape(26.dp), ambientColor = accent.copy(alpha = 0.3f), spotColor = accent.copy(alpha = 0.35f))
+            .shadow(3.dp, RoundedCornerShape(26.dp))
             .clip(RoundedCornerShape(26.dp))
             .background(
                 Brush.verticalGradient(
@@ -380,7 +380,7 @@ fun GameCard3D(
             )
             .border(
                 width = 1.5.dp,
-                brush = Brush.verticalGradient(listOf(accent.copy(alpha = 0.65f), accent.copy(alpha = 0.12f))),
+                brush = Brush.verticalGradient(listOf(accent.copy(alpha = 0.65f), accent.copy(alpha = 0.14f))),
                 shape = RoundedCornerShape(26.dp)
             )
     ) {
@@ -396,9 +396,9 @@ fun AppLogo3D(size: Dp = 116.dp, customLogoUri: String? = null) {
     Box(
         modifier = Modifier
             .size(size)
-            .shadow(16.dp, CircleShape, ambientColor = RoyalGold, spotColor = RoyalGold)
+            .shadow(3.dp, CircleShape)
             .clip(CircleShape)
-            .border(3.dp, Brush.linearGradient(listOf(RoyalGoldLight, RoyalGold, Color(0xFFB45309))), CircleShape)
+            .border(2.5.dp, Brush.linearGradient(listOf(RoyalGoldLight, RoyalGold, Color(0xFFB45309))), CircleShape)
     ) {
         val defaultLogo: @Composable () -> Unit = {
             Image(

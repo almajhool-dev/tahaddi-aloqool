@@ -258,7 +258,7 @@ class FirebaseGameService(
         val uid = currentUid() ?: return emptyList()
         val q = queryStr.trim().lowercase()
         if (q.length < 2) return emptyList()
-        val snap = db.collection("users").limit(80).get().await()
+        val snap = db.collection("users").limit(35).get().await()
         return snap.documents
             .filter { it.id != uid && it.getBoolean("isBanned") != true }
             .filter { doc ->

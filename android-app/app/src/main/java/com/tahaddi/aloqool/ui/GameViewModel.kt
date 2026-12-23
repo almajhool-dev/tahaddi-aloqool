@@ -226,8 +226,31 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     private fun bootstrap() {
+        val uid = firebase.currentUid()
+        val cached = session.getCachedUser()
+        if (uid != null && cached != null && cached.id == uid) {
+            // 0ms Instant Startup from local cache, then silent live sync in background!
+            _state.update {
+                it.copy(
+                    initialized = true,
+                    user = cached,
+                    language = cached.language,
+                    isDarkTheme = cached.theme != "light",
+                    soundEnabled = cached.soundEnabled,
+                    socketConnected = true
+                )
+            }
+            attachUserListeners()
+            viewModelScope.launch {
+                runCatching { firebase.fetchMe() }.onSuccess { fresh ->
+                    _state.update { it.copy(user = fresh) }
+                }
+                refreshHomeData()
+            }
+            return
+        }
         viewModelScope.launch {
-            if (firebase.currentUid() != null) {
+            if (uid != null) {
                 runCatching { firebase.fetchMe() }
                     .onSuccess { user ->
                         _state.update {
@@ -247,7 +270,6 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                         _state.update { it.copy(initialized = true, user = null) }
                     }
             } else {
-                delay(450)
                 _state.update { it.copy(initialized = true, user = null) }
             }
         }
@@ -947,10 +969,16 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         _state.update { it.copy(adminUsers = users, adminRooms = rooms, adminQuestions = qs) }
     }
 
-    fun adminSaveRemoteConfig(updates: Map<String, Any>, successMsg: String = "تم الحفظ ونشر التغييرات فوراً لجميع اللاعبين!") = launchSafe {
-        if (!_state.value.isAdmin) return@launchSafe
-        firebase.adminSaveRemoteConfig(updates)
-        _state.update { it.copy(info = successMsg) }
+    fun adminSaveRemoteConfig(updates: Map<String, Any>, successMsg: String = "تم الحفظ ونشر التغييرات فوراً لجميع اللاعبين!") {
+        if (!_state.value.isAdmin) return
+        // Apply immediately in 0ms on UI, then sync to Firestore live for all users!
+        val optimistic = updates.mapValues { it.value.toString() }
+        _state.update { it.copy(remoteConfig = it.remoteConfig + optimistic) }
+        viewModelScope.launch {
+            runCatching { firebase.adminSaveRemoteConfig(updates) }
+                .onSuccess { _state.update { it.copy(info = successMsg) } }
+                .onFailure { err -> _state.update { it.copy(error = err.message ?: "فشل حفظ الإعدادات") } }
+        }
     }
 
     fun adminUploadImageFromUri(uri: Uri, target: String) {
@@ -958,19 +986,27 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             _state.update { it.copy(loading = true, error = null) }
             runCatching {
-                val dataUri = withContext(Dispatchers.IO) {
+                val (dataUri, scaledBmp) = withContext(Dispatchers.IO) {
                     val stream = getApplication<Application>().contentResolver.openInputStream(uri)
                         ?: throw IllegalStateException("تعذّر قراءة الصورة")
                     val bmp = BitmapFactory.decodeStream(stream)
+                        ?: throw IllegalStateException("صيغة الصورة غير مدعومة")
                     stream.close()
-                    val maxDim = if (target == "logo") 360 else 720
+                    val maxDim = if (target == "logo") 240 else 640
                     val ratio = minOf(maxDim.toFloat() / bmp.width, maxDim.toFloat() / bmp.height, 1f)
                     val w = (bmp.width * ratio).toInt().coerceAtLeast(64)
                     val h = (bmp.height * ratio).toInt().coerceAtLeast(64)
                     val scaled = Bitmap.createScaledBitmap(bmp, w, h, true)
                     val out = ByteArrayOutputStream()
-                    scaled.compress(Bitmap.CompressFormat.JPEG, 76, out)
-                    "data:image/jpeg;base64," + Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP)
+                    scaled.compress(Bitmap.CompressFormat.JPEG, if (target == "logo") 76 else 68, out)
+                    val encoded = "data:image/jpeg;base64," + Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP)
+                    encoded to scaled
+                }
+                // Pre-warm LRU cache and apply IMMEDIATELY in 0ms!
+                com.tahaddi.aloqool.ui.theme.SmartImageCache.put(dataUri, scaledBmp.asImageBitmap())
+                _state.update {
+                    if (target == "logo") it.copy(customLogoUri = dataUri)
+                    else it.copy(customBgUri = dataUri)
                 }
                 if (target == "logo") firebase.adminSaveThemeMedia(logoDataUri = dataUri)
                 else firebase.adminSaveThemeMedia(bgDataUri = dataUri)
@@ -989,6 +1025,12 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
 
     fun adminClearMedia(clearLogo: Boolean = false, clearBg: Boolean = false) = launchSafe {
         if (!_state.value.isAdmin) return@launchSafe
+        _state.update {
+            it.copy(
+                customLogoUri = if (clearLogo) null else it.customLogoUri,
+                customBgUri = if (clearBg) null else it.customBgUri
+            )
+        }
         firebase.adminSaveThemeMedia(clearLogo = clearLogo, clearBg = clearBg)
         _state.update { it.copy(info = "تمت استعادة التصميم الافتراضي") }
     }
