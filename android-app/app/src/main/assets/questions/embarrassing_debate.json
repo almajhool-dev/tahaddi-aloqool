@@ -1,0 +1,677 @@
+[
+  {
+    "id": "embarrassing_debate_easy_01",
+    "categoryId": "embarrassing_debate",
+    "difficulty": "easy",
+    "questionType": "open",
+    "textAr": "بكل صراحة: ما العذر «اللطيف» الذي تستخدمه أكثر من غيره للتهرب من دعوة أو خروج مع أصدقائك حين لا يكون لك مزاج للخروج؟ وهل تفضل أن يصارحك الآخرون بدل اختلاق الأعذار؟",
+    "textEn": "Be completely honest: what polite excuse do you use most often to dodge hanging out when you simply aren't in the mood—and would you rather friends tell you the blunt truth instead?",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على الصراحة وخفة الظل والدفاع المقنع عن الموقف بين المجاملة والوضوح.",
+    "explanationEn": "Evaluated on candor, wit, and how persuasively you argue between social courtesy and blunt honesty."
+  },
+  {
+    "id": "embarrassing_debate_easy_02",
+    "categoryId": "embarrassing_debate",
+    "difficulty": "easy",
+    "questionType": "open",
+    "textAr": "هل سبق أن قرأت رسالة صديق من الإشعارات الخارجية وتعمّدت عدم فتحها لساعات أو أيام؟ ما تبريرك الأخلاقي لذلك؟",
+    "textEn": "Have you ever read a friend's entire message from the lock-screen notification and deliberately left it unread for hours or days? Defend yourself!",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على الصدق التام في الاعتراف والقدرة على تبرير حدود التواصل الرقمي بإقناع.",
+    "explanationEn": "Evaluated on honest admission and persuasive defense of digital communication boundaries."
+  },
+  {
+    "id": "embarrassing_debate_easy_03",
+    "categoryId": "embarrassing_debate",
+    "difficulty": "easy",
+    "questionType": "open",
+    "textAr": "ما أكثر موقف محرج وقعت فيه أمام أشخاص كنت تحاول أن تبدو أمامهم شديد الذكاء أو الرزانة؟",
+    "textEn": "What is the most awkward moment you ever had right when you were trying hard to look smart, cool, or composed?",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على الشجاعة في رواية القصة بروح رياضية وصدق وأسلوب سردي ممتع.",
+    "explanationEn": "Evaluated on good-humored honesty, storytelling flair, and willingness to laugh at yourself."
+  },
+  {
+    "id": "embarrassing_debate_easy_04",
+    "categoryId": "embarrassing_debate",
+    "difficulty": "easy",
+    "questionType": "open",
+    "textAr": "عندما تتقاسم الفاتورة في مطعم مع مجموعة أصدقاء، هل تؤيد تقسيم الحساب بالتساوي على الجميع أم أن يدفع كل شخص ثمن ما طلبه بدقة فقط؟ دافع عن موقفك بجرأة!",
+    "textEn": "When dining out with a group of friends, should the bill be split evenly or should everyone pay strictly for what they ordered? Make your case boldly!",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على الحسم والإنصاف بين الكرم الاجتماعي والعدالة المالية بين الأصدقاء.",
+    "explanationEn": "Evaluated on a clear, persuasive argument balancing social generosity with financial fairness."
+  },
+  {
+    "id": "embarrassing_debate_easy_05",
+    "categoryId": "embarrassing_debate",
+    "difficulty": "easy",
+    "questionType": "open",
+    "textAr": "هل تتظاهر أحياناً بأنك فهمت نكتة أو مصطلحاً أو مرجعاً ثقافياً في جلسة أصدقاء فقط لأنك تخجل من الاعتراف بأنك لم تفهمه؟",
+    "textEn": "Do you ever laugh along and pretend you understood a joke, term, or reference in a group just because you're too embarrassed to ask what it means?",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على الصدق والوعي بالحرج الاجتماعي والقدرة على تحويل الموقف إلى نقاش ممتع.",
+    "explanationEn": "Evaluated on candid admission and witty reflection on social ego and curiosity."
+  },
+  {
+    "id": "embarrassing_debate_easy_06",
+    "categoryId": "embarrassing_debate",
+    "difficulty": "easy",
+    "questionType": "open",
+    "textAr": "بكل صراحة: هل سبق أن دخلت حساب شخص لا تطيقه على وسائل التواصل فقط بدافع الفضول لترى ماذا يفعل في حياته؟ وما سبب هذا الفضول البشري الغريب؟",
+    "textEn": "Honestly: have you ever looked up the social media profile of someone you dislike purely out of curiosity to see what they're up to? Why do humans do that?",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على الاعتراف الصادق والتحليل الطريف والواقعي لطبيعة الفضول الاجتماعي.",
+    "explanationEn": "Evaluated on honest confession paired with a sharp, entertaining take on human curiosity."
+  },
+  {
+    "id": "embarrassing_debate_easy_07",
+    "categoryId": "embarrassing_debate",
+    "difficulty": "easy",
+    "questionType": "open",
+    "textAr": "ما الرأي «الذوقي» الذي لو قلته بصوت عالٍ سيُغضب أغلب أصدقائك (في الطعام، أو الأفلام، أو الموسيقى، أو الرياضة)؟ دافع عنه الآن!",
+    "textEn": "What controversial taste opinion (about food, movies, music, or sports) would instantly scandalize most of your friends? Defend it right now!",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على الجرأة وخفة الظل وبناء حجة مرحة ومقنعة لرأي ذوقي مخالف للأغلبية.",
+    "explanationEn": "Evaluated on boldness, humor, and making a genuinely fun, persuasive case for an unpopular taste."
+  },
+  {
+    "id": "embarrassing_debate_easy_08",
+    "categoryId": "embarrassing_debate",
+    "difficulty": "easy",
+    "questionType": "open",
+    "textAr": "لو أعطاك صديق هدية لم تعجبك إطلاقاً، هل تجامله بحماس مبالغ فيه أم تلمّح له بلطف؟ وهل «المجاملة الكاذبة» في الهدايا لطف أم نفاق صغير؟",
+    "textEn": "If a close friend gives you a gift you secretly dislike, do you fake huge enthusiasm or hint gently? Is white-lying about gifts kindness or petty hypocrisy?",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على الوضوح والموازنة بين مراعاة المشاعر والصدق في الصداقة.",
+    "explanationEn": "Evaluated on clarity and thoughtful debate between kindness and radical honesty."
+  },
+  {
+    "id": "embarrassing_debate_easy_09",
+    "categoryId": "embarrassing_debate",
+    "difficulty": "easy",
+    "questionType": "open",
+    "textAr": "ما العادة الصغيرة الغريبة التي تفعلها حين تكون وحدك تماماً في الغرفة، وتُصاب بالإحراج لو دخل عليك أحد فجأة ورآك تفعلها؟",
+    "textEn": "What harmless but weirdly embarrassing habit do you have when you're completely alone that would make you freeze if someone suddenly walked in?",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على الصدق الطريف والعفوية والقدرة على إضحاك الحضور برقي.",
+    "explanationEn": "Evaluated on authentic, lighthearted candor and relatable humor."
+  },
+  {
+    "id": "embarrassing_debate_easy_10",
+    "categoryId": "embarrassing_debate",
+    "difficulty": "easy",
+    "questionType": "open",
+    "textAr": "هل يجوز لشخص في مجموعة دردشة أن يستمع إلى رسالة صوتية مدتها 4 دقائق دون أن ينزعج، أم أن إرسال رسائل صوتية طويلة جداً يجب اعتباره مخالفة لقواعد الصداقة؟",
+    "textEn": "Are 4-minute voice notes in a group chat an acceptable form of storytelling, or should sending overly long voice notes be treated as a violation of friendship etiquette?",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على الأسلوب الحواري الذكي وحجج آداب التواصل المعاصر.",
+    "explanationEn": "Evaluated on sharp wit and persuasive reasoning about modern communication etiquette."
+  },
+  {
+    "id": "embarrassing_debate_easy_11",
+    "categoryId": "embarrassing_debate",
+    "difficulty": "easy",
+    "questionType": "open",
+    "textAr": "بصراحة تامة: هل أنت الشخص الذي يصل دائماً في الموعد وينتظر الآخرين بغضب صامت، أم الشخص الذي يقول «أنا في الطريق» وهو لم يرتدِ ملابسه بعد؟",
+    "textEn": "Be brutally honest: are you the friend who arrives on time and silently fumes, or the friend who texts 'I'm on my way' while still getting dressed?",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على الاعتراف الصريح ومناقشة ما إذا كان التأخير قلة احترام أم مجرد سوء تقدير للوقت.",
+    "explanationEn": "Evaluated on honest confession and debating whether chronic lateness is disrespect or mere time blindness."
+  },
+  {
+    "id": "embarrassing_debate_easy_12",
+    "categoryId": "embarrassing_debate",
+    "difficulty": "easy",
+    "questionType": "open",
+    "textAr": "لو عُرض عليك مبلغ مالي مغرٍ مقابل أن يطّلع أصدقاؤك على «سجل البحث في هاتفك» لآخر 30 يوماً بالكامل دون حذف أي شيء، كم الحد الأدنى للمبلغ الذي ستطلبه — أم سترفض مهما كان الثمن؟",
+    "textEn": "If you were offered cash to let your friends inspect your entire phone search history from the past 30 days unedited, what is the minimum price you'd accept—or is there no price high enough?",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على الصراحة والذكاء في تفسير قيمة الخصوصية الذهنية بروح مرحة.",
+    "explanationEn": "Evaluated on candid wit and reflection on why even harmless search histories feel intensely private."
+  },
+  {
+    "id": "embarrassing_debate_easy_13",
+    "categoryId": "embarrassing_debate",
+    "difficulty": "easy",
+    "questionType": "open",
+    "textAr": "ما أكثر أمر تافه وسخيف يُفقدك أعصابك بسرعة غير مبررة رغم أنك تعرف تماماً أنه لا يستحق كل هذا الانزعاج؟",
+    "textEn": "What ridiculously trivial pet peeve instantly gets under your skin way more than it logically should?",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على الصدق وروح الدعابة والقدرة على إقناع الآخرين بمبررات انزعاجك.",
+    "explanationEn": "Evaluated on honest humor and convincingly defending an irrational pet peeve."
+  },
+  {
+    "id": "embarrassing_debate_easy_14",
+    "categoryId": "embarrassing_debate",
+    "difficulty": "easy",
+    "questionType": "open",
+    "textAr": "لو اكتشفت أنك نسيت اسم شخص تعرفه جيداً وتقابله للمرة الخامسة، هل تعترف بشجاعة وتسأله مجدداً أم تستمر في مناداته بـ«يا صديقي» و«يا غالي» إلى الأبد؟",
+    "textEn": "When you realize you've forgotten the name of someone you've met five times, do you bravely confess and ask again, or keep calling them 'my friend' forever?",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على الصراحة والذكاء الاجتماعي في الخروج من المأزق المحرج.",
+    "explanationEn": "Evaluated on honest admission and clever social strategy for escaping awkwardness."
+  },
+  {
+    "id": "embarrassing_debate_easy_15",
+    "categoryId": "embarrassing_debate",
+    "difficulty": "easy",
+    "questionType": "open",
+    "textAr": "هل تعتقد أن من حق الشخص أن يلتقط صورة لطعامه قبل الأكل لثلاث دقائق بينما يبرد طعام الجميع على الطاولة، أم يجب حظر الهواتف وقت الطعام اجتماعياً؟",
+    "textEn": "Is it fair to pause the whole table for three minutes to get the perfect food photo while everyone's meal cools down, or should phones be socially banned at the table?",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على حيوية النقاش والموازنة بين متعة التوثيق وحق الحضور اللحظي مع الأصدقاء.",
+    "explanationEn": "Evaluated on lively debate skills balancing photo memories against genuine table presence."
+  },
+  {
+    "id": "embarrassing_debate_medium_01",
+    "categoryId": "embarrassing_debate",
+    "difficulty": "medium",
+    "questionType": "open",
+    "textAr": "لو أقرضت صديقاً مقرباً مبلغاً من المال ولم يعده في الموعد المتفق عليه ثم رأيته ينشر صوراً لرحلة فاخرة أو مشتريات باهظة؛ هل تواجهه مباشرة أم تبتلع غضبك وتغير نظرتك له بصمت؟",
+    "textEn": "If you lend a close friend money, they miss the payback date, and then you see them posting photos of a luxury trip or pricey shopping: do you confront them directly or stay silent and quietly downgrade the friendship?",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على الجرأة والواقعية في إدارة المال داخل الصداقات دون فقدان الكرامة أو الحكمة.",
+    "explanationEn": "Evaluated on candid realism in handling money, respect, and confrontation inside close friendships."
+  },
+  {
+    "id": "embarrassing_debate_medium_02",
+    "categoryId": "embarrassing_debate",
+    "difficulty": "medium",
+    "questionType": "open",
+    "textAr": "بكل صدق: هل «الاختفاء المفاجئ» (Ghosting) مقبول أخلاقياً في بعض العلاقات أو المعارف القصيرة لتجنب الجدال المؤلم، أم أنه دائماً جبن عاطفي وقلة احترام؟",
+    "textEn": "Honestly: is 'ghosting' ever ethically acceptable in short-term connections to avoid painful drama, or is it always emotional cowardice and disrespect?",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على وضوح الموقف وتحديد الفارق بين حماية السلامة النفسية وبين التهرب الجبان من المواجهة.",
+    "explanationEn": "Evaluated on nuanced moral clarity separating genuine safety boundaries from cowardly avoidance."
+  },
+  {
+    "id": "embarrassing_debate_medium_03",
+    "categoryId": "embarrassing_debate",
+    "difficulty": "medium",
+    "questionType": "open",
+    "textAr": "لو علمتَ أن صديقاً مقرباً على وشك اتخاذ قرار كبير في حياته (وظيفة أو شراكة أو زواج) تراه أنت كارثياً بكل وضوح، لكنه متحمس جداً: هل تصارحه وتخاطر بخسارته أم تصمت وتحترم قراره؟",
+    "textEn": "If a close friend is wildly excited about a major life decision (a job, business partner, or relationship) that you clearly see heading for disaster, do you speak up and risk losing them, or stay quiet?",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على النضج في تحديد حدود النصيحة ومسؤولية الصديق الصادق مقابل احترام استقلالية الآخر.",
+    "explanationEn": "Evaluated on wisdom in balancing a true friend's duty of candor against respecting adult autonomy."
+  },
+  {
+    "id": "embarrassing_debate_medium_04",
+    "categoryId": "embarrassing_debate",
+    "difficulty": "medium",
+    "questionType": "open",
+    "textAr": "اعترف بصراحة: هل سبق أن شعرتَ بغيرة صامتة من نجاح صديق قريب لك رغم أنك تبتسم وتبارك له؟ كيف تفرّق بين الغيرة البشرية العابرة وبين الحسد السام؟",
+    "textEn": "Confess honestly: have you ever felt a quiet pang of jealousy at a close friend's success while smiling and congratulating them? How do you distinguish passing human envy from toxic resentment?",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على الشجاعة في الاعتراف بمشاعر طبيعية غير مثالية وكيفية التعامل معها بنضج.",
+    "explanationEn": "Evaluated on disarming honesty about an uncomfortable human emotion and mature emotional processing."
+  },
+  {
+    "id": "embarrassing_debate_medium_05",
+    "categoryId": "embarrassing_debate",
+    "difficulty": "medium",
+    "questionType": "open",
+    "textAr": "هل يجب على الصديق الحقيقي أن يدافع عنك أمام الناس دائماً حتى لو كنت مخطئاً ثم يعاتبك على انفراد، أم أن الحق فوق الصداقة ويجب أن يخالفك علناً إذا أخطأت؟",
+    "textEn": "Should a loyal friend always back you up in public—even when you're wrong—and correct you in private later, or should truth come above loyalty even in front of others?",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على الحجاج الدقيق حول حدود الولاء الاجتماعي وحالات الخطأ البسيط مقابل الظلم الجسيم.",
+    "explanationEn": "Evaluated on nuanced argumentation around public loyalty, integrity, and where to draw the line."
+  },
+  {
+    "id": "embarrassing_debate_medium_06",
+    "categoryId": "embarrassing_debate",
+    "difficulty": "medium",
+    "questionType": "open",
+    "textAr": "في رأيك، ما أكبر «نفاق اجتماعي» يمارسه الجميع على وسائل التواصل الاجتماعي — يكتبون عنه شعارات مثالية بينما يفعلون عكسه تماماً في الواقع؟",
+    "textEn": "What is the biggest everyday hypocrisy people preach passionately about on social media while doing the exact opposite in real life?",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على دقة الملاحظة الاجتماعية والجرأة الراقية دون التعميم الفج أو السخرية الجارحة.",
+    "explanationEn": "Evaluated on sharp, tasteful social commentary that hits home without cynicism or cheap shots."
+  },
+  {
+    "id": "embarrassing_debate_medium_07",
+    "categoryId": "embarrassing_debate",
+    "difficulty": "medium",
+    "questionType": "open",
+    "textAr": "لو عرفتَ أن صديقاً لك يتحدث عنك بسوء خلف ظهرك لكنه يعاملك بلطف بالغ في وجهك، هل تواجهه وتنهي العلاقة فوراً أم تكتفي بإبعاده تدريجياً دون منحه «لحظة الدراما»؟",
+    "textEn": "If you discovered a friend speaks badly behind your back while acting warm to your face, would you confront them head-on or quietly cut them off without giving them the drama?",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على الذكاء العاطفي وتوضيح منطق اختيار المواجهة الصريحة أو الانسحاب الهادئ.",
+    "explanationEn": "Evaluated on emotional intelligence and justifying direct confrontation versus quiet disengagement."
+  },
+  {
+    "id": "embarrassing_debate_medium_08",
+    "categoryId": "embarrassing_debate",
+    "difficulty": "medium",
+    "questionType": "open",
+    "textAr": "بكل صراحة: هل تختار أحياناً أن تطلب نصيحة شخص معين ليس لأنه الأحكم، بل لأنك تعرف مسبقاً أنه سيقول لك ما تريد سماعه؟",
+    "textEn": "Be real: do you ever ask a particular friend for advice not because they are the wisest, but because you already know they will validate what you want to do?",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على الصدق الذاتي والتفريق بين الحاجة إلى التعاطف والحاجة إلى نصيحة حقيقية.",
+    "explanationEn": "Evaluated on refreshing self-honesty and distinguishing between seeking empathy versus real counsel."
+  },
+  {
+    "id": "embarrassing_debate_medium_09",
+    "categoryId": "embarrassing_debate",
+    "difficulty": "medium",
+    "questionType": "open",
+    "textAr": "هل يجوز لشريك الحياة أو الصديق المقرب أن يطلب معرفة كلمة سر هاتفك كدليل على الثقة والشفافية، أم أن هذا الطلب بحد ذاته دليل على انعدام الثقة؟",
+    "textEn": "Is asking a close partner for their phone passcode a healthy sign of transparency, or is the very act of asking proof that trust is already broken?",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على التمييز المقنع بين «الخصوصية» و«السرية/الإخفاء» داخل العلاقات القريبة.",
+    "explanationEn": "Evaluated on drawing a crisp, persuasive line between healthy privacy and secrecy in close bonds."
+  },
+  {
+    "id": "embarrassing_debate_medium_10",
+    "categoryId": "embarrassing_debate",
+    "difficulty": "medium",
+    "questionType": "open",
+    "textAr": "ما «المعيار المزدوج» الذي تعترف بصدق أنك تقع فيه أحياناً — أي صفة تسامح نفسك عليها سريعاً لكنك تنتقدها بقسوة حين يفعلها غيرك؟",
+    "textEn": "What double standard do you honestly catch yourself committing—something you quickly excuse in yourself yet harshly judge when someone else does it?",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على الشفافية والقدرة على نقد الذات بذكاء ودون دفاعية.",
+    "explanationEn": "Evaluated on rare self-honesty and non-defensive awareness of personal hypocrisy."
+  },
+  {
+    "id": "embarrassing_debate_medium_11",
+    "categoryId": "embarrassing_debate",
+    "difficulty": "medium",
+    "questionType": "open",
+    "textAr": "هل تصدّق حقاً أن «المال لا يشتري السعادة»، أم أن هذه العبارة مجرد عزاء لطيف بينما يحل المال فعلياً 90% من هموم الإنسان اليومية؟ دافع عن موقفك بوضوح!",
+    "textEn": "Do you genuinely believe 'money can't buy happiness,' or is that just a comforting slogan when money actually eliminates 90% of daily stress? Argue your side clearly!",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على الواقعية والتمييز بين «إزالة الشقاء وتوفير الأمان» وبين «صناعة المعنى».",
+    "explanationEn": "Evaluated on sharp realism separating the removal of hardship from deeper emotional fulfillment."
+  },
+  {
+    "id": "embarrassing_debate_medium_12",
+    "categoryId": "embarrassing_debate",
+    "difficulty": "medium",
+    "questionType": "open",
+    "textAr": "عندما يشاركك شخص مشكلة شخصية متكررة للمرة العاشرة دون أن يغير أي شيء في سلوكه، هل تواصل المواساة اللطيفة أم تصارحه بأن المشكلة أصبحت في اختياراته هو؟",
+    "textEn": "When a friend vents about the exact same self-inflicted problem for the tenth time without changing anything, do you keep offering gentle comfort or finally tell them they are part of the problem?",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على التوازن بين التعاطف والشفافية وتحديد متى تصبح المواساة تشجيعاً على السلبية.",
+    "explanationEn": "Evaluated on balancing compassion with tough love and spotting when comfort becomes enabling."
+  },
+  {
+    "id": "embarrassing_debate_medium_13",
+    "categoryId": "embarrassing_debate",
+    "difficulty": "medium",
+    "questionType": "open",
+    "textAr": "لو عرفتَ سراً خطيراً عن شخص يخصّ صديقك المقرب، لكن من أخبرك به استأمنك ألا تبوح به لأحد: لمن يكون ولاؤك — للوعد الذي قطعته أم لصديقك الذي قد يتضرر؟",
+    "textEn": "Suppose you learn a serious secret affecting your best friend, but the person who told you made you swear not to tell anyone. Where does your loyalty lie—to your promise or to your friend?",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على معالجة المعضلة الأخلاقية بشفافية وتقديم معيار واضح لتغليب أحد الالتزامين.",
+    "explanationEn": "Evaluated on principled ethical reasoning when two genuine loyalties collide."
+  },
+  {
+    "id": "embarrassing_debate_medium_14",
+    "categoryId": "embarrassing_debate",
+    "difficulty": "medium",
+    "questionType": "open",
+    "textAr": "بكل صراحة: هل تفضل أن يكون حولك أصدقاء «يشبهونك جداً» وتنسجم معهم بلا احتكاك، أم أصدقاء «يخالفونك الرأي» ويستفزون تفكيرك باستمرار؟ وهل تطبق فعلاً ما تدّعيه؟",
+    "textEn": "Honestly: do you prefer friends who think just like you for effortless harmony, or friends who constantly challenge and provoke your opinions—and does your real friend circle match your answer?",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على الصدق التام بين ما يبدو مثالياً نظرياً وبين ما نختاره فعلياً في دوائرنا الاجتماعية.",
+    "explanationEn": "Evaluated on candor about the gap between what sounds intellectually noble and who we actually hang out with."
+  },
+  {
+    "id": "embarrassing_debate_medium_15",
+    "categoryId": "embarrassing_debate",
+    "difficulty": "medium",
+    "questionType": "open",
+    "textAr": "هل «تصفية الحسابات» أو «إعادة تدوير الخلافات القديمة» في أثناء أي شجار جديد تصرف مفهوم لأن الجروح لم تُغلق، أم أنه سلاح غير عادل يجب منعه في أي نقاش؟",
+    "textEn": "During a fresh argument, is bringing up old unresolved grievances understandable because wounds weren't healed, or is 'kitchen-sinking' an unfair tactic that should always be off-limits?",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على فهم ديناميكيات الخلاف الصحي والتمييز بين «الأنماط المتكررة» وبين «التصيد للانتصار».",
+    "explanationEn": "Evaluated on fair-fighting insight, separating genuine recurring patterns from score-keeping."
+  },
+  {
+    "id": "embarrassing_debate_very_hard_01",
+    "categoryId": "embarrassing_debate",
+    "difficulty": "very_hard",
+    "questionType": "open",
+    "textAr": "سؤال صعب وبلا مجاملة: ما السمة السلبية التي يراها بعض الناس فيك — وتغضبك حين يواجهونك بها — لكنك في قرارة نفسك تعرف أن فيها قدراً من الحقيقة؟",
+    "textEn": "No sugarcoating: what criticism have people made about you that immediately makes you defensive, yet deep down you know holds a kernel of truth?",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على الجرأة العالية والصدق غير المزيّف في مواجهة الدفاعية النفسية.",
+    "explanationEn": "Evaluated on high emotional courage and unfiltered honesty about personal defensiveness."
+  },
+  {
+    "id": "embarrassing_debate_very_hard_02",
+    "categoryId": "embarrassing_debate",
+    "difficulty": "very_hard",
+    "questionType": "open",
+    "textAr": "لو عُرضت عليك آلة تكشف لك — بصدق 100% — كل ما يقوله أقرب خمسة أشخاص في حياتك عنك عندما تغادر الغرفة، هل تضغط الزر أم ترفض؟ ولماذا؟",
+    "textEn": "If a machine could show you—with 100% accuracy—everything the five closest people in your life say about you right after you leave the room, would you press the button or walk away? Why?",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على فهم طبيعة التنفيس البشري وهشاشة الثقة والمفاضلة بين الفضول والسلام الداخلي.",
+    "explanationEn": "Evaluated on deep psychological realism about human venting, trust, and whether total transparency helps or destroys relationships."
+  },
+  {
+    "id": "embarrassing_debate_very_hard_03",
+    "categoryId": "embarrassing_debate",
+    "difficulty": "very_hard",
+    "questionType": "open",
+    "textAr": "هل تؤمن بوجود «صداقة غير مشروطة» فعلاً بين البالغين، أم أن كل العلاقات — لو كنا صادقين تماماً — قائمة على تبادل ضمني للقيمة أو الدعم أو المكانة، وتذبل حين يتوقف هذا التبادل؟",
+    "textEn": "Do you truly believe unconditional friendship exists between adults, or—if we're brutally honest—are all adult bonds built on an unspoken exchange of emotional or practical value that fades when it becomes one-sided?",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على التفكيك الجريء لمثالية العلاقات ومناقشة الفرق بين التبادلية الصحية والنفعية الباردة.",
+    "explanationEn": "Evaluated on bold scrutiny of relationship idealism and distinguishing healthy reciprocity from cold transactionalism."
+  },
+  {
+    "id": "embarrassing_debate_very_hard_04",
+    "categoryId": "embarrassing_debate",
+    "difficulty": "very_hard",
+    "questionType": "open",
+    "textAr": "لو كنتَ في موقف يتطلب التضحية إما بـ«فرصة عمرك المهنية» أو بـ«وفائك لصديق قديم» (كأن تتقدم لوظيفة واحدة يتنافس عليها كل منكما وتملك معلومة أو ميزة ترجّح كفتك)، ماذا ستفعل بصدق دون شعارات؟",
+    "textEn": "If you and a longtime friend are competing for the exact same once-in-a-lifetime opportunity and you have an edge that secures it for you at their expense, what would you truly do without empty slogans?",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على الصدق العملي ومناقشة أخلاق التنافس الشريف بين الأصدقاء.",
+    "explanationEn": "Evaluated on honest, realistic ethics around fair competition, ambition, and friendship."
+  },
+  {
+    "id": "embarrassing_debate_very_hard_05",
+    "categoryId": "embarrassing_debate",
+    "difficulty": "very_hard",
+    "questionType": "open",
+    "textAr": "بكل صراحة: هل تحكم على الناس في قرارة نفسك بناءً على مستواهم الثقافي أو المادي أو مظهرهم أكثر مما تجرؤ على الاعتراف به علناً؟ وما أصل هذا التحيز الطبقي أو الثقافي فينا؟",
+    "textEn": "Be painfully honest: do you privately judge people by their appearance, education, or financial status more than you'd ever admit aloud? Where do those quiet biases come from?",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على الشجاعة في تفكيك التحيزات الاجتماعية الصامتة داخلنا والوعي بكيفية مقاومتها.",
+    "explanationEn": "Evaluated on courageous honesty about internalized social biases and how we actively counter them."
+  },
+  {
+    "id": "embarrassing_debate_very_hard_06",
+    "categoryId": "embarrassing_debate",
+    "difficulty": "very_hard",
+    "questionType": "open",
+    "textAr": "في العلاقات الإنسانية، هل «الخيانة العاطفية» (المشاركة السرية للمشاعر والتعلق بشخص آخر دون فعل مادي) أشد إيلاماً وأصعب غفراناً من «الزلة العابرة»، أم العكس؟ دافع عن موقفك.",
+    "textEn": "In committed relationships, is emotional betrayal (secretly sharing deep intimacy and attachment with someone else) harder to forgive than a reckless one-time lapse, or the reverse? Defend your stance.",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على الرصانة والعمق العاطفي في تحليل جوهر الثقة والالتزام والإخلاص.",
+    "explanationEn": "Evaluated on thoughtful emotional analysis of trust, intention, intimacy, and betrayal."
+  },
+  {
+    "id": "embarrassing_debate_very_hard_07",
+    "categoryId": "embarrassing_debate",
+    "difficulty": "very_hard",
+    "questionType": "open",
+    "textAr": "لو اضطررت للاختيار في حياتك بين أن تكون «محبوباً ومقبولاً من الجميع لكن غير محترم بعمق»، أو «محترماً ومُهاباً بشدة لكنك تثير نفور كثيرين ولا يسهل حبّك»؛ أيهما تختار ولماذا؟",
+    "textEn": "If you had to choose between being widely liked and pleasant yet never deeply respected, or fiercely respected and admired yet difficult to like, which would you choose and why?",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على الصراحة في الكشف عن احتياجك النفسي الأعمق وتحليل تكلفة كل خيار.",
+    "explanationEn": "Evaluated on candid self-revelation and weighing the real human costs of seeking approval versus respect."
+  },
+  {
+    "id": "embarrassing_debate_very_hard_08",
+    "categoryId": "embarrassing_debate",
+    "difficulty": "very_hard",
+    "questionType": "open",
+    "textAr": "هل تعتقد أن بعض الناس يتبنّون دور «الضحية» باستمرار لأن الشكوى تمنحهم تعاطفاً مجانياً وتُعفيهم من مسؤولية التغيير؟ كيف تفرّق بحساسية بين «المظلوم فعلاً» و«المدمن على دور الضحية»؟",
+    "textEn": "Do some people unconsciously cling to a victim narrative because it brings sympathy while excusing them from changing? How do you compassionately yet honestly tell genuine hardship apart from a victim mindset?",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على الجرأة المتزنة التي تجمع بين الرحمة بالمآسي الحقيقية والصدق بشأن المسؤولية الشخصية.",
+    "explanationEn": "Evaluated on brave, balanced nuance—honoring real trauma while recognizing agency and accountability."
+  },
+  {
+    "id": "embarrassing_debate_very_hard_09",
+    "categoryId": "embarrassing_debate",
+    "difficulty": "very_hard",
+    "questionType": "open",
+    "textAr": "اعترف بصدق: هل سبق أن أنهيتَ علاقة أو ابتعدت عن شخص وأقنعت نفسك والآخرين أنه المخطئ الوحيد، بينما كنت تعلم في أعماقك أنك تتحمل نصف الذنب أو أكثر؟",
+    "textEn": "Confess honestly: have you ever walked away from a friendship or relationship framing the other person as the villain, while quietly knowing you deserved at least half the blame?",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على الشجاعة النادرة في مراجعة رواياتنا المنحازة عن أنفسنا وتحمل نصيبنا من الخطأ.",
+    "explanationEn": "Evaluated on rare humility in questioning our self-serving breakup stories and owning our share of fault."
+  },
+  {
+    "id": "embarrassing_debate_very_hard_10",
+    "categoryId": "embarrassing_debate",
+    "difficulty": "very_hard",
+    "questionType": "open",
+    "textAr": "هل يجوز للمرء أن يقطع صلته تماماً بقريب من الدرجة الأولى إذا كانت العلاقة سامة ومؤذية نفسياً، أم أن الروابط العائلية تفرض واجب الصبر والوصل مهما كان الثمن؟",
+    "textEn": "Is it morally justifiable to completely cut ties with an immediate family member if the relationship is chronically toxic, or do family bonds demand endurance no matter the emotional cost?",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على العمق الأخلاقي والثقافي في الموازنة بين البر والوفاء وبين حماية الصحة النفسية من الأذى.",
+    "explanationEn": "Evaluated on deep ethical and cultural nuance weighing family duty against psychological self-preservation."
+  },
+  {
+    "id": "embarrassing_debate_very_hard_11",
+    "categoryId": "embarrassing_debate",
+    "difficulty": "very_hard",
+    "questionType": "open",
+    "textAr": "في مجالس الأصدقاء، هل «النميمة الخفيفة» أو الحديث عن غائبين تُعد غريزة اجتماعية لتوطيد الروابط وفهم القواعد الاجتماعية كما يقول بعض علماء الاجتماع، أم أنها علامة ضعف أخلاقي لا مبرر لها؟",
+    "textEn": "Some sociologists argue light gossip helps groups bond and enforce norms, while ethicists call it a corrosive vice. Where do you draw the line between harmless social talk and toxic backbiting?",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على الصراحة في الاعتراف بانتشار الظاهرة ووضع معيار أخلاقي واقعي ودقيق للتفريق بين التنفيس والغيبة المؤذية.",
+    "explanationEn": "Evaluated on candid recognition of human social habits paired with a clear, honest ethical boundary."
+  },
+  {
+    "id": "embarrassing_debate_very_hard_12",
+    "categoryId": "embarrassing_debate",
+    "difficulty": "very_hard",
+    "questionType": "open",
+    "textAr": "بكل صراحة: هل تعتقد أن «الاعتذار» بعد خطأ كبير يكفي لعودة الثقة كما كانت، أم أن الثقة إذا انكسرت لا تعود أبداً مثلما كانت وأننا فقط نتظاهر بأننا نسينا؟",
+    "textEn": "Be brutally honest: can a sincere apology truly restore broken trust to 100%, or does shattered trust never fully return and we merely agree to pretend we moved past it?",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على العمق الإنساني في تحليل كيف تُبنى الثقة الجديدة فوق ندبة قديمة أو لماذا يستحيل ذلك أحياناً.",
+    "explanationEn": "Evaluated on mature emotional realism about rebuilding trust after betrayal versus living with permanent scars."
+  },
+  {
+    "id": "embarrassing_debate_very_hard_13",
+    "categoryId": "embarrassing_debate",
+    "difficulty": "very_hard",
+    "questionType": "open",
+    "textAr": "لو اكتشفت أن أحد أصدقائك الحاضرين (أو المقربين جداً) يمتلك «امتيازاً كبيراً» في الحياة (ثروة عائلية أو علاقات نافذة) وينسب نجاحه كله لاجتهاده الفردي فقط؛ هل تصارحه بحقيقة امتيازه أم تتركه يعيش قصته؟",
+    "textEn": "If a very close friend enjoys major inherited privilege (wealth or connections) yet credits 100% of their success solely to personal hustle, do you burst their bubble honestly or let them keep their story?",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على الذكاء الاجتماعي والجرأة في مناقشة الحظ والامتياز والاجتهاد دون حسد أو مجاملة كاذبة.",
+    "explanationEn": "Evaluated on sharp, tactful honesty about luck, privilege, and effort without bitterness or flattery."
+  },
+  {
+    "id": "embarrassing_debate_very_hard_14",
+    "categoryId": "embarrassing_debate",
+    "difficulty": "very_hard",
+    "questionType": "open",
+    "textAr": "ما «الكذبة البيضاء» الكبرى التي تعتقد أن المجتمع بأسره متواطئ على تصديقها وترديدها — ولو اعترف الناس بعكسها فجأة لانقلبت الكثير من العلاقات والقرارات؟",
+    "textEn": "What grand 'polite lie' do you think society collectively agrees to repeat—one where if everyone suddenly told the blunt truth, countless relationships and life choices would instantly shake?",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على الجرأة الفكرية وعمق الملاحظة الاجتماعية وبلاغة تفكيك «الأوهام المتفق عليها».",
+    "explanationEn": "Evaluated on bold, perceptive insight into unspoken social fictions and persuasive articulation."
+  },
+  {
+    "id": "embarrassing_debate_very_hard_15",
+    "categoryId": "embarrassing_debate",
+    "difficulty": "very_hard",
+    "questionType": "open",
+    "textAr": "سؤال الحقيقة الأخيرة: هل تحب «نفسك الحقيقية» كما هي اليوم بعيوبها وتناقضاتها، أم أنك تحب فقط «النسخة المثالية» التي تتخيل أنك ستصبحها يوماً ما؟",
+    "textEn": "Final truth check: do you genuinely like the person you actually are today—flaws, contradictions, and all—or do you only love the idealized future version of yourself you hope to become?",
+    "evaluationCriteria": [
+      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
+      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
+      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+    ],
+    "explanationAr": "تُقيَّم الإجابة بناءً على الصدق العاري مع الذات والتوازن بين قبول الحاضر والسعي للتطور.",
+    "explanationEn": "Evaluated on disarming self-honesty and reflection on self-acceptance versus conditional self-worth."
+  }
+]

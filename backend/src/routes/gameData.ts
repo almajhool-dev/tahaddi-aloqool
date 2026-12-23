@@ -97,6 +97,7 @@ export function registerGameDataRoutes(
           icon: c.icon,
           colorHex: c.color_hex,
           isSensitive: c.is_sensitive === 1,
+          isUnlimited: true,
           counts: {
             total: c.total_questions || 0,
             easy: c.easy_count || 0,

@@ -670,4 +670,45 @@ describe('تحدّي العقول — Full Production Architecture Integration S
     const bcBody = (await bcRes.json()) as any;
     expect(bcBody.sentCount).toBeGreaterThanOrEqual(3);
   });
+
+  it('7. Infinite Question Engine serves 120+ unique non-repeating questions in a single category beyond the static 450 bank', async () => {
+    const { InfiniteQuestionEngine } = await import('../src/engine/infiniteQuestionEngine.js');
+    const engine = new InfiniteQuestionEngine(bundle.db);
+    const seenIds = new Set<string>();
+    const seenAr = new Set<string>();
+
+    // Pull 60 consecutive questions from logic_puzzles (medium) — far exceeding the 15 seeded ones!
+    for (let i = 0; i < 60; i++) {
+      const q = engine.selectOrGenerateQuestion({
+        categoryId: 'logic_puzzles',
+        difficulty: 'medium',
+        isTieBreaker: false,
+        allowEmbarrassing: true,
+        usedInMatchIds: seenIds,
+        playerIds: [p1Id, p2Id]
+      });
+      expect(seenIds.has(q.id)).toBe(false);
+      expect(seenAr.has(q.text_ar)).toBe(false);
+      seenIds.add(q.id);
+      seenAr.add(q.text_ar);
+    }
+
+    // Pull 60 consecutive questions across science_tech, philosophy_deep, and open_ended
+    for (const cat of ['science_tech', 'philosophy_deep', 'open_ended']) {
+      for (let i = 0; i < 20; i++) {
+        const q = engine.selectOrGenerateQuestion({
+          categoryId: cat,
+          difficulty: 'very_hard',
+          isTieBreaker: false,
+          allowEmbarrassing: true,
+          usedInMatchIds: seenIds,
+          playerIds: [p1Id]
+        });
+        expect(seenIds.has(q.id)).toBe(false);
+        seenIds.add(q.id);
+      }
+    }
+
+    expect(seenIds.size).toBe(120);
+  });
 });

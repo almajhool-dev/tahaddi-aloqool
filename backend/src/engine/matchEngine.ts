@@ -3,6 +3,7 @@ import type { Server as SocketIOServer } from 'socket.io';
 import type { DB } from '../db/connection.js';
 import type { NotificationService } from '../notifications/pushService.js';
 import { applyMatchOutcome, calculateQuestionPoints, type Difficulty } from './xpSystem.js';
+import { InfiniteQuestionEngine } from './infiniteQuestionEngine.js';
 
 export interface EvaluationCriterion {
   key: string;
@@ -118,6 +119,7 @@ export interface MatchSnapshot {
 export class MatchEngine {
   private readonly activeMatches = new Map<string, ActiveMatchState>();
   private readonly roomToMatch = new Map<string, string>();
+  private readonly infiniteQuestions: InfiniteQuestionEngine;
   private io: SocketIOServer | null = null;
 
   constructor(
@@ -128,7 +130,9 @@ export class MatchEngine {
       votingTimeoutMs?: number;
       nextTurnDelayMs?: number;
     }
-  ) {}
+  ) {
+    this.infiniteQuestions = new InfiniteQuestionEngine(db);
+  }
 
   attachSocketServer(io: SocketIOServer): void {
     this.io = io;
@@ -874,55 +878,18 @@ export class MatchEngine {
   }
 
   private selectUniqueQuestion(match: ActiveMatchState, isTieBreaker: boolean): QuestionRow {
-    const usedIds = Array.from(match.usedQuestionIds);
-    const excludeClause = usedIds.length > 0 ? `AND id NOT IN (${usedIds.map(() => '?').join(',')})` : '';
+    const q = this.infiniteQuestions.selectOrGenerateQuestion({
+      categoryId: match.categoryId,
+      difficulty: match.difficulty,
+      isTieBreaker,
+      allowEmbarrassing: match.allowEmbarrassing,
+      usedInMatchIds: match.usedQuestionIds,
+      playerIds: match.players.map((p) => p.userId)
+    });
 
-    // Escalate difficulty during tie-breaker!
-    const targetDifficulty: Difficulty = isTieBreaker
-      ? match.difficulty === 'easy'
-        ? 'medium'
-        : 'very_hard'
-      : match.difficulty;
-
-    // 1. Primary pool: requested category + target difficulty (prefer objective during tie-breaker for decisive speed)
-    const tieBreakerTypeOrder = isTieBreaker
-      ? `ORDER BY CASE WHEN question_type = 'objective' THEN 0 ELSE 1 END, RANDOM()`
-      : `ORDER BY RANDOM()`;
-
-    const primary = this.db
-      .prepare(
-        `SELECT * FROM questions
-         WHERE category_id = ? AND difficulty = ? AND is_active = 1 ${excludeClause}
-         ${tieBreakerTypeOrder} LIMIT 1`
-      )
-      .get(match.categoryId, targetDifficulty, ...usedIds) as QuestionRow | undefined;
-    if (primary) return primary;
-
-    // 2. Fallback: same category, any difficulty not yet used
-    const sameCategoryFallback = this.db
-      .prepare(
-        `SELECT * FROM questions
-         WHERE category_id = ? AND is_active = 1 ${excludeClause}
-         ORDER BY CASE difficulty WHEN 'very_hard' THEN 0 WHEN 'medium' THEN 1 ELSE 2 END, RANDOM()
-         LIMIT 1`
-      )
-      .get(match.categoryId, ...usedIds) as QuestionRow | undefined;
-    if (sameCategoryFallback) return sameCategoryFallback;
-
-    // 3. Fallback: other enabled categories (respecting allowEmbarrassing)
-    const sensitiveFilter = match.allowEmbarrassing ? '' : 'AND c.is_sensitive = 0';
-    const globalFallback = this.db
-      .prepare(
-        `SELECT q.* FROM questions q
-         JOIN categories c ON c.id = q.category_id
-         WHERE q.is_active = 1 AND c.is_enabled = 1 ${sensitiveFilter} ${excludeClause.replaceAll('id NOT IN', 'q.id NOT IN')}
-         ORDER BY CASE WHEN q.difficulty = ? THEN 0 ELSE 1 END, RANDOM()
-         LIMIT 1`
-      )
-      .get(...usedIds, targetDifficulty) as QuestionRow | undefined;
-    if (globalFallback) return globalFallback;
-
-    throw new Error('NO_QUESTIONS_AVAILABLE');
+    // Optional background AI growth when GEMINI_API_KEY is configured (non-blocking)
+    void this.infiniteQuestions.expandWithGeminiIfConfigured(match.categoryId, match.difficulty, 3);
+    return q;
   }
 
   private sanitizeQuestion(q: QuestionRow): SanitizedQuestion {

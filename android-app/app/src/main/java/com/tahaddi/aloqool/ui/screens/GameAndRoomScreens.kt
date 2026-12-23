@@ -104,7 +104,12 @@ fun CategorySelectionScreen(
                                     .clip(CircleShape)
                                     .background(accent)
                             )
-                            Text("${cat.counts.total} ${tr(lang, "سؤال", "Q")}", fontSize = 11.sp, color = RoyalGold, fontWeight = FontWeight.Bold)
+                            Text(
+                                tr(lang, "∞ غير محدود", "∞ Unlimited"),
+                                fontSize = 11.sp,
+                                color = RoyalGold,
+                                fontWeight = FontWeight.Bold
+                            )
                         }
                         Text(
                             if (lang == "en") cat.nameEn else cat.nameAr,

@@ -78,7 +78,7 @@ fun SplashScreen(language: String) {
 }
 
 @Composable
-fun LoginScreen(state: UiState, vm: GameViewModel) {
+fun LoginScreen(state: UiState, vm: GameViewModel, onOpenInstantLocal: () -> Unit = {}) {
     val context = LocalContext.current
     val lang = state.language
     var showServerBox by remember { mutableStateOf(false) }
@@ -120,13 +120,13 @@ fun LoginScreen(state: UiState, vm: GameViewModel) {
                 Text(
                     text = tr(
                         lang,
-                        "تحدّ أصدقاءك في غرف مباشرة بالصوت والأسئلة وارتقِ حتى المستوى 100",
-                        "Challenge friends in live voice trivia rooms and climb to Level 100"
+                        "تحدّ أصدقاءك في غرف مباشرة بالصوت والأسئلة غير المحدودة ∞ وارتقِ حتى المستوى 100",
+                        "Challenge friends in live voice rooms with unlimited questions ∞ and climb to Level 100"
                     ),
                     textAlign = TextAlign.Center,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    fontSize = 14.sp,
-                    modifier = Modifier.padding(top = 6.dp, bottom = 22.dp)
+                    fontSize = 13.sp,
+                    modifier = Modifier.padding(top = 6.dp, bottom = 20.dp)
                 )
 
                 Button(
@@ -134,21 +134,45 @@ fun LoginScreen(state: UiState, vm: GameViewModel) {
                     enabled = !state.loading,
                     shape = RoundedCornerShape(16.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = RoyalGold, contentColor = Color(0xFF111827)),
+                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 14.dp),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(54.dp)
+                        .heightIn(min = 56.dp)
                 ) {
                     if (state.loading) {
                         CircularProgressIndicator(modifier = Modifier.size(22.dp), strokeWidth = 2.dp)
                     } else {
                         Icon(Icons.Default.AccountCircle, contentDescription = null)
-                        Spacer(Modifier.width(10.dp))
+                        Spacer(Modifier.width(8.dp))
                         Text(
-                            text = tr(lang, "تسجيل الدخول بواسطة Google", "Continue with Google"),
+                            text = tr(lang, "تسجيل الدخول بـ Google (أونلاين)", "Sign in with Google (Online)"),
                             fontWeight = FontWeight.Bold,
-                            fontSize = 16.sp
+                            fontSize = 15.sp,
+                            maxLines = 1
                         )
                     }
+                }
+
+                Spacer(Modifier.height(10.dp))
+
+                OutlinedButton(
+                    onClick = onOpenInstantLocal,
+                    shape = RoundedCornerShape(16.dp),
+                    border = androidx.compose.foundation.BorderStroke(1.5.dp, RoyalEmerald),
+                    contentPadding = PaddingValues(horizontal = 14.dp, vertical = 12.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 52.dp)
+                ) {
+                    Icon(Icons.Default.AllInclusive, contentDescription = null, tint = RoyalEmerald)
+                    Spacer(Modifier.width(8.dp))
+                    Text(
+                        text = tr(lang, "العب الآن مباشرة (أسئلة غير محدودة ∞)", "Play Instantly Now (Unlimited ∞)"),
+                        color = RoyalEmerald,
+                        fontWeight = FontWeight.ExtraBold,
+                        fontSize = 14.sp,
+                        maxLines = 1
+                    )
                 }
 
                 Spacer(Modifier.height(16.dp))

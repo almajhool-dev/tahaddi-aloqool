@@ -135,7 +135,16 @@ class MainActivity : ComponentActivity() {
                     Box(Modifier.padding(padding)) {
                         NavHost(navController = navController, startDestination = "splash") {
                             composable("splash") { SplashScreen(state.language) }
-                            composable("login") { LoginScreen(state, vm) }
+                            composable("login") {
+                                LoginScreen(state, vm) {
+                                    navController.navigate("local_duel")
+                                }
+                            }
+                            composable("local_duel") {
+                                LocalDuelScreen(state.language, vm) {
+                                    navController.popBackStack()
+                                }
+                            }
                             composable("profile_setup") { ProfileSetupScreen(state, vm) }
                             composable("home") { HomeScreen(state, vm) { navController.navigate(it) } }
                             composable("friends") { FriendsScreen(state, vm) }
