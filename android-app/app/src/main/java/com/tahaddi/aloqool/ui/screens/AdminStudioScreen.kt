@@ -1021,7 +1021,7 @@ fun AdminStudioScreen(
                                 }
                             }
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                listOf("easy" to "سهل", "medium" to "متوسط", "very_hard" to "صعب جداً").forEach { (d, lbl) ->
+                                listOf("easy" to "متقدّم", "medium" to "عميق", "very_hard" to "نخبة العباقرة").forEach { (d, lbl) ->
                                     FilterChip(selected = qDiff == d, onClick = { qDiff = d }, label = { Text(lbl, fontSize = 11.sp) })
                                 }
                             }

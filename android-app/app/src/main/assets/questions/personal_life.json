@@ -1,677 +1,1952 @@
 [
   {
-    "id": "personal_life_easy_01",
+    "id": "personal_life_easy_001",
     "categoryId": "personal_life",
     "difficulty": "easy",
-    "questionType": "open",
-    "textAr": "ما العادة اليومية البسيطة التي لو التزمت بها خلال العام القادم تشعر أنها ستُحدث أكبر فارق إيجابي في جودة حياتك؟",
-    "textEn": "What single simple daily habit, if practiced consistently over the next year, would create the biggest positive shift in your quality of life?",
-    "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
-    ],
-    "explanationAr": "تُقيَّم الإجابة بناءً على الوضوح والصدق في تحديد أثر العادة وسبب أهميتها الشخصية.",
-    "explanationEn": "Evaluated based on clarity, honesty, and thoughtful explanation of the habit's personal impact."
-  },
-  {
-    "id": "personal_life_easy_02",
-    "categoryId": "personal_life",
-    "difficulty": "easy",
-    "questionType": "open",
-    "textAr": "ما أكثر لحظة عادية أو تفصيل يومي صغير يمنحك شعوراً فورياً بالسلام والطمأنينة؟",
-    "textEn": "What ordinary moment or small everyday detail brings you an immediate sense of peace and grounding?",
-    "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
-    ],
-    "explanationAr": "تُقيَّم الإجابة بناءً على حيوية الوصف، وصدق التعبير، وقدرة المتحدث على نقل الإحساس.",
-    "explanationEn": "Evaluated based on vividness, sincerity, and how well the feeling is conveyed."
-  },
-  {
-    "id": "personal_life_easy_03",
-    "categoryId": "personal_life",
-    "difficulty": "easy",
-    "questionType": "open",
-    "textAr": "من الشخص الذي أثّر في طريقة تفكيرك أو أخلاقك بأكبر قدر في طفولتك أو مراهقتك، وما الدرس الذي لا يزال حيّاً فيك منه؟",
-    "textEn": "Who shaped your outlook or character the most during your childhood or youth, and what lesson from them still lives in you today?",
-    "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
-    ],
-    "explanationAr": "تُقيَّم الإجابة بناءً على عمق الامتنان والربط الملموس بين الدرس القديم وسلوكك الحاضر.",
-    "explanationEn": "Evaluated on sincerity and the concrete connection between that past lesson and your present life."
-  },
-  {
-    "id": "personal_life_easy_04",
-    "categoryId": "personal_life",
-    "difficulty": "easy",
-    "questionType": "open",
-    "textAr": "لو مُنحت يوماً كاملاً خالياً تماماً من الالتزامات والهاتف والعمل، كيف ستقضيه من الصباح حتى المساء؟",
-    "textEn": "If you were granted one full day completely free of obligations, screens, and work, how would you spend it from morning to night?",
-    "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
-    ],
-    "explanationAr": "تُقيَّم الإجابة بناءً على وضوح ما يغذّي روحك فعلاً ويكشف أولوياتك الحقيقية حين تزول الضغوط.",
-    "explanationEn": "Evaluated on how authentically your answer reveals what restores your energy and what you truly value."
-  },
-  {
-    "id": "personal_life_easy_05",
-    "categoryId": "personal_life",
-    "difficulty": "easy",
-    "questionType": "open",
-    "textAr": "ما المهارة أو الهواية التي تتمنى لو أنك بدأتها قبل خمس سنوات، وما الذي يمنعك من البدء بها اليوم؟",
-    "textEn": "What skill or hobby do you wish you had started five years ago, and what is stopping you from beginning today?",
-    "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
-    ],
-    "explanationAr": "تُقيَّم الإجابة بناءً على الصراحة في تشخيص العائق الحقيقي بين الرغبة والتنفيذ.",
-    "explanationEn": "Evaluated on candid reflection about the real gap between aspiration and action."
-  },
-  {
-    "id": "personal_life_easy_06",
-    "categoryId": "personal_life",
-    "difficulty": "easy",
-    "questionType": "open",
-    "textAr": "ما الكتاب أو الفيلم أو المحادثة العابرة التي غيّرت زاوية نظرك إلى جانب مهم من حياتك؟",
-    "textEn": "What book, film, or passing conversation unexpectedly shifted how you view an important part of life?",
-    "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
-    ],
-    "explanationAr": "تُقيَّم الإجابة بناءً على إبراز الفكرة المحورية التي أثرت فيك وكيف تغيّر وعيك بعدها.",
-    "explanationEn": "Evaluated on clearly articulating the core insight and how your perspective shifted afterward."
-  },
-  {
-    "id": "personal_life_easy_07",
-    "categoryId": "personal_life",
-    "difficulty": "easy",
-    "questionType": "open",
-    "textAr": "ما الصفة التي تبحث عنها أولاً في الصديق الحقيقي ولا تستطيع التنازل عنها مهما كانت الظروف؟",
-    "textEn": "What single quality do you look for first in a true friend that you could never compromise on?",
-    "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
-    ],
-    "explanationAr": "تُقيَّم الإجابة بناءً على وضوح المعيار وتبريره بتجربة أو رؤية ناضجة للصداقة.",
-    "explanationEn": "Evaluated on clarity of values and a grounded, mature reflection on friendship."
-  },
-  {
-    "id": "personal_life_easy_08",
-    "categoryId": "personal_life",
-    "difficulty": "easy",
-    "questionType": "open",
-    "textAr": "ما أكثر مكان شعرت فيه أنك تنتمي إليه تماماً وكأنك على طبيعتك بلا أي تصنّع؟ ولماذا ذلك المكان تحديداً؟",
-    "textEn": "Where have you felt the deepest sense of belonging—completely yourself without any pretense—and what made that place special?",
-    "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
-    ],
-    "explanationAr": "تُقيَّم الإجابة بناءً على الصدق العاطفي وتحليل العناصر التي تصنع الأمان والانتماء لديك.",
-    "explanationEn": "Evaluated on emotional honesty and understanding what fosters safety and belonging for you."
-  },
-  {
-    "id": "personal_life_easy_09",
-    "categoryId": "personal_life",
-    "difficulty": "easy",
-    "questionType": "open",
-    "textAr": "كيف تستعيد طاقتك النفسية بعد أسبوع طويل ومُرهق: بالوحدة والهدوء أم بالجلوس مع أشخاص تحبهم؟ ولماذا؟",
-    "textEn": "How do you recharge after an exhausting week—through quiet solitude or through time with people you love—and why?",
-    "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
-    ],
-    "explanationAr": "تُقيَّم الإجابة بناءً على الوعي الذاتي باحتياجاتك العاطفية والاجتماعية بدقة وصدق.",
-    "explanationEn": "Evaluated on clear self-knowledge regarding your emotional and social energy needs."
-  },
-  {
-    "id": "personal_life_easy_10",
-    "categoryId": "personal_life",
-    "difficulty": "easy",
-    "questionType": "open",
-    "textAr": "ما أفضل نصيحة سمعتها في حياتك وطبّقتها فعلاً، وما أسوأ نصيحة شائعة تكتشف الآن أنها مضلّلة؟",
-    "textEn": "What is the best piece of advice you've ever actually applied, and what popular piece of advice do you now think is misleading?",
-    "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
-    ],
-    "explanationAr": "تُقيَّم الإجابة بناءً على التمييز النقدي بين الحكمة الحقيقية والشعارات السطحية.",
-    "explanationEn": "Evaluated on thoughtful contrast between lived wisdom and hollow clichés."
-  },
-  {
-    "id": "personal_life_easy_11",
-    "categoryId": "personal_life",
-    "difficulty": "easy",
-    "questionType": "open",
-    "textAr": "ما الإنجاز الشخصي الصغير الذي قد لا ينتبه إليه الآخرون، لكنك فخور به كثيراً لأنك تعرف كم بذلت لأجله؟",
-    "textEn": "What quiet personal achievement might others overlook, yet makes you deeply proud because only you know what it took?",
-    "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
-    ],
-    "explanationAr": "تُقيَّم الإجابة بناءً على الصدق والتقدير الواعي للجهد الصامت والنمو الداخلي.",
-    "explanationEn": "Evaluated on authenticity and appreciation for quiet resilience and internal growth."
-  },
-  {
-    "id": "personal_life_easy_12",
-    "categoryId": "personal_life",
-    "difficulty": "easy",
-    "questionType": "open",
-    "textAr": "لو أتيح لك أن تتناول كوب قهوة مع نفسك قبل عشر سنوات، ما الجملة الأولى التي ستقولها لها لتطمئنها؟",
-    "textEn": "If you could sit down for coffee with yourself from ten years ago, what is the very first thing you would say to reassure them?",
-    "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
-    ],
-    "explanationAr": "تُقيَّم الإجابة بناءً على الدفء والصدق ومدى وضوح التحول الذي عشته خلال العقد الماضي.",
-    "explanationEn": "Evaluated on warmth, honesty, and insight into how much you have grown over the past decade."
-  },
-  {
-    "id": "personal_life_easy_13",
-    "categoryId": "personal_life",
-    "difficulty": "easy",
-    "questionType": "open",
-    "textAr": "ما المبدأ الشخصي الذي تحرص على ألا تخونه حتى عندما لا يراقبك أحد؟",
-    "textEn": "What personal principle do you strive never to betray, even when nobody is watching?",
-    "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
-    ],
-    "explanationAr": "تُقيَّم الإجابة بناءً على أصالة المبدأ وربطه بسلوك ملموس في الحياة اليومية.",
-    "explanationEn": "Evaluated on the clarity of the principle and how it translates into real daily choices."
-  },
-  {
-    "id": "personal_life_easy_14",
-    "categoryId": "personal_life",
-    "difficulty": "easy",
-    "questionType": "open",
-    "textAr": "كيف تغيّر تعريفك لمفهوم «النجاح» بين فترة مراهقتك وبين يومك الحالي؟",
-    "textEn": "How has your personal definition of 'success' evolved between your teenage years and today?",
-    "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
-    ],
-    "explanationAr": "تُقيَّم الإجابة بناءً على المقارنة الواعية بين طموحات البدايات ونضج الرؤية الحالية.",
-    "explanationEn": "Evaluated on clear reflection contrasting early ambitions with mature present priorities."
-  },
-  {
-    "id": "personal_life_easy_15",
-    "categoryId": "personal_life",
-    "difficulty": "easy",
-    "questionType": "open",
-    "textAr": "ما الذكرى التي ما زالت تبتسم تلقائياً كلما خطرت ببالك فجأة، وما الذي جعلها لا تُنسى؟",
-    "textEn": "What memory still makes you smile involuntarily whenever it crosses your mind, and what made it unforgettable?",
-    "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
-    ],
-    "explanationAr": "تُقيَّم الإجابة بناءً على جمال السرد وصدقه وقدرته على إشراك المستمع في اللحظة.",
-    "explanationEn": "Evaluated on expressive storytelling, authenticity, and emotional resonance."
-  },
-  {
-    "id": "personal_life_medium_01",
-    "categoryId": "personal_life",
-    "difficulty": "medium",
     "questionType": "open",
     "textAr": "تحدّث عن فشل أو خيبة أمل مؤلمة في حياتك، ظننت وقتها أنها نهاية الطريق، ثم اتضح لاحقاً أنها أعادت توجيهك نحو الأفضل.",
     "textEn": "Share a painful failure or disappointment that felt devastating at the time, yet eventually redirected your life in a healthier direction.",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على الصراحة في وصف الألم دون تجميل، والقدرة على استخلاص التحول الواقعي الذي تلاه.",
     "explanationEn": "Evaluated on honest reflection without sugarcoating the pain, paired with a meaningful takeaway."
   },
   {
-    "id": "personal_life_medium_02",
+    "id": "personal_life_easy_002",
     "categoryId": "personal_life",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "questionType": "open",
     "textAr": "ما أصعب «حدٍ شخصي» اضطررت لرسمه مع شخص قريب منك، وكيف أثّر ذلك القرار على سلامك النفسي وعلاقتكما؟",
     "textEn": "What was the hardest personal boundary you ever had to set with someone close to you, and how did it affect both your peace of mind and the relationship?",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على النضج العاطفي والتمييز بين حماية الذات والقسوة في العلاقات.",
     "explanationEn": "Evaluated on emotional maturity and balancing self-respect with empathy in close relationships."
   },
   {
-    "id": "personal_life_medium_03",
+    "id": "personal_life_easy_003",
     "categoryId": "personal_life",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "questionType": "open",
     "textAr": "ما القناعة القوية التي كنت تدافع عنها بحماس قبل سنوات، ثم غيّرت رأيك فيها بالكامل؟ ما الذي أقنعك بالتراجع عنها؟",
     "textEn": "What strong belief did you once defend passionately, only to completely change your mind later? What made you reconsider?",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على التواضع الفكري والصدق في تتبّع لحظة مراجعة الذات وتطور الوعي.",
     "explanationEn": "Evaluated on intellectual humility and clear insight into how your thinking evolved."
   },
   {
-    "id": "personal_life_medium_04",
+    "id": "personal_life_easy_004",
     "categoryId": "personal_life",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "questionType": "open",
     "textAr": "هل تعتقد أنك اليوم تعيش الحياة التي اخترتها فعلاً لنفسك، أم النسخة التي يتوقعها منك الأهل والمجتمع؟ كن صريحاً مع نفسك.",
     "textEn": "Do you honestly feel you are living a life you consciously chose for yourself, or largely the version expected by family and society?",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على الشفافية مع الذات وتحديد مواضع الاستقلال ومواضع الامتثال في مسارك.",
     "explanationEn": "Evaluated on candid self-examination of where your life reflects authentic agency versus social expectation."
   },
   {
-    "id": "personal_life_medium_05",
+    "id": "personal_life_easy_005",
     "categoryId": "personal_life",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "questionType": "open",
     "textAr": "كيف توازن في حياتك بين الطموح المستمر لتحقيق المزيد وبين الرضا الحقيقي بما تملكه الآن؟ وأيهما يغلب عليك عادةً؟",
     "textEn": "How do you balance relentless ambition for more with genuine contentment in what you already have? Which side tends to dominate in you?",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على العمق في استكشاف التوتر بين السعي والطمأنينة دون شعارات جاهزة.",
     "explanationEn": "Evaluated on thoughtful reflection on the tension between striving and peace without empty platitudes."
   },
   {
-    "id": "personal_life_medium_06",
+    "id": "personal_life_easy_006",
     "categoryId": "personal_life",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "questionType": "open",
     "textAr": "ما العيب الشخصي الذي تعرف وجوده فيك، وتحاول تهذيبه منذ سنوات، لكنه ما زال يظهر في لحظات الضغط؟",
     "textEn": "What personal flaw do you know you have—one you've worked on for years—that still resurfaces when you are under stress?",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على الشجاعة في الاعتراف الحقيقي بالضعف (بعيداً عن «عيوب مقابلات العمل» المزيفة) والوعي بكيفية التعامل معه.",
     "explanationEn": "Evaluated on genuine vulnerability (avoiding humblebrags) and clear awareness of how you manage the trait."
   },
   {
-    "id": "personal_life_medium_07",
+    "id": "personal_life_easy_007",
     "categoryId": "personal_life",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "questionType": "open",
     "textAr": "ما أكثر قرار جريء اتخذته رغم خوفك الشديد، ولو عاد بك الزمن هل ستكرره بالطريقة نفسها أم ستعدّل فيه؟",
     "textEn": "What is the boldest decision you ever made despite deep fear, and if you could go back, would you make it the same way or differently?",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على صدق تقييم المجازفة ونتائجها، وما كشفته لك عن شجاعتك وحدودك.",
     "explanationEn": "Evaluated on honest appraisal of the risk, its consequences, and what it taught you about courage."
   },
   {
-    "id": "personal_life_medium_08",
+    "id": "personal_life_easy_008",
     "categoryId": "personal_life",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "questionType": "open",
     "textAr": "متى أدركت للمرة الأولى أن بعض العلاقات تنتهي ليس لأن أحد الطرفين سيئ، بل ببساطة لأنكما نضجتما في اتجاهين مختلفين؟",
     "textEn": "When did you first realize that some relationships end not because either person is bad, but simply because you grew in different directions?",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على النضج العاطفي والقدرة على تقبل الفقد أو التباعد دون مرارة أو لوم مفرط.",
     "explanationEn": "Evaluated on emotional wisdom and grace in reflecting on outgrowing relationships without bitterness."
   },
   {
-    "id": "personal_life_medium_09",
+    "id": "personal_life_easy_009",
     "categoryId": "personal_life",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "questionType": "open",
     "textAr": "ما العلاقة التي تجمعك بالمال: هل يمثل لك أماناً أم حرية أم مكانة أم عبئاً؟ وكيف أثّرت نشأتك على نظرتك إليه؟",
     "textEn": "What is your psychological relationship with money—does it represent safety, freedom, status, or anxiety—and how did your upbringing shape that view?",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على الصراحة في تحليل جذور علاقتك بالمال وتأثيرها على قراراتك اليومية.",
     "explanationEn": "Evaluated on honest reflection on the emotional roots of your financial mindset and choices."
   },
   {
-    "id": "personal_life_medium_10",
+    "id": "personal_life_easy_010",
     "categoryId": "personal_life",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "questionType": "open",
     "textAr": "ما الصمت الذي تندم عليه أكثر: كلمة حق أو مشاعر صادقة لم تقلها في وقتها، أم كلمة متسرعة قلتها وتمنيت لو صمتّ؟ ولماذا؟",
     "textEn": "Which weighs heavier on your conscience: honest words left unspoken at the right moment, or hasty words spoken that you wish you could take back? Why?",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على العمق الإنساني وتفسير أثر الصمت والكلام في تشكيل علاقاتنا وندمنا.",
     "explanationEn": "Evaluated on depth of reflection about regret, timing, and the lasting impact of words and silence."
   },
   {
-    "id": "personal_life_medium_11",
+    "id": "personal_life_easy_011",
     "categoryId": "personal_life",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "questionType": "open",
     "textAr": "في أي موقف تكتشف أنك تميل إلى «ارتداء قناع» وإخفاء حقيقتك أمام الآخرين؟ وما الذي تخشاه لو رآك الناس دون هذا القناع؟",
     "textEn": "In what situations do you catch yourself wearing a social mask and hiding your real feelings? What do you fear would happen if people saw you without it?",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على الشفافية والقدرة على تشخيص مخاوف القبول والرفض بعمق.",
     "explanationEn": "Evaluated on genuine self-awareness regarding vulnerability, social performance, and fear of judgment."
   },
   {
-    "id": "personal_life_medium_12",
+    "id": "personal_life_easy_012",
     "categoryId": "personal_life",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "questionType": "open",
     "textAr": "ما التجربة التي علّمتك أن الاستقلال العاطفي الحقيقي لا يعني الاستغناء عن الناس، بل معرفة كيف تقف على قدميك وأنت معهم؟",
     "textEn": "What experience taught you that true emotional independence doesn't mean pushing everyone away, but knowing how to stand firmly on your own while still connecting deeply?",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على التوازن بين الاستقلالية والترابط الإنساني، وسرد تجربة ناضجة.",
     "explanationEn": "Evaluated on articulating the balance between autonomy and healthy interdependence through lived insight."
   },
   {
-    "id": "personal_life_medium_13",
+    "id": "personal_life_easy_013",
     "categoryId": "personal_life",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "questionType": "open",
     "textAr": "لو فقدت غداً وظيفتك ومسمّاك المهني وكل إنجازاتك المسجلة على الورق، ما الذي سيبقى من هويتك لتعرّف به نفسك؟",
     "textEn": "If tomorrow you lost your job title, status, and every accomplishment on your résumé, what core part of your identity would remain to define who you are?",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على فصل القيمة الذاتية الجوهرية عن الألقاب والأدوار المهنية المؤقتة.",
     "explanationEn": "Evaluated on separating intrinsic self-worth and character from external titles and achievements."
   },
   {
-    "id": "personal_life_medium_14",
+    "id": "personal_life_easy_014",
     "categoryId": "personal_life",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "questionType": "open",
     "textAr": "ما النمط المتكرر في حياتك — سواء في العلاقات أو العمل أو القرارات — الذي استغرقك سنوات لتكتشف أنك أنت من تساهم في تكراره؟",
     "textEn": "What recurring pattern in your relationships, career, or choices took you years to realize you were unintentionally helping repeat?",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على تحمّل المسؤولية الشخصية بشجاعة واستكشاف كيفية كسر النمط.",
     "explanationEn": "Evaluated on courageous self-accountability and understanding how to break recurring personal loops."
   },
   {
-    "id": "personal_life_medium_15",
+    "id": "personal_life_easy_015",
     "categoryId": "personal_life",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "questionType": "open",
     "textAr": "ما الحلم القديم الذي تخليت عنه بوعي ورضا لأنك اكتشفت أنك كبرت عليه، وكيف تفرّق بين «الاستسلام» و«إعادة توجيه البوصلة بحكمة»؟",
     "textEn": "What old dream did you consciously let go of because you outgrew it, and how do you tell the difference between giving up and wisely redirecting your path?",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على التمييز الحكيم بين الهروب من التحدي وبين التخلي الواعي عن أهداف لم تعد تناسبك.",
     "explanationEn": "Evaluated on distinguishing fearful quitting from mature realignment with who you have become."
   },
   {
-    "id": "personal_life_very_hard_01",
+    "id": "personal_life_easy_016",
     "categoryId": "personal_life",
-    "difficulty": "very_hard",
+    "difficulty": "easy",
+    "questionType": "open",
+    "textAr": "ما القناعة التي كنتَ تدافع عنها بشراسة قبل خمس سنوات ثم اكتشفت بالتجربة أنها كانت قاصرة أو خاطئة تماماً، وما الحدث الذي أيقظك لتغييرها؟",
+    "textEn": "What conviction did you fiercely defend five years ago that experience later proved incomplete or wrong, and what exact event changed your mind?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم الإجابة بجرأة المراجعة الذاتية ووضوح الدرس المعرفي المستخلص.",
+    "explanationEn": "Evaluated on intellectual humility and clarity of the turning point."
+  },
+  {
+    "id": "personal_life_easy_017",
+    "categoryId": "personal_life",
+    "difficulty": "easy",
+    "questionType": "open",
+    "textAr": "لو طُلب منك التخلي عن «موهبة طبيعية» تملكها مقابل اكتساب «انضباط حديدي» لا يلين، هل تقبل الصفقة؟ برّر اختيارك من واقع تجربتك.",
+    "textEn": "If offered a trade—give up your strongest natural talent in exchange for unbreakable daily discipline—would you accept? Justify from experience.",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بقدرة اللاعب على الموازنة بين الموهبة والاستمرارية بحجج واقعية.",
+    "explanationEn": "Evaluated on realistic comparison between raw talent and sustained discipline."
+  },
+  {
+    "id": "personal_life_easy_018",
+    "categoryId": "personal_life",
+    "difficulty": "easy",
+    "questionType": "open",
+    "textAr": "ما الفارق العملي في حياتك بين «الراحة المؤقتة» التي تسرق مستقبلك وبين «الاستراحة الحقيقية» التي تعيد شحن طاقتك؟",
+    "textEn": "In your daily life, how do you tell the difference between numbing procrastination and genuine restorative rest?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بوضوح المعيار الشخصي وقدرة المتحدث على تشخيص عاداته بصدق.",
+    "explanationEn": "Evaluated on self-diagnostic clarity and actionable criteria."
+  },
+  {
+    "id": "personal_life_easy_019",
+    "categoryId": "personal_life",
+    "difficulty": "easy",
+    "questionType": "open",
+    "textAr": "ما القرار الذي اتخذته بدافع الخوف من كلام الناس ثم أدركت لاحقاً أن أولئك الناس لم يعودوا يذكرون الأمر أصلاً؟",
+    "textEn": "What decision did you once make out of fear of others' opinions, only to realize later those people barely noticed or forgot?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بصدق التجربة والوعي بأثر الضغط الاجتماعي على القرارات المصيرية.",
+    "explanationEn": "Evaluated on candor and insight into social pressure."
+  },
+  {
+    "id": "personal_life_easy_020",
+    "categoryId": "personal_life",
+    "difficulty": "easy",
+    "questionType": "open",
+    "textAr": "متى تدرك أن «الصبر» في موقف معين تحوّل من فضيلة حكيمة إلى سلبية مدمّرة تتطلب حسماً فورياً؟",
+    "textEn": "How do you recognize the exact line where wise patience turns into destructive passivity demanding decisive action?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بدقة المعايير التي يضعها المتحدث للتمييز بين الصبر والاستسلام.",
+    "explanationEn": "Evaluated on precision in distinguishing patience from inertia."
+  },
+  {
+    "id": "personal_life_easy_021",
+    "categoryId": "personal_life",
+    "difficulty": "easy",
+    "questionType": "open",
+    "textAr": "لو قُدّر لك استعادة عام واحد من عمرك لإعادة عيشه بعقلك وخبرتك الحالية دون تغيير مصير غيرك، أي عام تختار وما أول تصرف تغيّره فيه؟",
+    "textEn": "If you could relive one single year of your life with your current wisdom without altering others' fates, which year and what first move would you change?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بعمق الاختيار وما يكشفه عن أولويات المتحدث الحقيقية.",
+    "explanationEn": "Evaluated on reflection depth and clarity of personal priorities."
+  },
+  {
+    "id": "personal_life_easy_022",
+    "categoryId": "personal_life",
+    "difficulty": "easy",
+    "questionType": "open",
+    "textAr": "ما الكلمة أو النصيحة العابرة التي قالها لك شخص لم يكن يقصد بها كثيراً، لكنها غيّرت مسار تفكيرك لسنوات طويلة؟",
+    "textEn": "What casual remark did someone once say to you without realizing its weight, yet it quietly reshaped your thinking for years?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بقدرة السرد وربط التفاصيل الصغيرة بتحولات فكرية عميقة.",
+    "explanationEn": "Evaluated on storytelling clarity and psychological insight."
+  },
+  {
+    "id": "personal_life_easy_023",
+    "categoryId": "personal_life",
+    "difficulty": "easy",
+    "questionType": "open",
+    "textAr": "هل تعتقد أن الإنسان يُعرف بحقيقته أكثر في «لحظة الفقر والضيق» أم في «لحظة الغنى والسلطة المطلقة»؟ دافع عن موقفك.",
+    "textEn": "Is a person's true character revealed more clearly during extreme hardship and poverty, or during sudden wealth and unchecked power?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بقوة الحجة والأمثلة الواقعية أو التاريخية الداعمة.",
+    "explanationEn": "Evaluated on persuasive reasoning and concrete examples."
+  },
+  {
+    "id": "personal_life_easy_024",
+    "categoryId": "personal_life",
+    "difficulty": "easy",
+    "questionType": "open",
+    "textAr": "ما أصعب «حد شخصي» (Boundary) اضطررت لوضعه مع شخص تحبه لحماية صحتك النفسية، وكيف تعاملت مع شعور الذنب المصاحب له؟",
+    "textEn": "What was the hardest personal boundary you had to set with someone you cared about to protect your sanity, and how did you handle the guilt?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بالنضج العاطفي والتمييز بين الأنانية وحماية الذات الصحية.",
+    "explanationEn": "Evaluated on emotional maturity and healthy boundary reasoning."
+  },
+  {
+    "id": "personal_life_easy_025",
+    "categoryId": "personal_life",
+    "difficulty": "easy",
+    "questionType": "open",
+    "textAr": "لو توقف كل من حولك فجأة عن التصفيق أو الثناء على إنجازاتك للأبد، أي طموح من طموحاتك الحالية سيبقى يستحق العناء وأيها سيتبخر فوراً؟",
+    "textEn": "If applause and public recognition vanished forever, which of your current ambitions would still feel worth pursuing and which would evaporate?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بقدرة اللاعب على فصل الدافع الجوهري عن السعي للمكانة.",
+    "explanationEn": "Evaluated on distinguishing intrinsic purpose from status-seeking."
+  },
+  {
+    "id": "personal_life_medium_001",
+    "categoryId": "personal_life",
+    "difficulty": "medium",
     "questionType": "open",
     "textAr": "ما أصعب حقيقة عن نفسك اضطررت لمواجهتها في حياتك، وكانت مؤلمة في البداية لكنها حرّرتك لاحقاً؟",
     "textEn": "What is the hardest truth about yourself you ever had to confront—one that hurt deeply at first, yet ultimately set you free?",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على الصدق الجريء والعمق في سرد التحول من الإنكار إلى التحرر.",
     "explanationEn": "Evaluated on rare candor and depth in describing the shift from denial to genuine self-liberation."
   },
   {
-    "id": "personal_life_very_hard_02",
+    "id": "personal_life_medium_002",
     "categoryId": "personal_life",
-    "difficulty": "very_hard",
+    "difficulty": "medium",
     "questionType": "open",
     "textAr": "هل تؤمن بأن «المسامحة» واجبة للشفاء النفسي حتى مع من لم يعتذر ولم يندم أبداً، أم أن بعض الجروح لا تحتاج مسامحة بقدر ما تحتاج قبولاً ومضيّاً للأمام؟",
     "textEn": "Do you believe forgiving someone who never apologized or showed remorse is necessary for inner healing, or can some wounds be healed through acceptance and moving on without forgiveness?",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على عمق فهم العدالة العاطفية، والتعافي الداخلي، وحدود المسامحة.",
     "explanationEn": "Evaluated on emotional nuance regarding justice, healing, resentment, and the true meaning of forgiveness."
   },
   {
-    "id": "personal_life_very_hard_03",
+    "id": "personal_life_medium_003",
     "categoryId": "personal_life",
-    "difficulty": "very_hard",
+    "difficulty": "medium",
     "questionType": "open",
     "textAr": "لو عرفت بيقين أن أمامك عام واحد فقط لتعيشه، ما الأشياء التي ستتوقف عن الاهتمام بها فوراً، وما الشيء الواحد الذي ستكرّس له ما تبقى من أيامك؟",
     "textEn": "If you knew with certainty that you had only one year left to live, what would you immediately stop caring about, and what would you devote your remaining days to?",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على كشف الأولويات الجوهرية للوجود ومواجهة سؤال: لماذا لا نفعل بعض ذلك الآن؟",
     "explanationEn": "Evaluated on clarity of ultimate priorities and honest reflection on what keeps us from living them now."
   },
   {
-    "id": "personal_life_very_hard_04",
+    "id": "personal_life_medium_004",
     "categoryId": "personal_life",
-    "difficulty": "very_hard",
+    "difficulty": "medium",
     "questionType": "open",
     "textAr": "كيف غيّرت تجربة الفقد أو الحزن العميق نظرتك إلى الوقت والناس وما يستحق القلق فعلاً؟",
     "textEn": "How has an experience of deep loss or grief permanently reshaped how you view time, people, and what is genuinely worth worrying about?",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على الصدق الإنساني والعمق التأملي في أثر الحزن على إعادة ترتيب القيم.",
     "explanationEn": "Evaluated on human depth and authentic insight into how grief recalibrates what truly matters."
   },
   {
-    "id": "personal_life_very_hard_05",
+    "id": "personal_life_medium_005",
     "categoryId": "personal_life",
-    "difficulty": "very_hard",
+    "difficulty": "medium",
     "questionType": "open",
     "textAr": "ما الاعتذار الذي لا يزال عالقاً في صدرك — سواء اعتذار تدين به لشخص أخطأت في حقه، أو اعتذار لم تسمعه ممن آذاك — وكيف تتعايش معه اليوم؟",
     "textEn": "What apology still sits unfinished in your chest—either one you owe to someone you hurt, or one you never received—and how do you carry it today?",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على الشجاعة العاطفية والنضج في معالجة الندم أو الإغلاق النفسي الناقص.",
     "explanationEn": "Evaluated on emotional courage and maturity in dealing with remorse or missing closure."
   },
   {
-    "id": "personal_life_very_hard_06",
+    "id": "personal_life_medium_006",
     "categoryId": "personal_life",
-    "difficulty": "very_hard",
+    "difficulty": "medium",
     "questionType": "open",
     "textAr": "أي نسخة من «نفسك القديمة» تجد صعوبة أكبر في مسامحتها؟ ولماذا ما زلت تحاسبها بمعايير نضجك الحالي؟",
     "textEn": "Which past version of yourself do you find hardest to forgive, and why do you still judge them by the wisdom you only earned later?",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على الرحمة بالذات مقابل المساءلة الصادقة، وعمق الوعي بالمسار الشخصي.",
     "explanationEn": "Evaluated on balancing self-compassion with accountability and deep insight into personal evolution."
   },
   {
-    "id": "personal_life_very_hard_07",
+    "id": "personal_life_medium_007",
     "categoryId": "personal_life",
-    "difficulty": "very_hard",
+    "difficulty": "medium",
     "questionType": "open",
     "textAr": "ما الثمن الخفي الذي دفعته في حياتك مقابل شيء نجحت في تحقيقه، ولم تدرك فداحة ذلك الثمن إلا بعد أن وصلت؟",
     "textEn": "What hidden price did you pay for something you worked hard to achieve—a cost you only truly understood after reaching the goal?",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على الصراحة في كشف المقايضات غير المرئية للنجاح والتضحية.",
     "explanationEn": "Evaluated on candid reflection about the unseen trade-offs of ambition and sacrifice."
   },
   {
-    "id": "personal_life_very_hard_08",
+    "id": "personal_life_medium_008",
     "categoryId": "personal_life",
-    "difficulty": "very_hard",
+    "difficulty": "medium",
     "questionType": "open",
     "textAr": "هل يمكنك أن تحب شخصاً بعمق وتعرف في الوقت نفسه أن البقاء معه يؤذيك أو يطفئك؟ كيف يتخذ الإنسان قراراً حكيماً في هذا الصراع؟",
     "textEn": "Can you love someone deeply while knowing that staying with them harms or diminishes you? How does a person make a wise decision inside that conflict?",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على عمق فهم الفرق بين الحب والتوافق والسلامة النفسية.",
     "explanationEn": "Evaluated on mature understanding of the difference between love, compatibility, and emotional well-being."
   },
   {
-    "id": "personal_life_very_hard_09",
+    "id": "personal_life_medium_009",
     "categoryId": "personal_life",
-    "difficulty": "very_hard",
+    "difficulty": "medium",
     "questionType": "open",
     "textAr": "ما الإرث العاطفي أو التربوي من عائلتك الذي تفخر بحمله وتوريثه، وما السلسلة أو الجرح العائلي الذي تعاهدت أن ينتهي عندك ولا ينتقل لمن بعدك؟",
     "textEn": "What emotional or cultural legacy from your family are you proud to pass on, and what generational wound or pattern have you vowed ends with you?",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على التوازن والوفاء في تقدير الجذور مع الوعي الشجاع بكسر الأنماط المؤذية.",
     "explanationEn": "Evaluated on honoring family roots while thoughtfully naming and breaking harmful inherited patterns."
   },
   {
-    "id": "personal_life_very_hard_10",
+    "id": "personal_life_medium_010",
     "categoryId": "personal_life",
-    "difficulty": "very_hard",
+    "difficulty": "medium",
     "questionType": "open",
     "textAr": "لو قُدّر لأقرب الناس إليك أن يصفوا أثر وجودك في حياتهم بعد رحيلك بفقرة واحدة صادقة، ما الذي تتمنى أن يقولوه، وهل أفعالك اليوم تطابق تلك الصورة؟",
     "textEn": "If the people closest to you were to write one honest paragraph about what your presence meant in their lives after you're gone, what do you hope it would say—and do your actions today match it?",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على الصدق في فحص الفجوة بين القيم المعلنة والسلوك اليومي الحقيقي.",
     "explanationEn": "Evaluated on honest alignment checking between the legacy you desire and how you actually show up daily."
   },
   {
-    "id": "personal_life_very_hard_11",
+    "id": "personal_life_medium_011",
     "categoryId": "personal_life",
-    "difficulty": "very_hard",
+    "difficulty": "medium",
     "questionType": "open",
     "textAr": "ما الخوف الأعمق الذي يحرك كثيراً من قراراتك دون أن تعترف به عادةً — هل هو الخوف من الفشل، أم من الوحدة، أم من أن تمر حياتك بلا أثر، أم خوف آخر؟",
     "textEn": "What underlying fear quietly drives more of your choices than you usually admit—fear of failure, loneliness, insignificance, or something else?",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على البصيرة الداخلية الجريئة والقدرة على رؤية أثر هذا الخوف في خياراتك.",
     "explanationEn": "Evaluated on fearless self-insight and tracing how that root fear shapes concrete life decisions."
   },
   {
-    "id": "personal_life_very_hard_12",
+    "id": "personal_life_medium_012",
     "categoryId": "personal_life",
-    "difficulty": "very_hard",
+    "difficulty": "medium",
     "questionType": "open",
     "textAr": "في أصعب أزمة مررت بها حين شعرت أن الأرض تهتز تحتك، ما المرساة الداخلية أو الخارجية التي أبقتك متماسكاً ولم تسمح لك بالانهيار؟",
     "textEn": "During the darkest crisis you have faced—when everything felt like it was falling apart—what internal or external anchor kept you from breaking?",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على الصدق والعمق في استكشاف مصادر الصمود الإنساني الحقيقية.",
     "explanationEn": "Evaluated on authentic depth in uncovering what truly sustains human resilience in crisis."
   },
   {
-    "id": "personal_life_very_hard_13",
+    "id": "personal_life_medium_013",
     "categoryId": "personal_life",
-    "difficulty": "very_hard",
+    "difficulty": "medium",
     "questionType": "open",
     "textAr": "لو عُرض عليك مسح ذكرى واحدة شديدة الإيلام من عقلك نهائياً مع محو كل ما تعلمته منها، هل توافق أم تحتفظ بالألم والدرس معاً؟ ولماذا؟",
     "textEn": "If you could permanently erase one deeply painful memory from your mind—along with every bit of wisdom you gained from it—would you erase it or keep both the scar and the lesson?",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على العمق التأملي في دور المعاناة في تشكيل الهوية والحكمة.",
     "explanationEn": "Evaluated on reflective depth regarding the role of suffering in shaping identity and empathy."
   },
   {
-    "id": "personal_life_very_hard_14",
+    "id": "personal_life_medium_014",
     "categoryId": "personal_life",
-    "difficulty": "very_hard",
+    "difficulty": "medium",
     "questionType": "open",
     "textAr": "ما اللحظة التي شعرت فيها أنك «كبرت فعلاً» — ليس بالعمر الزمني، بل بتلك القفزة الصامتة التي أدركت بعدها أنك لم تعد تنظر إلى العالم بعين الطفولة؟",
     "textEn": "What exact moment made you realize you had truly grown up—not by age, but through that quiet shift after which you could no longer see the world through a child's eyes?",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على دقة التقاط لحظة التحول الوجداني وأثرها العميق في الوعي بالمسؤولية والحياة.",
     "explanationEn": "Evaluated on capturing a poignant turning point and articulating its lasting impact on maturity."
   },
   {
-    "id": "personal_life_very_hard_15",
+    "id": "personal_life_medium_015",
     "categoryId": "personal_life",
-    "difficulty": "very_hard",
+    "difficulty": "medium",
     "questionType": "open",
     "textAr": "لو كنتَ في الثمانين من عمرك تنظر إلى الوراء على حياتك اليوم: ما القرار الذي لو لم تتخذه في هذه المرحلة من عمرك ستندم عليه أشد الندم؟",
     "textEn": "Imagine being eighty years old looking back at your life right now: what single choice or leap, if left unmade at this stage of your life, would become your deepest regret?",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على الصدق والجرأة في مواجهة التأجيل واختبار أولوياتك من منظور نهاية العمر.",
     "explanationEn": "Evaluated on fearless clarity in confronting postponed dreams from the vantage point of old age."
+  },
+  {
+    "id": "personal_life_medium_016",
+    "categoryId": "personal_life",
+    "difficulty": "medium",
+    "questionType": "open",
+    "textAr": "أيهما أشد قسوة على الروح على المدى الطويل: «الفشل الصريح» في حلم قاتلت من أجله، أم «النجاح المريح» في مسار لم تختره ولم تشعر يوماً أنه يشبهك؟",
+    "textEn": "Which erodes the spirit more deeply over decades: failing outright at a dream you fought for, or succeeding comfortably on a path you never truly chose?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بالتحليل النفسي والوجودي وبناء مقارنة متوازنة.",
+    "explanationEn": "Evaluated on existential nuance and balanced psychological analysis."
+  },
+  {
+    "id": "personal_life_medium_017",
+    "categoryId": "personal_life",
+    "difficulty": "medium",
+    "questionType": "open",
+    "textAr": "هل «الغفران الحقيقي» يعني بالضرورة إعادة الشخص المخطئ إلى مكانته القديمة في حياتك، أم يمكن أن تسامح بقلب نقي وتُغلق الباب للأبد؟",
+    "textEn": "Does genuine forgiveness require restoring someone to their old place in your life, or can you forgive completely while permanently closing the door?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بالتمييز الدقيق بين التسامح النفسي والثقة المكتسبة.",
+    "explanationEn": "Evaluated on separating internal forgiveness from earned trust."
+  },
+  {
+    "id": "personal_life_medium_018",
+    "categoryId": "personal_life",
+    "difficulty": "medium",
+    "questionType": "open",
+    "textAr": "كيف توازن في حياتك بين «الطموح الذي لا يشبع» و«الرضا الذي يحفظ السكينة» دون أن يقتل أحدهما الآخر؟",
+    "textEn": "How do you balance relentless ambition with inner contentment so that neither ambition breeds misery nor contentment breeds stagnation?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بصياغة فلسفة عملية قابلة للتطبيق بعيداً عن الشعارات.",
+    "explanationEn": "Evaluated on a coherent, lived philosophy beyond clichés."
+  },
+  {
+    "id": "personal_life_medium_019",
+    "categoryId": "personal_life",
+    "difficulty": "medium",
+    "questionType": "open",
+    "textAr": "ما التجربة القاسية التي لم تكن لتتمناها لعدو، لكنك اليوم تعترف أنك لو حذفتها من ماضيك لانهار جزء أساسي من حكمتك وقوتك؟",
+    "textEn": "What harsh ordeal would you never wish on anyone, yet erasing it from your past would collapse an essential pillar of who you are today?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بصدق التأمل في النمو ما بعد الشدائد (Post-Traumatic Growth).",
+    "explanationEn": "Evaluated on thoughtful reflection on post-adversity growth."
+  },
+  {
+    "id": "personal_life_medium_020",
+    "categoryId": "personal_life",
+    "difficulty": "medium",
+    "questionType": "open",
+    "textAr": "في الصداقة الطويلة: متى يكون الانسحاب الهادئ أكثر احتراماً من المواجهة الصريحة، ومتى يكون الصمت خيانة لعشرة السنين؟",
+    "textEn": "In a long friendship, when is a quiet fade more respectful than confrontation, and when is silence a betrayal of shared history?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بدقة المعايير الأخلاقية والاجتماعية للطرفين.",
+    "explanationEn": "Evaluated on ethical nuance and relational discernment."
+  },
+  {
+    "id": "personal_life_medium_021",
+    "categoryId": "personal_life",
+    "difficulty": "medium",
+    "questionType": "open",
+    "textAr": "لو كُتب على باب حياتك «قاعدة ذهبية واحدة» لا يجوز لك كسرها حتى لو خسرت بسببها مالاً أو منصباً أو علاقة، ما هي وكيف اختُبرت فيها؟",
+    "textEn": "If one non-negotiable personal principle stood above money, status, and relationships in your life, what is it and how has it been tested?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بثبات المبدأ وواقعية التضحية المترتبة عليه.",
+    "explanationEn": "Evaluated on principled clarity and real-world cost awareness."
+  },
+  {
+    "id": "personal_life_medium_022",
+    "categoryId": "personal_life",
+    "difficulty": "medium",
+    "questionType": "open",
+    "textAr": "هل ترى أن «الذكاء العاطفي العالي» قد يتحول أحياناً إلى عبء يرهق صاحبه لأنه يلتقط التوتر والكذب الخفي في كل مجلس، أم أنه نعمة خالصة؟",
+    "textEn": "Can high emotional intelligence become an exhausting burden—forcing you to sense unspoken tension and subtle dishonesty everywhere—or is it an unmixed blessing?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بعمق التحليل للوجهين الإيجابي والمرهق للحساسية الإدراكية.",
+    "explanationEn": "Evaluated on nuanced exploration of perceptive sensitivity."
+  },
+  {
+    "id": "personal_life_medium_023",
+    "categoryId": "personal_life",
+    "difficulty": "medium",
+    "questionType": "open",
+    "textAr": "ما الثمن الخفي لـ«الاستقلالية الشديدة» والاعتماد الكامل على النفس حين تتحول إلى جدار يمنعك من قبول المساعدة حتى ممن يحبونك بصدق؟",
+    "textEn": "What is the hidden cost of hyper-independence when self-reliance hardens into a wall blocking even genuine love and support?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بالوعي النفسي بجذور الاعتماد المفرط على الذات.",
+    "explanationEn": "Evaluated on psychological awareness of hyper-independence."
+  },
+  {
+    "id": "personal_life_medium_024",
+    "categoryId": "personal_life",
+    "difficulty": "medium",
+    "questionType": "open",
+    "textAr": "إذا اكتشفت أن شغفك الحقيقي لن يجلب لك ثروة كبيرة، بينما مجال آخر تبرع فيه لكنك لا تحبه سيؤمّن مستقبلك ومستقبل أسرتك، كيف تحسم هذه المعادلة بعقلانية؟",
+    "textEn": "If your true passion cannot provide financial security, while a skill you excel at without loving guarantees your family's future, how do you solve that trade-off rationally?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بالواقعية والحلول الإبداعية التي تتجاوز ثنائية الأبيض والأسود.",
+    "explanationEn": "Evaluated on pragmatic creativity beyond binary clichés."
+  },
+  {
+    "id": "personal_life_medium_025",
+    "categoryId": "personal_life",
+    "difficulty": "medium",
+    "questionType": "open",
+    "textAr": "ما الشيء الذي تظن أن جيلنا يضحي به اليوم دون أن يشعر في سبيل السرعة والاتصال الدائم، وسيندم عليه بشدة بعد ثلاثين عاماً؟",
+    "textEn": "What quiet treasure is our generation trading away for speed and constant connectivity that we will deeply mourn thirty years from now?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم ببعد النظر الثقافي والاجتماعي وقوة التشخيص.",
+    "explanationEn": "Evaluated on cultural foresight and diagnostic sharpness."
+  },
+  {
+    "id": "personal_life_very_hard_001",
+    "categoryId": "personal_life",
+    "difficulty": "very_hard",
+    "questionType": "open",
+    "textAr": "لو اكتشفتَ دليلاً قاطعاً أن السعادة الدائمة والراحة الكاملة مستحيلتان للبشر، وأن «المعنى» لا يُولد إلا عبر صراع ومسؤولية وألم محسوب؛ كيف ستعيد هندسة اختياراتك الكبرى غداً؟",
+    "textEn": "Suppose you accepted that permanent comfort is impossible and that meaning only emerges through chosen struggle and responsibility—how would you redesign your major life choices tomorrow?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بالعمق الفلسفي والقدرة على تحويل فكرة وجودية إلى خطة حياة ملموسة.",
+    "explanationEn": "Evaluated on philosophical depth translated into concrete life architecture."
+  },
+  {
+    "id": "personal_life_very_hard_002",
+    "categoryId": "personal_life",
+    "difficulty": "very_hard",
+    "questionType": "open",
+    "textAr": "تخيّل لقاءً صريحاً مدته عشر دقائق مع نسختك في سن الثمانين: ما السؤال الوحيد الذي تخشى أن يطرحه عليك، وما الوعد الذي ستقطعه له الآن؟",
+    "textEn": "Imagine a blunt ten-minute conversation with your 80-year-old self: what is the one question you dread hearing from them, and what promise do you make today?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بعمق البصيرة الذاتية والصدق الوجودي غير المتكلف.",
+    "explanationEn": "Evaluated on existential honesty and long-horizon self-reflection."
+  },
+  {
+    "id": "personal_life_very_hard_003",
+    "categoryId": "personal_life",
+    "difficulty": "very_hard",
+    "questionType": "open",
+    "textAr": "هل هويتك الحقيقية هي «ما تنويه في قلبك وتفكر به سراً»، أم هي «مجموع أفعالك المرئية وتأثيرك الفعلي في حياة الآخرين» حتى لو خانتك نياتك؟",
+    "textEn": "Is your true identity defined by your hidden inner intentions and private thoughts, or strictly by your visible actions and real impact on others?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بقوة الاشتباك الفلسفي والأخلاقي بين الباطن والظاهر.",
+    "explanationEn": "Evaluated on rigorous ethical synthesis between intent and impact."
+  },
+  {
+    "id": "personal_life_very_hard_004",
+    "categoryId": "personal_life",
+    "difficulty": "very_hard",
+    "questionType": "open",
+    "textAr": "يقول البعض إن أصعب معركة في النضج هي «مسامحة والديك على كونهما بشراً غير كاملين» مع كسر الأنماط المؤذية دون عقوق أو قطيعة. كيف يحقق الإنسان هذه المعادلة الدقيقة؟",
+    "textEn": "Many say one of adulthood's hardest milestones is forgiving parents for being imperfect humans while breaking inherited harmful patterns without losing respect or love. How is that balance achieved?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بالحكمة الإنسانية والنضج العاطفي وتقدير تعقيد الروابط الأسرية.",
+    "explanationEn": "Evaluated on relational wisdom and emotional maturity."
+  },
+  {
+    "id": "personal_life_very_hard_005",
+    "categoryId": "personal_life",
+    "difficulty": "very_hard",
+    "questionType": "open",
+    "textAr": "لو قُيّض لك أن تُمحى من ذاكرة التاريخ تماماً بعد وفاتك لكن أعمالك السرية أنقذت آلاف البشر، أم أن يُخلّد اسمك لقرون بسبب إنجاز أقل نفعاً بكثير؛ أيهما تختار بصدق وماذا يكشف اختيارك عن «الأنا» البشرية؟",
+    "textEn": "Would you rather be completely forgotten by history while your anonymous work saved thousands, or be immortalized for centuries for a far smaller feat—and what does your honest hesitation reveal about human ego?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بالتحليل العميق للغرور الإنساني والخلود الرمزي مقابل الأثر الحقيقي.",
+    "explanationEn": "Evaluated on candid analysis of ego, legacy, and real impact."
+  },
+  {
+    "id": "personal_life_very_hard_006",
+    "categoryId": "personal_life",
+    "difficulty": "very_hard",
+    "questionType": "open",
+    "textAr": "متى يصبح «تغيير رأيك» علامة على شجاعة فكرية ونمو، ومتى يتحول إلى تلوّن انتهازي وغياب للبوصلة الأخلاقية؟ ارسم الحد الفاصل بدقة.",
+    "textEn": "Where is the exact boundary between changing your mind as a mark of intellectual courage versus opportunistic spinelessness?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بوضوح المعيار الفاصل بين المراجعة المبدئية والتقلّب النفعي.",
+    "explanationEn": "Evaluated on crisp criteria separating principled evolution from opportunism."
+  },
+  {
+    "id": "personal_life_very_hard_007",
+    "categoryId": "personal_life",
+    "difficulty": "very_hard",
+    "questionType": "open",
+    "textAr": "هل تظن أن «الخوف من الموت» هو ما يُفسد الحياة، أم أن إدراك محدودية العمر هو الشيء الوحيد الذي يمنح قراراتنا وعلاقاتنا قيمة حقيقية وجدية؟",
+    "textEn": "Does awareness of mortality ruin life through anxiety, or is finitude the sole thing that makes human choices, urgency, and devotion meaningful?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بالتأمل الفلسفي المتماسك في الزمن والقيمة والوجود.",
+    "explanationEn": "Evaluated on coherent philosophical reasoning on finitude and meaning."
+  },
+  {
+    "id": "personal_life_very_hard_008",
+    "categoryId": "personal_life",
+    "difficulty": "very_hard",
+    "questionType": "open",
+    "textAr": "كثير من الناس يخلطون بين «الحب الحقيقي» وبين «التعلق الناتج عن الخوف من الوحدة أو الرغبة في امتلاك الآخر». كيف تضع اختباراً عملياً يكشف الفارق بينهما داخل نفسك؟",
+    "textEn": "Many confuse genuine love with anxious attachment or possessiveness. What concrete internal test can expose the difference inside yourself?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بدقة التشخيص النفسي والتمييز بين العطاء والاحتياج.",
+    "explanationEn": "Evaluated on psychological precision distinguishing devotion from dependency."
+  },
+  {
+    "id": "personal_life_very_hard_009",
+    "categoryId": "personal_life",
+    "difficulty": "very_hard",
+    "questionType": "open",
+    "textAr": "لو ملكتَ «زرّ نسيان» يمحو أشد ذكرى مؤلمة في حياتك بلا آثار جانبية، هل تضغطه أم ترفض لأن الألم جزء لا يتجزأ من وعيك وبوصلتك الأخلاقية؟",
+    "textEn": "If handed a flawless 'erase button' that could delete your most painful memory with zero side effects, would you press it or refuse because pain forged your moral compass?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بعمق الحجة حول علاقة الذاكرة والألم بالهوية الشخصية.",
+    "explanationEn": "Evaluated on thoughtful engagement with memory, suffering, and identity."
+  },
+  {
+    "id": "personal_life_very_hard_010",
+    "categoryId": "personal_life",
+    "difficulty": "very_hard",
+    "questionType": "open",
+    "textAr": "ما أكثر «وهم مريح» يتمسك به البشر لتخفيف قلق الحياة، وهل ترى أن كشف الحقيقة القاسية دائماً أفضل من ترك الناس في أوهامهم الهادئة؟",
+    "textEn": "What comforting illusion do humans cling to most fiercely, and is exposing a harsh truth always ethically superior to leaving people in peaceful illusion?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بالعمق الفلسفي والاجتماعي وتوازن الحجة الأخلاقية.",
+    "explanationEn": "Evaluated on philosophical depth and ethical subtlety."
+  },
+  {
+    "id": "personal_life_very_hard_011",
+    "categoryId": "personal_life",
+    "difficulty": "very_hard",
+    "questionType": "open",
+    "textAr": "لو عُرض عليك عقد يضمن لك نجاحاً باهراً في كل مشاريعك القادمة بشرط ألا تشعر أبداً بالدهشة أو المفاجأة (لأن كل خطوة محسوبة ومضمونة سلفاً)، هل توقّعه؟ ولماذا؟",
+    "textEn": "If offered a contract guaranteeing total success in every future endeavor at the cost of never feeling surprise, uncertainty, or wonder again, would you sign?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بتحليل علاقة المخاطرة والجهل بالمستقبل بمعنى الإنجاز الإنساني.",
+    "explanationEn": "Evaluated on analyzing the link between uncertainty and human fulfillment."
+  },
+  {
+    "id": "personal_life_very_hard_012",
+    "categoryId": "personal_life",
+    "difficulty": "very_hard",
+    "questionType": "open",
+    "textAr": "في لحظات الانكسار الكبرى، هل يبني الإنسان نفسه من جديد بالاعتماد على «الأمل» أم بالاعتماد على «التحدي والعناد النبيل» أم بـ«التسليم والقبول»؟ حلّل ديناميكية الصمود من تجربتك.",
+    "textEn": "During profound collapse, do humans rebuild more sustainably through hope, defiant resolve, or radical acceptance? Analyze the mechanics of resilience.",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بالتفريق الدقيق بين آليات الصمود النفسي ومواطن قوة كل منها.",
+    "explanationEn": "Evaluated on dissecting psychological resilience mechanisms."
+  },
+  {
+    "id": "personal_life_very_hard_013",
+    "categoryId": "personal_life",
+    "difficulty": "very_hard",
+    "questionType": "open",
+    "textAr": "هل يمكن للإنسان أن يكون «حراً حقاً» في عالم تُشكّل فيه الخوارزميات والأسرة واللغة والبيئة الاقتصادية 90% من رغباته قبل أن يختارها بوعي؟ كيف تنتزع مساحة حريتك؟",
+    "textEn": "Can an individual be genuinely free when algorithms, upbringing, language, and economics shape 90% of their desires before conscious choice? How do you reclaim real agency?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بعمق الوعي النقدي وتقديم استراتيجية عملية للحرية الذهنية.",
+    "explanationEn": "Evaluated on critical awareness and practical agency strategy."
+  },
+  {
+    "id": "personal_life_very_hard_014",
+    "categoryId": "personal_life",
+    "difficulty": "very_hard",
+    "questionType": "open",
+    "textAr": "ما الفارق بين «التواضع الحقيقي» النابع من الثقة ومعرفة اتساع الكون، وبين «تصغير الذات المزيف» النابع من الخوف من الحسد أو الرغبة الخفية في انتزاع المديح؟",
+    "textEn": "How do you distinguish authentic humility rooted in perspective from false modesty rooted in fear of envy or fishing for compliments?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بالنفاذ النفسي والقدرة على فضح الدوافع الخفية بوضوح.",
+    "explanationEn": "Evaluated on incisive psychological perception of hidden motives."
+  },
+  {
+    "id": "personal_life_very_hard_015",
+    "categoryId": "personal_life",
+    "difficulty": "very_hard",
+    "questionType": "open",
+    "textAr": "إذا قيّمت حياتك في نهايتها ليس بمقدار ما «أخذتَ» ولا حتى بما «أنجزتَ»، بل بمقدار «الألم الذي خفّفته» و«العقول التي أيقظتها»؛ ما أول تغيير جذري يجب أن يبدأ هذا الأسبوع؟",
+    "textEn": "If life were measured at the end not by what you accumulated, but by the suffering you eased and minds you awakened, what concrete shift must begin this very week?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بربط الرؤية الأخلاقية الكبرى بخطوة عملية محددة غير إنشائية.",
+    "explanationEn": "Evaluated on translating grand ethics into immediate concrete action."
   }
 ]

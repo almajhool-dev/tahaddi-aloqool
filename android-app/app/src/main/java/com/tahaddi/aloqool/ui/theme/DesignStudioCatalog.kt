@@ -345,8 +345,8 @@ object DesignStudioCatalog {
     }
 
     fun arabicDifficultyName(diff: String?): String = when (diff) {
-        "easy" -> "سهل"
-        "very_hard" -> "صعب جداً"
-        else -> "متوسط"
+        "easy" -> "متقدّم"
+        "very_hard" -> "نخبة العباقرة"
+        else -> "عميق"
     }
 }

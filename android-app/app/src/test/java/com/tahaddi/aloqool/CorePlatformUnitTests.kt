@@ -251,4 +251,89 @@ class CorePlatformUnitTests {
         assertTrue("Expected symmetric negative tilt", kotlin.math.abs(m.autoZoomForTiltDegrees(-15f) - m.autoZoomForTiltDegrees(15f)) < 0.001f)
         assertTrue("Expected ~1.414 at 45°", kotlin.math.abs(m.autoZoomForTiltDegrees(45f) - 1.4142f) < 0.01f)
     }
+
+    @Test
+    fun questionEngineNeverDowngradesMediumOrTieBreakerToEasyFirst() {
+        val logic = com.tahaddi.aloqool.data.local.QuestionEngineLogic
+        assertEquals(listOf("very_hard", "medium", "easy"), logic.difficultyFallbackOrder("very_hard", false))
+        assertEquals(listOf("medium", "very_hard", "easy"), logic.difficultyFallbackOrder("medium", false))
+        assertEquals(listOf("very_hard", "medium", "easy"), logic.difficultyFallbackOrder("easy", true))
+        assertEquals(
+            logic.normalizeFingerprint("ما هي النظرية الفلسفية لإيمانويل كانط؟"),
+            logic.normalizeFingerprint("ما هى النَّظَرِيَّة الفلسفية لايمانويل كانط!")
+        )
+    }
+
+    @Test
+    fun questionEngineShuffleOptionsPreservesExactCorrectAnswer() {
+        val logic = com.tahaddi.aloqool.data.local.QuestionEngineLogic
+        val orig = com.tahaddi.aloqool.data.local.LocalQuestion(
+            id = "test_q_1",
+            categoryId = "science_tech",
+            difficulty = "very_hard",
+            questionType = "objective",
+            textAr = "سؤال اختبار",
+            textEn = "Test Q",
+            optionsAr = listOf("أ", "ب", "ج", "د"),
+            optionsEn = listOf("A", "B", "C", "D"),
+            correctIndex = 2
+        )
+        val shuffled = logic.shuffleOptions(orig, kotlin.random.Random(42))
+        assertEquals("ج", shuffled.optionsAr!![shuffled.correctIndex!!])
+        assertEquals("C", shuffled.optionsEn!![shuffled.correctIndex!!])
+        assertEquals(setOf("أ", "ب", "ج", "د"), shuffled.optionsAr!!.toSet())
+    }
+
+    @Test
+    fun questionEngineSelectsStrictlyUnseenByIdAndFingerprint() {
+        val logic = com.tahaddi.aloqool.data.local.QuestionEngineLogic
+        val pool = listOf(
+            com.tahaddi.aloqool.data.local.LocalQuestion(id = "q1", difficulty = "very_hard", textAr = "سؤال أول"),
+            com.tahaddi.aloqool.data.local.LocalQuestion(id = "q2", difficulty = "very_hard", textAr = "سؤال اول"),
+            com.tahaddi.aloqool.data.local.LocalQuestion(id = "q3", difficulty = "medium", textAr = "سؤال ثالث")
+        )
+        val fp1 = logic.normalizeFingerprint("سؤال أول")
+        val picked = logic.selectFreshCandidate(
+            pool = pool,
+            requestedDifficulty = "very_hard",
+            isTieBreaker = false,
+            usedInMatchIds = emptySet(),
+            seenIds = setOf("q1"),
+            seenFingerprints = setOf(fp1),
+            rng = kotlin.random.Random(1)
+        )
+        assertNotNull(picked)
+        assertEquals("q3", picked!!.id)
+    }
+
+    @Test
+    fun all11QuestionBankAssetsHave1000DeepUniqueQuestionsWithZeroDuplicates() {
+        val dir = File("src/main/assets/questions").takeIf { it.exists() }
+            ?: File("app/src/main/assets/questions")
+        assertTrue("Questions assets directory not found at ${dir.absolutePath}", dir.isDirectory)
+        val gson = com.google.gson.Gson()
+        val listType = object : com.google.gson.reflect.TypeToken<List<com.tahaddi.aloqool.data.local.LocalQuestion>>() {}.type
+        val files = dir.listFiles { f -> f.extension == "json" }?.sortedBy { it.name } ?: emptyList()
+        assertEquals(11, files.size)
+        val allIds = mutableSetOf<String>()
+        val allFps = mutableSetOf<String>()
+        var total = 0
+        for (file in files) {
+            val qs: List<com.tahaddi.aloqool.data.local.LocalQuestion> = gson.fromJson(file.readText(Charsets.UTF_8), listType)
+            assertTrue("Category ${file.name} too small: ${qs.size}", qs.size >= 65)
+            for (q in qs) {
+                assertTrue("Duplicate ID ${q.id}", allIds.add(q.id))
+                val fp = com.tahaddi.aloqool.data.local.QuestionEngineLogic.normalizeFingerprint(q.textAr)
+                assertTrue("Duplicate Arabic question text in ${q.id}", allFps.add(fp))
+                if (q.questionType == "objective") {
+                    assertEquals("Expected 4 unique Arabic options in ${q.id}", 4, q.optionsAr?.toSet()?.size)
+                    assertTrue("Invalid correctIndex in ${q.id}", q.correctIndex in 0..3)
+                } else {
+                    assertFalse("Missing criteria in ${q.id}", q.evaluationCriteria.isNullOrEmpty())
+                }
+                total++
+            }
+        }
+        assertTrue("Expected >= 1000 total deep questions, got $total", total >= 1000)
+    }
 }

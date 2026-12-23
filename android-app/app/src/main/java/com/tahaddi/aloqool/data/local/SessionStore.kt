@@ -103,18 +103,86 @@ class SessionStore(context: Context) {
         get() = prefs.getString(KEY_FCM_TOKEN, "") ?: ""
         set(value) = prefs.edit().putString(KEY_FCM_TOKEN, value).apply()
 
-    fun getSeenLocalQuestionIds(): MutableSet<String> =
-        (prefs.getStringSet(KEY_SEEN_LOCAL_QS, emptySet()) ?: emptySet()).toMutableSet()
+    private fun ensureBankVersionFresh() {
+        val ver = prefs.getInt(KEY_QBANK_VERSION, 0)
+        if (ver < CURRENT_QBANK_VERSION) {
+            prefs.edit()
+                .remove(KEY_SEEN_LOCAL_QS)
+                .remove(KEY_SEEN_ORDER_JSON)
+                .remove(KEY_SEEN_FINGERPRINTS)
+                .putInt(KEY_QBANK_VERSION, CURRENT_QBANK_VERSION)
+                .apply()
+        }
+    }
 
-    fun markLocalQuestionSeen(id: String) {
-        val current = getSeenLocalQuestionIds()
-        current.add(id)
-        prefs.edit().putStringSet(KEY_SEEN_LOCAL_QS, current).apply()
+    fun getSeenLocalQuestionIds(): MutableSet<String> {
+        ensureBankVersionFresh()
+        return getSeenQuestionOrder().toMutableSet()
+    }
+
+    fun getSeenQuestionOrder(): MutableList<String> {
+        ensureBankVersionFresh()
+        val raw = prefs.getString(KEY_SEEN_ORDER_JSON, null)
+        if (!raw.isNullOrBlank()) {
+            val parsed = runCatching {
+                gson.fromJson(raw, Array<String>::class.java)?.toMutableList()
+            }.getOrNull()
+            if (parsed != null) return parsed
+        }
+        return (prefs.getStringSet(KEY_SEEN_LOCAL_QS, emptySet()) ?: emptySet()).toMutableList()
+    }
+
+    fun getSeenQuestionFingerprints(): MutableSet<String> {
+        ensureBankVersionFresh()
+        return (prefs.getStringSet(KEY_SEEN_FINGERPRINTS, emptySet()) ?: emptySet()).toMutableSet()
+    }
+
+    fun markLocalQuestionSeen(id: String, textFingerprint: String = "") {
+        ensureBankVersionFresh()
+        val order = getSeenQuestionOrder()
+        order.remove(id)
+        order.add(id)
+        val trimmedOrder = if (order.size > MAX_SEEN_HISTORY) order.takeLast(MAX_SEEN_HISTORY) else order
+        val fps = getSeenQuestionFingerprints()
+        if (textFingerprint.isNotBlank()) {
+            fps.add(textFingerprint)
+        }
+        val trimmedFps = if (fps.size > MAX_SEEN_HISTORY) fps.toList().takeLast(MAX_SEEN_HISTORY).toSet() else fps
+        prefs.edit()
+            .putString(KEY_SEEN_ORDER_JSON, gson.toJson(trimmedOrder))
+            .putStringSet(KEY_SEEN_FINGERPRINTS, trimmedFps)
+            .apply()
+    }
+
+    /**
+     * When a player has completed every single unique question in a specialty (105–150+ questions),
+     * release ONLY the oldest 50% of that category so the most recently played half remains locked out!
+     */
+    fun rotateOldestHalfForCategory(categoryPrefix: String, categoryIdToFp: Map<String, String>) {
+        ensureBankVersionFresh()
+        val order = getSeenQuestionOrder()
+        val catIndices = order.mapIndexedNotNull { idx, id ->
+            if (id.startsWith(categoryPrefix) || categoryIdToFp.containsKey(id)) idx else null
+        }
+        if (catIndices.isEmpty()) return
+        val dropCount = (catIndices.size / 2).coerceAtLeast(1)
+        val dropIdxSet = catIndices.take(dropCount).toSet()
+        val droppedIds = dropIdxSet.map { order[it] }.toSet()
+        val remainingOrder = order.filterIndexed { idx, _ -> idx !in dropIdxSet }
+        val droppedFps = droppedIds.mapNotNull { categoryIdToFp[it] }.toSet()
+        val remainingFps = getSeenQuestionFingerprints().filterNot { it in droppedFps }.toSet()
+        prefs.edit()
+            .putString(KEY_SEEN_ORDER_JSON, gson.toJson(remainingOrder))
+            .putStringSet(KEY_SEEN_FINGERPRINTS, remainingFps)
+            .apply()
     }
 
     fun clearSeenLocalQuestionsForCategory(prefix: String) {
-        val current = getSeenLocalQuestionIds().filterNot { it.startsWith(prefix) }.toSet()
-        prefs.edit().putStringSet(KEY_SEEN_LOCAL_QS, current).apply()
+        ensureBankVersionFresh()
+        val remaining = getSeenQuestionOrder().filterNot { it.startsWith(prefix) }
+        prefs.edit()
+            .putString(KEY_SEEN_ORDER_JSON, gson.toJson(remaining))
+            .apply()
     }
 
     fun getFavoriteTemplateIds(): Set<String> =
@@ -156,6 +224,11 @@ class SessionStore(context: Context) {
         private const val KEY_FCM_TOKEN = "fcm_token"
         private const val KEY_CACHED_USER = "enc_cached_user"
         private const val KEY_SEEN_LOCAL_QS = "seen_local_questions"
+        private const val KEY_SEEN_ORDER_JSON = "seen_local_order_v3"
+        private const val KEY_SEEN_FINGERPRINTS = "seen_text_fps_v3"
+        private const val KEY_QBANK_VERSION = "qbank_version"
+        private const val CURRENT_QBANK_VERSION = 3
+        private const val MAX_SEEN_HISTORY = 6000
         private const val KEY_FAVORITE_TEMPLATES = "favorite_templates"
     }
 }

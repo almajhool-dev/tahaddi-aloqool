@@ -1,1336 +1,1020 @@
 [
   {
-    "id": "psychology_easy_01",
+    "id": "psychology_easy_001",
     "categoryId": "psychology",
     "difficulty": "easy",
-    "questionType": "objective",
-    "textAr": "أي عالم نفس روسي اشتهر بتجربته على الكلاب والجرس التي أسست لمفهوم «الإشراط الكلاسيكي»؟",
-    "textEn": "Which Russian physiologist is famous for the dog-and-bell experiment that established the concept of 'Classical Conditioning'?",
-    "optionsAr": [
-      "إيفان بافلوف",
-      "سيغموند فرويد",
-      "كارل يونغ",
-      "ويليام جيمس"
-    ],
-    "optionsEn": [
-      "Ivan Pavlov",
-      "Sigmund Freud",
-      "Carl Jung",
-      "William James"
-    ],
-    "correctIndex": 0,
-    "explanationAr": "أظهر إيفان بافلوف كيف يمكن ربط مثير محايد (صوت الجرس) بمثير طبيعي (الطعام) بحيث يُحدث المثير المحايد وحده الاستجابة الشرطية (إفراز اللعاب).",
-    "explanationEn": "Ivan Pavlov demonstrated how pairing a neutral stimulus (a bell) with an unconditioned stimulus (food) causes the neutral stimulus alone to trigger a conditioned response (salivation)."
-  },
-  {
-    "id": "psychology_easy_02",
-    "categoryId": "psychology",
-    "difficulty": "easy",
-    "questionType": "objective",
-    "textAr": "وفقاً لهرم «أبراهام ماسلو» للاحتياجات الإنسانية، ما الحاجة التي تتربع على قمة الهرم؟",
-    "textEn": "In Abraham Maslow's Hierarchy of Needs, which need sits at the very top of the pyramid?",
-    "optionsAr": [
-      "الحاجة إلى الأمان",
-      "الحاجة إلى الانتماء والحب",
-      "تحقيق الذات",
-      "الاحتياجات الفسيولوجية"
-    ],
-    "optionsEn": [
-      "Safety needs",
-      "Love and belonging",
-      "Self-actualization",
-      "Physiological needs"
-    ],
-    "correctIndex": 2,
-    "explanationAr": "يضع ماسلو «تحقيق الذات» (بلوغ الإنسان أقصى إمكاناته الإبداعية والأخلاقية) في قمة التسلسل الهرمي بعد إشباع الاحتياجات الأساسية والنفسية.",
-    "explanationEn": "Maslow placed self-actualization—realizing one's full creative and personal potential—at the apex of the hierarchy once foundational physiological and psychological needs are met."
-  },
-  {
-    "id": "psychology_easy_03",
-    "categoryId": "psychology",
-    "difficulty": "easy",
-    "questionType": "objective",
-    "textAr": "ماذا يُسمّى التحيز المعرفي الذي يجعل الإنسان يبحث فقط عن المعلومات التي تؤيد قناعاته المسبقة ويتجاهل الأدلة المخالفة؟",
-    "textEn": "What is the name of the cognitive bias that leads people to seek out and favor information confirming their pre-existing beliefs while ignoring contrary evidence?",
-    "optionsAr": [
-      "تأثير الهالة",
-      "التحيز التأكيدي",
-      "مغالطة التكلفة الغارقة",
-      "تأثير الفراشة"
-    ],
-    "optionsEn": [
-      "Halo Effect",
-      "Confirmation Bias",
-      "Sunk Cost Fallacy",
-      "Butterfly Effect"
-    ],
-    "correctIndex": 1,
-    "explanationAr": "التحيز التأكيدي من أكثر التحيزات البشرية شيوعاً، حيث نميل لتفسير الأدلة الغامضة لصالح آرائنا وتذكر ما يدعمها بسهولة أكبر.",
-    "explanationEn": "Confirmation bias is one of the most pervasive human biases, causing us to interpret ambiguous evidence in favor of existing beliefs and recall supporting facts more readily."
-  },
-  {
-    "id": "psychology_easy_04",
-    "categoryId": "psychology",
-    "difficulty": "easy",
-    "questionType": "objective",
-    "textAr": "ما المقصود بـ«تأثير الدواء الوهمي» (Placebo Effect) في علم النفس والطب؟",
-    "textEn": "What does the 'Placebo Effect' refer to in psychology and medicine?",
-    "optionsAr": [
-      "زيادة الأعراض الجانبية عند تناول دواءين معاً",
-      "فقدان المريض للذاكرة بعد جلسات العلاج",
-      "إدمان المريض على المسكنات القوية",
-      "شعور المريض بتحسن حقيقي بعد تناول مادة خاملة لمجرد اعتقاده أنها علاج فعّال"
-    ],
-    "optionsEn": [
-      "Increased side effects when combining two drugs",
-      "Memory loss following therapy sessions",
-      "Dependence on strong painkillers",
-      "Experiencing genuine symptom relief after receiving an inert treatment solely due to believing it is effective"
-    ],
-    "correctIndex": 3,
-    "explanationAr": "يُظهر تأثير الدواء الوهمي قوة التوقعات النفسية في تحفيز استجابات عصبية وبيولوجية حقيقية مثل إفراز الإندورفينات وتخفيف الألم.",
-    "explanationEn": "The placebo effect illustrates how psychological expectations can trigger measurable neurobiological responses, including endorphin release and pain reduction."
-  },
-  {
-    "id": "psychology_easy_05",
-    "categoryId": "psychology",
-    "difficulty": "easy",
-    "questionType": "objective",
-    "textAr": "في نظرية التحليل النفسي لسيغموند فرويد، أي جزء من البنية النفسية يعمل وسيطاً عاقلاً يوازن بين رغبات «الهو» ومعايير «الأنا الأعلى» والواقع؟",
-    "textEn": "In Sigmund Freud's psychoanalytic theory, which part of the psyche mediates realistically between the impulses of the Id, the moral demands of the Superego, and reality?",
-    "optionsAr": [
-      "الأنا (Ego)",
-      "اللاشعور الجمعي",
-      "الهو (Id)",
-      "الأنا الأعلى (Superego)"
-    ],
-    "optionsEn": [
-      "The Ego",
-      "The Collective Unconscious",
-      "The Id",
-      "The Superego"
-    ],
-    "correctIndex": 0,
-    "explanationAr": "تعمل «الأنا» وفق مبدأ الواقع لتلبية الدوافع الفطرية (الهو) بطريقة مقبولة اجتماعياً وأخلاقياً تتوافق مع ضمير «الأنا الأعلى».",
-    "explanationEn": "The Ego operates on the reality principle, finding socially and morally acceptable ways to satisfy the Id's drives while respecting the Superego."
-  },
-  {
-    "id": "psychology_easy_06",
-    "categoryId": "psychology",
-    "difficulty": "easy",
-    "questionType": "objective",
-    "textAr": "لماذا تقل احتمالية تدخل الفرد لمساعدة شخص في حالة طارئة كلما زاد عدد المتفرجين حوله؟ ما اسم هذه الظاهرة؟",
-    "textEn": "What is the psychological phenomenon explaining why an individual is less likely to help someone in an emergency when many other bystanders are present?",
-    "optionsAr": [
-      "تأثير الإجماع الكاذب",
-      "العدوى العاطفية",
-      "تأثير المتفرج (تشتت المسؤولية)",
-      "التيسير الاجتماعي"
-    ],
-    "optionsEn": [
-      "False Consensus Effect",
-      "Emotional Contagion",
-      "Bystander Effect (diffusion of responsibility)",
-      "Social Facilitation"
-    ],
-    "correctIndex": 2,
-    "explanationAr": "في تأثير المتفرج يتشتت الإحساس بالمسؤولية الفردية بين الحاضرين، إذ يفترض كل شخص أن غيره سيبادر بالمساعدة أو أن الموقف ليس خطيراً.",
-    "explanationEn": "In the bystander effect, responsibility diffuses across the crowd—each person assumes someone else will step in or interprets others' inaction as proof the situation isn't urgent."
-  },
-  {
-    "id": "psychology_easy_07",
-    "categoryId": "psychology",
-    "difficulty": "easy",
-    "questionType": "objective",
-    "textAr": "عندما نكوّن انطباعاً إيجابياً عاماً عن ذكاء شخص وأخلاقه لمجرد أنه أنيق أو جذاب المظهر، ما التحيز الذي نقع فيه؟",
-    "textEn": "When we automatically assume someone is intelligent and trustworthy simply because they are attractive or well-dressed, which cognitive bias is at play?",
-    "optionsAr": [
-      "التحيز للمألوف",
-      "تأثير الهالة (Halo Effect)",
-      "تأثير الترسية (Anchoring)",
-      "انحياز البقاء"
-    ],
-    "optionsEn": [
-      "Familiarity Bias",
-      "Halo Effect",
-      "Anchoring Bias",
-      "Survivorship Bias"
-    ],
-    "correctIndex": 1,
-    "explanationAr": "تأثير الهالة (الذي صاغه إدوارد ثورندايك) يعني أن سمة إيجابية بارزة واحدة تلقي بظلالها الإيجابية على تقييمنا لبقية صفات الشخص غير المرتبطة بها.",
-    "explanationEn": "Coined by Edward Thorndike, the Halo Effect occurs when one standout positive trait unconsciously colors our overall assessment of a person's unrelated qualities."
-  },
-  {
-    "id": "psychology_easy_08",
-    "categoryId": "psychology",
-    "difficulty": "easy",
-    "questionType": "objective",
-    "textAr": "ما المقصود بمفهوم «الذكاء العاطفي» الذي طوّره بيتر سالوفي وجون ماير ونشره دانيال غولمان؟",
-    "textEn": "What does 'Emotional Intelligence'—developed by Peter Salovey and John Mayer and popularized by Daniel Goleman—primarily refer to?",
-    "optionsAr": [
-      "كبت المشاعر السلبية وإظهار الابتسامة دائماً",
-      "القدرة على حفظ تفاصيل المواقف العاطفية القديمة",
-      "ارتفاع معدل الذكاء المنطقي والرياضي معاً",
-      "القدرة على إدراك مشاعر الذات والآخرين وفهمها وتنظيمها بوعي"
-    ],
-    "optionsEn": [
-      "Suppressing negative emotions and always smiling",
-      "Memorizing details of past emotional events",
-      "Scoring highly on both logical and mathematical IQ tests",
-      "The ability to perceive, understand, regulate, and use emotions constructively in oneself and others"
-    ],
-    "correctIndex": 3,
-    "explanationAr": "لا يعني الذكاء العاطفي إلغاء المشاعر، بل الوعي بها وتسميتها بدقة وإدارتها بحكمة وبناء تعاطف فعّال مع الآخرين.",
-    "explanationEn": "Emotional intelligence is not about suppressing feelings; it involves accurately recognizing, understanding, and regulating emotions while empathizing effectively with others."
-  },
-  {
-    "id": "psychology_easy_09",
-    "categoryId": "psychology",
-    "difficulty": "easy",
-    "questionType": "objective",
-    "textAr": "أي مرحلة من مراحل النوم ترتبط بأكثر الأحلام وضوحاً ونشاطاً دماغياً مرتفعاً؟",
-    "textEn": "Which stage of sleep is most strongly associated with vivid dreaming and heightened brain activity?",
-    "optionsAr": [
-      "نوم حركة العين السريعة (REM)",
-      "المرحلة الأولى من النوم الخفيف",
-      "نوم الموجات البطيئة العميق (N3)",
-      "مرحلة النعاس الانتقالي"
-    ],
-    "optionsEn": [
-      "Rapid Eye Movement (REM) sleep",
-      "Stage 1 light sleep",
-      "Deep slow-wave sleep (N3)",
-      "Transitional drowsiness"
-    ],
-    "correctIndex": 0,
-    "explanationAr": "خلال نوم REM ينشط الدماغ بشكل قريب من اليقظة وتحدث أغلب الأحلام القصصية الحية، بينما يُشلّ معظم عضلات الجسم مؤقتاً لمنع تمثيل الحلم.",
-    "explanationEn": "During REM sleep, brain activity closely resembles wakefulness and vivid narrative dreams occur, while muscle atonia temporarily prevents acting them out."
-  },
-  {
-    "id": "psychology_easy_10",
-    "categoryId": "psychology",
-    "difficulty": "easy",
-    "questionType": "objective",
-    "textAr": "ما الفرق الجوهري بين «الدافع الداخلي» (Intrinsic) و«الدافع الخارجي» (Extrinsic)؟",
-    "textEn": "What is the essential difference between intrinsic motivation and extrinsic motivation?",
-    "optionsAr": [
-      "الداخلي مؤقت بينما الخارجي يدوم مدى الحياة",
-      "الداخلي يتعلق بالمال بينما الخارجي يتعلق بالشهرة",
-      "الداخلي ينبع من متعة النشاط ومعناه بحد ذاته، بينما الخارجي يقوم على المكافآت أو تجنب العقاب",
-      "لا يوجد فرق عملي بينهما في السلوك البشري"
-    ],
-    "optionsEn": [
-      "Intrinsic is temporary whereas extrinsic lasts a lifetime",
-      "Intrinsic is about money whereas extrinsic is about fame",
-      "Intrinsic comes from inherent enjoyment and meaning in the activity itself, while extrinsic relies on external rewards or avoiding punishment",
-      "There is no practical difference between them in human behavior"
-    ],
-    "correctIndex": 2,
-    "explanationAr": "تُظهر أبحاث نظرية تقرير المصير أن الدافع الداخلي أكثر استدامة وإبداعاً، بل إن الإفراط في المكافآت الخارجية قد يُضعفه أحياناً (تأثير التبرير الزائد).",
-    "explanationEn": "Self-Determination Theory shows intrinsic motivation fosters deeper creativity and persistence, and excessive external rewards can sometimes undermine it (the overjustification effect)."
-  },
-  {
-    "id": "psychology_easy_11",
-    "categoryId": "psychology",
-    "difficulty": "easy",
-    "questionType": "objective",
-    "textAr": "ماذا يُطلق في علم النفس الاجتماعي على ميلنا للمبالغة في تقدير مدى انتباه الآخرين لأخطائنا البسيطة أو مظهرنا الخارجي؟",
-    "textEn": "What do social psychologists call our tendency to overestimate how much other people notice our minor mistakes or appearance?",
-    "optionsAr": [
-      "تأثير الإطار",
-      "تأثير بقعة الضوء (Spotlight Effect)",
-      "تأثير بارنوم",
-      "تأثير التباين"
-    ],
-    "optionsEn": [
-      "Framing Effect",
-      "Spotlight Effect",
-      "Barnum Effect",
-      "Contrast Effect"
-    ],
-    "correctIndex": 1,
-    "explanationAr": "لأننا مركز تجربتنا الذاتية، نظن أن أعين الجميع مصوّبة نحونا، بينما أثبتت تجارب توماس غيلوفيتش أن الآخرين أقل انتباهاً لتفاصيلنا بكثير مما نتخيل.",
-    "explanationEn": "Because we are the center of our own experience, we assume everyone notices our flaws; experiments by Thomas Gilovich proved others pay far less attention than we believe."
-  },
-  {
-    "id": "psychology_easy_12",
-    "categoryId": "psychology",
-    "difficulty": "easy",
-    "questionType": "objective",
-    "textAr": "على أي علاقة ثلاثية يرتكز «العلاج المعرفي السلوكي» (CBT) الذي أسسه آرون بيك؟",
-    "textEn": "What three-way interconnection forms the foundation of Cognitive Behavioral Therapy (CBT), pioneered by Aaron Beck?",
-    "optionsAr": [
-      "الطفولة والوراثة والبيئة",
-      "الأحلام والرموز واللاشعور",
-      "التغذية والنوم والرياضة",
-      "الأفكار والمشاعر والسلوكيات"
-    ],
-    "optionsEn": [
-      "Childhood, genetics, and environment",
-      "Dreams, symbols, and the unconscious",
-      "Diet, sleep, and exercise",
-      "Thoughts, emotions, and behaviors"
-    ],
-    "correctIndex": 3,
-    "explanationAr": "يفترض العلاج المعرفي السلوكي أن أنماط التفكير المشوّهة تؤثر مباشرة في مشاعرنا وأفعالنا، وأن إعادة تقييم الأفكار وتعديل السلوك يخففان الاضطراب النفسي بفعالية.",
-    "explanationEn": "CBT is grounded in the principle that distorted thought patterns directly shape our emotions and actions, so restructuring thoughts and habits can effectively relieve distress."
-  },
-  {
-    "id": "psychology_easy_13",
-    "categoryId": "psychology",
-    "difficulty": "easy",
-    "questionType": "open",
-    "textAr": "احكِ عن موقف خدعك فيه «الانطباع الأول» تجاه شخص ما (سواء للأفضل أو للأسوأ). ما الذي علّمتك إياه تلك التجربة عن الطريقة التي يصدر بها عقلك أحكاماً سريعة؟",
-    "textEn": "Describe a time when a first impression misled you about someone (either positively or negatively). What did that experience teach you about how your mind forms snap judgments?",
-    "evaluationCriteria": [
-      {
-        "key": "clarity",
-        "labelAr": "وضوح الفكرة",
-        "labelEn": "Clarity",
-        "maxScore": 5
-      },
-      {
-        "key": "depth",
-        "labelAr": "العمق والصدق",
-        "labelEn": "Depth & Honesty",
-        "maxScore": 5
-      },
-      {
-        "key": "persuasion",
-        "labelAr": "قوة الإقناع والأسلوب",
-        "labelEn": "Persuasion & Style",
-        "maxScore": 5
-      }
-    ],
-    "explanationAr": "تُقيَّم الإجابة بناءً على الوعي الذاتي بالتحيزات المعرفية السريعة واستخلاص درس نفسي حقيقي من الموقف.",
-    "explanationEn": "Evaluated on self-awareness regarding rapid cognitive biases and extracting a genuine psychological insight from the story."
-  },
-  {
-    "id": "psychology_easy_14",
-    "categoryId": "psychology",
-    "difficulty": "easy",
-    "questionType": "open",
-    "textAr": "لماذا يميل الإنسان نفسياً إلى تسويف المهام الأكثر أهمية لمستقبله رغم علمه بضرورتها؟ وما الحيلة النفسية التي نجحت معك فعلياً لكسر التسويف؟",
-    "textEn": "Why do people psychologically procrastinate on the very tasks that matter most to their future despite knowing their importance? What psychological strategy actually works for you?",
-    "evaluationCriteria": [
-      {
-        "key": "clarity",
-        "labelAr": "وضوح الفكرة",
-        "labelEn": "Clarity",
-        "maxScore": 5
-      },
-      {
-        "key": "depth",
-        "labelAr": "العمق والصدق",
-        "labelEn": "Depth & Honesty",
-        "maxScore": 5
-      },
-      {
-        "key": "persuasion",
-        "labelAr": "قوة الإقناع والأسلوب",
-        "labelEn": "Persuasion & Style",
-        "maxScore": 5
-      }
-    ],
-    "explanationAr": "تُقيَّم الإجابة بناءً على فهم التسويف كمشكلة في تنظيم المشاعر (مثل الخوف من الفشل أو التوتر) لا مجرد كسل، وتقديم حل عملي مقنع.",
-    "explanationEn": "Evaluated on recognizing procrastination as emotional regulation (fear, overwhelm, perfectionism) rather than mere laziness, paired with an actionable strategy."
-  },
-  {
-    "id": "psychology_easy_15",
-    "categoryId": "psychology",
-    "difficulty": "easy",
-    "questionType": "open",
-    "textAr": "في لحظات الغضب الشديد أو الضغط النفسي، كيف تفرّق عملياً بين «رد الفعل الاندفاعي» و«الاستجابة الواعية»؟ وما الذي يساعدك على استعادة توازنك؟",
-    "textEn": "In moments of intense anger or stress, how do you practically distinguish between an impulsive reaction and a conscious response? What helps you regain emotional balance?",
-    "evaluationCriteria": [
-      {
-        "key": "clarity",
-        "labelAr": "وضوح الفكرة",
-        "labelEn": "Clarity",
-        "maxScore": 5
-      },
-      {
-        "key": "depth",
-        "labelAr": "العمق والصدق",
-        "labelEn": "Depth & Honesty",
-        "maxScore": 5
-      },
-      {
-        "key": "persuasion",
-        "labelAr": "قوة الإقناع والأسلوب",
-        "labelEn": "Persuasion & Style",
-        "maxScore": 5
-      }
-    ],
-    "explanationAr": "تُقيَّم الإجابة بناءً على الصدق والوعي بآليات التنظيم الانفعالي وتقديم أمثلة واقعية.",
-    "explanationEn": "Evaluated on honesty, awareness of emotional regulation techniques, and grounded personal insight."
-  },
-  {
-    "id": "psychology_medium_01",
-    "categoryId": "psychology",
-    "difficulty": "medium",
     "questionType": "objective",
     "textAr": "ما المفهوم الذي صاغه ليون فيستينغر لوصف التوتر النفسي الناتج عن حمل اعتقادين متناقضين أو قيام الشخص بسلوك يخالف قيمه؟",
     "textEn": "What concept did Leon Festinger coin to describe the psychological discomfort of holding conflicting beliefs or acting in a way that contradicts one's values?",
     "optionsAr": [
-      "الإرهاق القراري",
       "التنافر المعرفي (Cognitive Dissonance)",
+      "الإرهاق القراري",
       "تأثير بجماليون",
       "العجز المكتسب"
     ],
     "optionsEn": [
-      "Decision Fatigue",
       "Cognitive Dissonance",
+      "Decision Fatigue",
       "Pygmalion Effect",
       "Learned Helplessness"
     ],
-    "correctIndex": 1,
+    "correctIndex": 0,
     "explanationAr": "لتخفيف ألم التنافر المعرفي، يميل الأفراد غالباً إما إلى تغيير سلوكهم أو — وهو الأشيع — إلى تبرير السلوك وتعديل قناعاتهم لإعادة الانسجام الذهني.",
     "explanationEn": "To relieve cognitive dissonance, people either change their behavior or—more commonly—rationalize their actions and adjust their beliefs to restore mental consistency."
   },
   {
-    "id": "psychology_medium_02",
+    "id": "psychology_easy_002",
     "categoryId": "psychology",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "questionType": "objective",
     "textAr": "كيف يفسر «تأثير دانينغ–كروغر» مبالغة قليلي الكفاءة في تقدير قدراتهم مقارنةً بالخبراء؟",
     "textEn": "How does the 'Dunning–Kruger Effect' explain why people with low competence often overestimate their own abilities?",
     "optionsAr": [
-      "لأن المهارات اللازمة لأداء المهمة بإتقان هي نفسها المهارات اللازمة لإدراك قصور الأداء",
       "لأن قليلي الكفاءة يكذبون عمداً لإخفاء ضعفهم",
+      "لأن المهارات اللازمة لأداء المهمة بإتقان هي نفسها المهارات اللازمة لإدراك قصور الأداء",
       "لأن الخبراء يعانون دائماً من الاكتئاب السريري",
       "لأن الذاكرة قصيرة المدى تحذف الأخطاء تلقائياً"
     ],
     "optionsEn": [
-      "Because the very skills needed to perform well are the same metacognitive skills needed to recognize one's own errors",
       "Because low-competence individuals deliberately lie to hide weakness",
+      "Because the very skills needed to perform well are the same metacognitive skills needed to recognize one's own errors",
       "Because experts universally suffer from clinical depression",
       "Because short-term memory automatically erases mistakes"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanationAr": "يواجه غير المختص عبئاً مزدوجاً: يرتكب أخطاءً متكررة ويفتقر إلى المعرفة ما وراء المعرفية التي تمكّنه من إدراك حجم تلك الأخطاء.",
     "explanationEn": "Unskilled individuals face a dual burden: they make errors and lack the metacognitive expertise required to accurately assess the extent of their own mistakes."
   },
   {
-    "id": "psychology_medium_03",
+    "id": "psychology_easy_003",
     "categoryId": "psychology",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "questionType": "objective",
     "textAr": "ماذا كشفت تجربة «ستانلي ميلغرام» الشهيرة في جامعة ييل عام 1961 حول السلوك الإنساني؟",
     "textEn": "What did Stanley Milgram's famous 1961 Yale experiment reveal about human behavior?",
     "optionsAr": [
       "أن البشر يرفضون إيذاء الغرباء تحت أي ظرف",
       "أن العزلة الحسية تُسبب الهلاوس خلال ساعة واحدة",
-      "أن الذاكرة البصرية أدق من الذاكرة السمعية",
-      "أن نسبة عالية من الأشخاص العاديين يطيعون أوامر شخصية ذات سلطة حتى عندما يعتقدون أن ذلك يسبب أذى شديداً لآخرين"
+      "أن نسبة عالية من الأشخاص العاديين يطيعون أوامر شخصية ذات سلطة حتى عندما يعتقدون أن ذلك يسبب أذى شديداً لآخرين",
+      "أن الذاكرة البصرية أدق من الذاكرة السمعية"
     ],
     "optionsEn": [
       "That humans refuse to harm strangers under any circumstances",
       "That sensory deprivation triggers hallucinations within one hour",
-      "That visual memory is strictly superior to auditory memory",
-      "That a high proportion of ordinary people obey an authority figure even when they believe they are severely harming another person"
+      "That a high proportion of ordinary people obey an authority figure even when they believe they are severely harming another person",
+      "That visual memory is strictly superior to auditory memory"
     ],
-    "correctIndex": 3,
+    "correctIndex": 2,
     "explanationAr": "في التجربة الأصلية، استمر نحو 65% من المشاركين في توجيه «صدمات كهربائية» وهمية حتى أقصى جهد (450 فولت) تحت توجيه الباحث المرتدي لمعطف المختبر.",
     "explanationEn": "In the original study, roughly 65% of participants administered simulated shocks all the way to the maximum 450 volts when instructed by an authority figure in a lab coat."
   },
   {
-    "id": "psychology_medium_04",
+    "id": "psychology_easy_004",
     "categoryId": "psychology",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "questionType": "objective",
     "textAr": "في تجارب «سولومون آش» الكلاسيكية لمقارنة أطوال الخطوط، ما الظاهرة الاجتماعية التي أثبتها؟",
     "textEn": "In Solomon Asch's classic line-length comparison experiments, which social psychological phenomenon did he demonstrate?",
     "optionsAr": [
       "التفكير الجماعي في الأزمات السياسية",
       "الاستقطاب الجماعي عبر الإنترنت",
-      "الامتثال الاجتماعي (موافقة الفرد على إجابة خاطئة بوضوح لمسايرة إجماع المجموعة)",
-      "تأثير الندرة في قرارات الشراء"
+      "تأثير الندرة في قرارات الشراء",
+      "الامتثال الاجتماعي (موافقة الفرد على إجابة خاطئة بوضوح لمسايرة إجماع المجموعة)"
     ],
     "optionsEn": [
       "Groupthink during political crises",
       "Online group polarization",
-      "Social conformity—agreeing with an obviously wrong answer to align with group consensus",
-      "The scarcity effect in consumer decisions"
+      "The scarcity effect in consumer decisions",
+      "Social conformity—agreeing with an obviously wrong answer to align with group consensus"
     ],
-    "correctIndex": 2,
+    "correctIndex": 3,
     "explanationAr": "رغم وضوح الإجابة الصحيحة بالعين المجردة، امتثل نحو ثلاثة أرباع المشاركين مرة واحدة على الأقل لإجابة المجموعة الخاطئة تجنباً للشذوذ الاجتماعي.",
     "explanationEn": "Even though the correct line match was visually obvious, roughly three-quarters of participants conformed to the group's wrong answer at least once to avoid standing out."
   },
   {
-    "id": "psychology_medium_05",
+    "id": "psychology_easy_005",
     "categoryId": "psychology",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "questionType": "objective",
     "textAr": "ما هو «خطأ العزو الأساسي» (Fundamental Attribution Error)؟",
     "textEn": "What is the 'Fundamental Attribution Error'?",
     "optionsAr": [
-      "إلقاء اللوم دائماً على الظروف الخارجية عند تقييم الآخرين",
       "الميل إلى تفسير سلوك الآخرين بسماتهم الشخصية الثابتة وتجاهل العوامل الظرفية، بينما نبرر أخطاءنا بالظروف",
+      "إلقاء اللوم دائماً على الظروف الخارجية عند تقييم الآخرين",
       "نسيان مصدر المعلومة التي تعلمناها سابقاً",
       "تعميم تجربة سيئة واحدة على المستقبل كله"
     ],
     "optionsEn": [
-      "Always blaming external circumstances when judging other people",
       "Over-attributing others' behavior to their internal personality traits while underestimating situational factors",
+      "Always blaming external circumstances when judging other people",
       "Forgetting the source of a previously learned fact",
       "Generalizing one bad experience to the entire future"
     ],
-    "correctIndex": 1,
+    "correctIndex": 0,
     "explanationAr": "إذا تأخر زميلك تفترض سريعاً أنه «مهمل»، أما إذا تأخرت أنت فتُرجع الأمر إلى «ازدحام المرور»—هذا هو جوهر خطأ العزو الأساسي.",
     "explanationEn": "If a colleague arrives late, we assume they are 'irresponsible,' whereas if we are late, we blame 'heavy traffic'—a classic instance of the fundamental attribution error."
   },
   {
-    "id": "psychology_medium_06",
+    "id": "psychology_easy_006",
     "categoryId": "psychology",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "questionType": "objective",
     "textAr": "في الإشراط الإجرائي لـ«ب. ف. سكينر»، ما المقصود بدقة بـ«التعزيز السلبي» (Negative Reinforcement)؟",
     "textEn": "In B. F. Skinner's Operant Conditioning, what does 'Negative Reinforcement' accurately mean?",
     "optionsAr": [
-      "زيادة احتمالية تكرار سلوك ما عن طريق إزالة مثير مزعج أو غير مرغوب فيه",
       "معاقبة الشخص لإيقاف سلوك خاطئ",
+      "زيادة احتمالية تكرار سلوك ما عن طريق إزالة مثير مزعج أو غير مرغوب فيه",
       "تجاهل السلوك السلبي حتى يتلاشى تلقائياً",
       "منح مكافأة مالية لتشجيع سلوك إيجابي"
     ],
     "optionsEn": [
-      "Increasing the likelihood of a behavior by removing an unpleasant or aversive stimulus",
       "Punishing someone to stop an unwanted behavior",
+      "Increasing the likelihood of a behavior by removing an unpleasant or aversive stimulus",
       "Ignoring negative behavior until it fades away",
       "Giving a monetary reward to encourage good behavior"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanationAr": "كثيراً ما يُخلط بين التعزيز السلبي والعقاب؛ فالتعزيز دائماً «يقوّي» السلوك، مثل ربط حزام الأمان لإيقاف صوت التنبيه المزعج في السيارة.",
     "explanationEn": "Often confused with punishment, reinforcement always strengthens a behavior—such as fastening your seatbelt to stop the annoying warning chime."
   },
   {
-    "id": "psychology_medium_07",
+    "id": "psychology_easy_007",
     "categoryId": "psychology",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "questionType": "objective",
     "textAr": "في نظرية التطور المعرفي لجان بياجيه، في أي مرحلة يكتسب الرضيع مفهوم «ثبات الشيء» (إدراك أن الأشياء تستمر في الوجود حتى حين تختفي عن نظره)؟",
     "textEn": "In Jean Piaget's theory of cognitive development, during which stage do infants develop 'Object Permanence'—understanding that objects continue to exist even when out of sight?",
     "optionsAr": [
       "مرحلة العمليات المجردة",
       "مرحلة العمليات المادية",
-      "مرحلة ما قبل العمليات",
-      "المرحلة الحسية الحركية"
+      "المرحلة الحسية الحركية",
+      "مرحلة ما قبل العمليات"
     ],
     "optionsEn": [
       "Formal operational stage",
       "Concrete operational stage",
-      "Preoperational stage",
-      "Sensorimotor stage"
+      "Sensorimotor stage",
+      "Preoperational stage"
     ],
-    "correctIndex": 3,
+    "correctIndex": 2,
     "explanationAr": "يتطور مفهوم ثبات الشيء خلال المرحلة الحسية الحركية (من الولادة حتى قرابة السنتين)، وهو ما يفسر متعة الأطفال الرضع بلعبة «الاستغماية».",
     "explanationEn": "Object permanence emerges during the sensorimotor stage (birth to about age two), explaining why peek-a-boo delights infants so deeply."
   },
   {
-    "id": "psychology_medium_08",
+    "id": "psychology_easy_008",
     "categoryId": "psychology",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "questionType": "objective",
     "textAr": "وفقاً لنظرية الاحتمال (Prospect Theory) لدانيال كانيمان وعاموس تفيرسكي، ما الذي يصف ظاهرة «نفور الخسارة» (Loss Aversion)؟",
     "textEn": "According to Daniel Kahneman and Amos Tversky's Prospect Theory, what describes 'Loss Aversion'?",
     "optionsAr": [
       "أن البشر يفضلون المخاطرة دائماً عند تحقيق الأرباح",
       "أن الناس ينسون خسائرهم المالية بسرعة أكبر من أرباحهم",
-      "أن الألم النفسي الناتج عن خسارة مبلغ معين يكون أقوى بنحو الضعف من متعة ربح المبلغ نفسه",
-      "أن الخسارة الجماعية أشد إيلاماً من الخسارة الفردية"
+      "أن الخسارة الجماعية أشد إيلاماً من الخسارة الفردية",
+      "أن الألم النفسي الناتج عن خسارة مبلغ معين يكون أقوى بنحو الضعف من متعة ربح المبلغ نفسه"
     ],
     "optionsEn": [
       "Humans always prefer taking risks when facing potential gains",
       "People forget financial losses faster than they forget gains",
-      "The psychological pain of losing a given amount is roughly twice as intense as the pleasure of gaining the same amount",
-      "Group losses are always judged less harshly than personal losses"
+      "Group losses are always judged less harshly than personal losses",
+      "The psychological pain of losing a given amount is roughly twice as intense as the pleasure of gaining the same amount"
     ],
-    "correctIndex": 2,
+    "correctIndex": 3,
     "explanationAr": "يفسر نفور الخسارة لماذا يتمسك المستثمرون بأسهم خاسرة طويلاً ولماذا تؤثر صياغة العروض بصيغة «لا تفوّت الخسارة» بقوة أكبر من «اربح».",
     "explanationEn": "Loss aversion explains why investors hold onto losing stocks too long and why 'don't lose out' framing motivates behavior more strongly than equivalent gain framing."
   },
   {
-    "id": "psychology_medium_09",
+    "id": "psychology_easy_009",
     "categoryId": "psychology",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "questionType": "objective",
     "textAr": "لماذا يخاف كثير من الناس من حوادث الطيران أكثر من حوادث السيارات رغم أن الطيران أكثر أماناً إحصائياً؟ ما الاستدلال المعرفي المسؤول عن ذلك؟",
     "textEn": "Why do many people fear airplane crashes more than car accidents even though flying is statistically far safer? Which heuristic explains this?",
     "optionsAr": [
-      "استدلال التمثيل",
       "استدلال التوافر (Availability Heuristic)",
+      "استدلال التمثيل",
       "مغالطة المقامر",
       "تأثير التبرير الزائد"
     ],
     "optionsEn": [
-      "Representativeness Heuristic",
       "Availability Heuristic",
+      "Representativeness Heuristic",
       "Gambler's Fallacy",
       "Overjustification Effect"
     ],
-    "correctIndex": 1,
+    "correctIndex": 0,
     "explanationAr": "يجعلنا استدلال التوافر نحكم على احتمالية حدث ما بسهولة استدعاء أمثلة حية ومثيرة له من الذاكرة، وحوادث الطائرات تحظى بتغطية إعلامية درامية تبقى عالقة في الذهن.",
     "explanationEn": "The availability heuristic leads us to estimate probability by how effortlessly vivid examples come to mind—and plane crashes receive intense, memorable media coverage."
   },
   {
-    "id": "psychology_medium_10",
+    "id": "psychology_easy_010",
     "categoryId": "psychology",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "questionType": "objective",
     "textAr": "ماذا أثبتت تجربة «دمية بوبو» الشهيرة التي أجراها ألبرت باندورا في ستينيات القرن العشرين؟",
     "textEn": "What did Albert Bandura's famous 1960s 'Bobo Doll' experiment demonstrate?",
     "optionsAr": [
-      "أن الأطفال يتعلمون السلوك العدواني وغيره عبر الملاحظة وتقليد النماذج الاجتماعية دون الحاجة لتعزيز مباشر",
       "أن العدوانية صفة وراثية بحتة لا تتأثر بالبيئة",
+      "أن الأطفال يتعلمون السلوك العدواني وغيره عبر الملاحظة وتقليد النماذج الاجتماعية دون الحاجة لتعزيز مباشر",
       "أن اللعب بالدمى يقلل التوتر لدى الأطفال المراهقين",
       "أن العقاب البدني يمنع تقليد السلوك تماماً"
     ],
     "optionsEn": [
-      "That children acquire aggressive and social behaviors through observation and modeling without needing direct reinforcement",
       "That aggression is purely genetic and unaffected by environment",
+      "That children acquire aggressive and social behaviors through observation and modeling without needing direct reinforcement",
       "That playing with dolls lowers stress in adolescents",
       "That physical punishment completely eliminates imitation"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanationAr": "أظهرت التجربة أن الأطفال الذين شاهدوا بالغين يعتدون على الدمية قلّدوا السلوك العدواني نفسه بل وابتكروا طرقاً جديدة للعنف، مما أسس لنظرية التعلم الاجتماعي.",
     "explanationEn": "Children who watched adults strike the inflatable doll imitated the exact aggressive acts and even invented new ones, establishing Social Learning Theory."
   },
   {
-    "id": "psychology_medium_11",
+    "id": "psychology_easy_011",
     "categoryId": "psychology",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "questionType": "objective",
     "textAr": "ما الحالة النفسية التي وصفها باحثا علم النفس كلانس وإيمز بأنها شعور مزمن لدى أشخاص أكفاء بأن نجاحهم محض حظ وأنهم سيُنكشفون كمحتالين؟",
     "textEn": "What psychological pattern, first described by Pauline Clance and Suzanne Imes, involves competent individuals persistently fearing they will be exposed as frauds despite clear evidence of success?",
     "optionsAr": [
       "اضطراب التبدد الشخصي",
       "تأثير البندول العاطفي",
-      "عقدة التفوق التعويضية",
-      "متلازمة المحتال (Impostor Syndrome)"
+      "متلازمة المحتال (Impostor Syndrome)",
+      "عقدة التفوق التعويضية"
     ],
     "optionsEn": [
       "Depersonalization Disorder",
       "Emotional Pendulum Effect",
-      "Superiority Complex",
-      "Impostor Syndrome"
+      "Impostor Syndrome",
+      "Superiority Complex"
     ],
-    "correctIndex": 3,
+    "correctIndex": 2,
     "explanationAr": "تعكس متلازمة المحتال عجز الشخص عن استبطان إنجازاته الحقيقية، وتنتشر بشكل ملحوظ بين المنجزين والطلبة والمهنيين في البيئات التنافسية.",
     "explanationEn": "Impostor phenomenon reflects difficulty internalizing genuine accomplishments and is notably prevalent among high achievers in competitive environments."
   },
   {
-    "id": "psychology_medium_12",
+    "id": "psychology_easy_012",
     "categoryId": "psychology",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "questionType": "objective",
     "textAr": "ما الذي يصفه «تأثير زايغارنيك» (Zeigarnik Effect) في علم النفس المعرفي؟",
     "textEn": "What does the 'Zeigarnik Effect' describe in cognitive psychology?",
     "optionsAr": [
       "نسيان الأسماء فور سماعها لأول مرة",
       "تحسن الأداء الرياضي عند وجود جمهور",
-      "تذكر المهام المتقطعة أو غير المكتملة بشكل أفضل من المهام التي أُنجزت بالكامل",
-      "تغير نبرة الصوت عند الكذب"
+      "تغير نبرة الصوت عند الكذب",
+      "تذكر المهام المتقطعة أو غير المكتملة بشكل أفضل من المهام التي أُنجزت بالكامل"
     ],
     "optionsEn": [
       "Forgetting names immediately upon hearing them",
       "Improved athletic performance in front of an audience",
-      "Remembering interrupted or unfinished tasks better than completed ones",
-      "Vocal pitch shifts during deception"
+      "Vocal pitch shifts during deception",
+      "Remembering interrupted or unfinished tasks better than completed ones"
     ],
-    "correctIndex": 2,
+    "correctIndex": 3,
     "explanationAr": "لاحظت بلوما زايغارنيك أن النُدُل يتذكرون الطلبات غير المدفوعة بدقة مذهلة ثم ينسونها فور إغلاق الفاتورة، لأن المهام غير المكتملة تُبقي توتراً معرفياً نشطاً في الذاكرة.",
     "explanationEn": "Bluma Zeigarnik noticed waiters recalled unpaid orders effortlessly yet forgot them once paid—unfinished tasks maintain cognitive tension that keeps them active in memory."
   },
   {
-    "id": "psychology_medium_13",
-    "categoryId": "psychology",
-    "difficulty": "medium",
-    "questionType": "open",
-    "textAr": "نقع جميعاً أحياناً في «التنافر المعرفي» حين نبرّر سلوكاً نعرف أنه يخالف مبادئنا. ما أبرز سلوك أو عادة شائعة يبررها الناس لأنفسهم اليوم؟ وكيف يمكن للإنسان أن يضبط نفسه وهو يخدع ذاته؟",
-    "textEn": "We all experience cognitive dissonance when we rationalize actions that conflict with our values. What is a widespread habit or behavior people constantly justify today, and how can someone catch themselves self-rationalizing?",
-    "evaluationCriteria": [
-      {
-        "key": "clarity",
-        "labelAr": "وضوح الفكرة",
-        "labelEn": "Clarity",
-        "maxScore": 5
-      },
-      {
-        "key": "depth",
-        "labelAr": "العمق والصدق",
-        "labelEn": "Depth & Honesty",
-        "maxScore": 5
-      },
-      {
-        "key": "persuasion",
-        "labelAr": "قوة الإقناع والأسلوب",
-        "labelEn": "Persuasion & Style",
-        "maxScore": 5
-      }
-    ],
-    "explanationAr": "تُقيَّم الإجابة بناءً على دقة تشخيص التنافر المعرفي بجرأة وصدق، وتقديم وسيلة عملية لمراجعة الذات.",
-    "explanationEn": "Evaluated on an honest, sharp diagnosis of real-world rationalization and practical ways to cultivate self-accountability."
-  },
-  {
-    "id": "psychology_medium_14",
-    "categoryId": "psychology",
-    "difficulty": "medium",
-    "questionType": "open",
-    "textAr": "كيف تشكّل تجارب الأمان أو عدم الاستقرار العاطفي في الطفولة طريقة تعامل البالغين لاحقاً مع الثقة والخلاف والرفض في علاقاتهم؟ وهل يمكن تغيير نمط التعلق في الكبر؟",
-    "textEn": "How do early experiences of emotional safety or inconsistency quietly shape how adults handle trust, conflict, and rejection in relationships? Can attachment patterns genuinely change in adulthood?",
-    "evaluationCriteria": [
-      {
-        "key": "clarity",
-        "labelAr": "وضوح الفكرة",
-        "labelEn": "Clarity",
-        "maxScore": 5
-      },
-      {
-        "key": "depth",
-        "labelAr": "العمق والصدق",
-        "labelEn": "Depth & Honesty",
-        "maxScore": 5
-      },
-      {
-        "key": "persuasion",
-        "labelAr": "قوة الإقناع والأسلوب",
-        "labelEn": "Persuasion & Style",
-        "maxScore": 5
-      }
-    ],
-    "explanationAr": "تُقيَّم الإجابة بناءً على فهم متوازن لتأثير التنشئة المبكرة مع إبراز إمكانية الوعي والتغيير العلاجي والاختيار الواعي.",
-    "explanationEn": "Evaluated on a nuanced understanding of early attachment dynamics balanced with agency, self-awareness, and relational growth."
-  },
-  {
-    "id": "psychology_medium_15",
-    "categoryId": "psychology",
-    "difficulty": "medium",
-    "questionType": "open",
-    "textAr": "تذكّر موقفاً دفعك فيه ضغط المجموعة إلى الصمت أو الموافقة رغم قناعتك الداخلية بعكس ذلك. ما العوامل النفسية التي جعلت المخالفة صعبة، وما الذي يمنح الإنسان شجاعة الاختلاف؟",
-    "textEn": "Think of a moment when group pressure nudged you toward silence or agreement despite disagreeing inwardly. What psychological forces made dissenting hard, and what gives someone the courage to stand apart?",
-    "evaluationCriteria": [
-      {
-        "key": "clarity",
-        "labelAr": "وضوح الفكرة",
-        "labelEn": "Clarity",
-        "maxScore": 5
-      },
-      {
-        "key": "depth",
-        "labelAr": "العمق والصدق",
-        "labelEn": "Depth & Honesty",
-        "maxScore": 5
-      },
-      {
-        "key": "persuasion",
-        "labelAr": "قوة الإقناع والأسلوب",
-        "labelEn": "Persuasion & Style",
-        "maxScore": 5
-      }
-    ],
-    "explanationAr": "تُقيَّم الإجابة بناءً على تحليل الخوف من النبذ الاجتماعي والامتثال، مع الصدق الشخصي وعمق التفكير.",
-    "explanationEn": "Evaluated on insightful reflection about social belonging, fear of rejection, and authentic moral courage."
-  },
-  {
-    "id": "psychology_very_hard_01",
-    "categoryId": "psychology",
-    "difficulty": "very_hard",
-    "questionType": "objective",
-    "textAr": "في ورقته التاريخية عام 1956 «الرقم السحري سبعة، زائد أو ناقص اثنين»، ماذا اقترح جورج ميلر لتوسيع سعة الذاكرة قصيرة المدى؟",
-    "textEn": "In his landmark 1956 paper 'The Magical Number Seven, Plus or Minus Two', what mechanism did George A. Miller propose for overcoming the narrow capacity limit of short-term memory?",
-    "optionsAr": [
-      "التكرار الآلي السريع دون فهم المعنى",
-      "النوم المتقطع كل أربع ساعات",
-      "التجميع أو التحزيم المعرفي (Chunking) لدمج وحدات مفردة في وحدات ذات معنى",
-      "حفظ المعلومات بالاعتماد على الروائح فقط"
-    ],
-    "optionsEn": [
-      "Rote repetition without semantic comprehension",
-      "Polyphasic sleep every four hours",
-      "Chunking—grouping individual bits into larger meaningful units",
-      "Encoding memories strictly through olfactory cues"
-    ],
-    "correctIndex": 2,
-    "explanationAr": "بيّن ميلر أن سعة الذاكرة قصيرة المدى محدودة بنحو 7±2 «وحدة»، لكن عبر التحزيم (مثل تجميع أرقام الهاتف في مقاطع أو الحروف في كلمات) يمكننا حمل معلومات أضخم بكثير.",
-    "explanationEn": "Miller argued short-term memory holds roughly 7±2 'chunks,' so by recoding discrete elements into meaningful groups (like phone-number segments), we dramatically expand effective capacity."
-  },
-  {
-    "id": "psychology_very_hard_02",
-    "categoryId": "psychology",
-    "difficulty": "very_hard",
-    "questionType": "objective",
-    "textAr": "ما النتيجة المحورية لأبحاث عالمة النفس «إليزابيث لوفتوس» حول «تأثير المعلومات المضللة» وذكريات شهود العيان؟",
-    "textEn": "What is the central finding of psychologist Elizabeth Loftus's research on the 'Misinformation Effect' and eyewitness testimony?",
-    "optionsAr": [
-      "أن الذاكرة البشرية عملية «إعادة بناء» قابلة للتشكيل، ويمكن للأسئلة الإيحائية أو المعلومات اللاحقة زرع تفاصيل أو ذكريات زائفة بالكامل",
-      "أن الذاكرة تعمل ككاميرا فيديو تسجّل الأحداث بدقة دائمة ولا تتغير إلا بالشيخوخة",
-      "أن شهود العيان الواثقين جداً من شهادتهم يكونون دائماً على صواب",
-      "أن الذكريات الصادمة محصنة ضد أي تشويه لغوي"
-    ],
-    "optionsEn": [
-      "Human memory is reconstructive and malleable, so leading questions or post-event information can distort or even implant entirely false memories",
-      "Memory works like a video recorder whose files only degrade in old age",
-      "Highly confident eyewitnesses are reliably accurate",
-      "Traumatic memories are immune to post-event distortion"
-    ],
-    "correctIndex": 0,
-    "explanationAr": "في تجربتها الشهيرة عام 1974، أدى تغيير فعل واحد في السؤال («تحطمت» بدل «اصطدمت») إلى تغيير تقدير الشهود لسرعة السيارات بل وتذكرهم «زجاجاً مكسوراً» لم يكن موجوداً أصلاً.",
-    "explanationEn": "In her classic 1974 study, merely changing a verb from 'hit' to 'smashed' altered witnesses' speed estimates and even made them falsely remember broken glass that never existed."
-  },
-  {
-    "id": "psychology_very_hard_03",
-    "categoryId": "psychology",
-    "difficulty": "very_hard",
-    "questionType": "objective",
-    "textAr": "ما الظاهرة التي اكتشفها «مارتن سيليغمان» وستيفن ماير في أواخر الستينيات وأصبحت نموذجاً لفهم بعض أنماط الاكتئاب؟",
-    "textEn": "Which phenomenon, discovered by Martin Seligman and Steven Maier in the late 1960s, became an influential model for understanding aspects of depression?",
-    "optionsAr": [
-      "التأثير المتناقض للانتباه",
-      "الاستجابة المناعية الشرطية",
-      "الانحياز التفاؤلي المفرط",
-      "العجز المكتسب (Learned Helplessness)"
-    ],
-    "optionsEn": [
-      "Paradoxical attention effect",
-      "Conditioned immune suppression",
-      "Unrealistic optimism bias",
-      "Learned Helplessness"
-    ],
-    "correctIndex": 3,
-    "explanationAr": "عندما يتعرض الكائن لمثيرات مؤلمة لا يستطيع التحكم بها أو الهروب منها، يتعلم العجز فيتوقف لاحقاً عن محاولة الهرب حتى عندما تصبح النجاة متاحة بسهولة.",
-    "explanationEn": "After experiencing repeated inescapable aversive events, organisms can become passive and fail to escape even when control is later restored—though later neuroscience refined the mechanism as learning lack of control."
-  },
-  {
-    "id": "psychology_very_hard_04",
-    "categoryId": "psychology",
-    "difficulty": "very_hard",
-    "questionType": "objective",
-    "textAr": "في إجراء «الموقف الغريب» (Strange Situation) الذي صممته ماري أينسوورث استناداً لنظرية جون بولبي، ما السلوك الذي يميّز «التعلق الآمن» لدى الطفل الصغير؟",
-    "textEn": "In Mary Ainsworth's 'Strange Situation' procedure (building on John Bowlby's attachment theory), what behavior characterizes a securely attached toddler?",
-    "optionsAr": [
-      "عدم إظهار أي انزعاج عند مغادرة مقدم الرعاية وتجاهله تماماً عند عودته",
-      "استخدام مقدم الرعاية كقاعدة آمنة للاستكشاف، والانزعاج عند المغادرة، ثم الهدوء السريع والترحيب عند العودة",
-      "التعلق المفرط دون استكشاف الغرفة ورفض التهدئة بغضب عند عودة مقدم الرعاية",
-      "تفضيل الغريب بشكل كامل على مقدم الرعاية طوال الجلسة"
-    ],
-    "optionsEn": [
-      "Showing no distress upon separation and actively avoiding the caregiver upon reunion",
-      "Using the caregiver as a secure base to explore, showing distress at separation, and seeking comfort and calming readily upon reunion",
-      "Clinging without exploring and resisting comfort angrily upon reunion",
-      "Consistently preferring the stranger over the caregiver throughout"
-    ],
-    "correctIndex": 1,
-    "explanationAr": "يميّز التعلق الآمن ثقة الطفل بتوفر مقدم الرعاية واستجابته، مما يمنحه الأمان للاستكشاف والقدرة على التهدئة عند لمّ الشمل، بخلاف النمط التجنبي أو القلق المقاوم.",
-    "explanationEn": "Securely attached children trust their caregiver's responsiveness, exploring confidently and being readily soothed upon reunion—distinct from avoidant or anxious-ambivalent patterns."
-  },
-  {
-    "id": "psychology_very_hard_05",
-    "categoryId": "psychology",
-    "difficulty": "very_hard",
-    "questionType": "objective",
-    "textAr": "في المسألة الشهيرة لـ«ليندا موظفة البنك» التي طرحها تفيرسكي وكانيمان (1983)، ما المغالطة المنطقية الإحصائية التي يقع فيها أغلب الناس؟",
-    "textEn": "In Tversky and Kahneman's famous 1983 'Linda the bank teller' problem, which probabilistic fallacy do most people commit?",
-    "optionsAr": [
-      "مغالطة الرجل القش",
-      "مغالطة التعميم المتسرع",
-      "مغالطة الاقتران (Conjunction Fallacy): الحكم بأن اجتماع صفتين معاً أكثر احتمالاً من وجود صفة واحدة منهما فقط",
-      "مغالطة التراجع نحو المتوسط"
-    ],
-    "optionsEn": [
-      "Straw Man Fallacy",
-      "Hasty Generalization",
-      "Conjunction Fallacy: judging two combined conditions as more probable than a single one of them alone",
-      "Regression to the Mean Fallacy"
-    ],
-    "correctIndex": 2,
-    "explanationAr": "رغم أنه رياضياً يستحيل أن يكون احتمال (A و B معاً) أكبر من احتمال (A وحده)، يختار معظم الناس أن ليندا «موظفة بنك وناشطة نسوية» أكثر احتمالاً من كونها «موظفة بنك» فقط بسبب استدلال التمثيل.",
-    "explanationEn": "Mathematically, the probability of two events occurring together can never exceed the probability of either alone, yet representativeness leads most people to judge 'bank teller AND feminist' more likely than 'bank teller'."
-  },
-  {
-    "id": "psychology_very_hard_06",
-    "categoryId": "psychology",
-    "difficulty": "very_hard",
-    "questionType": "objective",
-    "textAr": "ما التمييز الجوهري الذي قدّمه عالم النفس المعرفي «إنديل تولفينغ» داخل الذاكرة الصريحة طويلة المدى؟",
-    "textEn": "What foundational distinction within explicit long-term memory was introduced by cognitive psychologist Endel Tulving?",
-    "optionsAr": [
-      "التمييز بين الذاكرة العرضية للأحداث الشخصية (Episodic) والذاكرة الدلالية للحقائق العامة (Semantic)",
-      "التمييز بين الذاكرة العضلية والذاكرة البصرية",
-      "التمييز بين الذاكرة السمعية والذاكرة اللفظية",
-      "التمييز بين التذكر الواعي والتنويم المغناطيسي"
-    ],
-    "optionsEn": [
-      "The distinction between Episodic memory (autobiographical events) and Semantic memory (general world knowledge)",
-      "The distinction between muscle memory and visual memory",
-      "The distinction between auditory and verbal memory",
-      "The distinction between conscious recall and hypnosis"
-    ],
-    "correctIndex": 0,
-    "explanationAr": "تتيح الذاكرة العرضية «السفر الزمني الذهني» لاسترجاع تجربة شخصية بزمانها ومكانها، بينما تخزن الذاكرة الدلالية المعرفة العامة (مثل عاصمة بلد) دون الحاجة لتذكر متى تعلمتها.",
-    "explanationEn": "Episodic memory enables 'mental time travel' to specific personal experiences, whereas semantic memory stores general facts independent of when and where they were learned."
-  },
-  {
-    "id": "psychology_very_hard_07",
-    "categoryId": "psychology",
-    "difficulty": "very_hard",
-    "questionType": "objective",
-    "textAr": "ماذا خلص إليه ريتشارد نيسبيت وتيموثي ويلسون في دراستهما الشهيرة عام 1977 «نخبر أكثر مما نعرف» (Telling More Than We Can Know)؟",
-    "textEn": "What did Richard Nisbett and Timothy Wilson conclude in their classic 1977 paper 'Telling More Than We Can Know'?",
-    "optionsAr": [
-      "أن الاستبطان الذاتي يعطي تقريراً دقيقاً دائماً عن أسباب قراراتنا",
-      "أن البشر لا يستطيعون التعبير لغوياً عن مشاعرهم الأولية",
-      "أن الوعي البشري يراقب كل العمليات العصبية لحظة بلحظة",
-      "أن وصولنا الاستبطاني للعمليات المعرفية العليا محدود، وغالباً ما نختلق أسباباً منطقية بعدية لتبرير اختياراتنا اللاواعية"
-    ],
-    "optionsEn": [
-      "Introspection reliably reports the true causes of our decisions",
-      "Humans cannot verbally express basic emotions",
-      "Consciousness monitors all neural processing in real time",
-      "Introspective access to higher cognitive processes is limited, so people frequently confabulate plausible after-the-fact reasons for unconscious choices"
-    ],
-    "correctIndex": 3,
-    "explanationAr": "في تجربتهم على الجوارب المتطابقة، فضّل المشاركون الجورب الأيمن بنسبة ساحقة (تأثير الموضع) ثم برروا اختيارهم باختلاق فروق غير موجودة في النعومة والجودة، رافضين تصديق أن الموضع هو السبب.",
-    "explanationEn": "In their identical-stockings study, participants overwhelmingly chose the rightmost pair (position effect) yet confidently invented nonexistent differences in texture and quality to explain why."
-  },
-  {
-    "id": "psychology_very_hard_08",
-    "categoryId": "psychology",
-    "difficulty": "very_hard",
-    "questionType": "objective",
-    "textAr": "ما الذي أثبته «روبرت زايونك» حول «تأثير التعرض المجرد» (Mere Exposure Effect)؟",
-    "textEn": "What did Robert Zajonc demonstrate regarding the 'Mere Exposure Effect'?",
-    "optionsAr": [
-      "أن التعرض المتكرر لأي مثير يسبب الملل الفوري والنفور",
-      "أن تكرار التعرض لمثير محايد يزيد تفضيلنا العاطفي له تلقائياً حتى لو كان التعرض خاطفاً دون إدراك واعٍ",
-      "أن المعالجة المعرفية الواعية تسبق دائماً أي استجابة عاطفية",
-      "أن التفضيل الجمالي يتحدد بالوراثة الثقافية وحدها"
-    ],
-    "optionsEn": [
-      "Repeated exposure to any stimulus immediately triggers boredom and aversion",
-      "Repeated exposure to a neutral stimulus increases our liking for it even when exposure occurs subliminally without conscious recognition",
-      "Conscious cognitive appraisal always precedes affective reactions",
-      "Aesthetic preferences are fixed strictly by cultural inheritance"
-    ],
-    "correctIndex": 1,
-    "explanationAr": "أظهر زايونك أن الألفة وحدها تولّد ألفة وجدانية («التفضيلات لا تحتاج إلى استدلالات»)، وحتى عند عرض رموز لأجزاء من الثانية بحيث لا يتعرف عليها المشاركون، فإنهم يفضلونها لاحقاً.",
-    "explanationEn": "Zajonc showed that familiarity alone breeds liking ('preferences need no inferences')—even when stimuli are flashed too briefly for conscious recognition, people later rate them more favorably."
-  },
-  {
-    "id": "psychology_very_hard_09",
-    "categoryId": "psychology",
-    "difficulty": "very_hard",
-    "questionType": "objective",
-    "textAr": "في «جدل الشخص مقابل الموقف» (Person–Situation Debate)، ماذا أضاف نموذج «والتر ميشيل» (نظام الشخصية المعرفي–الوجداني CAPS) لفهم ثبات الشخصية؟",
-    "textEn": "In the 'Person–Situation Debate', what did Walter Mischel's Cognitive-Affective Personality System (CAPS) contribute to understanding personality consistency?",
-    "optionsAr": [
-      "أن سمات الشخصية ثابتة مطلقاً ولا تتأثر بسياق الموقف",
-      "أن الشخصية وهم كامل ولا يوجد أي ثبات في سلوك الإنسان",
-      "أن ثبات الشخصية يظهر في «توقيعات سلوكية» من نمط (إذا حدث الموقف س ← أتصرف بالطريقة ص) وليس مجرد متوسط سلوكي أعمى للسياق",
-      "أن اختبار المارشميلو وحده يحدد الذكاء المستقبلي بدقة تامة"
-    ],
-    "optionsEn": [
-      "Personality traits are rigidly uniform regardless of situational context",
-      "Personality is an illusion with zero behavioral consistency",
-      "Consistency appears in stable 'if–then' behavioral signatures across specific contexts rather than context-blind trait averages",
-      "The Marshmallow Test alone predicts adult IQ with total precision"
-    ],
-    "correctIndex": 2,
-    "explanationAr": "أوضح ميشيل أن شخصاً قد يكون خجولاً مع الرؤساء وجريئاً مع الأصدقاء؛ فالشخصية الحقيقية تكمن في النمط المنتظم لكيفية تفاعل الفرد مع مواقف محددة.",
-    "explanationEn": "Mischel showed a person may be shy with authority figures yet bold with peers—true personality stability lies in predictable 'if–then' situation-behavior profiles."
-  },
-  {
-    "id": "psychology_very_hard_10",
-    "categoryId": "psychology",
-    "difficulty": "very_hard",
-    "questionType": "objective",
-    "textAr": "لماذا أصبحت نظرية «استنزاف الأنا» (Ego Depletion — اعتبار قوة الإرادة كعضلة تنفد سريعاً مع انخفاض الغلوكوز) حالة مرجعية شهيرة في «أزمة التكرار» في علم النفس الحديث؟",
-    "textEn": "Why did the classic 'Ego Depletion' model (treating willpower as a limited glucose-dependent muscle) become a landmark case in modern psychology's 'Replication Crisis'?",
-    "optionsAr": [
-      "لأن محاولات تكرار مسجّلة مسبقاً واسعة النطاق (متعددة المختبرات) أظهرت أن حجم التأثير ضئيل جداً أو قريب من الصفر مقارنة بالدراسات المبكرة الصغيرة",
-      "لأن التجربة أُلغيت بسبب خطورتها الأخلاقية الشديدة",
-      "لأنها أثبتت أن الغلوكوز يرفع معدل الذكاء بنسبة 50%",
-      "لأن باحثيها رفضوا نشرها في المجلات العلمية أصلاً"
-    ],
-    "optionsEn": [
-      "Because large-scale preregistered multi-lab replications found the effect size to be tiny or near zero compared with early small-sample studies",
-      "Because the protocol was banned for severe ethical harm",
-      "Because it proved glucose raises IQ by 50%",
-      "Because its original authors never published it in peer-reviewed journals"
-    ],
-    "correctIndex": 0,
-    "explanationAr": "كشفت مراجعة 2016 واسعة النطاق (Hagger et al.) وغيرها عن أثر تحيز النشر والعينات الصغيرة، مما دفع علم النفس نحو العلم المفتوح والتسجيل المسبق للتجارب ومفاهيم أعمق حول الدافعية والتعب الذهني.",
-    "explanationEn": "Large-scale 2016 multi-lab replications (Hagger et al.) exposed publication bias and underpowered designs, catalyzing Open Science reforms and newer motivational accounts of mental fatigue."
-  },
-  {
-    "id": "psychology_very_hard_11",
-    "categoryId": "psychology",
-    "difficulty": "very_hard",
-    "questionType": "objective",
-    "textAr": "ما المقصود بـ«منطقة النمو القريب» (Zone of Proximal Development) في نظرية النمو الاجتماعي الثقافي لـ«ليف فيغوتسكي»؟",
-    "textEn": "What is the 'Zone of Proximal Development' (ZPD) in Lev Vygotsky's sociocultural theory of cognitive development?",
-    "optionsAr": [
-      "الفترة العمرية الحرجة التي يتوقف بعدها تعلم اللغات",
-      "المنطقة الدماغية المسؤولة عن التعاطف الحركي",
-      "المسافة المكانية المثالية بين المعلم والطالب داخل الصف",
-      "الفجوة بين ما يستطيع المتعلم إنجازه بمفرده وما يستطيع إنجازه بتوجيه ودعم (سقالات) من شخص أكثر خبرة"
-    ],
-    "optionsEn": [
-      "The critical age window after which language acquisition stops",
-      "The brain region responsible for motor empathy",
-      "The optimal physical seating distance between teacher and student",
-      "The gap between what a learner can accomplish independently and what they can achieve with guided support (scaffolding) from a more knowledgeable other"
-    ],
-    "correctIndex": 3,
-    "explanationAr": "على عكس تركيز بياجيه على الاكتشاف الفردي، شدّد فيغوتسكي على أن التفاعل الاجتماعي واللغة والدعم المرحلي المتدرج هي المحرك الأساسي لتطور الوظائف العقلية العليا.",
-    "explanationEn": "Complementing Piaget's focus on solitary exploration, Vygotsky emphasized that social interaction, language, and temporary scaffolding drive higher cognitive development."
-  },
-  {
-    "id": "psychology_very_hard_12",
-    "categoryId": "psychology",
-    "difficulty": "very_hard",
-    "questionType": "objective",
-    "textAr": "ما الجوهر الأساسي لـ«فرضية العلامات الجسدية» (Somatic Marker Hypothesis) التي طرحها عالم الأعصاب أنطونيو داماسيو في كتابه «خطأ ديكارت»؟",
-    "textEn": "What is the core claim of neuroscientist Antonio Damasio's 'Somatic Marker Hypothesis' presented in 'Descartes' Error'?",
-    "optionsAr": [
-      "أن العقلانية الخالصة تتطلب تعطيل المشاعر الجسدية بالكامل",
-      "أن الإشارات الانفعالية الجسدية ضرورية لتوجيه اتخاذ القرار العقلاني الفعّال، وتلف مناطق معالجتها في القشرة الجبهية يشلّ القدرة على الاختيار العملي",
-      "أن جميع الأمراض النفسية ناجمة عن إصابات في الحبل الشوكي",
-      "أن تعابير الوجه لا علاقة لها بالحالة الانفعالية الداخلية"
-    ],
-    "optionsEn": [
-      "Pure rationality requires completely switching off bodily emotions",
-      "Emotionally linked bodily signals are essential for guiding rational decision-making, and damage to ventromedial prefrontal regions impairs practical choices despite intact logic",
-      "All mental disorders originate from spinal cord injuries",
-      "Facial expressions bear no link to internal emotional states"
-    ],
-    "correctIndex": 1,
-    "explanationAr": "أظهر داماسيو عبر مرضى تلف القشرة الجبهية البطنية الإنسية أنهم يحتفظون بالمنطق النظري لكنهم ينهارون في القرارات اليومية والمالية (كمهمة أيوا للمقامرة) لفقدانهم «البوصلة العاطفية الجسدية».",
-    "explanationEn": "Damasio showed that patients with ventromedial prefrontal cortex damage retain abstract intelligence yet make disastrous real-life and gambling-task decisions because they lack emotional bodily guidance."
-  },
-  {
-    "id": "psychology_very_hard_13",
-    "categoryId": "psychology",
-    "difficulty": "very_hard",
-    "questionType": "open",
-    "textAr": "إذا كانت الذاكرة البشرية ليست تسجيلاً ثابتاً بل «قصة نعيد كتابتها وتعديلها» في كل مرة نستدعيها، فإلى أي مدى يمكننا الوثوق بالسردية التي نحكيها عن أنفسنا وهويتنا؟",
-    "textEn": "Since human memory is not a fixed recording but a story subtly rewritten every time we recall it, how much can we trust the personal narrative we tell ourselves about who we are?",
-    "evaluationCriteria": [
-      {
-        "key": "clarity",
-        "labelAr": "وضوح الفكرة",
-        "labelEn": "Clarity",
-        "maxScore": 5
-      },
-      {
-        "key": "depth",
-        "labelAr": "العمق والصدق",
-        "labelEn": "Depth & Honesty",
-        "maxScore": 5
-      },
-      {
-        "key": "persuasion",
-        "labelAr": "قوة الإقناع والأسلوب",
-        "labelEn": "Persuasion & Style",
-        "maxScore": 5
-      }
-    ],
-    "explanationAr": "تُقيَّم الإجابة بناءً على عمق استيعاب طبيعة الذاكرة التكوينية والتوازن بين الشك الصحي وتماسك الهوية السردية.",
-    "explanationEn": "Evaluated on deep engagement with reconstructive memory and balancing healthy epistemic humility with narrative identity."
-  },
-  {
-    "id": "psychology_very_hard_14",
-    "categoryId": "psychology",
-    "difficulty": "very_hard",
-    "questionType": "open",
-    "textAr": "هل وجود قدر محدود من «الأوهام الإيجابية» وآليات الدفاع النفسية ضروري لصحة الإنسان ومرونته أمام الصدمات، أم أن المواجهة الصارمة مع الحقيقة النفسية العارية هي الأفضل دائماً؟",
-    "textEn": "Is a modest degree of positive illusion and psychological defense mechanisms healthy for resilience, or is unflinching, brutal self-honesty always better?",
-    "evaluationCriteria": [
-      {
-        "key": "clarity",
-        "labelAr": "وضوح الفكرة",
-        "labelEn": "Clarity",
-        "maxScore": 5
-      },
-      {
-        "key": "depth",
-        "labelAr": "العمق والصدق",
-        "labelEn": "Depth & Honesty",
-        "maxScore": 5
-      },
-      {
-        "key": "persuasion",
-        "labelAr": "قوة الإقناع والأسلوب",
-        "labelEn": "Persuasion & Style",
-        "maxScore": 5
-      }
-    ],
-    "explanationAr": "تُقيَّم الإجابة بناءً على التمييز الدقيق بين التكيّف الوقائي الصحي والإنكار المدمّر، وتقديم موقف نفسي ناضج.",
-    "explanationEn": "Evaluated on distinguishing adaptive coping from destructive denial and arguing a psychologically mature perspective."
-  },
-  {
-    "id": "psychology_very_hard_15",
-    "categoryId": "psychology",
-    "difficulty": "very_hard",
-    "questionType": "open",
-    "textAr": "تعتمد المنصات الرقمية الحديثة على آليات «المكافأة المتقطعة غير المتوقعة» والمقارنة الاجتماعية المستمرة. كيف يعيد هذا التصميم النفسي تشكيل مفهوم الملل والتركيز العميق وتقدير الذات لدى جيلنا؟",
-    "textEn": "Modern digital platforms harness intermittent variable rewards and constant social comparison. How is this psychological architecture reshaping boredom, deep focus, and self-worth in our generation?",
-    "evaluationCriteria": [
-      {
-        "key": "clarity",
-        "labelAr": "وضوح الفكرة",
-        "labelEn": "Clarity",
-        "maxScore": 5
-      },
-      {
-        "key": "depth",
-        "labelAr": "العمق والصدق",
-        "labelEn": "Depth & Honesty",
-        "maxScore": 5
-      },
-      {
-        "key": "persuasion",
-        "labelAr": "قوة الإقناع والأسلوب",
-        "labelEn": "Persuasion & Style",
-        "maxScore": 5
-      }
-    ],
-    "explanationAr": "تُقيَّم الإجابة بناءً على التحليل النفسي العميق لدوائر الدوبامين والانتباه، وتقديم رؤية نقدية متوازنة بعيداً عن الكليشيهات.",
-    "explanationEn": "Evaluated on sharp psychological analysis of attention economics, reward loops, and self-esteem beyond surface clichés."
-  },
-  {
-    "id": "psychology_easy_16",
+    "id": "psychology_easy_013",
     "categoryId": "psychology",
     "difficulty": "easy",
-    "questionType": "objective",
-    "textAr": "من هو عالم النفس الاجتماعي الذي قاد «تجربة سجن ستانفورد» الشهيرة عام 1971 لدراسة أثر الأدوار الاجتماعية والسلطة على السلوك؟",
-    "textEn": "Which social psychologist led the famous 1971 'Stanford Prison Experiment' to study the psychological effects of perceived power and social roles?",
-    "optionsAr": [
-      "ستانلي ميلغرام",
-      "سولومون آش",
-      "فيليب زيمباردو",
-      "ب. ف. سكينر"
-    ],
-    "optionsEn": [
-      "Stanley Milgram",
-      "Solomon Asch",
-      "Philip Zimbardo",
-      "B. F. Skinner"
-    ],
-    "correctIndex": 2,
-    "explanationAr": "أجرى فيليب زيمباردو تجربة سجن ستانفورد التي أوقفت بعد ستة أيام فقط بعدما أظهر المشاركون في دور الحراس سلوكاً متسلطاً سريعاً تجاه من أدّوا دور السجناء.",
-    "explanationEn": "Philip Zimbardo conducted the Stanford Prison Experiment, which was halted after just six days as participants assigned as guards rapidly exhibited authoritarian behavior."
-  },
-  {
-    "id": "psychology_easy_17",
-    "categoryId": "psychology",
-    "difficulty": "easy",
-    "questionType": "objective",
-    "textAr": "ما المقصود بـ«انحياز الإرساء» (Anchoring Bias) في علم النفس المعرفي واتخاذ القرار؟",
-    "textEn": "What is 'Anchoring Bias' in cognitive psychology and decision-making?",
-    "optionsAr": [
-      "الاعتماد المفرط على أول معلومة أو رقم نتلقاه كنقطة مرجعية عند إصدار أحكام أو تقديرات لاحقة",
-      "تذكّر آخر عنصر في قائمة بشكل أفضل من بقية العناصر",
-      "تجنب اتخاذ أي قرار عند وجود أكثر من خيارين متاحين",
-      "الميل إلى لوم الظروف الخارجية عند الفشل ونسب النجاح إلى القدرات الذاتية"
-    ],
-    "optionsEn": [
-      "Relying too heavily on the first piece of information or number encountered as a reference point for subsequent judgments",
-      "Remembering the last item in a list better than earlier items",
-      "Avoiding making any decision whenever more than two options are available",
-      "Blaming external circumstances for failure while crediting oneself for success"
-    ],
-    "correctIndex": 0,
-    "explanationAr": "يؤدي انحياز الإرساء إلى تقييد تقديراتنا اللاحقة حول الرقم أو السعر الأول المعروض، حتى لو كان ذلك الرقم اعتباطياً أو غير ذي صلة.",
-    "explanationEn": "Anchoring bias causes subsequent estimates or judgments to stay disproportionately close to an initial value or price, even when that anchor is arbitrary."
-  },
-  {
-    "id": "psychology_easy_18",
-    "categoryId": "psychology",
-    "difficulty": "easy",
-    "questionType": "objective",
-    "textAr": "ما اسم الاختبار النفسي الإسقاطي الشهير الذي يعتمد على عرض عشر بطاقات تحتوي على «بقع حبر متماثلة» لتحليل الشخصية والأداء الانفعالي؟",
-    "textEn": "What is the name of the famous projective psychological test that presents ten symmetrical inkblot cards to assess personality and emotional functioning?",
-    "optionsAr": [
-      "اختبار ستانفورد–بينيه",
-      "مقياس وكسلر للذكاء",
-      "اختبار مينيسوتا متعدد الأوجه",
-      "اختبار رورشاخ"
-    ],
-    "optionsEn": [
-      "Stanford–Binet Test",
-      "Wechsler Intelligence Scale",
-      "MMPI",
-      "Rorschach Test"
-    ],
-    "correctIndex": 3,
-    "explanationAr": "طوّر الطبيب النفسي السويسري هيرمان رورشاخ هذا الاختبار عام 1921، حيث يكشف تفسير الفرد لبقع الحبر الغامضة عن أنماط إدراكه وانفعالاته.",
-    "explanationEn": "Developed by Swiss psychiatrist Hermann Rorschach in 1921, the test analyzes how individuals perceive and interpret ambiguous symmetrical inkblots."
-  },
-  {
-    "id": "psychology_easy_19",
-    "categoryId": "psychology",
-    "difficulty": "easy",
-    "questionType": "objective",
-    "textAr": "ماذا أثبتت تجارب «هاري هارلو» الشهيرة في خمسينيات القرن العشرين على صغار قرود المكاك مع «الأم السلكية» و«الأم القماشية»؟",
-    "textEn": "What did Harry Harlow's famous 1950s experiments with infant rhesus monkeys and wire vs. cloth surrogate mothers demonstrate?",
-    "optionsAr": [
-      "أن التعلق العاطفي ينشأ حصراً بسبب تقديم الطعام وإشباع الجوع",
-      "أن الحاجة إلى الدفء العاطفي و«الراحة بالملامسة» تفوق أهمية مجرد الإطعام في بناء التعلق",
-      "أن القرود الصغيرة لا تميّز بين الأجسام الجامدة والأم الحقيقية",
-      "أن العزلة الاجتماعية المبكرة لا تترك أثراً طويل الأمد على السلوك"
-    ],
-    "optionsEn": [
-      "Attachment forms exclusively through feeding and hunger reduction",
-      "Emotional warmth and 'contact comfort' matter more than feeding alone in forming attachment",
-      "Infant monkeys cannot distinguish inanimate objects from real mothers",
-      "Early social isolation leaves no long-term behavioral impact"
-    ],
-    "correctIndex": 1,
-    "explanationAr": "فضّلت صغار القرود الالتصاق بالأم القماشية الناعمة حتى عندما كانت الأم السلكية هي التي تحمل زجاجة الحليب، ما هزّ النظريات السلوكية التي اختزلت التعلق في الغذاء.",
-    "explanationEn": "Infant monkeys overwhelmingly clung to the soft cloth surrogate even when only the wire surrogate held the milk bottle, overturning views that reduced attachment to feeding."
-  },
-  {
-    "id": "psychology_easy_20",
-    "categoryId": "psychology",
-    "difficulty": "easy",
-    "questionType": "objective",
-    "textAr": "في علم النفس المعرفي، ما الذي يوضحه «تأثير ستروب» (Stroop Effect) عند مطالبة شخص بتسمية لون الحبر الذي كُتبت به كلمة «أحمر» باللون الأزرق؟",
-    "textEn": "In cognitive psychology, what does the 'Stroop Effect' demonstrate when someone tries to name the ink color of the word 'RED' printed in blue ink?",
-    "optionsAr": [
-      "ضعف القدرة على تمييز الألوان الأساسية تحت الضوء الصناعي",
-      "فقدان الذاكرة قصيرة المدى عند رؤية الكلمات الملونة",
-      "تباطؤ الاستجابة بسبب التداخل بين القراءة التلقائية والانتباه الإرادي المطلوب لتسمية اللون",
-      "تفوّق النصف الأيمن من الدماغ على النصف الأيسر في جميع المهام اللغوية"
-    ],
-    "optionsEn": [
-      "Inability to distinguish primary colors under artificial light",
-      "Short-term memory loss when reading colored words",
-      "Delayed reaction time caused by interference between automatic reading and controlled color naming",
-      "Complete dominance of the right hemisphere over the left in all linguistic tasks"
-    ],
-    "correctIndex": 2,
-    "explanationAr": "اكتشف جون ريدلي ستروب عام 1935 أن القراءة تصبح عملية تلقائية يصعب كبحها، مما يبطئ تسمية لون الحبر حين يتعارض مع معنى الكلمة.",
-    "explanationEn": "Discovered by John Ridley Stroop in 1935, the effect shows that skilled reading is so automatic that it interferes with deliberately naming an incongruent ink color."
-  },
-  {
-    "id": "psychology_medium_16",
-    "categoryId": "psychology",
-    "difficulty": "medium",
     "questionType": "objective",
     "textAr": "ما الظاهرة النفسية التربوية التي أثبتها روبرت روزنتال ولينور جاكوبسون عام 1968 وعُرفت باسم «تأثير بيجماليون»؟",
     "textEn": "What psychological phenomenon did Robert Rosenthal and Lenore Jacobson demonstrate in 1968, known as the 'Pygmalion Effect'?",
     "optionsAr": [
-      "تراجع أداء الطلاب عند شعورهم بالمراقبة داخل قاعة الامتحان",
       "تحسّن الأداء الفعلي للأفراد عندما يحمل المعلمون أو القادة توقعات إيجابية عالية تجاههم",
+      "تراجع أداء الطلاب عند شعورهم بالمراقبة داخل قاعة الامتحان",
       "تأثر الذاكرة الطفولية بالقصص الأسطورية والخيالية",
       "زيادة العدوانية عند التنافس الفردي على الموارد المحدودة"
     ],
     "optionsEn": [
-      "Students performing worse when watched during an exam",
       "Higher expectations placed on individuals (such as students) leading to measurable improvements in their actual performance",
+      "Students performing worse when watched during an exam",
       "Childhood memory distortion caused by myths and stories",
       "Increased aggression during individual competition for scarce resources"
     ],
-    "correctIndex": 1,
+    "correctIndex": 0,
     "explanationAr": "في تجربة مدرسة «أوك»، أُخبر المعلمون أن طلاباً مختارين عشوائياً يتمتعون بقدرات واعدة، فحقق هؤلاء الطلاب بالفعل تقدماً ملحوظاً بفعل «النبوءة ذاتية التحقق».",
     "explanationEn": "In the Oak School study, teachers told that randomly selected students were 'intellectual bloomers' unconsciously provided richer support, producing real academic gains via self-fulfilling prophecy."
   },
   {
-    "id": "psychology_medium_17",
+    "id": "psychology_easy_014",
     "categoryId": "psychology",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "questionType": "objective",
     "textAr": "في «تجربة كهف اللصوص» الشهيرة التي أجراها مظفر شريف عام 1954 على مجموعتين من الفتيان في مخيم صيفي، ما العامل الحاسم الذي نجح في إزالة العداء بين المجموعتين؟",
     "textEn": "In Muzafer Sherif's famous 1954 'Robbers Cave Experiment' with two groups of boys at a summer camp, what decisive factor successfully reduced hostility between the rival groups?",
     "optionsAr": [
-      "العمل التعاوني المشترك نحو «أهداف عليا مشتركة» لا يمكن لأي مجموعة إنجازها بمفردها",
       "مجرد جمع المجموعتين في قاعة طعام واحدة ومشاهدة الأفلام معاً",
+      "العمل التعاوني المشترك نحو «أهداف عليا مشتركة» لا يمكن لأي مجموعة إنجازها بمفردها",
       "فرض عقوبات صارمة ومنع التواصل اللفظي بين أفراد المجموعتين",
       "توزيع جوائز مالية متساوية على الفائزين في المسابقات التنافسية"
     ],
     "optionsEn": [
-      "Cooperative work toward 'superordinate goals' that neither group could achieve alone",
       "Merely placing both groups in the same dining hall and movie nights",
+      "Cooperative work toward 'superordinate goals' that neither group could achieve alone",
       "Imposing strict punishments and banning verbal contact",
       "Awarding equal cash prizes to winners of competitive tournaments"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanationAr": "أثبت مظفر شريف أن الاحتكاك وحده لم يزِل التحيز بعد التنافس، بينما أدى التعاون لتحقيق أهداف مشتركة ملحّة (كإصلاح خزان المياه المشترك) إلى ذوبان العداء بين المجموعتين.",
     "explanationEn": "Sherif showed that mere contact failed to reduce intergroup hostility, whereas cooperating on urgent superordinate goals (like fixing the shared water supply) steadily dissolved conflict."
   },
   {
-    "id": "psychology_medium_18",
+    "id": "psychology_easy_015",
     "categoryId": "psychology",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "questionType": "objective",
     "textAr": "في علم النفس العصبي، أي اضطراب لغوي ينتج عادةً عن تلف «منطقة بروكا» في الفص الجبهي الأيسر من الدماغ؟",
     "textEn": "In neuropsychology, which specific language disorder typically results from damage to 'Broca's area' in the left frontal lobe?",
     "optionsAr": [
       "فقدان القدرة على التعرف على الوجوه المألوفة مع سلامة البصر",
       "كلام سلس وسريع لكنه فارغ من المعنى مع عجز شديد عن فهم كلام الآخرين",
-      "عدم القدرة على القراءة الصامتة مع بقاء الكلام التلقائي طبيعياً تماماً",
-      "الحبسة التعبيرية؛ حيث يصبح إنتاج الكلام بطيئاً ومتقطعاً وشاقاً بينما يبقى فهم اللغة سليماً إلى حد كبير"
+      "الحبسة التعبيرية؛ حيث يصبح إنتاج الكلام بطيئاً ومتقطعاً وشاقاً بينما يبقى فهم اللغة سليماً إلى حد كبير",
+      "عدم القدرة على القراءة الصامتة مع بقاء الكلام التلقائي طبيعياً تماماً"
     ],
     "optionsEn": [
       "Inability to recognize familiar faces despite intact vision",
       "Fluent, rapid speech lacking meaning paired with severe comprehension deficits",
-      "Inability to read silently while spontaneous speech stays completely intact",
-      "Expressive (non-fluent) aphasia, where speech production becomes slow and effortful while comprehension remains largely intact"
+      "Expressive (non-fluent) aphasia, where speech production becomes slow and effortful while comprehension remains largely intact",
+      "Inability to read silently while spontaneous speech stays completely intact"
     ],
-    "correctIndex": 3,
+    "correctIndex": 2,
     "explanationAr": "تضطلع منطقة بروكا بتخطيط إنتاج الكلام وقواعده الحركية، لذا يؤدي تلفها إلى صعوبة النطق وبناء الجمل، بخلاف تلف «منطقة فيرنيكه» الذي يضرب فهم اللغة أساساً.",
     "explanationEn": "Broca's area coordinates motor speech production and syntax, so lesions impair fluent speech output while largely sparing comprehension (unlike Wernicke's aphasia)."
   },
   {
-    "id": "psychology_medium_19",
+    "id": "psychology_easy_016",
     "categoryId": "psychology",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "questionType": "objective",
     "textAr": "ماذا يُطلق في علم النفس المعرفي على ظاهرة «كنت أعلم ذلك طوال الوقت»، حين يعتقد المرء بعد وقوع حدث غير متوقع أنه كان قادراً على التنبؤ به بسهولة؟",
     "textEn": "What is the 'knew-it-all-along' phenomenon in cognitive psychology, where people believe after an unpredictable event occurs that they could have easily predicted it?",
     "optionsAr": [
       "مغالطة المقامر (Gambler's Fallacy)",
       "تأثير التأطير (Framing Effect)",
-      "انحياز الإدراك المتأخر (Hindsight Bias)",
-      "تأثير التفكير الجماعي (Groupthink)"
+      "تأثير التفكير الجماعي (Groupthink)",
+      "انحياز الإدراك المتأخر (Hindsight Bias)"
     ],
     "optionsEn": [
       "Gambler's Fallacy",
       "Framing Effect",
-      "Hindsight Bias",
-      "Groupthink"
+      "Groupthink",
+      "Hindsight Bias"
     ],
-    "correctIndex": 2,
+    "correctIndex": 3,
     "explanationAr": "يجعل انحياز الإدراك المتأخر الأحداث الماضية تبدو حتمية وسهلة التوقع بأثر رجعي، مما يضلل تقييمنا لجودة القرارات السابقة ويزيد الثقة المفرطة في توقعاتنا المستقبلية.",
     "explanationEn": "Hindsight bias makes past outcomes seem obvious and inevitable in retrospect, distorting how we evaluate past decisions and fueling overconfidence in future predictions."
   },
   {
-    "id": "psychology_medium_20",
+    "id": "psychology_easy_017",
     "categoryId": "psychology",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "questionType": "objective",
     "textAr": "من هو الطبيب النفسي النمساوي الذي أسس مدرسة «العلاج بالمعنى» (Logotherapy) وألّف الكتاب الشهير «الإنسان يبحث عن المعنى» مستلهماً تجربته في معسكرات الاعتقال؟",
     "textEn": "Which Austrian psychiatrist founded 'Logotherapy' and wrote the classic book 'Man's Search for Meaning' drawing on his survival of Nazi concentration camps?",
     "optionsAr": [
-      "ألفريد أدلر",
       "فيكتور فرانكل",
+      "ألفريد أدلر",
       "كارل روجرز",
       "إريك فروم"
     ],
     "optionsEn": [
-      "Alfred Adler",
       "Viktor Frankl",
+      "Alfred Adler",
       "Carl Rogers",
       "Erich Fromm"
     ],
-    "correctIndex": 1,
+    "correctIndex": 0,
     "explanationAr": "رأى فيكتور فرانكل أن «إرادة المعنى» هي الدافع الأساسي للإنسان (مقابل إرادة اللذة عند فرويد وإرادة القوة عند أدلر)، وأن وجود غاية يمنح النفس قدرة استثنائية على الصمود.",
     "explanationEn": "Viktor Frankl argued that the primary human drive is the 'will to meaning' (contrasting Freud's will to pleasure and Adler's will to power), enabling resilience even under extreme suffering."
   },
   {
-    "id": "psychology_very_hard_16",
+    "id": "psychology_easy_018",
     "categoryId": "psychology",
-    "difficulty": "very_hard",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "في علم النفس المعرفي، ما اسم التأثير الذي اكتشفته العالمة الليتوانية–السوفيتية عام 1927م حين لاحظت أن النُدُل يتذكرون الطلبات «غير المدفوعة» بدقة ثم ينسونها فور إغلاق الفاتورة؟",
+    "textEn": "Which psychological effect—discovered in 1927 after noticing waiters recalled unpaid orders far better than paid ones—shows our brains cling to unfinished tasks?",
+    "optionsAr": [
+      "تأثير فون ريستورف",
+      "تأثير زايغارنيك (Zeigarnik Effect)",
+      "تأثير بجماليون",
+      "تأثير هالـو"
+    ],
+    "optionsEn": [
+      "Von Restorff Effect",
+      "Zeigarnik Effect",
+      "Pygmalion Effect",
+      "Halo Effect"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "تفسر ظاهرة زايغارنيك سبب استمرار التشويق في نهايات المسلسلات المفتوحة (Cliffhangers) وتشتت الذهن بالمهام المؤجلة.",
+    "explanationEn": "Bluma Zeigarnik proved incomplete tasks create cognitive tension that keeps them active in memory until closed."
+  },
+  {
+    "id": "psychology_easy_019",
+    "categoryId": "psychology",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "في علم النفس الاجتماعي، ما اسم «تأثير المتفرج» (Bystander Effect) الذي درسه دارلي ولاتانيه عام 1968م عقب مقتل كيتي جينوفيز، ولماذا يقل احتمال تدخل الفرد لإنقاذ مصاب كلما كثر الشهود؟",
+    "textEn": "In Darley and Latané's classic Bystander Effect research, what primary mechanism reduces an individual's likelihood of helping as the crowd grows larger?",
+    "optionsAr": [
+      "انعدام التعاطف الوراثي في المدن الكبرى",
+      "الخوف من العقوبة القانونية فقط",
+      "تشتت المسؤولية (Diffusion of Responsibility) والجهل التعددي (الظن أن هدوء الآخرين يعني عدم وجود خطر)",
+      "التعب البصري في الأماكن المزدحمة"
+    ],
+    "optionsEn": [
+      "Genetic lack of empathy in cities",
+      "Fear of legal penalties alone",
+      "Diffusion of responsibility and pluralistic ignorance (assuming others will act or that calm bystanders mean no emergency)",
+      "Visual fatigue in crowds"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "الحل العملي لتجاوز تأثير المتفرج في الطوارئ هو مخاطبة شخص واحد بعينه بالإشارة: «أنت بالقميص الأزرق، اتصل بالإسعاف الآن!».",
+    "explanationEn": "Breaking the Bystander Effect requires assigning explicit individual responsibility ('You in the blue shirt, call emergency services!')."
+  },
+  {
+    "id": "psychology_easy_020",
+    "categoryId": "psychology",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "في علم النفس التربوي، ما «منطقة النمو القريب» (Zone of Proximal Development) التي وضعها عالم النفس السوفيتي «ليف فيغوتسكي»؟",
+    "textEn": "What is Lev Vygotsky's 'Zone of Proximal Development' (ZPD) in developmental and educational psychology?",
+    "optionsAr": [
+      "المرحلة العمرية التي يكتسب فيها الطفل اللغة الأم",
+      "الحد الأقصى للذاكرة العاملة لدى الأطفال",
+      "المسافة الجسدية المريحة بين المعلم والطالب",
+      "المسافة الفاصلة بين ما يستطيع المتعلم إنجازه بمفرده وما يستطيع إنجازه بمساعدة مرشد أو زميل أكثر خبرة (السقالة التعليمية)"
+    ],
+    "optionsEn": [
+      "The critical age window for native language acquisition",
+      "Maximum working-memory span in children",
+      "Optimal classroom distance between teacher and student",
+      "The gap between what a learner can do independently and what they can accomplish with skilled guidance (scaffolding)"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "يحدث التعلم الأعمق داخل منطقة النمو القريب عبر التدرج في سحب الدعم (Scaffolding) حتى يستقل المتعلم بالمهارة.",
+    "explanationEn": "Effective teaching targets the ZPD with temporary scaffolding that fades as independent mastery grows."
+  },
+  {
+    "id": "psychology_easy_021",
+    "categoryId": "psychology",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "في علم النفس السلوكي والاقتصادي، ما اسم التحيز الذي يجعل المستهلكين يقدّرون قيمة منتج ركّبوه بأيديهم (مثل أثاث جاهز للتركيب) بأعلى بكثير من قيمته السوقية الحقيقية؟",
+    "textEn": "What cognitive bias causes people to assign disproportionately high value to products or creations they partially assembled themselves?",
+    "optionsAr": [
+      "تأثير إيكيا (IKEA Effect)",
+      "تأثير التثبيت (Anchoring)",
+      "مغالطة التكلفة الغارقة",
+      "تأثير الملكية الخالص"
+    ],
+    "optionsEn": [
+      "The IKEA Effect",
+      "Anchoring Effect",
+      "Sunk Cost Fallacy",
+      "Pure Endowment Effect"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "أثبت دان أريلي وزملاؤه أن الجهد الشخصي المنجَز يخلق تعلقاً نفسياً بالمُنتَج، لكن التأثير يختفي تماماً إذا فشل التجميع أو فُكك العمل!",
+    "explanationEn": "Norton, Mochon, and Ariely showed labor increases valuation only when the builder successfully completes the assembly."
+  },
+  {
+    "id": "psychology_easy_022",
+    "categoryId": "psychology",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "في علم النفس الاجتماعي، ما اسم «تأثير براتفول» (Pratfall Effect) الذي اكتشفه إليوت أرونسون عام 1966م حول علاقة الأخطاء الصغيرة بجاذبية الشخص الكفء؟",
+    "textEn": "What did Elliot Aronson's 1966 'Pratfall Effect' discover about making a minor clumsy mistake (like spilling coffee)?",
+    "optionsAr": [
+      "الخطأ الصغير يدمّر صورة الخبراء دائماً",
+      "الخطأ الصغير يزيد جاذبية الشخص عالي الكفاءة لأنه يُظهره إنسانياً، بينما يُنقص جاذبية الشخص متوسط أو ضعيف الكفاءة!",
+      "الأخطاء المتكررة تزيد ثقة الجمهور بالجميع",
+      "الخطأ لا يؤثر أبداً على الانطباع الاجتماعي"
+    ],
+    "optionsEn": [
+      "Minor errors always ruin experts' reputations",
+      "A minor blunder INCREASES the likability of a highly competent person (humanizing them), but DECREASES it for an average performer",
+      "Frequent blunders boost everyone's popularity",
+      "Mistakes have zero impact on impressions"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "تُستخدم ظاهرة براتفول كثيراً في القيادة والخطابة والتسويق لفهم لماذا يثير الكمال المصطنع نفوراً أحياناً.",
+    "explanationEn": "Aronson showed competence must be established first; a small human flaw then makes a standout performer more relatable."
+  },
+  {
+    "id": "psychology_easy_023",
+    "categoryId": "psychology",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "في علم النفس المعرفي والانتباه، ما التجربة الشهيرة التي أجراها سايمنز وشابريس عام 1999م (طُلب من المشاركين عدّ تمريرات كرة السلة فلم يلاحظ نصفهم مرور شخص بزيّ غوريلا يضرب صدره وسط الملعب)؟",
+    "textEn": "What perceptual phenomenon did Simons and Chabris's 1999 'Invisible Gorilla' basketball experiment dramatically expose?",
+    "optionsAr": [
+      "عمى التغيير التدريجي",
+      "التأقلم الحسي البصري",
+      "العمى غير المقصود / عمى عدم الانتباه (Inattentional Blindness)",
+      "الهلوسة المعرفية"
+    ],
+    "optionsEn": [
+      "Change Blindness",
+      "Sensory Adaptation",
+      "Inattentional Blindness",
+      "Cognitive Hallucination"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "أثبتت التجربة أن الانتباه مورد ضيق جداً، فحين نركز بقوة على مهمة معينة قد نعجز حرفياً عن رؤية جسم ضخم يمر أمام أعيننا مباشرة!",
+    "explanationEn": "Roughly half of viewers counting passes completely missed a gorilla walking across the court, proving how narrow conscious attention is."
+  },
+  {
+    "id": "psychology_easy_024",
+    "categoryId": "psychology",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "في علم النفس الإكلينيكي، ما اسم مدرسة العلاج النفسي «العلاج بالمعنى» (Logotherapy) التي أسسها الطبيب النفسي النمساوي «فيكتور فرانكل» استناداً لتجربته في معسكرات الاعتقال وكتابه «الإنسان يبحث عن المعنى»؟",
+    "textEn": "Which existential psychotherapy ('Logotherapy') was founded by psychiatrist Viktor Frankl, asserting that the primary human drive is the search for meaning rather than pleasure or power?",
+    "optionsAr": [
+      "العلاج السلوكي الجدلي (DBT)",
+      "العلاج الغشتالتي",
+      "التحليل التفاعلي",
+      "العلاج بالمعنى (Logotherapy)"
+    ],
+    "optionsEn": [
+      "Dialectical Behavior Therapy (DBT)",
+      "Gestalt Therapy",
+      "Transactional Analysis",
+      "Logotherapy"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "خلافاً لفرويد (إرادة اللذة) وأدلر (إرادة القوة)، وضع فرانكل «إرادة المعنى» كأقوى محرك للصمود النفسي في أشد الأزمات.",
+    "explanationEn": "Contrasting Freud's will to pleasure and Adler's will to power, Frankl placed the 'will to meaning' at the core of resilience."
+  },
+  {
+    "id": "psychology_easy_025",
+    "categoryId": "psychology",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "في علم النفس الشخصي والتنجيم الزائف، ما اسم التحيز الذي يجعل الناس يصدقون أن أوصاف الأبراج أو اختبارات الشخصية الغامضة والعمومية كُتبت بدقة مذهلة لوصف شخصيتهم وحدهم؟",
+    "textEn": "What cognitive bias causes people to believe vague, universally applicable personality descriptions (such as horoscopes) are uniquely tailored to them?",
+    "optionsAr": [
+      "تأثير بارنوم / فورير (Barnum / Forer Effect)",
+      "تأثير الإجماع الكاذب",
+      "تأثير المرساة",
+      "تأثير الهالة"
+    ],
+    "optionsEn": [
+      "Barnum (Forer) Effect",
+      "False Consensus Effect",
+      "Anchoring Bias",
+      "Halo Effect"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "في تجربة برترام فورير عام 1948م أعطى جميع طلابه النص العمومي نفسه بالضبط فقيّموا دقته بمتوسط 4.26 من 5!",
+    "explanationEn": "Bertram Forer gave every student the exact same generic horoscope text, and they rated its personal accuracy 4.26 out of 5."
+  },
+  {
+    "id": "psychology_easy_026",
+    "categoryId": "psychology",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "في علم النفس التنموي، من هو العالم السويسري الذي صاغ نظرية «مراحل النمو المعرفي الأربع» (الحسّية الحركية، ما قبل العمليات، العمليات العيانية، والعمليات المجردة) ومفاهيم الاستيعاب والمواءمة؟",
+    "textEn": "Which Swiss psychologist formulated the four stages of cognitive development (sensorimotor, preoperational, concrete operational, formal operational)?",
+    "optionsAr": [
+      "إريك إريكسون",
+      "جان بياجيه (Jean Piaget)",
+      "لورانس كولبرغ",
+      "جون بولبي"
+    ],
+    "optionsEn": [
+      "Erik Erikson",
+      "Jean Piaget",
+      "Lawrence Kohlberg",
+      "John Bowlby"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "بيّن بياجيه أن الأطفال ليسوا مجرد «راشدين مصغّرين أقل معرفة»، بل يبنون خرائط عقلية تختلف نوعياً في كل مرحلة عمرية.",
+    "explanationEn": "Piaget proved children think in qualitatively distinct cognitive structures—developing object permanence and conservation sequentially."
+  },
+  {
+    "id": "psychology_easy_027",
+    "categoryId": "psychology",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "في علم النفس الاجتماعي، ما «تأثير بجماليون» (Pygmalion / Rosenthal Effect) الذي أثبته روبرت روزنتال عام 1968م داخل المدارس؟",
+    "textEn": "What did Robert Rosenthal's 1968 classroom experiment ('Pygmalion Effect') demonstrate about teachers' expectations?",
+    "optionsAr": [
+      "أن العقاب الفوري يضاعف سرعة الحفظ",
+      "أن الطلاب الجالسين في الصف الأول دائماً أذكى وراثياً",
+      "أن ارتفاع توقعات المعلم من طلاب اختيروا عشوائياً يؤدي فعلياً إلى قفزة حقيقية في تحصيلهم وذكائهم المقاس عبر نبوءة تحقق ذاتها",
+      "أن الاختبارات المفاجئة ترفع الإبداع"
+    ],
+    "optionsEn": [
+      "Immediate punishment doubles memorization",
+      "Front-row students are genetically smarter",
+      "Raising teachers' expectations of randomly selected students produced genuine gains in their IQ and academic performance via self-fulfilling prophecy",
+      "Pop quizzes elevate creativity"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "تُسمى الحالة العكسية (حيث تؤدي التوقعات السلبية المنخفضة إلى تراجع أداء الفرد فعلياً) بـ«تأثير غوليم» (Golem Effect).",
+    "explanationEn": "Conversely, low expectations depressing actual performance is termed the Golem Effect."
+  },
+  {
+    "id": "psychology_easy_028",
+    "categoryId": "psychology",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "في علم النفس المعرفي، ما اسم الاختبار الكلاسيكي (1935) الذي يُطلب فيه قراءة «لون الحبر» لكلمات أسماء ألوان متعارضة (كلمة «أحمر» مكتوبة بحبر أزرق)، لقياس التحكم التنفيذي وتداخل المعالجة الآلية؟",
+    "textEn": "Which classic 1935 cognitive interference test asks participants to name the ink color of mismatched color words (e.g., 'RED' printed in blue ink)?",
+    "optionsAr": [
+      "اختبار ويسكونسن لفرز البطاقات",
+      "اختبار رورشاخ",
+      "اختبار التتبع البصري",
+      "تأثير ستروب (Stroop Effect)"
+    ],
+    "optionsEn": [
+      "Wisconsin Card Sorting Test",
+      "Rorschach Inkblot Test",
+      "Trail Making Test",
+      "The Stroop Effect"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "يكشف تأثير ستروب أن القراءة أصبحت عملية آلية سريعة يصعب كبحها في القشرة الجبهية لصالح تسمية اللون بوعي.",
+    "explanationEn": "The Stroop task measures executive inhibitory control because automatic word reading interferes with conscious color naming."
+  },
+  {
+    "id": "psychology_easy_029",
+    "categoryId": "psychology",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "في علم النفس السلوكي واتخاذ القرار، ما «مغالطة التكلفة الغارقة» (Sunk Cost Fallacy)؟",
+    "textEn": "What behavioral trap is described by the 'Sunk Cost Fallacy'?",
+    "optionsAr": [
+      "الاستمرار في مشروع خاسر أو علاقة مؤذية لمجرد أنك استثمرت فيها وقتاً أو مالاً سابقاً لا يمكن استرداده، بدل التقييم بناءً على المستقبل فقط",
+      "الانسحاب المبكر من استثمار مربح خوفاً من الضرائب",
+      "تفضيل الربح الصغير اليوم على الكبير غداً",
+      "نسيان التكاليف الخفية عند شراء منتج جديد"
+    ],
+    "optionsEn": [
+      "Continuing a failing project or investment solely because of already-spent unrecoverable time/money rather than future expected value",
+      "Exiting a winning investment early to avoid taxes",
+      "Preferring small immediate rewards over larger future ones",
+      "Ignoring maintenance costs on a new purchase"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "تنتج مغالطة التكلفة الغارقة من النفور الشديد من الاعتراف بالخسارة (Loss Aversion) والشعور بالهدر، مما يضاعف الخسائر المستقبلية.",
+    "explanationEn": "Driven by loss aversion and ego protection, honoring sunk costs throws good resources after bad."
+  },
+  {
+    "id": "psychology_easy_030",
+    "categoryId": "psychology",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "في علم النفس الاجتماعي، ما «تأثير بقعة الضوء» (Spotlight Effect) الذي درسه توماس غيلوفيتش عام 2000م؟",
+    "textEn": "What psychological bias studied by Thomas Gilovich (2000) is known as the 'Spotlight Effect'?",
+    "optionsAr": [
+      "تحسن الأداء الرياضي عند وجود كاميرات تصوير",
+      "مبالغة الإنسان الشديدة في الاعتقاد بأن الآخرين يلاحظون تفاصيل مظهره وأخطائه المحرجة أكثر بكثير مما يحدث في الواقع",
+      "انجذاب الانتباه نحو الشخص الأعلى صوتاً في الغرفة",
+      "تذكّر بداية ونهاية الحدث فقط"
+    ],
+    "optionsEn": [
+      "Improved athletic performance under bright cameras",
+      "People dramatically overestimate how much others notice their appearance, awkward moments, or mistakes",
+      "Attention snapping to the loudest voice in a room",
+      "Recalling only the first and last items of a list"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "في تجربة قميص باري مانيلو المحرج، توقع الطلاب أن 50% من الغرفة لاحظوه بينما لم يلحظه فعلياً سوى أقل من 25%!",
+    "explanationEn": "Participants wearing an embarrassing T-shirt thought ~50% noticed it when fewer than 25% actually did."
+  },
+  {
+    "id": "psychology_easy_031",
+    "categoryId": "psychology",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "في علم النفس التنموي والعاطفي، ما التجربة القاسية لكنها المفصلية التي أجراها «هاري هارلو» في الخمسينيات على صغار قرود الريسوس باستخدام «أم سلكية تطعم الحليب» و«أم قماشية ناعمة بلا طعام»؟",
+    "textEn": "What did Harry Harlow's landmark 1950s rhesus monkey experiments ('wire mother with milk' vs. 'cloth mother without food') prove about infant attachment?",
+    "optionsAr": [
+      "أن الطعام هو الرابط الوحيد بين الأم والرضيع",
+      "أن صغار القرود تفضل العزلة التامة عند الخوف",
+      "أن التعلق العاطفي ينبع أساساً من «الدفء والاحتضان والأمان الحسي» (Contact Comfort) وليس مجرد مكافأة الطعام كما زعمت السلوكية التقليدية",
+      "أن التعلق فطري للذكور فقط"
+    ],
+    "optionsEn": [
+      "Food is the sole driver of mother-infant bonding",
+      "Infant monkeys seek total isolation when frightened",
+      "Attachment is rooted primarily in 'contact comfort' and emotional security rather than mere feeding/hunger reinforcement",
+      "Attachment occurs only in males"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "أمضت القرود نحو 18 ساعة يومياً متشبثة بالأم القماشية الدافئة ولم تقترب من الأم السلكية إلا لحظات الرضاعة، مما أحدث ثورة في علم نفس التعلق والتربية.",
+    "explanationEn": "Harlow overturned drive-reduction theory by showing infants clung ~18 hours/day to the soft cloth mother for comfort and safety."
+  },
+  {
+    "id": "psychology_easy_032",
+    "categoryId": "psychology",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "في علم النفس المعرفي والاجتماعي، ما اسم «تحيز البقاء» (Survivorship Bias) الذي اشتهر بقصة عالم الإحصاء أبراهام فالد والطائرات الحربية العائدة مثقوبة بالرصاص في الحرب العالمية الثانية؟",
+    "textEn": "What logical/cognitive bias was famously solved by statistician Abraham Wald when inspecting bullet holes on returning WWII bombers?",
+    "optionsAr": [
+      "الميل للاعتقاد بأن الأشياء القديمة تدوم أطول دائماً",
+      "تقدير فرص النجاح بناءً على الحظ السابق",
+      "تفضيل البقاء في الوظيفة الحالية خوفاً من التغيير",
+      "التركيز فقط على «الناجين» الذين عبروا الاختبار وإغفال «الخاسرين غير المرئيين» (فأمر فالد بتدريع الأماكن السليمة في الطائرات العائدة لأن المصابة هناك لم تَعُد!)"
+    ],
+    "optionsEn": [
+      "Assuming older structures last longer",
+      "Judging odds by past streaks",
+      "Sticking to the status quo out of fear",
+      "Focusing only on visible 'survivors' while ignoring invisible failures—Wald armored the UNHIT areas on returning planes because hits there were fatal!"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "يضلل تحيز البقاء رواد الأعمال أيضاً حين يدرسون قصص المليارديرات الذين تركوا الجامعة ويتجاهلون مئات الآلاف الذين تركوها وفشلوا.",
+    "explanationEn": "Survivorship bias also distorts business advice by spotlighting billionaire college dropouts while ignoring the silent majority who failed."
+  },
+  {
+    "id": "psychology_medium_001",
+    "categoryId": "psychology",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "في ورقته التاريخية عام 1956 «الرقم السحري سبعة، زائد أو ناقص اثنين»، ماذا اقترح جورج ميلر لتوسيع سعة الذاكرة قصيرة المدى؟",
+    "textEn": "In his landmark 1956 paper 'The Magical Number Seven, Plus or Minus Two', what mechanism did George A. Miller propose for overcoming the narrow capacity limit of short-term memory?",
+    "optionsAr": [
+      "التجميع أو التحزيم المعرفي (Chunking) لدمج وحدات مفردة في وحدات ذات معنى",
+      "التكرار الآلي السريع دون فهم المعنى",
+      "النوم المتقطع كل أربع ساعات",
+      "حفظ المعلومات بالاعتماد على الروائح فقط"
+    ],
+    "optionsEn": [
+      "Chunking—grouping individual bits into larger meaningful units",
+      "Rote repetition without semantic comprehension",
+      "Polyphasic sleep every four hours",
+      "Encoding memories strictly through olfactory cues"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "بيّن ميلر أن سعة الذاكرة قصيرة المدى محدودة بنحو 7±2 «وحدة»، لكن عبر التحزيم (مثل تجميع أرقام الهاتف في مقاطع أو الحروف في كلمات) يمكننا حمل معلومات أضخم بكثير.",
+    "explanationEn": "Miller argued short-term memory holds roughly 7±2 'chunks,' so by recoding discrete elements into meaningful groups (like phone-number segments), we dramatically expand effective capacity."
+  },
+  {
+    "id": "psychology_medium_002",
+    "categoryId": "psychology",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "ما النتيجة المحورية لأبحاث عالمة النفس «إليزابيث لوفتوس» حول «تأثير المعلومات المضللة» وذكريات شهود العيان؟",
+    "textEn": "What is the central finding of psychologist Elizabeth Loftus's research on the 'Misinformation Effect' and eyewitness testimony?",
+    "optionsAr": [
+      "أن الذاكرة تعمل ككاميرا فيديو تسجّل الأحداث بدقة دائمة ولا تتغير إلا بالشيخوخة",
+      "أن الذاكرة البشرية عملية «إعادة بناء» قابلة للتشكيل، ويمكن للأسئلة الإيحائية أو المعلومات اللاحقة زرع تفاصيل أو ذكريات زائفة بالكامل",
+      "أن شهود العيان الواثقين جداً من شهادتهم يكونون دائماً على صواب",
+      "أن الذكريات الصادمة محصنة ضد أي تشويه لغوي"
+    ],
+    "optionsEn": [
+      "Memory works like a video recorder whose files only degrade in old age",
+      "Human memory is reconstructive and malleable, so leading questions or post-event information can distort or even implant entirely false memories",
+      "Highly confident eyewitnesses are reliably accurate",
+      "Traumatic memories are immune to post-event distortion"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "في تجربتها الشهيرة عام 1974، أدى تغيير فعل واحد في السؤال («تحطمت» بدل «اصطدمت») إلى تغيير تقدير الشهود لسرعة السيارات بل وتذكرهم «زجاجاً مكسوراً» لم يكن موجوداً أصلاً.",
+    "explanationEn": "In her classic 1974 study, merely changing a verb from 'hit' to 'smashed' altered witnesses' speed estimates and even made them falsely remember broken glass that never existed."
+  },
+  {
+    "id": "psychology_medium_003",
+    "categoryId": "psychology",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "ما الظاهرة التي اكتشفها «مارتن سيليغمان» وستيفن ماير في أواخر الستينيات وأصبحت نموذجاً لفهم بعض أنماط الاكتئاب؟",
+    "textEn": "Which phenomenon, discovered by Martin Seligman and Steven Maier in the late 1960s, became an influential model for understanding aspects of depression?",
+    "optionsAr": [
+      "التأثير المتناقض للانتباه",
+      "الاستجابة المناعية الشرطية",
+      "العجز المكتسب (Learned Helplessness)",
+      "الانحياز التفاؤلي المفرط"
+    ],
+    "optionsEn": [
+      "Paradoxical attention effect",
+      "Conditioned immune suppression",
+      "Learned Helplessness",
+      "Unrealistic optimism bias"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "عندما يتعرض الكائن لمثيرات مؤلمة لا يستطيع التحكم بها أو الهروب منها، يتعلم العجز فيتوقف لاحقاً عن محاولة الهرب حتى عندما تصبح النجاة متاحة بسهولة.",
+    "explanationEn": "After experiencing repeated inescapable aversive events, organisms can become passive and fail to escape even when control is later restored—though later neuroscience refined the mechanism as learning lack of control."
+  },
+  {
+    "id": "psychology_medium_004",
+    "categoryId": "psychology",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "في إجراء «الموقف الغريب» (Strange Situation) الذي صممته ماري أينسوورث استناداً لنظرية جون بولبي، ما السلوك الذي يميّز «التعلق الآمن» لدى الطفل الصغير؟",
+    "textEn": "In Mary Ainsworth's 'Strange Situation' procedure (building on John Bowlby's attachment theory), what behavior characterizes a securely attached toddler?",
+    "optionsAr": [
+      "عدم إظهار أي انزعاج عند مغادرة مقدم الرعاية وتجاهله تماماً عند عودته",
+      "التعلق المفرط دون استكشاف الغرفة ورفض التهدئة بغضب عند عودة مقدم الرعاية",
+      "تفضيل الغريب بشكل كامل على مقدم الرعاية طوال الجلسة",
+      "استخدام مقدم الرعاية كقاعدة آمنة للاستكشاف، والانزعاج عند المغادرة، ثم الهدوء السريع والترحيب عند العودة"
+    ],
+    "optionsEn": [
+      "Showing no distress upon separation and actively avoiding the caregiver upon reunion",
+      "Clinging without exploring and resisting comfort angrily upon reunion",
+      "Consistently preferring the stranger over the caregiver throughout",
+      "Using the caregiver as a secure base to explore, showing distress at separation, and seeking comfort and calming readily upon reunion"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "يميّز التعلق الآمن ثقة الطفل بتوفر مقدم الرعاية واستجابته، مما يمنحه الأمان للاستكشاف والقدرة على التهدئة عند لمّ الشمل، بخلاف النمط التجنبي أو القلق المقاوم.",
+    "explanationEn": "Securely attached children trust their caregiver's responsiveness, exploring confidently and being readily soothed upon reunion—distinct from avoidant or anxious-ambivalent patterns."
+  },
+  {
+    "id": "psychology_medium_005",
+    "categoryId": "psychology",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "في المسألة الشهيرة لـ«ليندا موظفة البنك» التي طرحها تفيرسكي وكانيمان (1983)، ما المغالطة المنطقية الإحصائية التي يقع فيها أغلب الناس؟",
+    "textEn": "In Tversky and Kahneman's famous 1983 'Linda the bank teller' problem, which probabilistic fallacy do most people commit?",
+    "optionsAr": [
+      "مغالطة الاقتران (Conjunction Fallacy): الحكم بأن اجتماع صفتين معاً أكثر احتمالاً من وجود صفة واحدة منهما فقط",
+      "مغالطة الرجل القش",
+      "مغالطة التعميم المتسرع",
+      "مغالطة التراجع نحو المتوسط"
+    ],
+    "optionsEn": [
+      "Conjunction Fallacy: judging two combined conditions as more probable than a single one of them alone",
+      "Straw Man Fallacy",
+      "Hasty Generalization",
+      "Regression to the Mean Fallacy"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "رغم أنه رياضياً يستحيل أن يكون احتمال (A و B معاً) أكبر من احتمال (A وحده)، يختار معظم الناس أن ليندا «موظفة بنك وناشطة نسوية» أكثر احتمالاً من كونها «موظفة بنك» فقط بسبب استدلال التمثيل.",
+    "explanationEn": "Mathematically, the probability of two events occurring together can never exceed the probability of either alone, yet representativeness leads most people to judge 'bank teller AND feminist' more likely than 'bank teller'."
+  },
+  {
+    "id": "psychology_medium_006",
+    "categoryId": "psychology",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "ما التمييز الجوهري الذي قدّمه عالم النفس المعرفي «إنديل تولفينغ» داخل الذاكرة الصريحة طويلة المدى؟",
+    "textEn": "What foundational distinction within explicit long-term memory was introduced by cognitive psychologist Endel Tulving?",
+    "optionsAr": [
+      "التمييز بين الذاكرة العضلية والذاكرة البصرية",
+      "التمييز بين الذاكرة العرضية للأحداث الشخصية (Episodic) والذاكرة الدلالية للحقائق العامة (Semantic)",
+      "التمييز بين الذاكرة السمعية والذاكرة اللفظية",
+      "التمييز بين التذكر الواعي والتنويم المغناطيسي"
+    ],
+    "optionsEn": [
+      "The distinction between muscle memory and visual memory",
+      "The distinction between Episodic memory (autobiographical events) and Semantic memory (general world knowledge)",
+      "The distinction between auditory and verbal memory",
+      "The distinction between conscious recall and hypnosis"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "تتيح الذاكرة العرضية «السفر الزمني الذهني» لاسترجاع تجربة شخصية بزمانها ومكانها، بينما تخزن الذاكرة الدلالية المعرفة العامة (مثل عاصمة بلد) دون الحاجة لتذكر متى تعلمتها.",
+    "explanationEn": "Episodic memory enables 'mental time travel' to specific personal experiences, whereas semantic memory stores general facts independent of when and where they were learned."
+  },
+  {
+    "id": "psychology_medium_007",
+    "categoryId": "psychology",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "ماذا خلص إليه ريتشارد نيسبيت وتيموثي ويلسون في دراستهما الشهيرة عام 1977 «نخبر أكثر مما نعرف» (Telling More Than We Can Know)؟",
+    "textEn": "What did Richard Nisbett and Timothy Wilson conclude in their classic 1977 paper 'Telling More Than We Can Know'?",
+    "optionsAr": [
+      "أن الاستبطان الذاتي يعطي تقريراً دقيقاً دائماً عن أسباب قراراتنا",
+      "أن البشر لا يستطيعون التعبير لغوياً عن مشاعرهم الأولية",
+      "أن وصولنا الاستبطاني للعمليات المعرفية العليا محدود، وغالباً ما نختلق أسباباً منطقية بعدية لتبرير اختياراتنا اللاواعية",
+      "أن الوعي البشري يراقب كل العمليات العصبية لحظة بلحظة"
+    ],
+    "optionsEn": [
+      "Introspection reliably reports the true causes of our decisions",
+      "Humans cannot verbally express basic emotions",
+      "Introspective access to higher cognitive processes is limited, so people frequently confabulate plausible after-the-fact reasons for unconscious choices",
+      "Consciousness monitors all neural processing in real time"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "في تجربتهم على الجوارب المتطابقة، فضّل المشاركون الجورب الأيمن بنسبة ساحقة (تأثير الموضع) ثم برروا اختيارهم باختلاق فروق غير موجودة في النعومة والجودة، رافضين تصديق أن الموضع هو السبب.",
+    "explanationEn": "In their identical-stockings study, participants overwhelmingly chose the rightmost pair (position effect) yet confidently invented nonexistent differences in texture and quality to explain why."
+  },
+  {
+    "id": "psychology_medium_008",
+    "categoryId": "psychology",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "ما الذي أثبته «روبرت زايونك» حول «تأثير التعرض المجرد» (Mere Exposure Effect)؟",
+    "textEn": "What did Robert Zajonc demonstrate regarding the 'Mere Exposure Effect'?",
+    "optionsAr": [
+      "أن التعرض المتكرر لأي مثير يسبب الملل الفوري والنفور",
+      "أن المعالجة المعرفية الواعية تسبق دائماً أي استجابة عاطفية",
+      "أن التفضيل الجمالي يتحدد بالوراثة الثقافية وحدها",
+      "أن تكرار التعرض لمثير محايد يزيد تفضيلنا العاطفي له تلقائياً حتى لو كان التعرض خاطفاً دون إدراك واعٍ"
+    ],
+    "optionsEn": [
+      "Repeated exposure to any stimulus immediately triggers boredom and aversion",
+      "Conscious cognitive appraisal always precedes affective reactions",
+      "Aesthetic preferences are fixed strictly by cultural inheritance",
+      "Repeated exposure to a neutral stimulus increases our liking for it even when exposure occurs subliminally without conscious recognition"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "أظهر زايونك أن الألفة وحدها تولّد ألفة وجدانية («التفضيلات لا تحتاج إلى استدلالات»)، وحتى عند عرض رموز لأجزاء من الثانية بحيث لا يتعرف عليها المشاركون، فإنهم يفضلونها لاحقاً.",
+    "explanationEn": "Zajonc showed that familiarity alone breeds liking ('preferences need no inferences')—even when stimuli are flashed too briefly for conscious recognition, people later rate them more favorably."
+  },
+  {
+    "id": "psychology_medium_009",
+    "categoryId": "psychology",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "في «جدل الشخص مقابل الموقف» (Person–Situation Debate)، ماذا أضاف نموذج «والتر ميشيل» (نظام الشخصية المعرفي–الوجداني CAPS) لفهم ثبات الشخصية؟",
+    "textEn": "In the 'Person–Situation Debate', what did Walter Mischel's Cognitive-Affective Personality System (CAPS) contribute to understanding personality consistency?",
+    "optionsAr": [
+      "أن ثبات الشخصية يظهر في «توقيعات سلوكية» من نمط (إذا حدث الموقف س ← أتصرف بالطريقة ص) وليس مجرد متوسط سلوكي أعمى للسياق",
+      "أن سمات الشخصية ثابتة مطلقاً ولا تتأثر بسياق الموقف",
+      "أن الشخصية وهم كامل ولا يوجد أي ثبات في سلوك الإنسان",
+      "أن اختبار المارشميلو وحده يحدد الذكاء المستقبلي بدقة تامة"
+    ],
+    "optionsEn": [
+      "Consistency appears in stable 'if–then' behavioral signatures across specific contexts rather than context-blind trait averages",
+      "Personality traits are rigidly uniform regardless of situational context",
+      "Personality is an illusion with zero behavioral consistency",
+      "The Marshmallow Test alone predicts adult IQ with total precision"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "أوضح ميشيل أن شخصاً قد يكون خجولاً مع الرؤساء وجريئاً مع الأصدقاء؛ فالشخصية الحقيقية تكمن في النمط المنتظم لكيفية تفاعل الفرد مع مواقف محددة.",
+    "explanationEn": "Mischel showed a person may be shy with authority figures yet bold with peers—true personality stability lies in predictable 'if–then' situation-behavior profiles."
+  },
+  {
+    "id": "psychology_medium_010",
+    "categoryId": "psychology",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "لماذا أصبحت نظرية «استنزاف الأنا» (Ego Depletion — اعتبار قوة الإرادة كعضلة تنفد سريعاً مع انخفاض الغلوكوز) حالة مرجعية شهيرة في «أزمة التكرار» في علم النفس الحديث؟",
+    "textEn": "Why did the classic 'Ego Depletion' model (treating willpower as a limited glucose-dependent muscle) become a landmark case in modern psychology's 'Replication Crisis'?",
+    "optionsAr": [
+      "لأن التجربة أُلغيت بسبب خطورتها الأخلاقية الشديدة",
+      "لأن محاولات تكرار مسجّلة مسبقاً واسعة النطاق (متعددة المختبرات) أظهرت أن حجم التأثير ضئيل جداً أو قريب من الصفر مقارنة بالدراسات المبكرة الصغيرة",
+      "لأنها أثبتت أن الغلوكوز يرفع معدل الذكاء بنسبة 50%",
+      "لأن باحثيها رفضوا نشرها في المجلات العلمية أصلاً"
+    ],
+    "optionsEn": [
+      "Because the protocol was banned for severe ethical harm",
+      "Because large-scale preregistered multi-lab replications found the effect size to be tiny or near zero compared with early small-sample studies",
+      "Because it proved glucose raises IQ by 50%",
+      "Because its original authors never published it in peer-reviewed journals"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "كشفت مراجعة 2016 واسعة النطاق (Hagger et al.) وغيرها عن أثر تحيز النشر والعينات الصغيرة، مما دفع علم النفس نحو العلم المفتوح والتسجيل المسبق للتجارب ومفاهيم أعمق حول الدافعية والتعب الذهني.",
+    "explanationEn": "Large-scale 2016 multi-lab replications (Hagger et al.) exposed publication bias and underpowered designs, catalyzing Open Science reforms and newer motivational accounts of mental fatigue."
+  },
+  {
+    "id": "psychology_medium_011",
+    "categoryId": "psychology",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "ما المقصود بـ«منطقة النمو القريب» (Zone of Proximal Development) في نظرية النمو الاجتماعي الثقافي لـ«ليف فيغوتسكي»؟",
+    "textEn": "What is the 'Zone of Proximal Development' (ZPD) in Lev Vygotsky's sociocultural theory of cognitive development?",
+    "optionsAr": [
+      "الفترة العمرية الحرجة التي يتوقف بعدها تعلم اللغات",
+      "المنطقة الدماغية المسؤولة عن التعاطف الحركي",
+      "الفجوة بين ما يستطيع المتعلم إنجازه بمفرده وما يستطيع إنجازه بتوجيه ودعم (سقالات) من شخص أكثر خبرة",
+      "المسافة المكانية المثالية بين المعلم والطالب داخل الصف"
+    ],
+    "optionsEn": [
+      "The critical age window after which language acquisition stops",
+      "The brain region responsible for motor empathy",
+      "The gap between what a learner can accomplish independently and what they can achieve with guided support (scaffolding) from a more knowledgeable other",
+      "The optimal physical seating distance between teacher and student"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "على عكس تركيز بياجيه على الاكتشاف الفردي، شدّد فيغوتسكي على أن التفاعل الاجتماعي واللغة والدعم المرحلي المتدرج هي المحرك الأساسي لتطور الوظائف العقلية العليا.",
+    "explanationEn": "Complementing Piaget's focus on solitary exploration, Vygotsky emphasized that social interaction, language, and temporary scaffolding drive higher cognitive development."
+  },
+  {
+    "id": "psychology_medium_012",
+    "categoryId": "psychology",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "ما الجوهر الأساسي لـ«فرضية العلامات الجسدية» (Somatic Marker Hypothesis) التي طرحها عالم الأعصاب أنطونيو داماسيو في كتابه «خطأ ديكارت»؟",
+    "textEn": "What is the core claim of neuroscientist Antonio Damasio's 'Somatic Marker Hypothesis' presented in 'Descartes' Error'?",
+    "optionsAr": [
+      "أن العقلانية الخالصة تتطلب تعطيل المشاعر الجسدية بالكامل",
+      "أن جميع الأمراض النفسية ناجمة عن إصابات في الحبل الشوكي",
+      "أن تعابير الوجه لا علاقة لها بالحالة الانفعالية الداخلية",
+      "أن الإشارات الانفعالية الجسدية ضرورية لتوجيه اتخاذ القرار العقلاني الفعّال، وتلف مناطق معالجتها في القشرة الجبهية يشلّ القدرة على الاختيار العملي"
+    ],
+    "optionsEn": [
+      "Pure rationality requires completely switching off bodily emotions",
+      "All mental disorders originate from spinal cord injuries",
+      "Facial expressions bear no link to internal emotional states",
+      "Emotionally linked bodily signals are essential for guiding rational decision-making, and damage to ventromedial prefrontal regions impairs practical choices despite intact logic"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "أظهر داماسيو عبر مرضى تلف القشرة الجبهية البطنية الإنسية أنهم يحتفظون بالمنطق النظري لكنهم ينهارون في القرارات اليومية والمالية (كمهمة أيوا للمقامرة) لفقدانهم «البوصلة العاطفية الجسدية».",
+    "explanationEn": "Damasio showed that patients with ventromedial prefrontal cortex damage retain abstract intelligence yet make disastrous real-life and gambling-task decisions because they lack emotional bodily guidance."
+  },
+  {
+    "id": "psychology_medium_013",
+    "categoryId": "psychology",
+    "difficulty": "medium",
     "questionType": "objective",
     "textAr": "ما الاكتشاف الجوهري حول بنية الذاكرة البشرية الذي كشفته دراسة المريض الشهير «H.M.» (هنري مولايسون) بعد استئصال جزء كبير من فصيه الصدغيين الإنسيين والحصين عام 1953؟",
     "textEn": "What foundational discovery about human memory came from studying Patient H.M. (Henry Molaison) after his 1953 bilateral medial temporal lobe (hippocampal) resection?",
@@ -1351,78 +1035,78 @@
     "explanationEn": "Brenda Milner's studies of H.M. showed he improved daily on mirror-drawing despite having zero conscious memory of ever practicing it, proving declarative and procedural memory rely on separate neural circuits."
   },
   {
-    "id": "psychology_very_hard_17",
+    "id": "psychology_medium_014",
     "categoryId": "psychology",
-    "difficulty": "very_hard",
+    "difficulty": "medium",
     "questionType": "objective",
     "textAr": "في تجربة «الغوريلا الخفية» الشهيرة (1999) التي أجراها دانيال سيمونز وكريستوفر شابريس، فشل نحو نصف المشاهدين المنشغلين بعدّ تمريرات كرة السلة في ملاحظة شخص بزي غوريلا يمر وسط المشهد. ما اسم هذه الظاهرة الإدراكية؟",
     "textEn": "In Daniel Simons and Christopher Chabris's landmark 1999 'Invisible Gorilla' experiment, roughly half of observers counting basketball passes failed to see a person in a gorilla suit walk through the scene. What is this perceptual phenomenon called?",
     "optionsAr": [
       "العمى التغييري (Change Blindness)",
+      "العمى اللاانتباهي (Inattentional Blindness)",
       "العمى البصري القشري (Blindsight)",
-      "عمى التعرف البصري (Visual Agnosia)",
-      "العمى اللاانتباهي (Inattentional Blindness)"
+      "عمى التعرف البصري (Visual Agnosia)"
     ],
     "optionsEn": [
       "Change Blindness",
+      "Inattentional Blindness",
       "Blindsight",
-      "Visual Agnosia",
-      "Inattentional Blindness"
+      "Visual Agnosia"
     ],
-    "correctIndex": 3,
+    "correctIndex": 1,
     "explanationAr": "يحدث العمى اللاانتباهي عندما ينصبّ تركيزنا المعرفي على مهمة محددة فنعجز عن إدراك مثير واضح وغير متوقع يقع مباشرة داخل مجال رؤيتنا.",
     "explanationEn": "Inattentional blindness occurs when focusing attention on a demanding task causes us to miss a salient, unexpected stimulus right in plain sight."
   },
   {
-    "id": "psychology_very_hard_18",
+    "id": "psychology_medium_015",
     "categoryId": "psychology",
-    "difficulty": "very_hard",
+    "difficulty": "medium",
     "questionType": "objective",
     "textAr": "ما العلاقة التي يصفها «قانون ييركس–دودسون» (Yerkes–Dodson Law) الصادر عام 1908 بين الاستثارة الفسيولوجية/الذهنية وجودة الأداء؟",
     "textEn": "What relationship does the 1908 'Yerkes–Dodson Law' describe between physiological/mental arousal and task performance?",
     "optionsAr": [
       "علاقة خطية طردية مطلقة؛ فكلما زاد التوتر والاستثارة ارتفع الأداء إلى ما لا نهاية",
-      "منحنى على شكل حرف U مقلوب؛ يتحسن الأداء مع ارتفاع الاستثارة حتى مستوى أمثل ثم يتدهور إذا أفرطت الاستثارة، ولا سيما في المهام المعقدة",
       "علاقة عكسية دائمة؛ فأي درجة من الاستثارة تُضعف الأداء الذهني فوراً",
+      "منحنى على شكل حرف U مقلوب؛ يتحسن الأداء مع ارتفاع الاستثارة حتى مستوى أمثل ثم يتدهور إذا أفرطت الاستثارة، ولا سيما في المهام المعقدة",
       "انعدام أي صلة إحصائية بين الاستثارة الانفعالية وكفاءة الإنجاز"
     ],
     "optionsEn": [
       "A strictly linear positive relationship where higher stress always improves performance",
-      "An inverted-U relationship where performance rises with arousal up to an optimal level and then declines under excessive arousal, especially on complex tasks",
       "A strictly negative relationship where any arousal immediately degrades cognitive performance",
+      "An inverted-U relationship where performance rises with arousal up to an optimal level and then declines under excessive arousal, especially on complex tasks",
       "No measurable correlation between physiological arousal and task performance"
     ],
-    "correctIndex": 1,
+    "correctIndex": 2,
     "explanationAr": "يبيّن قانون ييركس–دودسون أن الخمول الشديد يضعف الأداء، وكذلك القلق المفرط، بينما تحقق الدرجة المعتدلة المثلى من اليقظة أفضل أداء ممكن.",
     "explanationEn": "The Yerkes–Dodson Law shows that both under-arousal (boredom) and over-arousal (high anxiety) hurt performance, whereas moderate optimal arousal maximizes it."
   },
   {
-    "id": "psychology_very_hard_19",
+    "id": "psychology_medium_016",
     "categoryId": "psychology",
-    "difficulty": "very_hard",
+    "difficulty": "medium",
     "questionType": "objective",
     "textAr": "في نظرية التطور النفسي الاجتماعي لـ«إريك إريكسون» ذات المراحل الثماني، ما الأزمة النمائية المركزية التي تميّز مرحلة المراهقة (نحو 12 إلى 18 عاماً)؟",
     "textEn": "In Erik Erikson's eight-stage theory of psychosocial development, what is the central developmental crisis of adolescence (roughly ages 12 to 18)?",
     "optionsAr": [
       "المبادرة مقابل الشعور بالذنب",
       "الألفة مقابل العزلة",
-      "الهوية مقابل اضطراب الدور",
-      "الإنتاجية مقابل الركود"
+      "الإنتاجية مقابل الركود",
+      "الهوية مقابل اضطراب الدور"
     ],
     "optionsEn": [
       "Initiative vs. Guilt",
       "Intimacy vs. Isolation",
-      "Identity vs. Role Confusion",
-      "Generativity vs. Stagnation"
+      "Generativity vs. Stagnation",
+      "Identity vs. Role Confusion"
     ],
-    "correctIndex": 2,
+    "correctIndex": 3,
     "explanationAr": "يرى إريكسون أن المهمة الجوهرية للمراهق هي استكشاف قيمه وأدواره لبناء «هوية متماسكة»، بينما يؤدي الفشل في ذلك إلى تشتّت واضطراب في الدور الاجتماعي والشخصي.",
     "explanationEn": "Erikson proposed that adolescents must integrate their values, beliefs, and social roles into a coherent sense of self; failure results in role confusion."
   },
   {
-    "id": "psychology_very_hard_20",
+    "id": "psychology_medium_017",
     "categoryId": "psychology",
-    "difficulty": "very_hard",
+    "difficulty": "medium",
     "questionType": "objective",
     "textAr": "ما هو «وهام كابغراس» (Capgras Delusion) في الطب النفسي العصبي، وكيف يفسره الباحثون عصبياً؟",
     "textEn": "What is 'Capgras Delusion' in clinical neuropsychiatry, and how do neuroscientists commonly explain it?",
@@ -1441,5 +1125,787 @@
     "correctIndex": 0,
     "explanationAr": "يرى المريض ملامح قريبه بوضوح عبر القشرة البصرية لكنه لا يشعر بالألفة العاطفية المعتادة (انفصال عن اللوزة الدماغية)، فيفسر دماغه هذا التناقض بوهم أن الشخص «نسخة مزيفة».",
     "explanationEn": "The patient visually recognizes the relative's face but lacks the expected emotional familiarity signal from the limbic system, prompting the brain to rationalize the person as an identical impostor."
+  },
+  {
+    "id": "psychology_medium_018",
+    "categoryId": "psychology",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "في علم النفس العصبي، ما اسم المريض الشهير بـ«المريض H.M.» (هنري مولايسون) الذي أُزيل لديه الحصين (Hippocampus) عام 1953م لعلاج الصرع فأصبح أعظم حالة دراسة في تاريخ أبحاث الذاكرة؟ وما العجز الفريد الذي أصابه؟",
+    "textEn": "After bilateral hippocampus removal in 1953 to treat epilepsy, what extraordinary memory dissociation did famous neuroscience patient H.M. (Henry Molaison) exhibit?",
+    "optionsAr": [
+      "نسي لغته الأم بالكامل وتعلم لغة جديدة",
+      "فقد القدرة تماماً على تكوين ذكريات «صريحة» جديدة (فقدان ذاكرة تقدمي)، لكنه احتفظ بذاكرة الطفولة واستطاع تعلم «مهارات حركية ضمنية» جديدة دون أن يتذكر أنه تدرب عليها!",
+      "تذكر كل دقيقة جديدة ونسي كل ما قبل العملية تماماً",
+      "فقد القدرة على الرؤية مع بقاء الذاكرة سليمة"
+    ],
+    "optionsEn": [
+      "Lost his native language completely",
+      "Severe anterograde amnesia (unable to form new explicit memories), yet he could still learn new implicit motor skills with zero memory of practicing!",
+      "Remembered everything new but forgot his entire childhood",
+      "Lost vision while keeping intact memory"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "أثبتت دراسة بريندا ميلنر للمريض H.M. أن الذاكرة ليست مخزناً واحداً في الدماغ بل أنظمة مستقلة (صريحة في الحصين مقابل إجرائية في العقد القاعدية والمخيخ).",
+    "explanationEn": "Brenda Milner's studies of H.M. proved declarative memory (hippocampus) and procedural motor learning are anatomically separate systems."
+  },
+  {
+    "id": "psychology_medium_019",
+    "categoryId": "psychology",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "في الاقتصاد السلوكي وعلم النفس، ما «نظرية الاحتمال / التوقع» (Prospect Theory) التي نال عنها «دانيال كانيمان» (مع أبحاثه مع آموس تفرسكي) جائزة نوبل عام 2002م؟",
+    "textEn": "What central discovery of Daniel Kahneman and Amos Tversky's Nobel-winning 'Prospect Theory' overturned classical rational-choice economics?",
+    "optionsAr": [
+      "أن البشر يتخذون قرارات مالية مثالية إذا أُتيحت لهم البيانات",
+      "أن الجشع دائماً أقوى نفسياً من الخوف",
+      "أن الناس يقيّمون النتائج بناءً على «المكاسب والخسائر» نسبةً لنقطة مرجعية، وأن ألم الخسارة النفسية أقوى بنحو الضعف من لذة مكسب مساوٍ لها (النفور من الخسارة)",
+      "أن البشر لا يتأثرون بطريقة صياغة السؤال"
+    ],
+    "optionsEn": [
+      "Humans make mathematically optimal financial choices given data",
+      "Greed is always stronger than fear",
+      "People evaluate outcomes as gains/losses relative to a reference point, and losses hurt roughly twice as intensely as equivalent gains feel good (Loss Aversion)",
+      "Framing has no effect on risk appetite"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "تفسر نظرية التوقع أيضاً لماذا يصبح البشر «متحاشين للمخاطرة» في حالة المكاسب لكنهم يصبحون «مغامرين بشدة» لتفادي خسارة مؤكدة!",
+    "explanationEn": "Prospect Theory also explains why people are risk-averse for gains yet become risk-seeking when trying to avoid a sure loss."
+  },
+  {
+    "id": "psychology_medium_020",
+    "categoryId": "psychology",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "في علم النفس المعرفي والمنطق، ماذا كشفت «مهمة وايسون لاختيار البطاقات» (Wason Selection Task, 1966) حين أخفق 90% من طلاب الجامعات في اختبار قاعدة شرطية مجردة (A-K-4-7)، بينما نجح 75% فور صياغتها كقاعدة اجتماعية لكشف الغش؟",
+    "textEn": "Why did ~90% of people fail Peter Wason's abstract card-selection logic puzzle (A-K-4-7), yet ~75% instantly solved the logically identical puzzle when framed as detecting a social rule cheater?",
+    "optionsAr": [
+      "لأن الأرقام أصعب قراءة بصرياً من الحروف",
+      "لأن المشاركين لم يفهموا اللغة الإنجليزية",
+      "لأن 90% من البشر يفتقرون للذاكرة العاملة",
+      "كشفت أن العقل البشري ليس حاسوباً منطقياً مجرداً بل تطور بآليات معرفية متخصصة في «رصد خرق العقود الاجتماعية» وتجنب الغش (التفسير التطوري لكوسميدس وتوبي)"
+    ],
+    "optionsEn": [
+      "Numbers are visually harder to read than letters",
+      "Participants misunderstood the instructions",
+      "90% of adults lack working memory",
+      "Human reasoning evolved specialized cognitive modules for detecting social-contract cheaters rather than general abstract formal logic"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "في الاختبار المجرد «إذا كان الوجه حرف علة فالظهر زوجي» يختار الناس (A و4) بدلاً من (A و7) بسبب التحيز التأكيدي، لكن في سياق كشف مخالفة عمرية يقلبون البطاقة الفاحصة فوراً!",
+    "explanationEn": "In abstract form people fall into confirmation bias (flipping A & 4 instead of A & 7), yet spot the falsifying case instantly in social-cheater framing."
+  },
+  {
+    "id": "psychology_medium_021",
+    "categoryId": "psychology",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "في علم النفس الاجتماعي، ماذا أثبتت تجربة «كهف اللصوص» (Robbers Cave Experiment, 1954) التي أجراها «مظفر شريف» على مجموعتين من الفتيان في مخيم صيفي (النسور والأفاعي) حول نشوء التعصب وعلاجه؟",
+    "textEn": "What did Muzafer Sherif's 1954 'Robbers Cave' summer camp experiment demonstrate about both creating and dissolving fierce intergroup hostility?",
+    "optionsAr": [
+      "أن التنافس الصفري على موارد محدودة يشعل العداء فوراً، وأن مجرد الاختلاط لا يزيله بل تزيله فقط «الأهداف الفائقة المشتركة» التي لا تُنجز إلا بتعاون الفريقين معاً",
+      "أن التعصب فطري ولا يمكن تخفيفه أبداً",
+      "أن تناول الطعام في قاعة واحدة يكفي لإنهاء الصراع",
+      "أن القائد القوي وحده يوقف الكراهية"
+    ],
+    "optionsEn": [
+      "Zero-sum competition rapidly ignites hostility, and mere contact fails to heal it—only 'superordinate goals' requiring joint cooperation dissolve intergroup prejudice",
+      "Prejudice is purely innate and unchangeable",
+      "Sharing a dining hall alone ended hostilities",
+      "Strict authoritarian leaders eliminated conflict"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "عندما افتعل الباحثون عطلاً في خزان مياه المخيم وتعطل شاحنة الطعام اضطر الفريقان للتكاتف فتلاشت العداوة ونشأت صداقات حقيقية.",
+    "explanationEn": "Only shared crises requiring both groups to work together (fixing the camp water supply and pulling a stalled truck) melted the rivalry."
+  },
+  {
+    "id": "psychology_medium_022",
+    "categoryId": "psychology",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "في علم النفس العصبي، ما الاكتشاف الصادم لتجارب «روجر سبيري ومايكل غازانيغا» (نوبل 1981) على مرضى «الدماغ المنشطر» (الذين قُطع لديهم الجسم الثفني الفاصل بين نصفي الدماغ)؟",
+    "textEn": "What startling insight did Sperry and Gazzaniga's split-brain studies (severed corpus callosum) uncover about the left hemisphere's 'Interpreter'?",
+    "optionsAr": [
+      "يتوقف المريض عن الكلام والحركة نهائياً",
+      "عندما يقوم النصف الأيمن بفعل استجابة لصورة لم يرها النصف الأيسر الناطق، يخترع النصف الأيسر فوراً «تبريراً منطقياً ملفقاً» (Confabulation) مقتنعاً بصدقه التام!",
+      "يفقد المريض ذاكرة الطفولة بالكامل",
+      "يصبح النصف الأيمن هو المتحكم باللغة"
+    ],
+    "optionsEn": [
+      "The patient loses all speech and motor control",
+      "When the right hemisphere acts on an unseen cue, the speaking left hemisphere instantly invents a plausible fabricated rationale ('confabulation') and genuinely believes it!",
+      "Childhood memories are erased",
+      "The right hemisphere takes over all speech"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "كشف «المفسّر الأيسر» كيف أن عقولنا الطبيعية أيضاً تختلق أحياناً قصصاً تبريرية متماسكة لقرارات اتُّخذت لاشعورياً.",
+    "explanationEn": "Gazzaniga's 'Left-Hemisphere Interpreter' showed how our brains seamlessly weave post-hoc rationalizations for unconscious impulses."
+  },
+  {
+    "id": "psychology_medium_023",
+    "categoryId": "psychology",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "في علم النفس الإكلينيكي، ما التجربة المثيرة للجدل التي أجراها «ديفيد روزنهان» عام 1973م بعنوان «أن تكون عاقلاً في أماكن مجنونة» حين أدخل 8 أصحاء تماماً إلى مصحات نفسية بادّعاء سماع صوت واحد فقط («فارغ / أجوف») ثم تصرفوا بطبيعية تامة؟",
+    "textEn": "What did David Rosenhan's 1973 study ('On Being Sane in Insane Places') expose when 8 healthy pseudopatients feigned one brief hallucination to enter psychiatric hospitals, then acted completely normal?",
+    "optionsAr": [
+      "أن الأطباء اكتشفوا التمثيل خلال 24 ساعة",
+      "أن المصحات رفضت إدخال أي منهم",
+      "أن جميع الأطباء استمروا بتشخيصهم مرضى فصام لأسابيع وفسّروا حتى سلوكهم الطبيعي (ككتابة الملاحظات) كأعراض مرضية بفضل «تحيز التسمية»، بينما كشف المرضى الحقيقيون أمرهم!",
+      "أن المشاركين أصيبوا فعلاً بالذهان خلال يومين"
+    ],
+    "optionsEn": [
+      "Doctors uncovered the ruse within 24 hours",
+      "Hospitals refused to admit them",
+      "Staff failed to spot their sanity for weeks—reinterpreting normal note-taking as pathology due to labeling bias—while actual patients spotted them as fakes!",
+      "Pseudopatients genuinely developed psychosis"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "أحدثت دراسة روزنهان إصلاحاً جذرياً في معايير التشخيص النفسي الدقيقة (DSM-III وما بعده) وحذّرت من قوة الوصم التشخيصي.",
+    "explanationEn": "Rosenhan's experiment spurred stricter diagnostic standards in psychiatry and exposed the power of confirmation and labeling bias."
+  },
+  {
+    "id": "psychology_medium_024",
+    "categoryId": "psychology",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "في علم الأعصاب السلوكي، ما الدور الحقيقي الدقيق للناقل العصبي «الدوبامين» كما أثبتت أبحاث ولفرام شولتز الحديثة، خلافاً للخرافة الشائعة بأنه مجرد «هرمون السعادة واللذة»؟",
+    "textEn": "Contrary to the pop-science myth that dopamine is simply the 'pleasure chemical', what does modern neuroscience (Wolfram Schultz) show dopamine primarily signals?",
+    "optionsAr": [
+      "تسكين الألم الجسدي فقط",
+      "تثبيط النوم العميق حصراً",
+      "إنتاج الأدرينالين في العضلات",
+      "«خطأ توقع المكافأة» والدافعية والترقب للبحث عن المكافأة (Wanting) لا مجرد الإحساس بالمتعة (Liking)، فينشط بقوة عند المكافأة المتغيرة غير المتوقعة"
+    ],
+    "optionsEn": [
+      "Physical pain suppression only",
+      "Blocking deep sleep exclusively",
+      "Direct muscle adrenaline synthesis",
+      "Reward prediction error and motivational craving ('wanting') rather than hedonic pleasure ('liking')—spiking hardest for unpredictable rewards"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "هذا يفسر لماذا تسبب تطبيقات التمرير اللانهائي وإشعارات الهواتف وماكينات القمار إدماناً سلوكياً قوياً: لأنها تستغل «المكافأة المتغيرة غير المتوقعة»!",
+    "explanationEn": "Variable-ratio unpredictable rewards (like social media feeds and slot machines) hijack dopamine's reward-prediction circuitry."
+  },
+  {
+    "id": "psychology_medium_025",
+    "categoryId": "psychology",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "في علم النفس العصبي، ما اسم «الخلايا العصبية المرآتية» (Mirror Neurons) التي اكتشفها فريق جياكومو ريزولاتي في بارما بإيطاليا في التسعينيات، وما وظيفتها الفريدة؟",
+    "textEn": "What unique property characterizes 'Mirror Neurons', discovered by Giacomo Rizzolatti's team in Parma in the 1990s?",
+    "optionsAr": [
+      "تنشط نفس الخلية العصبية سواء عندما «يؤدي» الكائن حركة هادفة بنفسه أو عندما «يشاهد» غيره يؤديها، مما يُسهم في التعلم بالمحاكاة وفهم النوايا والتعاطف",
+      "تعكس الصور المقلوبة على شبكية العين",
+      "تنشط فقط عند النظر في المرآة الحقيقية",
+      "تنقل الألم فقط بين نصفي الدماغ"
+    ],
+    "optionsEn": [
+      "They fire both when an individual performs a goal-directed action AND when observing someone else perform it, supporting imitation and empathy",
+      "They invert upside-down retinal images",
+      "They fire only when looking into an actual mirror",
+      "They transmit pain across hemispheres"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "رغم أن بعض الكتب الشعبية بالغت في دورها، تبقى العصبونات المرآتية اكتشافاً محورياً في فهم الربط الحسي–الحركي وفهم أفعال الآخرين.",
+    "explanationEn": "Mirror neurons link action execution and observation directly in premotor and parietal cortex."
+  },
+  {
+    "id": "psychology_medium_026",
+    "categoryId": "psychology",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "في علم النفس المعرفي والذاكرة، ما «تأثير الموقع التسلسلي» (Serial Position Effect) الذي اكتشفه هيرمان إبِنغهاوس عند استدعاء قائمة طويلة من الكلمات؟",
+    "textEn": "What memory pattern does Hermann Ebbinghaus's 'Serial Position Effect' reveal when recalling a long list of items?",
+    "optionsAr": [
+      "تذكّر عناصر الوسط بأعلى دقة ممكنة",
+      "تذكّر العناصر الأولى بقوة (أثر الأولية — دخلت الذاكرة طويلة المدى) والعناصر الأخيرة (أثر الحداثة — لا تزال في العاملة)، مع نسيان شديد لعناصر الوسط",
+      "تذكّر الكلمات الطويلة فقط بغض النظر عن موقعها",
+      "نسيان البداية والنهاية وتذكر المنتصف"
+    ],
+    "optionsEn": [
+      "Middle items are recalled most accurately",
+      "Strong recall for first items (Primacy Effect—long-term storage) and last items (Recency Effect—working memory), with poor recall of the middle",
+      "Only the longest words are remembered",
+      "First and last items are forgotten most"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "يدل هذا التأثير على التباين بين الذاكرة طويلة المدى (Primacy) والذاكرة العاملة قصيرة المدى (Recency)؛ فإضافة مهمة مشتتة تمحو أثر الحداثة فقط!",
+    "explanationEn": "Adding a brief distractor before recall wipes out the Recency effect while leaving the Primacy effect intact."
+  },
+  {
+    "id": "psychology_medium_027",
+    "categoryId": "psychology",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "في علم النفس الاجتماعي، ما الفرق النفسي الجوهري بين «الإقناع عبر المسار المركزي» و«المسار الطرفي» في «نموذج احتمال التفصيل» (ELM) لبيتي وكاشيوبو؟",
+    "textEn": "In Petty and Cacioppo's Elaboration Likelihood Model (ELM) of persuasion, how do the 'Central Route' and 'Peripheral Route' differ?",
+    "optionsAr": [
+      "المركزي أسرع والطرفي أبطأ وأعمق",
+      "الطرفي يُستخدم في النقاشات العلمية فقط",
+      "المركزي يعتمد على تمحيص الحجج والمنطق فيُنتج تغييراً دائماً ومقاوماً، بينما الطرفي يعتمد على مؤشرات سطحية كجاذبية المتحدث أو الشعارات فيُنتج تغييراً مؤقتاً وهشاً",
+      "لا فرق بينهما في ديمومة القناعة"
+    ],
+    "optionsEn": [
+      "Central is faster while Peripheral is deeper",
+      "Peripheral is used only in scientific debates",
+      "Central Route scrutinizes logic and evidence for durable attitude change; Peripheral Route relies on superficial cues (celebrity, emotion) for fragile short-term shifts",
+      "Both yield equally durable persuasion"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "يلجأ الإعلان السياسي والتجاري للمسار الطرفي حين يكون الجمهور مشتتاً أو قليل الدافعية للتحليل العميق.",
+    "explanationEn": "Advertising exploits the Peripheral Route whenever audiences are distracted, rushed, or low in motivation to scrutinize claims."
+  },
+  {
+    "id": "psychology_medium_028",
+    "categoryId": "psychology",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "في علم النفس السريري، ما اسم النهج العلاجي الذي طوره «آرون بيك» في الستينيات ويرتكز على رصد وتفنيد «التشوهات المعرفية» التلقائية (كالتفكير الكارثي والتعميم المفرط وتفكير الأبيض والأسود)؟",
+    "textEn": "Which evidence-based psychotherapy pioneered by Aaron Beck targets automatic 'Cognitive Distortions' (like catastrophizing and all-or-nothing thinking)?",
+    "optionsAr": [
+      "التحليل النفسي الفرويدي الكلاسيكي",
+      "العلاج بالتنويم الإيحائي",
+      "العلاج البدائي بالصراخ",
+      "العلاج المعرفي السلوكي (CBT)"
+    ],
+    "optionsEn": [
+      "Classical Freudian Psychoanalysis",
+      "Hypnotherapy",
+      "Primal Scream Therapy",
+      "Cognitive Behavioral Therapy (CBT)"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "يعتمد CBT على المثلث المعرفي: الأفكار تشكل المشاعر والسلوك، وتعديل المعتقدات المشوهة يغير الحالة الوجدانية بشكل قابل للقياس علمياً.",
+    "explanationEn": "CBT rests on the cognitive triad linking thoughts, emotions, and behavior, making it one of the most empirically validated therapies."
+  },
+  {
+    "id": "psychology_medium_029",
+    "categoryId": "psychology",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "في علم النفس المعرفي، ما «إهمال معدل الأساس» (Base-Rate Neglect) الذي درسه كانيمان وتفرسكي؟",
+    "textEn": "In cognitive psychology, what is 'Base-Rate Neglect'?",
+    "optionsAr": [
+      "تجاهل الاحتمال الإحصائي العام المسبق لظاهرة ما والانجراف وراء وصف شخصي حيّ أو صورة نمطية متطابقة (كالظن أن شخصاً خجولاً يحب الكتب أمين مكتبة لا مزارعاً رغم أن المزارعين أضعاف الأمناء!)",
+      "نسيان الأرقام الكبيرة في الذاكرة قصيرة المدى",
+      "الميل لرفع الأسعار الأساسية تدريجياً",
+      "تجاهل آراء الخبراء عند التصويت"
+    ],
+    "optionsEn": [
+      "Ignoring prior statistical base rates in favor of vivid stereotypes or individual descriptions (e.g., guessing 'librarian' over 'farmer' despite vastly more farmers)",
+      "Forgetting large numbers in short-term memory",
+      "Gradually raising baseline prices",
+      "Ignoring expert opinions when voting"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "يحدث إهمال معدل الأساس بسبب «استدلال التمثيل» (Representativeness Heuristic) الذي يستبدل الحساب الاحتمالي بالتشابه الذهني السريع.",
+    "explanationEn": "Driven by the representativeness heuristic, people substitute stereotype similarity for actual prior probabilities."
+  },
+  {
+    "id": "psychology_medium_030",
+    "categoryId": "psychology",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "في علم النفس الاجتماعي، ما «تأثير الإجماع الكاذب» (False Consensus Effect) الذي أثبته لي روس عام 1977م؟",
+    "textEn": "What egocentric bias identified by Lee Ross (1977) is called the 'False Consensus Effect'?",
+    "optionsAr": [
+      "التظاهر بالموافقة مع المجموعة خوفاً من الرفض",
+      "ميل الإنسان إلى المبالغة في تقدير مدى شيوع آرائه وعاداته وقيمه الشخصية بين عامة الناس، وافتراض أن الأغلبية تفكر مثله",
+      "الاعتقاد بأن الجميع يكرهون آراءك دائماً",
+      "اتفاق مجموعة على قرار خاطئ لتجنب الصراع"
+    ],
+    "optionsEn": [
+      "Pretending to agree out of fear of rejection",
+      "Overestimating how widely other people share one's own beliefs, habits, and preferences",
+      "Believing everyone opposes your views",
+      "Group consensus suppressing dissent (Groupthink)"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "في تجربة روس، من وافقوا على ارتداء لافتة محرجة في الحرم الجامعي ظنوا أن 62% سيفعلون مثلهم، بينما من رفضوا ظنوا أن 67% سيرفضون!",
+    "explanationEn": "Ross showed people who agreed to wear a sandwich board estimated 62% would agree, while refusers guessed 67% would refuse."
+  },
+  {
+    "id": "psychology_medium_031",
+    "categoryId": "psychology",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "في علم النفس العصبي، ما اسم «متلازمة كابغراس» (Capgras Delusion) النادرة التي تفسّر العلاقة بين الإدراك البصري والاستجابة العاطفية؟",
+    "textEn": "What rare neurological syndrome illuminates the split between visual face recognition and emotional familiarity, causing patients to believe a loved one was replaced by an identical impostor?",
+    "optionsAr": [
+      "متلازمة كوتار (توهم الموت)",
+      "عمى التعرف على الوجوه (Prosopagnosia)",
+      "متلازمة كابغراس (Capgras Delusion)",
+      "متلازمة اليد الغريبة"
+    ],
+    "optionsEn": [
+      "Cotard Delusion",
+      "Prosopagnosia",
+      "Capgras Delusion",
+      "Alien Hand Syndrome"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "يفسرها عالم الأعصاب راماشاندران بانقطاع الاتصال بين منطقة تمييز الوجوه الصدغية واللوزة الدماغية العاطفية: فالمريض يرى وجه أمه بدقة لكن بلا شحنة ألفة عاطفية فيستنتج أنها منتحلة!",
+    "explanationEn": "Ramachandran linked Capgras to a disconnection between the fusiform face area and the amygdala: intact visual recognition without emotional warmth."
+  },
+  {
+    "id": "psychology_medium_032",
+    "categoryId": "psychology",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "في علم النفس الاجتماعي والتنظيمي، ما ظاهرة «التفكير الجماعي» (Groupthink) التي صاغها إرفينغ جانيس عام 1972م لتحليل كوارث سياسية مثل غزو خليج الخنازير؟",
+    "textEn": "What group decision-making pathology coined by Irving Janis (1972) explains how cohesive teams make catastrophic decisions by prioritizing unanimity over critical dissent?",
+    "optionsAr": [
+      "التكاسل الاجتماعي (Social Loafing)",
+      "استقطاب المجموعة",
+      "تأثير هوتورن",
+      "التفكير الجماعي (Groupthink)"
+    ],
+    "optionsEn": [
+      "Social Loafing",
+      "Group Polarization",
+      "Hawthorne Effect",
+      "Groupthink"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "لمكافحة التفكير الجماعي يوصي جانيس بتعيين «محامي الشيطان» عمداً وإخفاء رأي القائد في بداية النقاش وتشجيع النقد المستقل.",
+    "explanationEn": "Janis recommended appointing a devil's advocate and having leaders withhold their preferences initially to prevent Groupthink."
+  },
+  {
+    "id": "psychology_very_hard_001",
+    "categoryId": "psychology",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "في علم الأعصاب وفلسفة الإرادة الحرة، ما النتيجة الصادمة لتجارب «بنجامين ليبت» (1983) باستخدام تخطيط الدماغ الكهربائي (EEG) حين طلب من المشاركين تحريك معصمهم متى شاؤوا وتسجيل لحظة «الوعي بالقرار»؟",
+    "textEn": "What controversial finding did Benjamin Libet's 1983 EEG experiments report regarding the brain's 'Readiness Potential' before a voluntary wrist movement?",
+    "optionsAr": [
+      "أن «جهد الاستعداد» الكهربائي في القشرة الحركية بدأ قبل نحو 350–500 مللي ثانية من اللحظة التي شعر فيها المشارك بوعيه باتخاذ القرار، مما أثار جدلاً عالمياً حول الإرادة الحرة",
+      "أن الوعي يسبق النشاط الدماغي بثانية كاملة",
+      "أن القشرة الحركية لا تنشط إلا بعد حركة العضلة",
+      "أن القرارات الحرة تصدر من المخيخ فقط"
+    ],
+    "optionsEn": [
+      "A cortical 'Readiness Potential' ramped up ~350–500 ms BEFORE participants reported conscious awareness of deciding to move",
+      "Conscious intent preceded brain activity by 1 second",
+      "Motor cortex fired only after muscle twitch",
+      "Voluntary decisions originated purely in the cerebellum"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "أشار ليبت نفسه إلى وجود «حق نقض واعٍ» (Free Won't) في آخر 150 مللي ثانية، كما بيّن أبحاث آرون شورغر (2012) لاحقاً أن جهد الاستعداد قد يعكس تقلبات عصبية عشوائية تصل لعتبة الإطلاق لا قدراً محتوماً.",
+    "explanationEn": "Libet suggested conscious 'free won't' veto power, while Schurger (2012) later argued the readiness potential may reflect stochastic neural accumulation."
+  },
+  {
+    "id": "psychology_very_hard_002",
+    "categoryId": "psychology",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "في علم النفس التطوري والاجتماعي، ما اسم «مفارقة المراقبة / تأثير هوثورن» مقابل «قانون غودهارت» في تقييم السلوك البشري، وماذا اكتُشف عند إعادة تحليل بيانات مصانع هوثورن لاحقاً؟",
+    "textEn": "In behavioral research, what does the 'Hawthorne Effect' describe when people alter their behavior simply because they know they are being observed or studied?",
+    "optionsAr": [
+      "تراجع الأداء دائماً أمام الجمهور",
+      "تغيّر سلوك المشاركين وتحسّنه مؤقتاً لمجرد إدراكهم أنهم محل مراقبة واهتمام الباحثين، وليس بسبب المتغير التجريبي (كالإضاءة) نفسه",
+      "التعود العصبي التام على الضوضاء خلال ساعة",
+      "تقليد العمال لرئيسهم تلقائياً"
+    ],
+    "optionsEn": [
+      "Performance always collapses in front of observers",
+      "Participants alter or temporarily improve behavior simply because they know they are being observed, confounding the experimental variable",
+      "Complete neural habituation to noise in 1 hour",
+      "Workers unconsciously mirror their manager"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "يتطلب التصميم التجريبي الدقيق مجموعات ضابطة مزدوجة التعمية (Double-Blind) لعزل تأثير المراقبة وتوقعات الباحث.",
+    "explanationEn": "Double-blind controls are essential in clinical and behavioral trials to isolate real interventions from observer effects."
+  },
+  {
+    "id": "psychology_very_hard_003",
+    "categoryId": "psychology",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "في علم النفس المعرفي واللغوي، ما «تأثير مكغيرك» (McGurk Effect, 1976) الذي يثبت أن الإدراك السمعي للكلام ليس سمعياً خالصاً بل تكامل متعدد الحواس بين السمع والبصر؟",
+    "textEn": "What remarkable audiovisual illusion discovered in 1976 ('McGurk Effect') proves speech perception is inherently multisensory?",
+    "optionsAr": [
+      "عند إغلاق العينين يختفي إدراك نبرة الصوت",
+      "سماع الكلمات بصوت أعلى عندما تكون الإضاءة ساطعة",
+      "عند سماع صوت «با» (Ba) بالتزامن مع مشاهدة شفتين تنطقان «غا» (Ga)، يدمجهما الدماغ ليسمع صوتاً ثالثاً لم يُنطق أصلاً وهو «دا» (Da)!",
+      "قراءة الشفاه تلغي السمع تماماً في الظلام"
+    ],
+    "optionsEn": [
+      "Closing your eyes eliminates pitch perception",
+      "Words sound louder in bright lighting",
+      "Hearing audio 'ba' dubbed over video lips saying 'ga' causes the brain to perceive a completely different third syllable: 'da'!",
+      "Lip-reading suppresses auditory cortex in darkness"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "أغلق عينيك أثناء تشغيل مقطع مكغيرك فتسمع «با» بوضوح تام؛ افتحهما فتسمع «دا» فوراً رغم أنك تعلم بالخدعة!",
+    "explanationEn": "Even when you know the trick, closing your eyes restores 'ba' and opening them instantly makes you hear 'da'."
+  },
+  {
+    "id": "psychology_very_hard_004",
+    "categoryId": "psychology",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "في علم الأعصاب المعرفي، ما «التجربة السلوكية للتجديد الإدراكي / عمى التغيير» مقابل «ظاهرة البصيرة العمياء» (Blindsight) التي يُصاب بها مرضى تلف القشرة البصرية الأولية (V1)؟",
+    "textEn": "What astonishing neurological condition ('Blindsight') occurs in some patients with damage to primary visual cortex (V1)?",
+    "optionsAr": [
+      "يرى المريض الألوان فقط دون الأشكال",
+      "يرى المريض في الظلام الدامس فقط",
+      "يسمع المريض الألوان كموسيقى",
+      "يؤكد المريض بصدق أنه «أعمى تماماً» في ذلك المجال ولا يرى شيئاً بوعي، ومع ذلك ينجح بنسبة تفوق الصدفة بكثير في الإمساك بالأجسام وتفادي العوائق وتمييز تعابير الوجه في المنطقة العمياء!"
+    ],
+    "optionsEn": [
+      "Patients see colors without shapes",
+      "Patients see only in total darkness",
+      "Patients hear colors as musical tones",
+      "Patients genuinely report zero conscious vision in the damaged field yet accurately guess motion, obstacles, and facial expressions far above chance!"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "تفسر البصيرة العمياء بوجود مسارات بصرية قديمة تطورياً تمر عبر «الأكيمة العلوية» (Superior Colliculus) مباشرة دون المرور بالقشرة البصرية الواعية V1.",
+    "explanationEn": "Blindsight relies on subcortical visual pathways via the superior colliculus bypassing damaged conscious V1 cortex."
+  },
+  {
+    "id": "psychology_very_hard_005",
+    "categoryId": "psychology",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "في علم النفس المعرفي، ما «مفارقة الاختيار» (Paradox of Choice) التي أثبتتها تجربة المربى الشهيرة لشينا إيينغار ومارك ليبر عام 2000م؟",
+    "textEn": "What counterintuitive finding did Iyengar and Lepper's 2000 'Jam Study' (24 flavors vs. 6 flavors) reveal about excessive choice?",
+    "optionsAr": [
+      "أن طاولة الـ 24 نوعاً جذبت مزيداً من الفضوليين، لكن طاولة الـ 6 أنواع حققت نسبة «شراء فعلية» أعلى بنحو عشرة أضعاف (30% مقابل 3%) بسبب شلل التحليل وندم البدائل!",
+      "أن زيادة الخيارات ترفع المبيعات دائماً بنسبة خطية",
+      "أن المستهلكين يفضلون وجود خيار واحد فقط",
+      "أن 24 نوعاً حققت رضا نفسياً مضاعفاً بعد الشراء"
+    ],
+    "optionsEn": [
+      "The 24-jam display drew more browsers, but the 6-jam display converted ~10x more actual buyers (30% vs. 3%) due to choice overload and regret!",
+      "More choices always increase sales linearly",
+      "Shoppers strongly preferred only 1 option",
+      "24 choices doubled post-purchase satisfaction"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "كثرة الخيارات ترفع العبء المعرفي والتكلفة البديلة المتخيَّلة فتدفع الإنسان للتأجيل أو الندم بعد القرار.",
+    "explanationEn": "Choice overload escalates cognitive load and anticipated regret, triggering decision paralysis."
+  },
+  {
+    "id": "psychology_very_hard_006",
+    "categoryId": "psychology",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "في علم النفس العصبي، ما ظاهرة «الحس المرافق / التصاحب الحسي» (Synesthesia) التي يمتلكها نحو 4% من البشر وتنتج عن فرط الترابط العصبي المتقاطع بين مناطق حسية متجاورة في القشرة الدماغية؟",
+    "textEn": "What neurological trait (~4% of people, linked to cross-activation between adjacent cortical regions) causes involuntary blending of senses—such as seeing numbers in fixed colors or tasting words?",
+    "optionsAr": [
+      "الفصام الحسي",
+      "التصاحب الحسي / الحس المرافق (Synesthesia)",
+      "الأجنوزيا البصرية (Agnosia)",
+      "فرط الحساسية السمعية"
+    ],
+    "optionsEn": [
+      "Sensory Schizophrenia",
+      "Synesthesia",
+      "Visual Agnosia",
+      "Hyperacusis"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "أشهر أنواعه «التصاحب الحرفي–اللوني» حيث تقع منطقة تمييز الأرقام والحروف مباشرة بمحاذاة منطقة الألوان (V4) في التلفيف المغزلي.",
+    "explanationEn": "In grapheme-color synesthesia, the visual word-form area sits directly adjacent to color area V4 in the fusiform gyrus."
+  },
+  {
+    "id": "psychology_very_hard_007",
+    "categoryId": "psychology",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "في علم النفس الإكلينيكي والذاكرة، ما «تأثير الفجوة التفسيرية / الأثر المرتد» (Backfire Effect & Continued Influence Effect) عند تصحيح معلومة مضللة راسخة لدى الجمهور؟",
+    "textEn": "What does the 'Continued Influence Effect' in cognitive psychology show about correcting deeply embedded misinformation?",
+    "optionsAr": [
+      "أن مجرد قول «هذا خطأ» يمحو الخرافة تماماً في ثوانٍ",
+      "أن تكرار الخرافة لتكذيبها لا يؤثر أبداً على الألفة",
+      "حتى بعد أن يفهم الشخص ويقبل التصحيح، يستمر الدماغ بالاعتماد على المعلومة الخاطئة الأولى في استنتاجاته ما لم يُقدَّم له «تفسير بديل متماسك» يملأ الفجوة الذهنية!",
+      "أن الخبراء محصنون تماماً ضد المعلومات المضللة"
+    ],
+    "optionsEn": [
+      "Simply stating 'that's false' erases myths instantly",
+      "Repeating a myth to debunk it never boosts familiarity",
+      "Even after acknowledging a retraction, people keep relying on the original myth unless given a coherent alternative explanation to fill the causal gap!",
+      "Experts are completely immune to misinformation"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "توصي أبحاث ستيفان ليفاندوفسكي بتقديم الحقيقة أولاً ثم التحذير من التضليل ثم تفسير السبب البديل بدلاً من تضخيم الخرافة.",
+    "explanationEn": "Lewandowsky's debunking research shows effective corrections must supply a compelling causal replacement, not just a bare negation."
+  },
+  {
+    "id": "psychology_very_hard_008",
+    "categoryId": "psychology",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "في علم نفس الشخصية والاجتماع، ما «الثالوث المظلم» (Dark Triad) الذي صاغه بولوس وويليامز عام 2002م لوصف ثلاث سمات شخصية مترابطة ذات طابع استغلالي غير سريري بالضرورة؟",
+    "textEn": "What three overlapping subclinical aversive personality traits make up Paulhus and Williams's 'Dark Triad' (2002)?",
+    "optionsAr": [
+      "الاكتئاب، والقلق، والوسواس القهري",
+      "العدوانية، والخجل، والبارانويا",
+      "الأنانية، والغيرة، والكسل",
+      "النرجسية، والمكيافيلية (التلاعب البارد)، والسيكوباتية (انعدام التعاطف والاندفاع)"
+    ],
+    "optionsEn": [
+      "Depression, Anxiety, and OCD",
+      "Aggression, Shyness, and Paranoia",
+      "Selfishness, Envy, and Apathy",
+      "Narcissism, Machiavellianism, and Psychopathy"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "أُضيفت السادية اليومية لاحقاً لتشكيل «الرباعي المظلم» (Dark Tetrad)، وتُدرس هذه السمات في علم النفس التنظيمي والقيادة.",
+    "explanationEn": "Everyday sadism was later added to form the 'Dark Tetrad', widely studied in organizational and leadership psychology."
+  },
+  {
+    "id": "psychology_very_hard_009",
+    "categoryId": "psychology",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "في علم نفس التعلم والذاكرة، ما «تأثير الاختبار / الاسترجاع النشط» (Testing Effect) الذي أثبتته أبحاث رويدغر وكاربيكي (2006) في مقارنة إعادة القراءة المتكررة بالاختبار الذاتي؟",
+    "textEn": "What did Roediger and Karpicke's landmark 2006 memory research ('The Testing Effect') demonstrate when comparing repeated rereading against active self-testing?",
+    "optionsAr": [
+      "أن إعادة القراءة تعطي «وهم إتقان» سريع لكنها تضعف بعد أسبوع، بينما استدعاء المعلومة بجهد عبر الاختبار الذاتي يقوّي المسارات العصبية ويرفع التذكر طويل المدى بأكثر من 50%!",
+      "أن إعادة القراءة 4 مرات تتفوق دائماً على الاختبار",
+      "أن الاختبار يقيس الذاكرة فقط ولا يقويها",
+      "أن التظليل بالألوان هو أقوى وسيلة حفظ"
+    ],
+    "optionsEn": [
+      "Rereading creates an illusion of mastery that fades fast, whereas effortful active retrieval strengthens memory traces and dramatically boosts 1-week retention!",
+      "Rereading 4 times always beats testing",
+      "Testing only measures memory without strengthening it",
+      "Highlighting text is the strongest memory technique"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "لهذا يُعد تحويل الدروس إلى أسئلة تفاعلية وتكرار متباعد (Spaced Repetition) أقوى تقنية تعلم مثبتة في علم الأعصاب المعرفي!",
+    "explanationEn": "Active retrieval combined with spaced repetition is the single highest-impact study strategy validated by cognitive neuroscience."
+  },
+  {
+    "id": "psychology_very_hard_010",
+    "categoryId": "psychology",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "في علم النفس المعرفي والقرار، ما «تأثير الإطار» (Framing Effect) كما برهنه تفرسكي وكانيمان في تجربة «المرض الآسيوي» الشهيرة (1981)؟",
+    "textEn": "In Tversky and Kahneman's 1981 'Asian Disease' experiment, how did framing mathematically IDENTICAL outcomes ('200 saved' vs. '400 will die') flip people's choices?",
+    "optionsAr": [
+      "لم يتغير اختيار الناس لأن النتيجة الرياضية متطابقة",
+      "عندما صيغت الخيارات بلفظ «إنقاذ 200 شخص» اختار 72% الخيار الآمن، وحين صيغت نفسها بلفظ «موت 400 شخص» اختار 78% المقامرة المحفوفة بالمخاطر!",
+      "اختار الجميع المقامرة في الحالتين",
+      "اختار الجميع الخيار الآمن في الحالتين"
+    ],
+    "optionsEn": [
+      "Choices stayed identical since math was identical",
+      "Framed as '200 saved', 72% chose the safe option; framed identically as '400 will die', 78% flipped to the risky gamble!",
+      "Everyone gambled in both frames",
+      "Everyone played safe in both frames"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "يثبت تأثير الإطار أن لغة العرض العاطفية (ربح مقابل خسارة) تقلب تفضيلات المخاطرة البشرية حتى لدى الأطباء والخبراء.",
+    "explanationEn": "Gain vs. loss framing reverses risk preferences even among trained physicians and quantitative experts."
+  },
+  {
+    "id": "psychology_very_hard_011",
+    "categoryId": "psychology",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "في علم نفس الوعي والإدراك الزمني، ما «تأثير الكرونوستاسيس / توقف الساعة» (Chronostasis) الذي تشعر به عندما تنقل نظرك فجأة إلى ساعة حائط فتبدو الثانية الأولى أطول من المعتاد؟",
+    "textEn": "Why does the very first second often appear weirdly longer than normal right after your eyes snap onto an analog clock ('Chronostasis / Stopped-Clock Illusion')?",
+    "optionsAr": [
+      "لأن عقرب الثواني يبطئ فعلياً بسبب الاحتكاك",
+      "لأن الأدرينالين يبطئ الساعة البيولوجية عند رؤية الوقت",
+      "لأن الدماغ يحجب التشويش البصري أثناء حركة العين السريعة (Saccade) ثم يملأ تلك الفجوة بأثر رجعي بصورة الساعة الأولى فتبدو وكأنها توقفت لوهلة أطول!",
+      "لأن شبكية العين تتجمد لمدة ثانية كاملة"
+    ],
+    "optionsEn": [
+      "Second hands physically lag from friction",
+      "Adrenaline slows internal time when checking clocks",
+      "The brain suppresses blur during rapid eye movement (saccade) and retroactively backdates the clock's image to fill the gap, making the first tick feel stretched!",
+      "The retina freezes for a full second"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "يكشف الكرونوستاسيس أن «اللحظة الحاضرة» التي نعيشها هي في الحقيقة مونتاج عصبي يُحرر بأثر رجعي بنحو 100 مللي ثانية!",
+    "explanationEn": "Chronostasis reveals that conscious visual perception is a neural edit reconstructed ~100 ms retroactively."
+  },
+  {
+    "id": "psychology_very_hard_012",
+    "categoryId": "psychology",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "في علم النفس الاجتماعي، ما «نظرية الهوية الاجتماعية» (Social Identity Theory) التي أسسها هنري تاجفيل وجون تيرنر عبر تجارب «المجموعة الدنيا» (Minimal Group Paradigm)؟",
+    "textEn": "What startling discovery did Henri Tajfel's 'Minimal Group Paradigm' experiments reveal about human tribalism and ingroup favoritism?",
+    "optionsAr": [
+      "أن التحيز الجماعي لا ينشأ إلا بعد صراع تاريخي طويل",
+      "أن البشر يوزعون الموارد دائماً بعدالة تامة بين الغرباء",
+      "أن التقسيم العشوائي يقضي على العصبية",
+      "أن تقسيم غرباء عشوائياً على أساس تافه تماماً (كرمية عملة أو تفضيل لوحة رسام على آخر) يكفي فوراً لنشوء تحيز لصالح «مجموعتي» وتقليل حصة «المجموعة الأخرى»!"
+    ],
+    "optionsEn": [
+      "Group bias requires centuries of historical conflict",
+      "Strangers always split resources 50/50",
+      "Random grouping eliminates tribalism",
+      "Even totally arbitrary categorization (coin flip or painting preference) among strangers instantly triggers ingroup favoritism and outgroup discrimination!"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "أظهر تاجفيل أن الناس أحياناً يقبلون بربح أقل لمجموعتهم فقط ليضمنوا أن يكون الفارق لصالحهم أكبر من المجموعة المنافسة!",
+    "explanationEn": "Participants often chose LESS absolute reward for their own group just to maximize the relative gap over the outgroup!"
+  },
+  {
+    "id": "psychology_very_hard_013",
+    "categoryId": "psychology",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "في علم النفس العصبي للذاكرة، ما الفرق بين «التعزيز طويل الأمد» (LTP — Long-Term Potentiation) و«الانطفاء» في المشابك العصبية، والتي عبّر عنها دونالد هيب بمقولته الشهيرة؟",
+    "textEn": "How does Donald Hebb's famous neuroplasticity rule ('Neurons that fire together, wire together') relate to Long-Term Potentiation (LTP) in learning?",
+    "optionsAr": [
+      "التحفيز المتزامن المتكرر بين عصبونين يقوّي كفاءة المشبك العصبي بينهما بزيادة مستقبلات AMPA فتصبح الإشارة أسرع وأكثر ثباتاً (الأساس الخلوي للذاكرة)",
+      "كل عصبون يُخزّن ذكرى واحدة كاملة بداخله فقط",
+      "العصبونات النشطة تموت وتُستبدل بخلايا جديدة كل ليلة",
+      "الذاكرة تُخزن في السائل الدماغي الشوكي"
+    ],
+    "optionsEn": [
+      "Repeated synchronous firing strengthens synaptic efficiency (via NMDA/AMPA receptor plasticity), forming the cellular substrate of learning and memory",
+      "Each single neuron stores one complete memory",
+      "Active neurons die and regenerate nightly",
+      "Memories are stored in cerebrospinal fluid"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "اكتشف تيم بليس وتيرجي لومو ظاهرة LTP في الحصين عام 1973م مؤكدةً تنبؤ دونالد هيب النظري عام 1949م.",
+    "explanationEn": "Bliss and Lømo's 1973 discovery of hippocampal LTP provided the physiological proof of Hebb's 1949 postulate."
+  },
+  {
+    "id": "psychology_very_hard_014",
+    "categoryId": "psychology",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "في علم نفس اتخاذ القرار، ما «الاستدلال العاطفي» (Affect Heuristic) الذي صاغه بول سلوفيك، ولماذا يؤدي إلى علاقة عكسية غير منطقية في أذهان الناس بين «المخاطر» و«المنافع»؟",
+    "textEn": "In Paul Slovic's 'Affect Heuristic', why do people judge things they emotionally like as BOTH high-benefit AND low-risk, even when risk and benefit are positively correlated in reality?",
+    "optionsAr": [
+      "لأن المخاطر العالية تجلب منافع قليلة دائماً في الواقع",
+      "لأن الدماغ يستشير «شعوره الفوري الإيجابي أو السلبي» تجاه التقنية أو الفكرة كاختصار ذهني يحكم به على منافعها ومخاطرها معاً بدلاً من تحليلهما بشكل مستقل",
+      "لأن العاطفة ترفع دقة الحسابات الإحصائية",
+      "لأن الدماغ يفصل تماماً بين المشاعر والتقييم"
+    ],
+    "optionsEn": [
+      "High risks always produce low benefits in nature",
+      "People consult their instant gut feeling (good/bad) as a mental shortcut—inferring low risk whenever they feel positive about an activity's benefits",
+      "Emotion sharpens statistical calculation",
+      "The brain strictly separates feeling from risk analysis"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "لهذا حين يقرأ شخص معلومات ترفع تقييمه لمنافع تقنية ما، ينخفض تلقائياً تقديره لمخاطرها حتى لو لم يُذكر أي دليل عن أمانها!",
+    "explanationEn": "Raising perceived benefit of a technology subconsciously lowers its perceived risk even when zero safety data is provided."
+  },
+  {
+    "id": "psychology_very_hard_015",
+    "categoryId": "psychology",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "في علم النفس التنموي والأخلاقي، ما أعلى مرحلة في سلم «لورانس كولبرغ» للنمو الأخلاقي (المرحلة السادسة — ما بعد التقليدية) والتي لا يبلغها إلا أقلية نادرة من الراشدين؟",
+    "textEn": "In Lawrence Kohlberg's stages of moral development, what defines the highest tier (Stage 6 — Post-Conventional Morality)?",
+    "optionsAr": [
+      "طاعة القوانين بحرفيتها خوفاً من العقوبة",
+      "السعي لكسب رضا المجتمع والسمعة الطيبة",
+      "الالتزام بـ«المبادئ الأخلاقية الكونية» (العدالة والكرامة الإنسانية والمساواة) حتى لو تعارضت مع القوانين الوضعية السائدة أو العرف الاجتماعي",
+      "تبادل المنافع الشخصية المباشرة"
+    ],
+    "optionsEn": [
+      "Strict obedience to avoid punishment",
+      "Conforming to win social approval",
+      "Guided by universal self-chosen ethical principles (justice, dignity, equality) even when they conflict with unjust laws or social conventions",
+      "Direct quid-pro-quo self-interest"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "استخدم كولبرغ «معضلة هاينز» (سرقة دواء باهظ لإنقاذ زوجة تحتضر) لتقييم منطق التبرير الأخلاقي لدى الناس وليس مجرد جوابهم بـ(نعم/لا).",
+    "explanationEn": "Kohlberg's Heinz Dilemma scored the structure of moral reasoning rather than the bare yes/no verdict."
+  },
+  {
+    "id": "psychology_very_hard_016",
+    "categoryId": "psychology",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "في علم نفس الذاكرة، ما «ظاهرة التذكر الكاذب المخبري» (DRM Paradigm — Deese–Roediger–McDermott) التي تثبت أن البشر يثقون بشدة في تذكّر كلمة «لم تُقل أبداً» في قائمة كلمات سمعوها قبل ثوانٍ؟",
+    "textEn": "What does the classic Deese–Roediger–McDermott (DRM) memory paradigm reliably demonstrate in healthy adults?",
+    "optionsAr": [
+      "بعد سماع قائمة كلمات مترابطة دلالياً (سرير، راحة، مستيقظ، حلم، وسادة)، يجزم معظم الناس بثقة عالية أنهم سمعوا كلمة «نوم» رغم أنها لم تُذكر قط!",
+      "أن الناس ينسون آخر كلمتين في أي قائمة دائماً",
+      "أن الذاكرة السمعية لا تتأثر بالمعاني الدلالية",
+      "أن التذكر الكاذب يحدث لدى الأطفال فقط"
+    ],
+    "optionsEn": [
+      "After hearing semantically linked words (bed, rest, awake, dream, pillow), most adults confidently 'recall' hearing the critical lure 'sleep'—even though it was never spoken!",
+      "People always forget the last two words",
+      "Auditory memory ignores semantic links",
+      "False memories occur only in children"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "يكشف نموذج DRM أن الدماغ يخزّن «المعنى الجوهري والشبكة الدلالية» (Gist) وليس تسجيلاً حرفياً كآلة التصوير.",
+    "explanationEn": "DRM demonstrates fuzzy-trace theory: brains encode semantic gist alongside verbatim traces, generating high-confidence false memories."
+  },
+  {
+    "id": "psychology_very_hard_017",
+    "categoryId": "psychology",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "في علم النفس العصبي للغة والإدراك، ما «متلازمة الإهمال المكاني النصفي» (Hemispatial Neglect) الناتجة عادةً عن جلطة في الفص الجداري الأيمن؟",
+    "textEn": "What bizarre perceptual deficit ('Hemispatial Neglect') typically follows right parietal lobe stroke despite completely intact eyes?",
+    "optionsAr": [
+      "يفقد المريض رؤية الألوان في العين اليسرى فقط",
+      "يرى المريض الأجسام مقلوبة رأساً على عقب",
+      "يتجاهل المريض النصف الأيسر من العالم بالكامل رغم سلامة عينيه؛ فيأكل الطعام من النصف الأيمن للطبق فقط، ويرسم ساعة بكل أرقامها الـ 12 محشورة في النصف الأيمن!",
+      "يعجز عن تحريك ذراعه اليمنى مع بقاء الإدراك كاملاً"
+    ],
+    "optionsEn": [
+      "Loss of color vision in the left eye only",
+      "Seeing the entire world upside-down",
+      "Patients completely ignore the entire left half of space despite intact eyes—eating only from the right half of a plate and cramming all 12 clock numbers onto the right side!",
+      "Right-arm paralysis with intact spatial attention"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "كشف الإهمال النصفي أن «الانتباه المكاني» غير متماثل بين نصفي الدماغ: فالنصف الأيمن يراقب الجانبين معاً بينما الأيسر يراقب اليمين فقط!",
+    "explanationEn": "Hemispatial neglect revealed right-hemisphere dominance for bilateral spatial attention, while the left parietal lobe attends mainly to the right."
+  },
+  {
+    "id": "psychology_very_hard_018",
+    "categoryId": "psychology",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "في علم النفس السلوكي، ما «تأثير الإزاحة التحفيزية / التبرير الزائد» (Overjustification Effect) الذي أثبته مارك ليبر (1973) في تجربة الأطفال الذين يحبون الرسم؟",
+    "textEn": "What surprising behavioral backfire did Mark Lepper's 1973 children's drawing experiment ('Overjustification Effect') reveal about extrinsic rewards?",
+    "optionsAr": [
+      "إعطاء مكافأة خارجية متوقعة (شهادة أو مال) على نشاط كان الشخص يحبه بدافع داخلي خالص يُضعف دافعه الداخلي ويقلل ممارسته للنشاط فور توقف المكافأة!",
+      "المكافآت المالية تضاعف دائماً الشغف الداخلي للأبد",
+      "الأطفال لا يتأثرون بالمكافآت الرمزية",
+      "المكافأة المفاجئة غير المتوقعة تقتل الإبداع"
+    ],
+    "optionsEn": [
+      "Offering expected extrinsic rewards for an already intrinsically enjoyable activity undermines intrinsic motivation once the reward stops!",
+      "Cash rewards permanently double intrinsic passion",
+      "Children ignore symbolic certificates",
+      "Unexpected praise destroys creativity"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "وفق نظرية تقرير المصير (Self-Determination Theory)، يشعر الدماغ أن العمل صار «وظيفة للمكافأة» لا شغفاً حراً؛ بينما الثناء المفاجئ الصادق على الجهد لا يُضعف الدافع.",
+    "explanationEn": "Expected extrinsic incentives shift perceived locus of causality outward, turning play into work once incentives end."
+  },
+  {
+    "id": "psychology_very_hard_019",
+    "categoryId": "psychology",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "في علم نفس الشخصية والوعي، ما «متلازمة المحتال» (Impostor Phenomenon) التي صاغتها بولين كلانس وسوزان إيمز عام 1978م، وكيف تختلف عن نقص الكفاءة الفعلي (تأثير دانينغ–كروغر)؟",
+    "textEn": "How does the 'Impostor Phenomenon' (Clance & Imes, 1978) contrast psychologically with the Dunning–Kruger Effect?",
+    "optionsAr": [
+      "متلازمة المحتال تصيب فقط من يزوّرون شهاداتهم فعلاً",
+      "كلاهما يصيب أصحاب الكفاءة المتدنية فقط",
+      "متلازمة المحتال تصيب «أصحاب الكفاءة العالية» فيشكّون في استحقاقهم لنجاحهم ويخشون انكشافهم كمحتالين وينسبون تفوقهم للحظ، عكس قليل الكفاءة الذي يبالغ في ثقته بنفسه!",
+      "متلازمة المحتال اضطراب ذهاني يؤدي لفقدان الهوية"
+    ],
+    "optionsEn": [
+      "It only affects people with forged credentials",
+      "Both phenomena affect only low performers",
+      "Impostor Phenomenon strikes high achievers who attribute proven success to luck and fear being 'exposed as frauds'—the mirror opposite of incompetent overconfidence!",
+      "It is a psychotic identity disorder"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "يعاني نحو 70% من الناجحين والباحثين من نوبات متلازمة المحتال في مرحلة ما لأن اتساع معرفتهم يريهم مدى ضخامة ما لا يعرفونه بعد.",
+    "explanationEn": "Because deep experts see how vast their field is, high achievers often underestimate their relative mastery."
   }
 ]

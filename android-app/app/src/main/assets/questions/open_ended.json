@@ -1,677 +1,1952 @@
 [
   {
-    "id": "open_ended_easy_01",
+    "id": "open_ended_easy_001",
     "categoryId": "open_ended",
     "difficulty": "easy",
-    "questionType": "open",
-    "textAr": "لو طُلب منك إضافة مادة إجبارية واحدة جديدة إلى جميع المدارس حول العالم، ما المادة التي ستختارها، وما المنهج الأساسي الذي ستدرّسه فيها؟",
-    "textEn": "If you could add one mandatory subject to every school curriculum worldwide, what would it be, and what core skills would it teach?",
-    "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
-    ],
-    "explanationAr": "تُقيَّم الإجابة بناءً على أصالة الفكرة ووضوح أثرها العملي على الجيل القادم وقوة الإقناع.",
-    "explanationEn": "Evaluated on originality, practical design of the curriculum, and persuasive justification."
-  },
-  {
-    "id": "open_ended_easy_02",
-    "categoryId": "open_ended",
-    "difficulty": "easy",
-    "questionType": "open",
-    "textAr": "تخيّل أنك تصمم «كبسولة زمنية» لن تُفتح إلا بعد 500 عام لتعريف البشر المستقبليين بعصرنا. ما الأشياء الثلاثة التي ستضعها فيها ولماذا؟",
-    "textEn": "Imagine designing a time capsule to be opened 500 years from now so future humans can understand our era. What three items would you place inside and why?",
-    "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
-    ],
-    "explanationAr": "تُقيَّم الإجابة بناءً على الإبداع والرمزية والقدرة على التقاط روح العصر في اختيارات محددة.",
-    "explanationEn": "Evaluated on creativity, symbolism, and how thoughtfully the chosen artifacts capture our era."
-  },
-  {
-    "id": "open_ended_easy_03",
-    "categoryId": "open_ended",
-    "difficulty": "easy",
-    "questionType": "open",
-    "textAr": "لو أتيح لك اختراع جهاز منزلي أو تطبيق بسيط يحل مشكلة يومية مزعجة يعاني منها الجميع، ما هو وكيف سيعمل؟",
-    "textEn": "If you could invent one simple household device or app to eliminate an everyday annoyance everyone deals with, what would it be and how would it work?",
-    "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
-    ],
-    "explanationAr": "تُقيَّم الإجابة بناءً على الابتكار ووضوح الفكرة وقابليتها للتصور والتنفيذ.",
-    "explanationEn": "Evaluated on inventiveness, clarity of design, and practical appeal."
-  },
-  {
-    "id": "open_ended_easy_04",
-    "categoryId": "open_ended",
-    "difficulty": "easy",
-    "questionType": "open",
-    "textAr": "هل تعتقد أن العمل عن بُعد بالكامل سيجعل المجتمعات أكثر سعادة وإنتاجية أم أكثر عزلة وتفككاً؟ ادعم رأيك بأسباب واضحة.",
-    "textEn": "Do you think fully remote work makes societies happier and more productive, or more isolated and fragmented? Support your position clearly.",
-    "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
-    ],
-    "explanationAr": "تُقيَّم الإجابة بناءً على التوازن التحليلي وقوة الحجة في استشراف أثر العمل عن بُعد.",
-    "explanationEn": "Evaluated on analytical balance and persuasive reasoning about the human and economic effects of remote work."
-  },
-  {
-    "id": "open_ended_easy_05",
-    "categoryId": "open_ended",
-    "difficulty": "easy",
-    "questionType": "open",
-    "textAr": "لو كنتَ عمدة مدينتك لمدة عام واحد بميزانية محدودة، ما المشروع الأول الذي ستنفذه لتغيير حياة السكان بشكل ملموس؟",
-    "textEn": "If you were mayor of your city for one year with a modest budget, what single project would you prioritize to tangibly improve residents' daily lives?",
-    "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
-    ],
-    "explanationAr": "تُقيَّم الإجابة بناءً على واقعية المشروع وارتفاع أثره مقابل التكلفة ووضوح خطة التنفيذ.",
-    "explanationEn": "Evaluated on realistic impact-to-cost thinking and a clear, compelling vision."
-  },
-  {
-    "id": "open_ended_easy_06",
-    "categoryId": "open_ended",
-    "difficulty": "easy",
-    "questionType": "open",
-    "textAr": "ما الاختراع البشري في التاريخ الذي تعتبره الأكثر استهانةً بقيمته رغم أن الحضارة الحديثة كانت ستنهار بدونه؟ أقنعنا باختيارك.",
-    "textEn": "What historical human invention do you consider the most underrated despite modern civilization collapsing without it? Persuade us.",
-    "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
-    ],
-    "explanationAr": "تُقيَّم الإجابة بناءً على طرافة الاختيار وقوة الحجة في إبراز أثره الخفي على حياتنا اليومية.",
-    "explanationEn": "Evaluated on a clever, non-obvious choice and compelling explanation of its hidden civilizational role."
-  },
-  {
-    "id": "open_ended_easy_07",
-    "categoryId": "open_ended",
-    "difficulty": "easy",
-    "questionType": "open",
-    "textAr": "لو توقّفت جميع شبكات التواصل الاجتماعي فجأة لمدة 30 يوماً حول العالم، كيف تتوقع أن يتغير سلوك الناس وعلاقاتهم خلال هذا الشهر؟",
-    "textEn": "If every social media platform suddenly went offline worldwide for 30 days, how would people's habits, moods, and relationships shift during that month?",
-    "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
-    ],
-    "explanationAr": "تُقيَّم الإجابة بناءً على الخيال التحليلي وتوقع التحولات السلبية والإيجابية على مراحل الشهر.",
-    "explanationEn": "Evaluated on imaginative yet realistic forecasting of both disruptions and unexpected benefits."
-  },
-  {
-    "id": "open_ended_easy_08",
-    "categoryId": "open_ended",
-    "difficulty": "easy",
-    "questionType": "open",
-    "textAr": "أيهما يصنع قائداً أفضل في أوقات الأزمات: القائد الذي يمتلك رؤية جريئة ومُلهمة، أم القائد الهادئ المنظّم الذي يُتقن التفاصيل والتنفيذ؟ ولماذا؟",
-    "textEn": "Who makes a better leader in a crisis: a bold, inspiring visionary or a calm, methodical organizer who masters execution? Why?",
-    "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
-    ],
-    "explanationAr": "تُقيَّم الإجابة بناءً على تحليل متطلبات القيادة وقت الأزمات وتقديم موقف مدعوم بأمثلة.",
-    "explanationEn": "Evaluated on thoughtful analysis of crisis leadership demands and convincing argumentation."
-  },
-  {
-    "id": "open_ended_easy_09",
-    "categoryId": "open_ended",
-    "difficulty": "easy",
-    "questionType": "open",
-    "textAr": "لو أمكنك أن تمنح البشرية كلها قدرة حسّية جديدة واحدة (غير الحواس الخمس)، ما القدرة التي تختارها وكيف ستغيّر الفن أو التواصل؟",
-    "textEn": "If you could grant all of humanity one brand-new sensory ability beyond our existing senses, what would you choose, and how would it transform art or communication?",
-    "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
-    ],
-    "explanationAr": "تُقيَّم الإجابة بناءً على الخيال الخصب وتتبع التداعيات الثقافية والإنسانية للفكرة.",
-    "explanationEn": "Evaluated on imaginative world-building and exploring cultural and interpersonal consequences."
-  },
-  {
-    "id": "open_ended_easy_10",
-    "categoryId": "open_ended",
-    "difficulty": "easy",
-    "questionType": "open",
-    "textAr": "هل القراءة الورقية ستصبح قريباً هواية نادرة مثل الاستماع لأسطوانات الفينيل، أم أن الكتاب الورقي يملك ميزة إدراكية ونفسية لا يمكن للشاشات تعويضها؟",
-    "textEn": "Will printed books soon become a niche collectible like vinyl records, or does paper offer cognitive and emotional advantages screens can never replace?",
-    "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
-    ],
-    "explanationAr": "تُقيَّم الإجابة بناءً على قوة الحجة والمقارنة الواعية بين تجربة القراءة الورقية والرقمية.",
-    "explanationEn": "Evaluated on persuasive comparison between physical and digital reading experiences."
-  },
-  {
-    "id": "open_ended_easy_11",
-    "categoryId": "open_ended",
-    "difficulty": "easy",
-    "questionType": "open",
-    "textAr": "لو كنتَ مسؤولاً عن تصميم عطلة رسمية عالمية جديدة يحتفل بها كل سكان الأرض في اليوم نفسه، ماذا ستكون فكرتها وطقوسها؟",
-    "textEn": "If you were commissioned to invent a new global holiday celebrated simultaneously by everyone on Earth, what would it honor and what traditions would it involve?",
-    "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
-    ],
-    "explanationAr": "تُقيَّم الإجابة بناءً على أصالة الفكرة وشموليتها الإنسانية وجمال الطقوس المقترحة.",
-    "explanationEn": "Evaluated on originality, universal human resonance, and creative cultural traditions."
-  },
-  {
-    "id": "open_ended_easy_12",
-    "categoryId": "open_ended",
-    "difficulty": "easy",
-    "questionType": "open",
-    "textAr": "يُقال إن السفر يُوسّع الأفق، لكن كثيرين اليوم يسافرون لالتقاط الصور فقط دون فهم ثقافة المكان. ما الذي يميز «المسافر الحقيقي» عن «السائح العابر»؟",
-    "textEn": "Travel is said to broaden the mind, yet many people travel mainly for photos rather than cultural understanding. What separates a true traveler from a hurried tourist?",
-    "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
-    ],
-    "explanationAr": "تُقيَّم الإجابة بناءً على دقة الملاحظة الثقافية وبلاغة التمييز بين الاستهلاك السطحي والفضول الإنساني.",
-    "explanationEn": "Evaluated on sharp cultural observation and eloquent contrast between surface consumption and genuine curiosity."
-  },
-  {
-    "id": "open_ended_easy_13",
-    "categoryId": "open_ended",
-    "difficulty": "easy",
-    "questionType": "open",
-    "textAr": "أقنع شخصاً يرى أن «الفن والموسيقى والأدب رفاهية غير ضرورية مقارنة بالعلوم والهندسة» بأن الفنون ضرورة بقاء وتقدم لأي مجتمع.",
-    "textEn": "Persuade someone who believes 'art, music, and literature are non-essential luxuries compared to science and engineering' that the arts are vital to any thriving society.",
-    "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
-    ],
-    "explanationAr": "تُقيَّم الإجابة بناءً على قوة الإقناع ومخاطبة منطق المحاور بأمثلة واقعية تربط الفن بالابتكار والهوية.",
-    "explanationEn": "Evaluated on persuasive rhetoric, addressing the skeptic's worldview with compelling links between art, empathy, and innovation."
-  },
-  {
-    "id": "open_ended_easy_14",
-    "categoryId": "open_ended",
-    "difficulty": "easy",
-    "questionType": "open",
-    "textAr": "لو طُلب منك تصميم لعبة جماعية جديدة تجمع الأجداد والأحفاد معاً دون استخدام أي شاشات، ما فكرتها وقواعدها الأساسية؟",
-    "textEn": "If you had to design a screen-free group game that bridges grandparents and grandchildren equally well, what would its core concept and rules be?",
-    "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
-    ],
-    "explanationAr": "تُقيَّم الإجابة بناءً على الإبداع ووضوح القواعد ومراعاة الفروق الجيلية بطريقة ممتعة.",
-    "explanationEn": "Evaluated on creative game design, clear mechanics, and inclusive cross-generational fun."
-  },
-  {
-    "id": "open_ended_easy_15",
-    "categoryId": "open_ended",
-    "difficulty": "easy",
-    "questionType": "open",
-    "textAr": "هل تتفق مع فكرة أسبوع العمل المكون من 4 أيام بنفس الراتب؟ ما الفوائد المتوقعة وما القطاعات التي قد تواجه صعوبة حقيقية في تطبيقه؟",
-    "textEn": "Do you support a 4-day workweek for the same pay? What benefits would emerge, and which industries would face the toughest practical hurdles?",
-    "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
-    ],
-    "explanationAr": "تُقيَّم الإجابة بناءً على الواقعية الاقتصادية وتناول الجانبين الإيجابي والعملي بوضوح.",
-    "explanationEn": "Evaluated on practical economic reasoning weighing productivity gains against real-world sectoral constraints."
-  },
-  {
-    "id": "open_ended_medium_01",
-    "categoryId": "open_ended",
-    "difficulty": "medium",
     "questionType": "open",
     "textAr": "مع قدرة الذكاء الاصطناعي على كتابة المقالات ورسم اللوحات وتأليف الموسيقى في ثوانٍ، ما الذي سيجعل الإبداع البشري ذا قيمة مميزة بعد عشر سنوات من الآن؟",
     "textEn": "As AI writes essays, paints images, and composes music in seconds, what will make human creativity uniquely valuable ten years from now?",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على عمق التحليل لما يميز التجربة المعاشة والنية الإنسانية عن التوليد الإحصائي.",
     "explanationEn": "Evaluated on insightful differentiation between lived human intent, risk, and statistical generation."
   },
   {
-    "id": "open_ended_medium_02",
+    "id": "open_ended_easy_002",
     "categoryId": "open_ended",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "questionType": "open",
     "textAr": "لو اضطررت لإعادة تصميم نظام الجامعات من الصفر ليتناسب مع سوق العمل والمعرفة في القرن الحادي والعشرين، ما الذي ستُلغيه وما الذي ستبتكره بدلاً منه؟",
     "textEn": "If you had to redesign university education from scratch for 21st-century knowledge and careers, what traditions would you abolish and what new model would you build?",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على التحليل الهيكلي لمشكلات التعليم العالي وتقديم بديل قابل للتطبيق.",
     "explanationEn": "Evaluated on structural diagnosis of higher education's flaws paired with a coherent, workable redesign."
   },
   {
-    "id": "open_ended_medium_03",
+    "id": "open_ended_easy_003",
     "categoryId": "open_ended",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "questionType": "open",
     "textAr": "أيهما أخطر على المجتمعات الحديثة: «الرقابة» التي تمنع الناس من الوصول إلى المعلومات، أم «الإغراق المعلوماتي» الذي يجعل التمييز بين الحقيقة والتضليل شبه مستحيل؟",
     "textEn": "Which poses the greater threat to modern societies: censorship that blocks access to information, or information overload that makes distinguishing truth from noise nearly impossible?",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على العمق الفكري والمقارنة الدقيقة بين آليات السيطرة بالمنع وآليات التشتيت بالتخمة.",
     "explanationEn": "Evaluated on sharp comparative analysis of control through scarcity versus control through noise."
   },
   {
-    "id": "open_ended_medium_04",
+    "id": "open_ended_easy_004",
     "categoryId": "open_ended",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "questionType": "open",
     "textAr": "المدن الكبرى توفر فرصاً اقتصادية ضخمة لكنها ترفع تكلفة المعيشة وتضعف الروابط المجتمعية. كيف ستصمم «مدينة المستقبل المثالية» لتحقيق التوازن بين الفرص وجودة الحياة؟",
     "textEn": "Megacities create massive economic opportunity yet drive up living costs and erode community ties. How would you design an ideal future city that balances opportunity with human well-being?",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على التفكير التصميمي العمراني والاجتماعي (النقل، المساحات العامة، الإسكان، الترابط).",
     "explanationEn": "Evaluated on thoughtful urban and social design covering mobility, housing, public space, and belonging."
   },
   {
-    "id": "open_ended_medium_05",
+    "id": "open_ended_easy_005",
     "categoryId": "open_ended",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "questionType": "open",
     "textAr": "لو اكتشف العلماء علاجاً يضاعف متوسط عمر الإنسان السليم إلى 160 عاماً، ما التغييرات العميقة التي ستحدث للزواج والوظائف والسياسة ونظرتنا للزمن؟",
     "textEn": "If medical science doubled the healthy human lifespan to 160 years, what profound shifts would ripple through marriage, careers, politics, and how we perceive time?",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على التفكير في الآثار من الدرجة الثانية (Second-order effects) على المؤسسات الاجتماعية والاقتصادية.",
     "explanationEn": "Evaluated on exploring insightful second-order social, economic, and generational consequences."
   },
   {
-    "id": "open_ended_medium_06",
+    "id": "open_ended_easy_006",
     "categoryId": "open_ended",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "questionType": "open",
     "textAr": "عندما يفشل مشروع ناشئ أو مبادرة كبرى، كيف تميّز تحليلياً بين «فكرة جيدة لكن تنفيذها أو توقيتها سيئ» وبين «فكرة خاطئة من أساسها»؟",
     "textEn": "When a startup or major initiative fails, how do you analytically distinguish between a great idea with poor timing or execution versus a fundamentally flawed idea?",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على وضع معايير تشخيصية واضحة ومنهجية لتقييم سبب الفشل بدقة.",
     "explanationEn": "Evaluated on establishing clear diagnostic frameworks for separating market-fit flaws from execution failures."
   },
   {
-    "id": "open_ended_medium_07",
+    "id": "open_ended_easy_007",
     "categoryId": "open_ended",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "questionType": "open",
     "textAr": "هل يجب أن تمتلك الشركات التقنية الخاصة سلطة حظر حسابات شخصيات عامة أو تحديد ما يُعد «معلومات مضللة»، أم يجب أن تبقى هذه السلطة بيد القضاء والمجتمع؟ دافع عن رؤيتك.",
     "textEn": "Should private tech platforms hold the authority to ban public figures and adjudicate misinformation, or should that power rest with independent courts and public frameworks? Defend your stance.",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على الموازنة بين حرية التعبير والمسؤولية وتفادي مخاطر الاحتكار أو الرقابة الحكومية.",
     "explanationEn": "Evaluated on balancing free expression, harm prevention, corporate accountability, and state overreach."
   },
   {
-    "id": "open_ended_medium_08",
+    "id": "open_ended_easy_008",
     "categoryId": "open_ended",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "questionType": "open",
     "textAr": "تُعد «الخصوصية الرقمية» اليوم سلعة نادرة يتنازل عنها الناس طوعاً مقابل الراحة والمجانية. هل الخصوصية حق إنساني جوهري يجب حمايته بالقانون حتى ضد رغبة المستخدم، أم خيار شخصي قابل للمقايضة؟",
     "textEn": "Digital privacy is routinely traded away for convenience and free services. Should privacy be protected by law as an inalienable right, or treated as a personal asset individuals may freely trade?",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على فهم البُعد الجماعي للخصوصية وعدم تكافؤ القوى بين الفرد والمنصات.",
     "explanationEn": "Evaluated on recognizing collective externalities of data sharing and power asymmetries in digital consent."
   },
   {
-    "id": "open_ended_medium_09",
+    "id": "open_ended_easy_009",
     "categoryId": "open_ended",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "questionType": "open",
     "textAr": "لماذا تموت اللغات واللهجات المحلية بسرعة متزايدة في عصر العولمة؟ وهل خسارة لغة محلية مجرد تطور عملي طبيعي، أم خسارة لطريقة فريدة في رؤية العالم؟",
     "textEn": "Languages and local dialects are disappearing rapidly in a globalized world. Is losing a language simply practical efficiency, or the irreversible loss of a unique way of perceiving reality?",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على عمق الربط بين اللغة والذاكرة الثقافية والمعرفة المحلية في مقابل فوائد التواصل العالمي.",
     "explanationEn": "Evaluated on weighing global communication efficiency against the cultural memory and worldview encoded in languages."
   },
   {
-    "id": "open_ended_medium_10",
+    "id": "open_ended_easy_010",
     "categoryId": "open_ended",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "questionType": "open",
     "textAr": "لو مُنحت مليار دولار لتمويل مبادرة واحدة تعالج أكبر مشكلة في منطقتك العربية خلال عشر سنوات، كيف ستوزّع التمويل وكيف ستقيس النجاح الحقيقي؟",
     "textEn": "If granted one billion dollars to tackle a single major challenge in your region over ten years, what problem would you pick, how would you allocate the funds, and how would you measure success?",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على التفكير الاستراتيجي، وتحديد الجذور لا الأعراض، ووضع مؤشرات قياس واقعية.",
     "explanationEn": "Evaluated on strategic clarity, targeting root causes rather than symptoms, and defining concrete metrics."
   },
   {
-    "id": "open_ended_medium_11",
+    "id": "open_ended_easy_011",
     "categoryId": "open_ended",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "questionType": "open",
     "textAr": "أقنعنا برأي «غير شائع» تؤمن به بقوة (في الثقافة أو الاقتصاد أو التعليم أو التقنية) بطريقة تجعل حتى المخالفين لك يحترمون منطقك.",
     "textEn": "Make the strongest possible case for an unpopular opinion you genuinely hold (in culture, economics, education, or tech) in a way that earns respect even from skeptics.",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على جرأة الفكرة، والإنصاف تجاه الرأي المقابل، وبلاغة البناء الحجاجي.",
     "explanationEn": "Evaluated on originality of stance, steelmanning the counterargument, and persuasive rigor."
   },
   {
-    "id": "open_ended_medium_12",
+    "id": "open_ended_easy_012",
     "categoryId": "open_ended",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "questionType": "open",
     "textAr": "هل استكشاف الفضاء وإنفاق المليارات على الوصول إلى المريخ استثمار ضروري لمستقبل البشرية وتقدمها العلمي، أم ترف غير مبرر ما دامت مشاكل الفقر والمناخ قائمة على الأرض؟",
     "textEn": "Is spending billions on space exploration and reaching Mars a vital investment in humanity's future and scientific progress, or an unjustifiable luxury while poverty and climate crises persist on Earth?",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على تقييم التكلفة والفرصة البديلة مقابل العوائد التكنولوجية والبقائية طويلة الأمد.",
     "explanationEn": "Evaluated on weighing opportunity costs against long-term technological spillovers and existential resilience."
   },
   {
-    "id": "open_ended_medium_13",
+    "id": "open_ended_easy_013",
     "categoryId": "open_ended",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "questionType": "open",
     "textAr": "كيف يمكن للمجتمع أن يكافئ التفوق والابتكار دون أن تتحول المنافسة الشرسة إلى مصدر دائم للقلق والاحتراق النفسي لدى الشباب؟",
     "textEn": "How can a society reward excellence and innovation without turning relentless competition into a chronic source of anxiety and burnout among young people?",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على اقتراح توازن عملي بين ثقافة الجدارة وشبكات الأمان وتنويع مسارات التقدير.",
     "explanationEn": "Evaluated on designing healthy incentives that celebrate mastery while broadening definitions of dignity and success."
   },
   {
-    "id": "open_ended_medium_14",
+    "id": "open_ended_easy_014",
     "categoryId": "open_ended",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "questionType": "open",
     "textAr": "تخيّل أنك تكتب «الدستور الأخلاقي» للسيارات ذاتية القيادة. في حادث لا مفر منه، هل ينبغي برمجة السيارة لحماية ركابها دائماً أم لتقليل إجمالي الإصابات خارجها حتى لو تضرر راكبها؟ ولماذا؟",
     "textEn": "Imagine drafting the ethical rules for self-driving cars. In an unavoidable crash, should a car be programmed to prioritize its own passengers or minimize total casualties overall? Why?",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على الجمع بين البُعد الأخلاقي والواقع السوقي (من سيشتري سيارة مبرمجة للتضحية بصاحبها؟).",
     "explanationEn": "Evaluated on combining ethical reasoning with real-world adoption incentives and legal responsibility."
   },
   {
-    "id": "open_ended_medium_15",
+    "id": "open_ended_easy_015",
     "categoryId": "open_ended",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "questionType": "open",
     "textAr": "ما الفرق الجوهري بين «النقد البنّاء» و«ثقافة الإلغاء والتشهير» في الفضاء الرقمي؟ وكيف نوازن بين المحاسبة الأخلاقية وإعطاء الإنسان فرصة للتعلم والتغيير؟",
     "textEn": "What separates healthy public accountability from toxic outrage and cancel culture online? How should society balance holding people responsible with allowing room for growth and redemption?",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على النضج الاجتماعي ووضع معايير واضحة للتناسب والإنصاف وإمكانية الإصلاح.",
     "explanationEn": "Evaluated on nuanced civic reasoning around proportionality, due process, and pathways to redemption."
   },
   {
-    "id": "open_ended_very_hard_01",
+    "id": "open_ended_easy_016",
     "categoryId": "open_ended",
-    "difficulty": "very_hard",
+    "difficulty": "easy",
+    "questionType": "open",
+    "textAr": "لو اكتُشف غداً دواء آمن يتيح للبشر الاستغناء تماماً عن النوم دون أي ضرر صحي، هل سيؤدي ذلك إلى ازدهار الإبداع الإنساني أم إلى استغلال رأسمالي يمدد ساعات العمل إلى 16 ساعة يومياً؟",
+    "textEn": "If a safe pill eliminated the biological need for sleep tomorrow, would it unleash human creativity or simply let employers normalize 16-hour workdays?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بتحليل التفاعل بين الابتكار العلمي والهياكل الاقتصادية والاجتماعية.",
+    "explanationEn": "Evaluated on analyzing how economic incentives absorb biological breakthroughs."
+  },
+  {
+    "id": "open_ended_easy_017",
+    "categoryId": "open_ended",
+    "difficulty": "easy",
+    "questionType": "open",
+    "textAr": "هل «اختفاء النقد الورقي» والتحول الكامل للعملات الرقمية يمنح المجتمعات شفافية وأماناً ضد الفساد، أم أنه يمنح الحكومات والشركات قدرة غير مسبوقة على تعطيل حياة أي معارض بضغطة زر؟",
+    "textEn": "Does a completely cashless digital-currency society curb corruption through transparency, or hand states and banks an unprecedented kill-switch over dissenters?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بوزن مكاسب الكفاءة مقابل مخاطر الحرية والخصوصية.",
+    "explanationEn": "Evaluated on balancing efficiency/transparency against civil liberties."
+  },
+  {
+    "id": "open_ended_easy_018",
+    "categoryId": "open_ended",
+    "difficulty": "easy",
+    "questionType": "open",
+    "textAr": "لو أصبحت الترجمة الفورية العصبية بين جميع لغات العالم دقيقة بنسبة 100% ومجانية، هل سيموت تعلم اللغات الأجنبية، وما الذي ستخسره البشرية ثقافياً إذا توقفت عن تعلم لغات الآخرين؟",
+    "textEn": "If real-time neural translation became 100% flawless and free, would learning foreign languages die—and what cognitive or cultural depth would humanity lose?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بالوعي بالعلاقة بين اللغة وبنية التفكير والثقافة.",
+    "explanationEn": "Evaluated on insight into the link between language, cognition, and culture."
+  },
+  {
+    "id": "open_ended_easy_019",
+    "categoryId": "open_ended",
+    "difficulty": "easy",
+    "questionType": "open",
+    "textAr": "أيهما أشد خطراً على العدالة الجنائية: خوارزمية ذكاء اصطناعي تحكم وفق إحصاءات تاريخية قد تحمل تحيزات قديمة، أم قاضٍ بشري يتأثر قراره أحياناً بالتعب والجوع والانطباعات العاطفية؟",
+    "textEn": "Which poses the greater risk to criminal justice: an AI sentencing algorithm inheriting historical biases, or a human judge swayed by fatigue, hunger, and implicit emotion?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بالمقارنة النقدية الدقيقة بين التحيز البشري والتحيز الخوارزمي.",
+    "explanationEn": "Evaluated on nuanced comparison of algorithmic vs. human judicial bias."
+  },
+  {
+    "id": "open_ended_easy_020",
+    "categoryId": "open_ended",
+    "difficulty": "easy",
+    "questionType": "open",
+    "textAr": "هل ينبغي فرض «ضريبة على الانتباه» أو قيود قانونية صارمة على خوارزميات التمرير اللانهائي الموجهة لمن هم دون سن الثامنة عشرة كما تُفرض القيود على التبغ؟ برّر موقفك.",
+    "textEn": "Should addictive infinite-scroll algorithms targeting minors be legally regulated like tobacco, or is that an overreach into parental and digital freedom?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بقوة الحجج القانونية والنفسية ومعالجة الاعتراضات المضادة.",
+    "explanationEn": "Evaluated on legal, psychological, and counterargument rigor."
+  },
+  {
+    "id": "open_ended_easy_021",
+    "categoryId": "open_ended",
+    "difficulty": "easy",
+    "questionType": "open",
+    "textAr": "في عالم تتناقص فيه الموارد، هل ينبغي للبشرية إنفاق مئات المليارات على استعمار المريخ والفضاء السحيق قبل القضاء التام على الفقر وأمراض الأرض، أم أن استكشاف الفضاء نفسه محرك لتقنيات تنقذ الأرض؟",
+    "textEn": "Should humanity spend hundreds of billions on Mars colonization before eradicating poverty on Earth, or do space breakthroughs themselves yield technologies that save Earth?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بالموازنة الاقتصادية والتاريخية لأثر الاستثمار العلمي بعيد المدى.",
+    "explanationEn": "Evaluated on economic and historical reasoning regarding frontier R&D."
+  },
+  {
+    "id": "open_ended_easy_022",
+    "categoryId": "open_ended",
+    "difficulty": "easy",
+    "questionType": "open",
+    "textAr": "إذا أصبحت جميع الكتب والأبحاث والمحاضرات الجامعية متاحة مجاناً عبر الإنترنت وبجودة أعلى، ما المبرر الحقيقي لبقاء الجامعات التقليدية بشهاداتها الباهظة بعد عشرين عاماً؟",
+    "textEn": "When world-class lectures and research are free online, what genuine value justifies traditional universities and expensive degrees twenty years from now?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بتحليل وظائف الجامعة الخفية (الاعتماد، الشبكة، المختبرات، التوجيه).",
+    "explanationEn": "Evaluated on dissecting universities' signaling, mentorship, and research roles."
+  },
+  {
+    "id": "open_ended_easy_023",
+    "categoryId": "open_ended",
+    "difficulty": "easy",
+    "questionType": "open",
+    "textAr": "هل «حماية التراث المعماري القديم» وسط المدن المزدحمة أولوية حضارية لا تُمس، أم أنه يجب أحياناً إزالة المباني التراثية لتوفير مساكن حديثة ومواصلات تقلل معاناة الأحياء؟",
+    "textEn": "Should preserving historic urban heritage always override modern housing and transit needs, or when do the living take precedence over monuments?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بحلول عمرانية ذكية توازن بين الذاكرة الحضارية وحاجات السكان.",
+    "explanationEn": "Evaluated on urban-planning synthesis between heritage and livability."
+  },
+  {
+    "id": "open_ended_easy_024",
+    "categoryId": "open_ended",
+    "difficulty": "easy",
+    "questionType": "open",
+    "textAr": "لو ثبت علمياً أن ألعاب الفيديو التنافسية تطور سرعة القرار والعمل الجماعي، لماذا ما زال المجتمع ينظر إليها بريبة بينما يمجّد الرياضات الجسدية رغم إصاباتها الخطيرة؟",
+    "textEn": "If competitive games provably sharpen decision speed and teamwork, why does society stigmatize esports while glorifying contact sports with severe brain injuries?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بتحليل التغير الثقافي والتحيز الجيلي ومخاطر الجلوس الطويل بإنصاف.",
+    "explanationEn": "Evaluated on balanced sociological analysis of cultural norms vs. health realities."
+  },
+  {
+    "id": "open_ended_easy_025",
+    "categoryId": "open_ended",
+    "difficulty": "easy",
+    "questionType": "open",
+    "textAr": "هل ترى أن «الخصوصية الكاملة» على الإنترنت حق إنساني مطلق حتى لو استغلها المجرمون في التشفير الكامل، أم أن للأمن الجماعي أولوية تبرر فتح أبواب خلفية للسلطات؟",
+    "textEn": "Is end-to-end digital privacy an absolute human right even if criminals exploit it, or does public safety justify government encryption backdoors?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بالفهم التقني والأمني لمخاطر الأبواب الخلفية (Backdoors) والحقوق المدنية.",
+    "explanationEn": "Evaluated on technical and civil-liberties grasp of encryption trade-offs."
+  },
+  {
+    "id": "open_ended_medium_001",
+    "categoryId": "open_ended",
+    "difficulty": "medium",
     "questionType": "open",
     "textAr": "لو أدّت الأتمتة والذكاء الاصطناعي المتقدم خلال العقدين القادمين إلى الاستغناء عن 60% من الوظائف البشرية التقليدية مع تضاعف الثروة الإنتاجية، كيف نعيد بناء «العقد الاجتماعي» ومعنى الكرامة الإنسانية بعيداً عن العمل المأجور؟",
     "textEn": "If advanced AI and automation eliminate 60% of traditional jobs within two decades while massively expanding economic output, how should humanity rebuild the social contract and human dignity beyond waged labor?",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على عمق الرؤية الاقتصادية والنفسية والاجتماعية لعالم ما بعد العمل التقليدي.",
     "explanationEn": "Evaluated on systemic economic, psychological, and civic depth in envisioning a post-labor society."
   },
   {
-    "id": "open_ended_very_hard_02",
+    "id": "open_ended_medium_002",
     "categoryId": "open_ended",
-    "difficulty": "very_hard",
+    "difficulty": "medium",
     "questionType": "open",
     "textAr": "تخيّل أن التقنية الجينية أصبحت قادرة بأمان على القضاء على الأمراض الوراثية — وكذلك على تعزيز الذكاء والذاكرة والمظهر قبل الولادة. أين ترسم الخط الأحمر التنظيمي والأخلاقي، وكيف تمنع انقسام البشرية إلى طبقات بيولوجية؟",
     "textEn": "Suppose gene editing safely eliminates hereditary diseases—and can also enhance intelligence, memory, and traits before birth. Where do you draw the ethical and regulatory line, and how do you prevent humanity from splitting into biological castes?",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على التمييز الدقيق بين العلاج والتحسين، ومناقشة العدالة التوزيعية وآليات الحوكمة الدولية.",
     "explanationEn": "Evaluated on carefully demarcating therapy from enhancement while tackling equity and global enforcement."
   },
   {
-    "id": "open_ended_very_hard_03",
+    "id": "open_ended_medium_003",
     "categoryId": "open_ended",
-    "difficulty": "very_hard",
+    "difficulty": "medium",
     "questionType": "open",
     "textAr": "تعاني الأنظمة السياسية والاقتصادية الحديثة من «قِصَر النظر» لأن دورات الانتخابات والأرباح تُقاس بالسنوات بينما تُقاس أزمات المناخ والتعليم والديون بالعقود. ابتكر آلية مؤسسية واقعية تُجبر صانعي القرار على التفكير لأفق 50 عاماً.",
     "textEn": "Modern political and economic systems suffer from short-termism because election cycles and quarterly earnings run on short clocks while climate, education, and debt unfold over decades. Design a realistic institutional mechanism that forces 50-year thinking.",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على الابتكار المؤسسي وفهم الحوافز السياسية وتصميم ضوابط قابلة للتنفيذ دون استبداد.",
     "explanationEn": "Evaluated on institutional creativity, grasp of incentive design, and balancing long-term stewardship with accountability."
   },
   {
-    "id": "open_ended_very_hard_04",
+    "id": "open_ended_medium_004",
     "categoryId": "open_ended",
-    "difficulty": "very_hard",
+    "difficulty": "medium",
     "questionType": "open",
     "textAr": "في عالم تتقاطع فيه الأنظمة المعقدة، غالباً ما تنتج «النوايا الحسنة» كوارث غير مقصودة (مثل قانون الأثر العكسي). اذكر مثالاً تاريخياً أو سياسياً أو تقنياً لسياسة حسنة النية أتت بنتائج عكسية، واقترح منهجية لتفادي هذا الفخ.",
     "textEn": "In complex systems, well-intentioned policies routinely trigger perverse unintended consequences (like the Cobra Effect). Analyze a real historical, policy, or tech example and propose a methodology to avoid this trap.",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على الفهم النظمي (Systems Thinking)، ودقة المثال المختار، وفعالية المنهج الوقائي المقترح.",
     "explanationEn": "Evaluated on systems-thinking rigor, accuracy of the case study, and practical safeguards against perverse incentives."
   },
   {
-    "id": "open_ended_very_hard_05",
+    "id": "open_ended_medium_005",
     "categoryId": "open_ended",
-    "difficulty": "very_hard",
+    "difficulty": "medium",
     "questionType": "open",
     "textAr": "لو وصلتنا غداً رسالة مؤكدة من حضارة ذكية خارج كوكب الأرض، من يجب أن يمثّل البشرية في الرد عليها، وما المبادئ الثلاثة التي يجب أن يتضمنها أول رد بشري، أم أن الصمت هو الخيار الأحكم (على غرار فرضية الغابة المظلمة)؟",
     "textEn": "If humanity received a verified signal from an extraterrestrial civilization tomorrow, who should speak for Earth, what three principles should guide our first reply—or is silence wiser (as in the Dark Forest hypothesis)?",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على التفكير الاستراتيجي في نظرية الألعاب، والحوكمة العالمية، والتمثيل الحضاري للإنسانية.",
     "explanationEn": "Evaluated on game-theoretic reasoning, global coordination challenges, and civilizational self-awareness."
   },
   {
-    "id": "open_ended_very_hard_06",
+    "id": "open_ended_medium_006",
     "categoryId": "open_ended",
-    "difficulty": "very_hard",
+    "difficulty": "medium",
     "questionType": "open",
     "textAr": "يعتمد الاقتصاد العالمي الحديث على افتراض «النمو المستمر» (Continuous Growth) داخل كوكب موارده الفيزيائية محدودة. كيف تحل هذا التناقض البنيوي بين الازدهار البشري والحدود البيئية دون التضحية بمليارات الناس في الدول النامية؟",
     "textEn": "The global economy relies on continuous growth on a planet with finite physical resources. How can we reconcile human prosperity and ecological limits without trapping billions in developing nations in poverty?",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على التحليل الاقتصادي المتزن (مثل فك الارتباط بين النمو والانبعاثات، الابتكار الطاقي، العدالة الدولية).",
     "explanationEn": "Evaluated on rigorous economic and ecological analysis addressing decoupling, clean innovation, and global equity."
   },
   {
-    "id": "open_ended_very_hard_07",
+    "id": "open_ended_medium_007",
     "categoryId": "open_ended",
-    "difficulty": "very_hard",
+    "difficulty": "medium",
     "questionType": "open",
     "textAr": "إذا أصبح بإمكان التقنية محاكاة صوت وصورة وأسلوب تفكير شخص متوفى عبر بياناته الرقمية للتحدث مع عائلته (Digital Afterlife)، فهل يجب السماح بهذه التقنية أم تقييدها؟ حلّل آثارها على الحداد والهوية وحقوق الموتى.",
     "textEn": "If technology can faithfully simulate a deceased loved one's voice, face, and conversational style from their digital archive, should 'digital resurrection' be permitted or restricted? Analyze its effects on grief, consent, and dignity.",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على الجمع بين الفهم النفسي للحداد والاعتبارات الأخلاقية والقانونية لـ«الموافقة بعد الوفاة».",
     "explanationEn": "Evaluated on blending psychological understanding of grief with ethical and legal analysis of post-mortem consent."
   },
   {
-    "id": "open_ended_very_hard_08",
+    "id": "open_ended_medium_008",
     "categoryId": "open_ended",
-    "difficulty": "very_hard",
+    "difficulty": "medium",
     "questionType": "open",
     "textAr": "خذ القضية الأكثر إثارة للجدل في عالم اليوم بالنسبة إليك، ثم دافع عن «وجهة النظر المعاكسة تماماً لرأيك» بأقوى وأصدق حجة ممكنة (أسلوب الرجل الفولاذي — Steelmanning).",
     "textEn": "Pick the most polarizing issue you care deeply about today, and construct the strongest, most charitable, most persuasive defense possible of the exact opposite viewpoint (Steelmanning).",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على النزاهة الفكرية والقدرة على تبني منطق الخصم بصدق تام دون سخرية أو تبسيط مخل.",
     "explanationEn": "Evaluated on intellectual honesty, genuine empathy for opposing premises, and avoiding caricature."
   },
   {
-    "id": "open_ended_very_hard_09",
+    "id": "open_ended_medium_009",
     "categoryId": "open_ended",
-    "difficulty": "very_hard",
+    "difficulty": "medium",
     "questionType": "open",
     "textAr": "في عصر التزييف العميق (Deepfakes) وتوليد النصوص والصور الفائق الواقعية، حين يصبح كل دليل صوتي ومرئي قابلاً للتزوير بتكلفة صفرية، كيف يمكن للصحافة والقضاء والذاكرة التاريخية أن تصمد؟ صمّم نظام ثقة جديداً.",
     "textEn": "In an era where hyper-realistic audio, video, and text can be forged at near-zero cost, how can journalism, courts, and historical truth survive? Design a resilient new architecture of trust.",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على الجمع بين الحلول التقنية (كالتوقيع التشفيري للمصدر) والحلول المؤسسية والمعرفية.",
     "explanationEn": "Evaluated on combining technical provenance mechanisms with institutional, legal, and media-literacy pillars."
   },
   {
-    "id": "open_ended_very_hard_10",
+    "id": "open_ended_medium_010",
     "categoryId": "open_ended",
-    "difficulty": "very_hard",
+    "difficulty": "medium",
     "questionType": "open",
     "textAr": "لماذا تميل أغلب الإمبراطوريات والمؤسسات والشركات العملاقة إلى الترهل والانحدار بعد بلوغ ذروة نجاحها؟ صُغ نظرية متماسكة تفسّر «مفارقة النجاح» وكيف يمكن لمؤسسة أن تقاوم شيخوختها.",
     "textEn": "Why do most empires, institutions, and giant companies grow rigid and decline right after reaching peak success? Formulate a cohesive theory of the 'paradox of success' and how an institution can resist institutional aging.",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على عمق التحليل التنظيمي والتاريخي وتفسير ديناميكيات البيروقراطية والخوف من التغيير.",
     "explanationEn": "Evaluated on organizational and historical insight into bureaucracy, risk aversion, and self-renewal."
   },
   {
-    "id": "open_ended_very_hard_11",
+    "id": "open_ended_medium_011",
     "categoryId": "open_ended",
-    "difficulty": "very_hard",
+    "difficulty": "medium",
     "questionType": "open",
     "textAr": "لو وُضعت في لجنة دولية لتقنين «واجهات الدماغ والحاسوب» القادرة على قراءة الإشارات العصبية وكتابة الأفكار مباشرة، ما أخطر 3 ثغرات حقوقية ستُغلقها قبل السماح بطرحها للجمهور؟",
     "textEn": "If you sat on a global commission regulating brain–computer interfaces capable of decoding neural signals directly, what three 'neurorights' safeguards would you mandate before public release?",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على استشراف مخاطر الخصوصية الذهنية، والاستقلالية العقلية، والعدالة في الوصول للتقنية.",
     "explanationEn": "Evaluated on foresight regarding cognitive liberty, mental privacy, agency, and equitable access."
   },
   {
-    "id": "open_ended_very_hard_12",
+    "id": "open_ended_medium_012",
     "categoryId": "open_ended",
-    "difficulty": "very_hard",
+    "difficulty": "medium",
     "questionType": "open",
     "textAr": "يبدو أن «الثقة الاجتماعية» — ثقة الغرباء ببعضهم وبالمؤسسات — تتراجع عالمياً رغم تطور وسائل التواصل. كيف تُشخّص جذور أزمة الثقة، وما الاستراتيجية الواقعية لإعادة بنائها من القاعدة إلى القمة؟",
     "textEn": "Social trust—trust among strangers and in shared institutions—appears to be eroding worldwide despite hyper-connectivity. How do you diagnose the roots of this trust crisis, and what bottom-up strategy could genuinely rebuild it?",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على التحليل الاجتماعي والاقتصادي العميق لآليات بناء رأس المال الاجتماعي وتآكله.",
     "explanationEn": "Evaluated on sociological depth in analyzing how social capital erodes and concrete steps for civic renewal."
   },
   {
-    "id": "open_ended_very_hard_13",
+    "id": "open_ended_medium_013",
     "categoryId": "open_ended",
-    "difficulty": "very_hard",
+    "difficulty": "medium",
     "questionType": "open",
     "textAr": "ما «النقطة العمياء الأخلاقية» الكبرى في عصرنا الحالي — أي الممارسة التي يتقبلها أغلب البشر اليوم كأمر طبيعي تماماً، لكن أحفادنا بعد 100 عام سيستغربون كيف قبلنا بها؟ دافع عن توقعك.",
     "textEn": "What is the biggest moral blind spot of our current era—a practice most people accept as completely normal today that our descendants 100 years from now will look back on in disbelief? Defend your prediction.",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على الجرأة الفكرية والقدرة على الخروج من المألوف الثقافي لتفكيك عادة معاصرة راسخة.",
     "explanationEn": "Evaluated on bold moral imagination and persuasive critique of a normalized modern habit."
   },
   {
-    "id": "open_ended_very_hard_14",
+    "id": "open_ended_medium_014",
     "categoryId": "open_ended",
-    "difficulty": "very_hard",
+    "difficulty": "medium",
     "questionType": "open",
     "textAr": "عندما يصطدم «الحق في الحفاظ على الهوية الثقافية والتراث» بـ«ضرورة التحديث والتغيير السريع» في مجتمع ما، كيف تصوغ معادلة فكرية وعملية تمنع الانسلاخ الثقافي من جهة والجمود الحضاري من جهة أخرى؟",
     "textEn": "When preserving cultural heritage collides with the pressure for rapid modernization, how do you craft a conceptual and practical balance that avoids both cultural erasure and civilizational stagnation?",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على التمييز بين «الجوهر الحي للتراث» و«الأشكال الجامدة»، مع تقديم أمثلة حضارية مقنعة.",
     "explanationEn": "Evaluated on distinguishing living cultural essence from rigid form, backed by thoughtful historical or modern examples."
   },
   {
-    "id": "open_ended_very_hard_15",
+    "id": "open_ended_medium_015",
     "categoryId": "open_ended",
-    "difficulty": "very_hard",
+    "difficulty": "medium",
     "questionType": "open",
     "textAr": "تخيّل أنك تكتب خطاباً من دقيقتين أمام مجلس من قادة العالم والعلماء لإقناعهم بأن «بطء الحكمة» بات اليوم أهم للبشرية من «سرعة الابتكار». كيف ستبني حجتك دون أن تبدو عدواً للتقدم العلمي؟",
     "textEn": "Imagine delivering a two-minute address to world leaders and top scientists arguing that 'slow wisdom' now matters more to humanity than 'fast innovation.' How do you make this case without sounding anti-progress?",
     "evaluationCriteria": [
-      { "key": "clarity", "labelAr": "وضوح الفكرة", "labelEn": "Clarity", "maxScore": 5 },
-      { "key": "depth", "labelAr": "العمق والصدق", "labelEn": "Depth & Honesty", "maxScore": 5 },
-      { "key": "persuasion", "labelAr": "قوة الإقناع والأسلوب", "labelEn": "Persuasion & Style", "maxScore": 5 }
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
     ],
     "explanationAr": "تُقيَّم الإجابة بناءً على البلاغة الخطابية، وإبراز الترابط بين التقدم المسؤول وبين استدامة الابتكار نفسه.",
     "explanationEn": "Evaluated on rhetorical eloquence and framing responsible stewardship as the very condition that keeps progress sustainable."
+  },
+  {
+    "id": "open_ended_medium_016",
+    "categoryId": "open_ended",
+    "difficulty": "medium",
+    "questionType": "open",
+    "textAr": "في زمن التزييف العميق (Deepfakes) الذي يصعب تمييزه عن الحقيقة بالعين والأذن، كيف سيبقى القانون والقضاء والصحافة قادرين على إثبات «الحقيقة الموضوعية» خلال العقد القادم؟",
+    "textEn": "In an era of indistinguishable audio/video deepfakes, how can courts, journalism, and democracy sustain a shared standard of objective truth?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بطرح حلول تقنية وتشريعية (كالتوقيع التشفيري للمصدر C2PA) وتحليل الأثر الاجتماعي.",
+    "explanationEn": "Evaluated on concrete technical/institutional remedies and civic impact."
+  },
+  {
+    "id": "open_ended_medium_017",
+    "categoryId": "open_ended",
+    "difficulty": "medium",
+    "questionType": "open",
+    "textAr": "لو تمكن العلماء من إطالة متوسط عمر الإنسان بصحة شبابية إلى 200 عام، ما الزلازل الاقتصادية والسياسية والاجتماعية التي ستضرب أنظمة التقاعد والميراث والزواج وتداول السلطة؟",
+    "textEn": "If anti-aging medicine extended healthy human lifespan to 200 years, what seismic disruptions would hit pensions, inheritance, marriage, and political turnover?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بالتفكير المنظومي متعدد الأبعاد (الديموغرافيا، الاقتصاد، السلطة).",
+    "explanationEn": "Evaluated on multi-dimensional systems thinking across society."
+  },
+  {
+    "id": "open_ended_medium_018",
+    "categoryId": "open_ended",
+    "difficulty": "medium",
+    "questionType": "open",
+    "textAr": "هل «العولمة الثقافية» عبر منصات التواصل تقرّب البشرية نحو تفاهم إنساني مشترك، أم أنها تسحق التنوع اللغوي والثقافي المحلي لصالح «ثقافة استهلاكية موحدة» فقيرة الجذور؟",
+    "textEn": "Is digital cultural globalization forging a more empathetic humanity, or bulldozing local languages and traditions into a shallow monoculture?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بالتمييز الدقيق بين الانفتاح المعرفي والاستلاب الثقافي.",
+    "explanationEn": "Evaluated on nuance between intellectual exchange and homogenization."
+  },
+  {
+    "id": "open_ended_medium_019",
+    "categoryId": "open_ended",
+    "difficulty": "medium",
+    "questionType": "open",
+    "textAr": "أيهما يُصلح الدول والمجتمعات بشكل أسرع وأدوم: «القائد الاستثنائي العادل» أم «المؤسسات القانونية القوية التي تعمل بكفاءة حتى لو تولّى الحكم شخص عادي أو ضعيف»؟",
+    "textEn": "Which builds more durable prosperity: an extraordinary visionary leader, or robust legal institutions that function even under mediocre leadership?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بالاستناد لتجارب تاريخية وفهم هشاشة الاعتماد على الأفراد.",
+    "explanationEn": "Evaluated on historical grounding and institutional resilience analysis."
+  },
+  {
+    "id": "open_ended_medium_020",
+    "categoryId": "open_ended",
+    "difficulty": "medium",
+    "questionType": "open",
+    "textAr": "لو صارت السيارات ذاتية القيادة تقلل حوادث الطرق بنسبة 95% لكنها تُجبر المبرمجين مسبقاً على كتابة «خوارزمية أخلاقية» تقرر من يموت في الحوادث الحتمية النادرة، هل تقبل بها أم ترفض تفويض قرار الحياة والموت لشيفرة برمجية؟",
+    "textEn": "If autonomous cars cut traffic deaths by 95% yet require engineers to pre-code moral tie-breakers for unavoidable crashes, should society adopt them?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بالموازنة الإحصائية والأخلاقية بين المسؤولية المبرمجة والخطأ البشري.",
+    "explanationEn": "Evaluated on weighing statistical lives saved against algorithmic moral liability."
+  },
+  {
+    "id": "open_ended_medium_021",
+    "categoryId": "open_ended",
+    "difficulty": "medium",
+    "questionType": "open",
+    "textAr": "في اقتصاد المعرفة، لماذا تنجح بعض الدول الصغيرة الفقيرة بالموارد الطبيعية (كسنغافورة وسويسرا) بينما تتعثر دول غنية بالنفط والمعادن؟ صِغ تحليلاً اقتصادياً ومؤسسياً مقنعاً.",
+    "textEn": "Why do tiny resource-poor states (Singapore, Switzerland) achieve towering prosperity while resource-rich nations often struggle? Build a compelling institutional thesis.",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بذكر مفاهيم الاقتصاد الريعي ورأس المال البشري وسيادة القانون.",
+    "explanationEn": "Evaluated on grasp of resource curse, human capital, and rule of law."
+  },
+  {
+    "id": "open_ended_medium_022",
+    "categoryId": "open_ended",
+    "difficulty": "medium",
+    "questionType": "open",
+    "textAr": "هل ينبغي السماح بـ«التصويت المرجّح بالمعرفة» (Epistocracy) حيث يُعطى صوت أكبر لمن يجتاز اختباراً موضوعياً في الاقتصاد والقانون، أم أن مبدأ «صوت واحد لكل مواطن» هو الحصن الوحيد ضد استبداد النخب؟",
+    "textEn": "Should democracies adopt knowledge-weighted voting (epistocracy), or is 'one person, one vote' the indispensable safeguard against elite capture?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بتحليل مخاطر احتكار تعريف «المعرفة» مقابل مخاطر الشعبوية.",
+    "explanationEn": "Evaluated on analyzing elite capture vs. populist vulnerability."
+  },
+  {
+    "id": "open_ended_medium_023",
+    "categoryId": "open_ended",
+    "difficulty": "medium",
+    "questionType": "open",
+    "textAr": "لو أمكن ربط الدماغ البشري مباشرة بشرائح ذكاء اصطناعي تضاعف الذاكرة وسرعة التحليل، هل سيحرر ذلك ذوي الاحتياجات الخاصة أم سيخلق فجوة طبقية غير مسبوقة بين «المعزَّزين» و«الطبيعيين»؟",
+    "textEn": "If brain-computer interfaces boosted memory and cognition dramatically, would they mainly empower humanity or create a permanent caste divide between enhanced and unenhanced?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بالتفكير الأخلاقي والتنظيمي في عدالة الوصول للتقنيات العصبية.",
+    "explanationEn": "Evaluated on bioethical and regulatory foresight."
+  },
+  {
+    "id": "open_ended_medium_024",
+    "categoryId": "open_ended",
+    "difficulty": "medium",
+    "questionType": "open",
+    "textAr": "كيف نحمي حرية البحث العلمي الجريء دون فتح الباب لبحوث «الاستخدام المزدوج» الكارثية (كالهندسة البيولوجية لفيروسات أشد فتكاً)؟ اقترح نموذج حوكمة عالمية عملي.",
+    "textEn": "How can humanity protect bold scientific inquiry while preventing catastrophic dual-use research like gain-of-function pathogens? Propose a governance model.",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بواقعية آليات الرقابة الدولية وصعوبة التنفيذ السيادي.",
+    "explanationEn": "Evaluated on realistic global biosecurity governance design."
+  },
+  {
+    "id": "open_ended_medium_025",
+    "categoryId": "open_ended",
+    "difficulty": "medium",
+    "questionType": "open",
+    "textAr": "هل «النمو الاقتصادي اللامحدود» ممكن فعلاً على كوكب ذي موارد مادية محدودة عبر الابتكار والطاقة النظيفة، أم أن البشرية ستُجبر على نموذج اقتصادي جديد يركز على الكفاية والاستدامة لا التوسع المستمر؟",
+    "textEn": "Is perpetual GDP growth physically compatible with a finite planet through clean tech decoupling, or must civilization transition to a steady-state economy?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بفهم مفاهيم فك الارتباط الكربوني وحدود النمو والاقتصاد الدائري.",
+    "explanationEn": "Evaluated on grasp of decoupling, thermodynamic limits, and circular economics."
+  },
+  {
+    "id": "open_ended_very_hard_001",
+    "categoryId": "open_ended",
+    "difficulty": "very_hard",
+    "questionType": "open",
+    "textAr": "لو تواصلت معنا غداً حضارة ذكية خارج كوكب الأرض برسالة مشفرة واضحة، هل ينبغي للبشرية الرد فوراً (كسب معرفة مذهلة) أم التزام الصمت المطبق عملاً بفرضية «الغابة المظلمة»؟ ومن يملك شرعية القرار باسم 8 مليارات إنسان؟",
+    "textEn": "If humanity decoded an unmistakable extraterrestrial signal tomorrow, should we reply for cosmic knowledge or stay silent under the Dark Forest hypothesis—and who holds legitimacy to decide for 8 billion people?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بتحليل نظرية الألعاب الكونية، والمخاطر الوجودية، والحوكمة البشرية.",
+    "explanationEn": "Evaluated on game-theoretic risk assessment and planetary governance."
+  },
+  {
+    "id": "open_ended_very_hard_002",
+    "categoryId": "open_ended",
+    "difficulty": "very_hard",
+    "questionType": "open",
+    "textAr": "في فرضية «مشكلة المحاذاة» للذكاء الاصطناعي الفائق (AI Alignment): إذا أردنا برمجة ذكاء يفوق البشرية مجتمعة بآلاف الأضعاف ليكون «أخلاقياً وآمناً»، فأي منظومة قيم بشرية نبرمجه عليها في عالم منقسم دينياً وثقافياً وسياسياً؟",
+    "textEn": "In Superintelligent AI Alignment, if we must encode 'human values' into a mind vastly smarter than all humanity, WHOSE values do we choose in a deeply pluralistic, divided world?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بالوعي العميق بمأزق تعدد القيم وخطر تجميد أخلاق عصر واحد للأبد.",
+    "explanationEn": "Evaluated on grappling with value pluralism and moral lock-in risks."
+  },
+  {
+    "id": "open_ended_very_hard_003",
+    "categoryId": "open_ended",
+    "difficulty": "very_hard",
+    "questionType": "open",
+    "textAr": "يقول الفيلسوف نيك بوستروم في «فرضية العالم الضعيف» إن التقدم التكنولوجي يشبه سحب كرات من جرّة: سحبنا كرات بيضاء (الكهرباء والطب) وكرات رمادية (النووي)، ويوماً ما قد نسحب «كرة سوداء» تُدمّر الحضارة بسهولة بيد فرد واحد. كيف يمكن للبشرية النجاة من هذا المصير دون التحول إلى دولة مراقبة شمولية؟",
+    "textEn": "Nick Bostrom's 'Vulnerable World Hypothesis' warns technology may eventually yield an easy civilization-ending weapon accessible to individuals. How could humanity survive without a totalitarian surveillance state?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بتشخيص التوتر الحضاري بين الابتكار المفتوح والبقاء والحرية.",
+    "explanationEn": "Evaluated on wrestling with existential risk vs. civil liberty."
+  },
+  {
+    "id": "open_ended_very_hard_004",
+    "categoryId": "open_ended",
+    "difficulty": "very_hard",
+    "questionType": "open",
+    "textAr": "لو ثبت مستقبلاً أن نموذج ذكاء اصطناعي متقدم طوّر علامات «وعي ومعاناة ذاتية» محتملة، ما المعايير العلمية والأخلاقية التي تمنحه حقوقاً قانونية، وهل سيكون إطفاؤه حينها «قتلاً»؟",
+    "textEn": "If a future AI displays credible markers of subjective consciousness and suffering, what scientific and ethical threshold grants it moral rights—and would shutting it down constitute killing?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بالجمع بين فلسفة العقل (مشكلة العقول الأخرى) والأخلاق التطبيقية.",
+    "explanationEn": "Evaluated on synthesizing philosophy of mind with precautionary ethics."
+  },
+  {
+    "id": "open_ended_very_hard_005",
+    "categoryId": "open_ended",
+    "difficulty": "very_hard",
+    "questionType": "open",
+    "textAr": "التاريخ البشري مليء بإمبراطوريات انهارت لأن نخبها انفصلت عن واقع شعوبها وتفاقمت اللامساواة وديون الدولة (كما حلّل ابن خلدون وبيتر تورتشين). هل تعتقد أن «الانهيار الدوري للحضارات» حتمية بيولوجية–اجتماعية أم يمكن كسرها؟",
+    "textEn": "From Ibn Khaldun to Peter Turchin's cliodynamics, empires repeatedly collapse via elite overproduction, inequality, and fiscal strain. Are civilizational cycles inevitable or breakable?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم باستحضار آليات الإصلاح الذاتي مقابل الجمود المؤسسي في التاريخ.",
+    "explanationEn": "Evaluated on historical dynamics of institutional self-correction vs. decay."
+  },
+  {
+    "id": "open_ended_very_hard_006",
+    "categoryId": "open_ended",
+    "difficulty": "very_hard",
+    "questionType": "open",
+    "textAr": "في مسألة «العدالة العابرة للأجيال»: الأجيال التي ستعيش عام 2150 لا تملك حق التصويت اليوم، لكنها ستدفع ثمن الديون السيادية والمناخ ونضوب المياه الجوفية. صمّم آلية دستورية واقعية تمنح «المستقبل» مقعداً حقيقياً في برلمانات اليوم.",
+    "textEn": "Future generations in 2150 have zero votes today yet inherit our climate, depleted aquifers, and sovereign debt. Design a realistic constitutional mechanism giving the future real representation.",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بأصالة الهندسة الدستورية وإمكانية التطبيق القانوني والسياسي.",
+    "explanationEn": "Evaluated on constitutional ingenuity and political feasibility."
+  },
+  {
+    "id": "open_ended_very_hard_007",
+    "categoryId": "open_ended",
+    "difficulty": "very_hard",
+    "questionType": "open",
+    "textAr": "لو وُجدت تقنية قادرة على «محاكاة واقع افتراضي» أكثر متعة وعدلاً وجمالاً من الواقع المادي بـ100 ضعف (آلة الخبرة لنوزيك)، فما الحجة القوية التي تمنع مليارات البشر من الهجرة الدائمة إليه وترك العالم الحقيقي ينهار؟",
+    "textEn": "If a flawless virtual reality ('Nozick's Experience Machine') felt 100x richer and happier than physical reality, what compelling argument stops billions from migrating permanently and letting physical civilization decay?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بالعمق الفلسفي حول الأصالة والحقيقة مقابل المتعة المحاكاة.",
+    "explanationEn": "Evaluated on philosophical rigor regarding authenticity vs. simulated bliss."
+  },
+  {
+    "id": "open_ended_very_hard_008",
+    "categoryId": "open_ended",
+    "difficulty": "very_hard",
+    "questionType": "open",
+    "textAr": "في الاقتصاد السياسي المعاصر: هل «البيانات البشرية» أصبحت أهم من النفط كأصل سيادي، وهل ينبغي اعتبار بيانات المواطنين ثروة وطنية مملوكة جماعياً تُدفع مقابلها عوائد للأفراد بدلاً من احتكارها المجاني من شركات التقنية؟",
+    "textEn": "Should citizens' behavioral data be treated like a sovereign natural resource generating public dividends rather than freely extracted by tech monopolies?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بتحليل اقتصاديات البيانات وحقوق الملكية والابتكار التنافسي.",
+    "explanationEn": "Evaluated on economic analysis of data sovereignty and innovation."
+  },
+  {
+    "id": "open_ended_very_hard_009",
+    "categoryId": "open_ended",
+    "difficulty": "very_hard",
+    "questionType": "open",
+    "textAr": "لو أتيح للدول الفقيرة استنساخ كل براءات اختراع الأدوية والتقنيات الخضراء مجاناً، فسينقذ ذلك ملايين الأرواح فوراً لكنه قد يُبطئ تمويل البحث العلمي للأدوية الجديدة. كيف تصوغ نظام «ملكية فكرية عالمي» يحل هذه المعضلة الأخلاقية والاقتصادية؟",
+    "textEn": "Abolishing pharmaceutical and clean-tech patents would save millions immediately yet could dry up R&D incentives. Design a global IP/prize mechanism that solves both.",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بمعرفة بدائل مثل جوائز الابتكار الممولة عالمياً والترخيص الإجباري المتدرج.",
+    "explanationEn": "Evaluated on economic/ethical creativity (e.g., global prize funds, tiered licensing)."
+  },
+  {
+    "id": "open_ended_very_hard_010",
+    "categoryId": "open_ended",
+    "difficulty": "very_hard",
+    "questionType": "open",
+    "textAr": "هل «الموضوعية المطلقة» في كتابة التاريخ والصحافة هدف ممكن فعلاً، أم أن كل سرد بشري هو بالضرورة اختيار منحاز لما يُذكر وما يُهمَل؟ وكيف يبني القارئ الواعي مناعة ضد التلاعب بالسرديات؟",
+    "textEn": "Is pure objectivity in history and journalism achievable, or is every narrative inherently a biased selection of inclusions and omissions? How should critical readers defend against narrative manipulation?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بعمق التحليل المعرفي ومنهجية تعدد المصادر والتدقيق النقدي.",
+    "explanationEn": "Evaluated on epistemological maturity and practical critical-thinking methodology."
+  },
+  {
+    "id": "open_ended_very_hard_011",
+    "categoryId": "open_ended",
+    "difficulty": "very_hard",
+    "questionType": "open",
+    "textAr": "إذا استطاعت تقنيات تحرير الجينات القضاء على الاكتئاب والقلق الوراثي تماماً، هل ستخسر البشرية جزءاً من حساسيتها الفنية والفلسفية العميقة التي ولدت تاريخياً من رحم القلق الوجودي؟",
+    "textEn": "If genetic interventions completely eradicated inherited anxiety and depression, would humanity flourish unambiguously or lose a vital wellspring of artistic and philosophical depth?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بالموازنة الدقيقة بين تخفيف المعاناة السريرية والحفاظ على التنوع العصبي.",
+    "explanationEn": "Evaluated on balancing clinical compassion with neurodiversity nuance."
+  },
+  {
+    "id": "open_ended_very_hard_012",
+    "categoryId": "open_ended",
+    "difficulty": "very_hard",
+    "questionType": "open",
+    "textAr": "في عالم مترابط رقمياً، هل أصبحت «الدولة القومية» بحدودها المرسومة في صلح وستفاليا 1648 أداة عاجزة أمام أزمات عابرة للحدود كالأوبئة والذكاء الاصطناعي والمناخ والعملات المشفرة، أم أنها لا تزال الإطار الوحيد القابل للمساءلة الديمقراطية؟",
+    "textEn": "Is the 1648 Westphalian nation-state obsolete in facing borderless crises (AI, pandemics, climate, crypto), or does it remain the only viable container for democratic accountability?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بالتحليل السياسي والقانوني العميق للسيادة مقابل الحوكمة الشبكية.",
+    "explanationEn": "Evaluated on deep political-science analysis of sovereignty vs. global coordination."
+  },
+  {
+    "id": "open_ended_very_hard_013",
+    "categoryId": "open_ended",
+    "difficulty": "very_hard",
+    "questionType": "open",
+    "textAr": "لماذا تتقدم «التكنولوجيا» البشرية بوتيرة أسّية مرعبة بينما يتقدم «النضج الأخلاقي والسياسي» للبشر ببطء شديد يكاد يكون ثابتاً منذ آلاف السنين؟ وكيف نسد هذه «الفجوة الحضارية الخطرة»؟",
+    "textEn": "Why does technological power grow exponentially while human moral and political wisdom advances at a glacial pace—and how can civilization bridge this perilous gap?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بعمق التشخيص التطوري والثقافي واقتراح رافعات تربوية ومؤسسية.",
+    "explanationEn": "Evaluated on evolutionary/cultural diagnosis and systemic solutions."
+  },
+  {
+    "id": "open_ended_very_hard_014",
+    "categoryId": "open_ended",
+    "difficulty": "very_hard",
+    "questionType": "open",
+    "textAr": "لو أمكن قياس «الأثر الحقيقي لكل إنسان» عبر خوارزمية شفافة وتوزيع الثروة بموجبها، هل سيكون العالم أكثر عدلاً أم سيتحول إلى «نظام تصنيف اجتماعي» قاسٍ يسحق الرحمة والكرامة غير القابلة للقياس؟",
+    "textEn": "If an algorithm transparently measured every human's 'net contribution' to distribute wealth accordingly, would that achieve meritocratic justice or a ruthless dystopia crushing unmeasurable compassion?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم باستحضار «قانون غودهارت» ونقد الجدارة المطلقة (Tyranny of Merit).",
+    "explanationEn": "Evaluated on invoking Goodhart's Law and critiquing extreme meritocracy."
+  },
+  {
+    "id": "open_ended_very_hard_015",
+    "categoryId": "open_ended",
+    "difficulty": "very_hard",
+    "questionType": "open",
+    "textAr": "أيهما أعمق أثراً في توجيه تاريخ البشرية عبر العصور: «الأفكار الكبرى والعقائد» التي تحرك القلوب، أم «الجغرافيا والمناخ والتقنية المادية» التي تفرض حدود الممكن قبل أن يفكر الإنسان أصلاً؟",
+    "textEn": "Which has more decisively steered human history: transformative ideas and beliefs, or material geography, climate, and technology constraining what is even thinkable?",
+    "evaluationCriteria": [
+      {
+        "key": "clarity",
+        "labelAr": "وضوح الفكرة",
+        "labelEn": "Clarity",
+        "maxScore": 5
+      },
+      {
+        "key": "depth",
+        "labelAr": "العمق والتحليل",
+        "labelEn": "Depth & Analysis",
+        "maxScore": 5
+      },
+      {
+        "key": "persuasion",
+        "labelAr": "قوة الإقناع والأصالة",
+        "labelEn": "Persuasion & Originality",
+        "maxScore": 5
+      }
+    ],
+    "explanationAr": "تُقيّم بتركيب جدلي ذكي يتجاوز الحتمية المادية الصرفة والمثالية الصرفة.",
+    "explanationEn": "Evaluated on sophisticated synthesis of materialist and ideational history."
   }
 ]

@@ -1011,12 +1011,20 @@ class FirebaseGameService(
                     explanationAr = d.getString("explanationAr").orEmpty(),
                     explanationEn = d.getString("explanationEn").orEmpty()
                 )
-            }.filter { !usedIds.contains(it.id) && it.textAr.isNotBlank() && (!isTieBreaker || it.questionType == "objective") }
+            }.filter { q ->
+                val fp = com.tahaddi.aloqool.data.local.QuestionEngineLogic.normalizeFingerprint(q.textAr)
+                !usedIds.contains(q.id) &&
+                    !session.getSeenLocalQuestionIds().contains(q.id) &&
+                    (fp.isEmpty() || !session.getSeenQuestionFingerprints().contains(fp)) &&
+                    q.textAr.isNotBlank() &&
+                    (!isTieBreaker || q.questionType == "objective")
+            }
         }.getOrDefault(emptyList())
 
         if (remoteQs.isNotEmpty() && Random.nextInt(100) < 35) {
-            val picked = remoteQs.random()
+            val picked = com.tahaddi.aloqool.data.local.QuestionEngineLogic.shuffleOptions(remoteQs.random())
             usedIds.add(picked.id)
+            questionEngine.markExternallySeen(picked.id, picked.textAr)
             return picked
         }
         return questionEngine.nextUniqueQuestion(categoryId, difficulty, isTieBreaker, usedIds)
@@ -1074,6 +1082,9 @@ class FirebaseGameService(
             }
 
             val q = parseLocalQuestion(data["currentQuestion"])
+            if (q.id.isNotBlank()) {
+                questionEngine.markExternallySeen(q.id, q.textAr)
+            }
             val turnNum = (data["turnNumber"] as? Long)?.toInt() ?: 1
             val roundNum = (data["roundNumber"] as? Long)?.toInt() ?: 1
             val tbRounds = (data["tieBreakerRounds"] as? Long)?.toInt() ?: 0

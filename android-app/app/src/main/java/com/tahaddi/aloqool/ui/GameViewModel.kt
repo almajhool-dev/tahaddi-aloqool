@@ -1174,7 +1174,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                         visibility = "PUBLIC",
                         maxPlayers = 2,
                         categoryId = "general_culture",
-                        difficulty = if (me.level >= 15) "very_hard" else "medium",
+                        difficulty = if (me.level >= 5) "very_hard" else "medium",
                         roundsPerPlayer = 5,
                         timeLimitSeconds = 25,
                         allowEmbarrassing = false,

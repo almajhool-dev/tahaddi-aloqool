@@ -153,9 +153,9 @@ fun DifficultySetupScreen(
     val draft = state.setupDraft
 
     val difficulties = listOf(
-        Triple("easy", tr(lang, "سهل", "Easy"), tr(lang, "معلومات عامة سريعة (+10 نقاط)", "Quick general knowledge (+10 pts)")),
-        Triple("medium", tr(lang, "متوسط", "Medium"), tr(lang, "يحتاج تركيزاً ومعرفة (+20 نقطة)", "Requires focus & knowledge (+20 pts)")),
-        Triple("very_hard", tr(lang, "صعب جداً", "Very Hard"), tr(lang, "عميق ومعقد للخبراء (+35 نقطة)", "Deep analytical challenge (+35 pts)"))
+        Triple("easy", tr(lang, "متقدّم (بلا سطحية)", "Challenging"), tr(lang, "أسئلة ثقافية وتخصصية قوية بلا سهولة (+10 نقاط)", "Solid specialist questions, zero triviality (+10 pts)")),
+        Triple("medium", tr(lang, "عميق واحترافي", "Deep Pro"), tr(lang, "أسئلة تحليلية ومعرفية عالية الدقة (+20 نقطة)", "High-precision analytical knowledge (+20 pts)")),
+        Triple("very_hard", tr(lang, "نخبة العباقرة", "Genius Elite"), tr(lang, "أسئلة معقدة بمستوى المليون للخبراء (+35 نقطة)", "Millionaire-tier elite expert challenge (+35 pts)"))
     )
 
     LazyColumn(

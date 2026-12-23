@@ -201,7 +201,7 @@ fun LocalDuelScreen(
                     IconButton(onClick = onExit) { Icon(Icons.Default.ArrowBack, contentDescription = null) }
                     Column {
                         Text(tr(language, "تحدّي الأسئلة غير المحدودة ∞", "Unlimited Questions Arena ∞"), fontSize = 20.sp, fontWeight = FontWeight.ExtraBold)
-                        Text(tr(language, "أسئلة مفتوحة بدون عدد وتوليد مستمر بلا تكرار", "Endless non-repeating questions across 10 categories"), fontSize = 12.sp, color = RoyalGold)
+                        Text(tr(language, "بنك أسئلة عميقة بلا تكرار وبلا أسئلة سطحية (11 قسماً)", "Deep zero-repeat, zero-triviality question bank across 11 specialties"), fontSize = 12.sp, color = RoyalGold)
                     }
                 }
             }
@@ -293,9 +293,9 @@ fun LocalDuelScreen(
                 Text(tr(language, "مستوى الصعوبة:", "Difficulty:"), fontWeight = FontWeight.Bold)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                     listOf(
-                        "easy" to tr(language, "سهل", "Easy"),
-                        "medium" to tr(language, "متوسط", "Medium"),
-                        "very_hard" to tr(language, "صعب جداً", "Very Hard")
+                        "easy" to tr(language, "متقدّم", "Challenging"),
+                        "medium" to tr(language, "عميق", "Deep Pro"),
+                        "very_hard" to tr(language, "نخبة العباقرة", "Genius")
                     ).forEach { (k, label) ->
                         FilterChip(
                             selected = difficulty == k,

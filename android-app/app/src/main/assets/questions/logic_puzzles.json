@@ -1,587 +1,1773 @@
 [
   {
-    "id": "logic_puzzles_easy_01",
+    "id": "logic_puzzles_easy_001",
     "categoryId": "logic_puzzles",
     "difficulty": "easy",
-    "questionType": "objective",
-    "textAr": "ما هو العدد التالي في المتتالية: 2، 4، 8، 16، ...؟",
-    "textEn": "What is the next number in the sequence: 2, 4, 8, 16, ...?",
-    "optionsAr": ["24", "28", "32", "36"],
-    "optionsEn": ["24", "28", "32", "36"],
-    "correctIndex": 2,
-    "explanationAr": "كل حد يساوي ضعف الحد السابق له (16 × 2 = 32).",
-    "explanationEn": "Each term is double the previous term (16 × 2 = 32)."
-  },
-  {
-    "id": "logic_puzzles_easy_02",
-    "categoryId": "logic_puzzles",
-    "difficulty": "easy",
-    "questionType": "objective",
-    "textAr": "في سباق جري، إذا تجاوزت المتسابق الذي يحتل المركز الثاني، فما هو مركزك الآن؟",
-    "textEn": "In a running race, if you overtake the person currently in 2nd place, what place are you in now?",
-    "optionsAr": ["المركز الأول", "المركز الثاني", "المركز الثالث", "المركز الرابع"],
-    "optionsEn": ["1st place", "2nd place", "3rd place", "4th place"],
-    "correctIndex": 1,
-    "explanationAr": "عندما تتجاوز صاحب المركز الثاني فإنك تأخذ مكانه وتصبح أنت في المركز الثاني، بينما يظل صاحب المركز الأول أمامك.",
-    "explanationEn": "When you pass the runner in 2nd place, you take their spot in 2nd place while the 1st-place runner remains ahead of you."
-  },
-  {
-    "id": "logic_puzzles_easy_03",
-    "categoryId": "logic_puzzles",
-    "difficulty": "easy",
-    "questionType": "objective",
-    "textAr": "أيهما أثقل وزناً: كيلوغرام واحد من الحديد أم كيلوغرام واحد من الريش؟",
-    "textEn": "Which weighs more: one kilogram of iron or one kilogram of feathers?",
-    "optionsAr": ["كيلوغرام الحديد أثقل", "كيلوغرام الريش أثقل", "يعتمد على الحجم", "لهما الوزن نفسه تماماً"],
-    "optionsEn": ["The kilogram of iron", "The kilogram of feathers", "It depends on volume", "They weigh exactly the same"],
-    "correctIndex": 3,
-    "explanationAr": "كلاهما يزن كيلوغراماً واحداً بالضبط، والفرق بينهما في الكثافة والحجم لا في الوزن.",
-    "explanationEn": "Both weigh exactly one kilogram; they differ in density and volume, not in weight."
-  },
-  {
-    "id": "logic_puzzles_easy_04",
-    "categoryId": "logic_puzzles",
-    "difficulty": "easy",
-    "questionType": "objective",
-    "textAr": "عندما تشير الساعة التناظرية إلى تمام الثالثة (3:00)، ما قياس الزاوية الصغرى بين عقرب الساعات وعقرب الدقائق؟",
-    "textEn": "When an analog clock reads exactly 3:00, what is the smaller angle between the hour and minute hands?",
-    "optionsAr": ["90 درجة", "60 درجة", "120 درجة", "45 درجة"],
-    "optionsEn": ["90 degrees", "60 degrees", "120 degrees", "45 degrees"],
-    "correctIndex": 0,
-    "explanationAr": "عقرب الدقائق عند 12 وعقرب الساعات عند 3 يشكلان ربع دائرة كاملة (360 ÷ 4 = 90 درجة).",
-    "explanationEn": "The hands at 12 and 3 span one-quarter of a full circle (360° ÷ 4 = 90°)."
-  },
-  {
-    "id": "logic_puzzles_easy_05",
-    "categoryId": "logic_puzzles",
-    "difficulty": "easy",
-    "questionType": "objective",
-    "textAr": "ما هو العدد التالي في المتتالية الحسابية: 3، 6، 9، 12، ...؟",
-    "textEn": "What is the next number in the arithmetic sequence: 3, 6, 9, 12, ...?",
-    "optionsAr": ["14", "16", "15", "18"],
-    "optionsEn": ["14", "16", "15", "18"],
-    "correctIndex": 2,
-    "explanationAr": "تزيد المتتالية بمقدار 3 في كل خطوة، وبالتالي 12 + 3 = 15.",
-    "explanationEn": "The sequence increases by 3 at each step, so 12 + 3 = 15."
-  },
-  {
-    "id": "logic_puzzles_easy_06",
-    "categoryId": "logic_puzzles",
-    "difficulty": "easy",
-    "questionType": "objective",
-    "textAr": "إذا استطاعت 5 قطط اصطياد 5 فئران خلال 5 دقائق، فكم دقيقة تحتاج قطة واحدة لاصطياد فأر واحد بالمعدل نفسه؟",
-    "textEn": "If 5 cats catch 5 mice in 5 minutes, how many minutes does it take 1 cat to catch 1 mouse at the same rate?",
-    "optionsAr": ["دقيقة واحدة", "5 دقائق", "10 دقائق", "25 دقيقة"],
-    "optionsEn": ["1 minute", "5 minutes", "10 minutes", "25 minutes"],
-    "correctIndex": 1,
-    "explanationAr": "تعمل القطط الخمس بالتوازي، أي أن كل قطة تستغرق 5 دقائق لاصطياد فأرها الواحد.",
-    "explanationEn": "The 5 cats work simultaneously, meaning each individual cat takes 5 minutes to catch 1 mouse."
-  },
-  {
-    "id": "logic_puzzles_easy_07",
-    "categoryId": "logic_puzzles",
-    "difficulty": "easy",
-    "questionType": "objective",
-    "textAr": "كان لدى مزارع 17 خروفاً، هربت جميعها إلا 9 خراف. كم خروفاً بقي مع المزارع؟",
-    "textEn": "A farmer had 17 sheep, and all but 9 ran away. How many sheep are left with the farmer?",
-    "optionsAr": ["8 خراف", "17 خروفاً", "صفر", "9 خراف"],
-    "optionsEn": ["8 sheep", "17 sheep", "0 sheep", "9 sheep"],
-    "correctIndex": 3,
-    "explanationAr": "عبارة «هربت جميعها إلا 9» تعني أن 9 خراف بقيت ولم تهرب.",
-    "explanationEn": "'All but 9 ran away' directly states that 9 sheep stayed behind."
-  },
-  {
-    "id": "logic_puzzles_easy_08",
-    "categoryId": "logic_puzzles",
-    "difficulty": "easy",
-    "questionType": "objective",
-    "textAr": "إذا كان اليوم هو الأربعاء، فما اليوم الذي سيوافق بعد مرور 10 أيام من اليوم؟",
-    "textEn": "If today is Wednesday, what day of the week will it be 10 days from now?",
-    "optionsAr": ["السبت", "الجمعة", "الأحد", "الخميس"],
-    "optionsEn": ["Saturday", "Friday", "Sunday", "Thursday"],
-    "correctIndex": 0,
-    "explanationAr": "بعد 7 أيام يعود اليوم أربعاءً، وبإضافة الأيام الـ3 المتبقية: خميس، جمعة، سبت.",
-    "explanationEn": "7 days later is Wednesday again; adding the remaining 3 days lands on Saturday."
-  },
-  {
-    "id": "logic_puzzles_easy_09",
-    "categoryId": "logic_puzzles",
-    "difficulty": "easy",
-    "questionType": "objective",
-    "textAr": "ما هو العدد التالي في المتتالية: 1، 4، 9، 16، 25، ...؟",
-    "textEn": "What is the next number in the sequence: 1, 4, 9, 16, 25, ...?",
-    "optionsAr": ["30", "32", "36", "49"],
-    "optionsEn": ["30", "32", "36", "49"],
-    "correctIndex": 2,
-    "explanationAr": "هذه متتالية مربعات الأعداد الطبيعية المتتالية (1²، 2²، 3²، 4²، 5²)، والحد التالي هو 6² = 36.",
-    "explanationEn": "These are consecutive perfect squares (1², 2², 3², 4², 5²), so the next term is 6² = 36."
-  },
-  {
-    "id": "logic_puzzles_easy_10",
-    "categoryId": "logic_puzzles",
-    "difficulty": "easy",
-    "questionType": "objective",
-    "textAr": "مضرب وكرة يبلغ ثمنهما معاً 110 دراهم، وثمن المضرب يزيد على ثمن الكرة بـ100 درهم. كم يبلغ ثمن الكرة؟",
-    "textEn": "A bat and a ball together cost 110 coins. The bat costs 100 coins more than the ball. How much does the ball cost?",
-    "optionsAr": ["10 دراهم", "5 دراهم", "15 درهماً", "20 درهماً"],
-    "optionsEn": ["10 coins", "5 coins", "15 coins", "20 coins"],
-    "correctIndex": 1,
-    "explanationAr": "إذا كان ثمن الكرة 5 دراهم، فإن ثمن المضرب 105 دراهم، ومجموعهما 110 والفرق بينهما 100.",
-    "explanationEn": "If the ball costs 5, the bat costs 105 (100 more), giving a combined total of 110."
-  },
-  {
-    "id": "logic_puzzles_easy_11",
-    "categoryId": "logic_puzzles",
-    "difficulty": "easy",
-    "questionType": "objective",
-    "textAr": "إذا كانت جميع المربعات مستطيلات، وكانت جميع المستطيلات ذات أربعة أضلاع، فما الاستنتاج المنطقي المؤكد؟",
-    "textEn": "If all squares are rectangles, and all rectangles have four sides, which conclusion is guaranteed to be true?",
-    "optionsAr": ["جميع المربعات لها أربعة أضلاع", "جميع المستطيلات مربعات", "جميع الأشكال رباعية الأضلاع مربعات", "بعض المربعات ليس لها أربعة أضلاع"],
-    "optionsEn": ["All squares have four sides", "All rectangles are squares", "All four-sided shapes are squares", "Some squares do not have four sides"],
-    "correctIndex": 0,
-    "explanationAr": "وفق القياس المنطقي المتعدي: إذا كان (أ) ضمن (ب) و(ب) ضمن (ج)، فإن كل (أ) ضمن (ج).",
-    "explanationEn": "By transitive syllogism: if all A are B and all B are C, then all A must be C."
-  },
-  {
-    "id": "logic_puzzles_easy_12",
-    "categoryId": "logic_puzzles",
-    "difficulty": "easy",
-    "questionType": "objective",
-    "textAr": "عمر أب حالياً 36 سنة وعمر ابنه 12 سنة. بعد كم سنة سيصبح عمر الأب ضعف عمر ابنه؟",
-    "textEn": "A father is currently 36 years old and his son is 12. In how many years will the father be twice as old as his son?",
-    "optionsAr": ["6 سنوات", "8 سنوات", "10 سنوات", "12 سنة"],
-    "optionsEn": ["6 years", "8 years", "10 years", "12 years"],
-    "correctIndex": 3,
-    "explanationAr": "بعد 12 سنة سيصبح عمر الأب 48 سنة وعمر الابن 24 سنة، أي الضعف تماماً (36 + س = 2(12 + س) ⇒ س = 12).",
-    "explanationEn": "Solving 36 + x = 2(12 + x) yields x = 12; in 12 years they will be 48 and 24."
-  },
-  {
-    "id": "logic_puzzles_easy_13",
-    "categoryId": "logic_puzzles",
-    "difficulty": "easy",
-    "questionType": "objective",
-    "textAr": "كم شهراً في السنة الميلادية يحتوي على 28 يوماً على الأقل؟",
-    "textEn": "How many months in a calendar year have at least 28 days?",
-    "optionsAr": ["شهر واحد", "6 أشهر", "12 شهراً", "11 شهراً"],
-    "optionsEn": ["1 month", "6 months", "12 months", "11 months"],
-    "correctIndex": 2,
-    "explanationAr": "جميع أشهر السنة الـ12 تضم 28 يوماً أو أكثر، إذ يضم فبراير 28 أو 29 يوماً وبقية الأشهر 30 أو 31 يوماً.",
-    "explanationEn": "Every one of the 12 months has at least 28 days (February has 28 or 29, and all others have 30 or 31)."
-  },
-  {
-    "id": "logic_puzzles_easy_14",
-    "categoryId": "logic_puzzles",
-    "difficulty": "easy",
-    "questionType": "objective",
-    "textAr": "إذا كان في سلة 3 تفاحات وأخذت منها تفاحتين، فكم تفاحة أصبحت معك؟",
-    "textEn": "If there are 3 apples in a basket and you take away 2, how many apples do YOU have?",
-    "optionsAr": ["تفاحة واحدة", "تفاحتان", "3 تفاحات", "5 تفاحات"],
-    "optionsEn": ["1 apple", "2 apples", "3 apples", "5 apples"],
-    "correctIndex": 1,
-    "explanationAr": "أنت أخذت تفاحتين، إذن لديك الآن تفاحتان بينما بقيت تفاحة واحدة في السلة.",
-    "explanationEn": "Since you took 2 apples, you now hold 2 apples (while 1 remains in the basket)."
-  },
-  {
-    "id": "logic_puzzles_easy_15",
-    "categoryId": "logic_puzzles",
-    "difficulty": "easy",
-    "questionType": "objective",
-    "textAr": "أي عدد من الأعداد التالية يُعد مختلفاً عن البقية من حيث كونه عدداً أولياً؟ (2، 3، 5، 9، 11)",
-    "textEn": "Which number is the odd one out in the list (2, 3, 5, 9, 11) based on primality?",
-    "optionsAr": ["2", "3", "11", "9"],
-    "optionsEn": ["2", "3", "11", "9"],
-    "correctIndex": 3,
-    "explanationAr": "الأعداد 2 و3 و5 و11 كلها أعداد أولية، بينما 9 عدد مركب لأنه يقبل القسمة على 3 (9 = 3 × 3).",
-    "explanationEn": "2, 3, 5, and 11 are all prime numbers, whereas 9 is composite (3 × 3)."
-  },
-  {
-    "id": "logic_puzzles_medium_01",
-    "categoryId": "logic_puzzles",
-    "difficulty": "medium",
     "questionType": "objective",
     "textAr": "ما هو العدد التالي في متتالية فيبوناتشي: 1، 1، 2، 3، 5، 8، 13، ...؟",
     "textEn": "What is the next number in the Fibonacci sequence: 1, 1, 2, 3, 5, 8, 13, ...?",
-    "optionsAr": ["18", "21", "20", "26"],
-    "optionsEn": ["18", "21", "20", "26"],
-    "correctIndex": 1,
+    "optionsAr": [
+      "21",
+      "18",
+      "20",
+      "26"
+    ],
+    "optionsEn": [
+      "21",
+      "18",
+      "20",
+      "26"
+    ],
+    "correctIndex": 0,
     "explanationAr": "في متتالية فيبوناتشي كل عدد يساوي مجموع العددين السابقين له، لذا 8 + 13 = 21.",
     "explanationEn": "Each Fibonacci number is the sum of the two preceding ones, so 8 + 13 = 21."
   },
   {
-    "id": "logic_puzzles_medium_02",
+    "id": "logic_puzzles_easy_002",
     "categoryId": "logic_puzzles",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "questionType": "objective",
     "textAr": "حلزون في قاع بئر عمقها 10 أمتار، يصعد نهاراً 3 أمتار وينزلق ليلاً مترين. في أي يوم يصل إلى حافة البئر ويخرج منها؟",
     "textEn": "A snail is at the bottom of a 10-meter well. Each day it climbs 3 meters, and each night it slides back 2 meters. On which day does it reach the top?",
-    "optionsAr": ["اليوم العاشر", "اليوم التاسع", "اليوم الثامن", "اليوم السابع"],
-    "optionsEn": ["Day 10", "Day 9", "Day 8", "Day 7"],
-    "correctIndex": 2,
+    "optionsAr": [
+      "اليوم العاشر",
+      "اليوم الثامن",
+      "اليوم التاسع",
+      "اليوم السابع"
+    ],
+    "optionsEn": [
+      "Day 10",
+      "Day 8",
+      "Day 9",
+      "Day 7"
+    ],
+    "correctIndex": 1,
     "explanationAr": "في نهاية اليوم السابع يكون عند ارتفاع 7 أمتار (متر صافٍ يومياً)، وفي نهار اليوم الثامن يصعد 3 أمتار ليبلغ 10 أمتار ويخرج قبل الليل.",
     "explanationEn": "After 7 full days and nights it is at 7 meters; during Day 8 it climbs 3 meters to reach 10 meters and escapes."
   },
   {
-    "id": "logic_puzzles_medium_03",
+    "id": "logic_puzzles_easy_003",
     "categoryId": "logic_puzzles",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "questionType": "objective",
     "textAr": "خارج غرفة مغلقة توجد 3 مفاتيح كهربائية تتحكم في 3 مصابيح متوهجة بالداخل، ويُسمح لك بدخول الغرفة مرة واحدة فقط. كيف تميّز مفتاح كل مصباح بدقة؟",
     "textEn": "Outside a closed room are 3 switches controlling 3 incandescent bulbs inside. You may enter the room only once. How can you match every switch to its bulb?",
-    "optionsAr": ["تشغيل الأول لدقائق ثم إطفاؤه، وتشغيل الثاني، ثم الدخول وفحص الإضاءة والحرارة", "تشغيل المفاتيح الثلاثة معاً ثم الدخول سريعاً", "تشغيل مفتاح واحد فقط والدخول لمعرفة الباقي بالتخمين", "لا يمكن معرفة ذلك إلا بدخول الغرفة مرتين"],
-    "optionsEn": ["Turn switch 1 on for a few minutes then off, turn switch 2 on, enter and check light and warmth", "Turn all three switches on together and rush inside", "Turn on one switch and guess the other two", "It is impossible without entering twice"],
-    "correctIndex": 0,
+    "optionsAr": [
+      "تشغيل المفاتيح الثلاثة معاً ثم الدخول سريعاً",
+      "تشغيل مفتاح واحد فقط والدخول لمعرفة الباقي بالتخمين",
+      "تشغيل الأول لدقائق ثم إطفاؤه، وتشغيل الثاني، ثم الدخول وفحص الإضاءة والحرارة",
+      "لا يمكن معرفة ذلك إلا بدخول الغرفة مرتين"
+    ],
+    "optionsEn": [
+      "Turn all three switches on together and rush inside",
+      "Turn on one switch and guess the other two",
+      "Turn switch 1 on for a few minutes then off, turn switch 2 on, enter and check light and warmth",
+      "It is impossible without entering twice"
+    ],
+    "correctIndex": 2,
     "explanationAr": "المصباح المضيء يتبع المفتاح الثاني، والمصباح المطفأ الدافئ يتبع الأول، والمطفأ البارد يتبع الثالث.",
     "explanationEn": "The lit bulb is Switch 2, the unlit warm bulb is Switch 1, and the unlit cold bulb is Switch 3."
   },
   {
-    "id": "logic_puzzles_medium_04",
+    "id": "logic_puzzles_easy_004",
     "categoryId": "logic_puzzles",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "questionType": "objective",
     "textAr": "إذا كانت 6 آلات تنتج 6 قطع خلال 6 دقائق، فكم قطعة تنتج 12 آلة خلال 12 دقيقة بالمعدل نفسه؟",
     "textEn": "If 6 machines produce 6 widgets in 6 minutes, how many widgets can 12 machines produce in 12 minutes at the same rate?",
-    "optionsAr": ["12 قطعة", "18 قطعة", "36 قطعة", "24 قطعة"],
-    "optionsEn": ["12 widgets", "18 widgets", "36 widgets", "24 widgets"],
+    "optionsAr": [
+      "12 قطعة",
+      "18 قطعة",
+      "36 قطعة",
+      "24 قطعة"
+    ],
+    "optionsEn": [
+      "12 widgets",
+      "18 widgets",
+      "36 widgets",
+      "24 widgets"
+    ],
     "correctIndex": 3,
     "explanationAr": "الآلة الواحدة تنتج قطعة كل 6 دقائق، أي قطعتين في 12 دقيقة؛ وبذلك تنتج 12 آلة: 12 × 2 = 24 قطعة.",
     "explanationEn": "One machine makes 1 widget every 6 minutes, or 2 widgets in 12 minutes; 12 machines therefore make 12 × 2 = 24 widgets."
   },
   {
-    "id": "logic_puzzles_medium_05",
+    "id": "logic_puzzles_easy_005",
     "categoryId": "logic_puzzles",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "questionType": "objective",
     "textAr": "تتضاعف مساحة نبات زنبق الماء على سطح بركة كل يوم. إذا استغرق 30 يوماً لتغطية البركة بالكامل، ففي أي يوم غطى نصف البركة؟",
     "textEn": "A patch of lily pads doubles in size every day. If it takes 30 days to cover an entire pond, on which day did it cover half the pond?",
-    "optionsAr": ["اليوم الخامس عشر", "اليوم التاسع والعشرون", "اليوم الثامن والعشرون", "اليوم العشرون"],
-    "optionsEn": ["Day 15", "Day 29", "Day 28", "Day 20"],
-    "correctIndex": 1,
+    "optionsAr": [
+      "اليوم التاسع والعشرون",
+      "اليوم الخامس عشر",
+      "اليوم الثامن والعشرون",
+      "اليوم العشرون"
+    ],
+    "optionsEn": [
+      "Day 29",
+      "Day 15",
+      "Day 28",
+      "Day 20"
+    ],
+    "correctIndex": 0,
     "explanationAr": "بما أن المساحة تتضاعف كل يوم، فإن النصف يتضاعف إلى الكل في يوم واحد فقط، أي أن البركة كانت نصف مغطاة في اليوم 29.",
     "explanationEn": "Since the patch doubles each day, it must have covered half the pond just one day earlier, on Day 29."
   },
   {
-    "id": "logic_puzzles_medium_06",
+    "id": "logic_puzzles_easy_006",
     "categoryId": "logic_puzzles",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "questionType": "objective",
     "textAr": "ما هو العدد التالي في المتتالية: 2، 6، 12، 20، 30، ...؟",
     "textEn": "What is the next number in the sequence: 2, 6, 12, 20, 30, ...?",
-    "optionsAr": ["38", "40", "42", "44"],
-    "optionsEn": ["38", "40", "42", "44"],
-    "correctIndex": 2,
+    "optionsAr": [
+      "38",
+      "42",
+      "40",
+      "44"
+    ],
+    "optionsEn": [
+      "38",
+      "42",
+      "40",
+      "44"
+    ],
+    "correctIndex": 1,
     "explanationAr": "الفروق بين الحدود تزيد بمقدار 2 كل مرة (+4، +6، +8، +10، +12)، لذا 30 + 12 = 42 (وهي أيضاً 6 × 7).",
     "explanationEn": "The differences grow by 2 each step (+4, +6, +8, +10, +12), giving 30 + 12 = 42 (also 6 × 7)."
   },
   {
-    "id": "logic_puzzles_medium_07",
+    "id": "logic_puzzles_easy_007",
     "categoryId": "logic_puzzles",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "questionType": "objective",
     "textAr": "في قاعة تضم 5 أشخاص، صافح كل شخص جميع الأشخاص الآخرين مرة واحدة فقط. كم إجمالي المصافحات التي تمت؟",
     "textEn": "In a room of 5 people, everyone shakes hands with every other person exactly once. How many handshakes happen in total?",
-    "optionsAr": ["10 مصافحات", "15 مصافحة", "20 مصافحة", "25 مصافحة"],
-    "optionsEn": ["10 handshakes", "15 handshakes", "20 handshakes", "25 handshakes"],
-    "correctIndex": 0,
+    "optionsAr": [
+      "15 مصافحة",
+      "20 مصافحة",
+      "10 مصافحات",
+      "25 مصافحة"
+    ],
+    "optionsEn": [
+      "15 handshakes",
+      "20 handshakes",
+      "10 handshakes",
+      "25 handshakes"
+    ],
+    "correctIndex": 2,
     "explanationAr": "عدد المصافحات يساوي ن(ن - 1) ÷ 2 = (5 × 4) ÷ 2 = 10 مصافحات.",
     "explanationEn": "The number of unique pairs among n people is n(n - 1)/2 = (5 × 4)/2 = 10 handshakes."
   },
   {
-    "id": "logic_puzzles_medium_08",
+    "id": "logic_puzzles_easy_008",
     "categoryId": "logic_puzzles",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "questionType": "objective",
     "textAr": "قال أخ: «لدي من الإخوة الذكور بقدر ما لدي من الأخوات الإناث». وقالت أخته: «لدي من الإخوة الذكور ضعف ما لدي من الأخوات الإناث». كم عدد الأولاد والبنات في هذه الأسرة؟",
     "textEn": "A boy says, 'I have as many brothers as sisters.' His sister says, 'I have twice as many brothers as sisters.' How many boys and girls are in the family?",
-    "optionsAr": ["3 أولاد وبنتان", "3 أولاد و3 بنات", "4 أولاد وبنتان", "4 أولاد و3 بنات"],
-    "optionsEn": ["3 boys and 2 girls", "3 boys and 3 girls", "4 boys and 2 girls", "4 boys and 3 girls"],
+    "optionsAr": [
+      "3 أولاد وبنتان",
+      "3 أولاد و3 بنات",
+      "4 أولاد وبنتان",
+      "4 أولاد و3 بنات"
+    ],
+    "optionsEn": [
+      "3 boys and 2 girls",
+      "3 boys and 3 girls",
+      "4 boys and 2 girls",
+      "4 boys and 3 girls"
+    ],
     "correctIndex": 3,
     "explanationAr": "بوجود 4 أولاد و3 بنات: للولد 3 إخوة و3 أخوات (متساويان)، وللبنت 4 إخوة وأختان (الضعف).",
     "explanationEn": "With 4 boys and 3 girls: each boy has 3 brothers and 3 sisters, while each girl has 4 brothers and 2 sisters."
   },
   {
-    "id": "logic_puzzles_medium_09",
+    "id": "logic_puzzles_easy_009",
     "categoryId": "logic_puzzles",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "questionType": "objective",
     "textAr": "إذا كان (أ) أطول من (ب)، وكان (ج) أقصر من (ب)، وكان (د) أطول من (أ)، فمن هو ثاني أطول شخص بينهم؟",
     "textEn": "If A is taller than B, C is shorter than B, and D is taller than A, who is the second tallest?",
-    "optionsAr": ["د", "أ", "ب", "ج"],
-    "optionsEn": ["D", "A", "B", "C"],
-    "correctIndex": 1,
+    "optionsAr": [
+      "أ",
+      "د",
+      "ب",
+      "ج"
+    ],
+    "optionsEn": [
+      "A",
+      "D",
+      "B",
+      "C"
+    ],
+    "correctIndex": 0,
     "explanationAr": "الترتيب من الأطول إلى الأقصر هو: د > أ > ب > ج، وعليه فإن ثاني أطول شخص هو (أ).",
     "explanationEn": "Ordering from tallest to shortest yields D > A > B > C, making A the second tallest."
   },
   {
-    "id": "logic_puzzles_medium_10",
+    "id": "logic_puzzles_easy_010",
     "categoryId": "logic_puzzles",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "questionType": "objective",
     "textAr": "ما قياس الزاوية الصغرى بين عقرب الساعات وعقرب الدقائق عندما تكون الساعة الثالثة والنصف (3:30)؟",
     "textEn": "What is the smaller angle between the hour and minute hands of a clock at 3:30?",
-    "optionsAr": ["90 درجة", "60 درجة", "75 درجة", "85 درجة"],
-    "optionsEn": ["90 degrees", "60 degrees", "75 degrees", "85 degrees"],
-    "correctIndex": 2,
+    "optionsAr": [
+      "90 درجة",
+      "75 درجة",
+      "60 درجة",
+      "85 درجة"
+    ],
+    "optionsEn": [
+      "90 degrees",
+      "75 degrees",
+      "60 degrees",
+      "85 degrees"
+    ],
+    "correctIndex": 1,
     "explanationAr": "عند 3:30 يكون عقرب الدقائق عند 180 درجة، وعقرب الساعات في منتصف المسافة بين 3 و4 أي عند 105 درجات؛ والفرق 180 - 105 = 75 درجة.",
     "explanationEn": "At 3:30, the minute hand is at 180° and the hour hand is halfway between 3 and 4 at 105°; 180° - 105° = 75°."
   },
   {
-    "id": "logic_puzzles_medium_11",
+    "id": "logic_puzzles_easy_011",
     "categoryId": "logic_puzzles",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "questionType": "objective",
     "textAr": "لديك إبريق غير مدرّج سعته 5 لترات وآخر سعته 3 لترات. إذا ملأت إبريق الـ5 لترات وأفرغت منه لملء الـ3 لترات، ثم أفرغت الـ3 لترات ونقلت اللترين المتبقيين إليه، ثم أعدت ملء الـ5 لترات وأكملت به ملء الـ3 لترات، فكم لتراً يتبقى في إبريق الـ5 لترات؟",
     "textEn": "You have an unmarked 5L jug and a 3L jug. You fill the 5L jug, pour into the 3L jug until full, empty the 3L jug, pour the remaining 2L into the 3L jug, refill the 5L jug, and top off the 3L jug. How many liters remain in the 5L jug?",
-    "optionsAr": ["4 لترات", "3 لترات", "لتران", "لتر واحد"],
-    "optionsEn": ["4 liters", "3 liters", "2 liters", "1 liter"],
-    "correctIndex": 0,
+    "optionsAr": [
+      "3 لترات",
+      "لتران",
+      "4 لترات",
+      "لتر واحد"
+    ],
+    "optionsEn": [
+      "3 liters",
+      "2 liters",
+      "4 liters",
+      "1 liter"
+    ],
+    "correctIndex": 2,
     "explanationAr": "كان في إبريق الـ3 لترات لتران فقط، فاحتاج لتراً واحداً ليمتلئ من إبريق الـ5 لترات، ليتبقى فيه 5 - 1 = 4 لترات بدقة.",
     "explanationEn": "The 3L jug already held 2L, so topping it off uses exactly 1L from the full 5L jug, leaving 4 liters."
   },
   {
-    "id": "logic_puzzles_medium_12",
+    "id": "logic_puzzles_easy_012",
     "categoryId": "logic_puzzles",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "questionType": "objective",
     "textAr": "يحتوي درج مظلم تماماً على 10 جوارب سوداء و10 جوارب بيضاء مبعثرة. ما أقل عدد من الجوارب يجب سحبه لضمان الحصول على زوج متطابق اللون؟",
     "textEn": "A drawer in pitch darkness holds 10 black socks and 10 white socks mixed together. What is the minimum number of socks you must pull to guarantee a matching pair?",
-    "optionsAr": ["جوربان", "11 جورباً", "10 جوارب", "3 جوارب"],
-    "optionsEn": ["2 socks", "11 socks", "10 socks", "3 socks"],
+    "optionsAr": [
+      "جوربان",
+      "11 جورباً",
+      "10 جوارب",
+      "3 جوارب"
+    ],
+    "optionsEn": [
+      "2 socks",
+      "11 socks",
+      "10 socks",
+      "3 socks"
+    ],
     "correctIndex": 3,
     "explanationAr": "وفق مبدأ برج الحمام: يوجد لونان فقط، لذا في أسوأ حال سيكون أول جوربين مختلفين، والجورب الثالث سيطابق أحدهما حتماً.",
     "explanationEn": "By the pigeonhole principle, with only 2 colors, the 3rd sock drawn must match one of the first two."
   },
   {
-    "id": "logic_puzzles_medium_13",
+    "id": "logic_puzzles_easy_013",
     "categoryId": "logic_puzzles",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "questionType": "objective",
     "textAr": "إذا أنجز 4 دهّانين طلاء جدار خلال 6 ساعات، فكم ساعة يستغرق 3 دهّانين لإنجاز الجدار نفسه بمعدل العمل ذاته؟",
     "textEn": "If 4 painters take 6 hours to paint a wall, how long will 3 painters take to paint the same wall at the same constant work rate?",
-    "optionsAr": ["4.5 ساعات", "8 ساعات", "7.5 ساعات", "9 ساعات"],
-    "optionsEn": ["4.5 hours", "8 hours", "7.5 hours", "9 hours"],
-    "correctIndex": 1,
+    "optionsAr": [
+      "8 ساعات",
+      "4.5 ساعات",
+      "7.5 ساعات",
+      "9 ساعات"
+    ],
+    "optionsEn": [
+      "8 hours",
+      "4.5 hours",
+      "7.5 hours",
+      "9 hours"
+    ],
+    "correctIndex": 0,
     "explanationAr": "إجمالي العمل يساوي 4 × 6 = 24 ساعة عمل، وعند تقسيمها على 3 دهّانين تكون النتيجة 24 ÷ 3 = 8 ساعات.",
     "explanationEn": "Total work is 4 × 6 = 24 painter-hours; divided among 3 painters, that takes 24 ÷ 3 = 8 hours."
   },
   {
-    "id": "logic_puzzles_medium_14",
+    "id": "logic_puzzles_easy_014",
     "categoryId": "logic_puzzles",
-    "difficulty": "medium",
-    "questionType": "objective",
-    "textAr": "ما هو العدد التالي في المتتالية: 1، 2، 4، 7، 11، 16، ...؟",
-    "textEn": "What is the next number in the sequence: 1, 2, 4, 7, 11, 16, ...?",
-    "optionsAr": ["20", "21", "22", "23"],
-    "optionsEn": ["20", "21", "22", "23"],
-    "correctIndex": 2,
-    "explanationAr": "الفروق المتتالية هي +1، +2، +3، +4، +5، فالفرق التالي هو +6، أي 16 + 6 = 22.",
-    "explanationEn": "Successive differences increase by 1 (+1, +2, +3, +4, +5, +6), so 16 + 6 = 22."
-  },
-  {
-    "id": "logic_puzzles_medium_15",
-    "categoryId": "logic_puzzles",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "questionType": "objective",
     "textAr": "قطار طوله 100 متر يسير بسرعة 50 متراً في الثانية. كم ثانية يستغرق لعبور جسر طوله 200 متر بالكامل (من دخول مقدمته حتى خروج مؤخرته)؟",
     "textEn": "A 100-meter-long train travels at 50 meters per second. How many seconds does it take to completely cross a 200-meter bridge (from front entering to rear exiting)?",
-    "optionsAr": ["6 ثوانٍ", "4 ثوانٍ", "5 ثوانٍ", "2 ثانية"],
-    "optionsEn": ["6 seconds", "4 seconds", "5 seconds", "2 seconds"],
-    "correctIndex": 0,
+    "optionsAr": [
+      "4 ثوانٍ",
+      "6 ثوانٍ",
+      "5 ثوانٍ",
+      "2 ثانية"
+    ],
+    "optionsEn": [
+      "4 seconds",
+      "6 seconds",
+      "5 seconds",
+      "2 seconds"
+    ],
+    "correctIndex": 1,
     "explanationAr": "المسافة الكلية التي يجب أن يقطعها القطار تساوي طول الجسر زائد طول القطار (200 + 100 = 300 متر)، والزمن = 300 ÷ 50 = 6 ثوانٍ.",
     "explanationEn": "To clear the bridge completely, the train must travel 200 m + 100 m = 300 m; at 50 m/s, that takes 6 seconds."
   },
   {
-    "id": "logic_puzzles_very_hard_01",
+    "id": "logic_puzzles_easy_015",
     "categoryId": "logic_puzzles",
-    "difficulty": "very_hard",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "في مسابقة «مونتي هول» الشهيرة: أمامك 3 أبواب خلف أحدها سيارة وخلف البابين الآخرين ماعز. اخترت الباب رقم 1، ففتح المقدم العالم بمكان السيارة الباب رقم 3 وأظهر ماعزاً، ثم خيّرك بين البقاء على بابك أو التبديل للباب رقم 2. ما احتمال فوزك إذا بدّلت؟",
+    "textEn": "In the Monty Hall problem (3 doors, host reveals a goat behind one unchosen door), what is your exact probability of winning if you SWITCH to the remaining closed door?",
+    "optionsAr": [
+      "النصف تماماً (1/2 = 50%)",
+      "الثلث (1/3 ≈ 33.3%)",
+      "الثلثان (2/3 ≈ 66.7%)",
+      "الثلاثة أرباع (3/4 = 75%)"
+    ],
+    "optionsEn": [
+      "1/2 (50%)",
+      "1/3 (~33.3%)",
+      "2/3 (~66.7%)",
+      "3/4 (75%)"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "عند اختيارك الأول كان احتمال الخطأ 2/3، وفتح المقدم لباب فارغ لا يغير ذلك الاحتمال بل يركّز كامل الـ 2/3 في الباب المتبقي!",
+    "explanationEn": "Your initial pick had a 2/3 chance of being wrong; the host's informed reveal concentrates that entire 2/3 onto the other door."
+  },
+  {
+    "id": "logic_puzzles_easy_016",
+    "categoryId": "logic_puzzles",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "في بطولة خروج المغلوب الفردية تضم 100 لاعب بالضبط (مع منح تأهل تلقائي لبعض اللاعبين في الدور الأول)، ما العدد الإجمالي الدقيق للمباريات اللازمة لتحديد بطل واحد للبطولة؟",
+    "textEn": "In a single-elimination tournament with exactly 100 players (using byes as needed), how many total matches MUST be played to crown one champion?",
+    "optionsAr": [
+      "100 مباراة",
+      "98 مباراة",
+      "101 مباراة",
+      "99 مباراة بالضبط"
+    ],
+    "optionsEn": [
+      "100 matches",
+      "98 matches",
+      "101 matches",
+      "Exactly 99 matches"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "كل مباراة تُقصي لاعباً واحداً بالضبط؛ ولأن 99 لاعباً يجب أن يخرجوا ليبقى بطل واحد، يلزم حتماً 99 مباراة مهما كان نظام القرعة!",
+    "explanationEn": "Every match eliminates exactly 1 player; eliminating 99 of 100 players requires exactly 99 matches regardless of byes."
+  },
+  {
+    "id": "logic_puzzles_easy_017",
+    "categoryId": "logic_puzzles",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "كم مرة ينطبق عقربا الساعات والدقائق على بعضهما البعض بالضبط خلال 24 ساعة كاملة (يوم كامل من منتصف الليل إلى منتصف الليل التالي، دون عدّ لحظة النهاية مرتين)؟",
+    "textEn": "How many times do the hour and minute hands of a standard analog clock overlap exactly during a full 24-hour day?",
+    "optionsAr": [
+      "22 مرة",
+      "24 مرة",
+      "23 مرة",
+      "20 مرة"
+    ],
+    "optionsEn": [
+      "22 times",
+      "24 times",
+      "23 times",
+      "20 times"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "يدور عقرب الدقائق 24 دورة وعقرب الساعات دورتين في الاتجاه نفسه، فالفارق النسبي بينهما 24 − 2 = 22 انطباقاً (مرة كل 65.45 دقيقة).",
+    "explanationEn": "The minute hand completes 24 laps while the hour hand completes 2, yielding 24 − 2 = 22 overlaps."
+  },
+  {
+    "id": "logic_puzzles_easy_018",
+    "categoryId": "logic_puzzles",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "في جزيرة يسكنها «فرسان» يقولون الصدق دائماً و«محتالون» يكذبون دائماً، قابلت شخصين (أ) و(ب). قال (أ): «كلانا محتال». ما حقيقة كل من (أ) و(ب) قطعاً؟",
+    "textEn": "On an island of Knights (always tell truth) and Knaves (always lie), A says: 'Both of us are Knaves.' What are A and B?",
+    "optionsAr": [
+      "كلاهما محتال",
+      "(أ) محتال و(ب) فارس",
+      "كلاهما فارس",
+      "(أ) فارس و(ب) محتال"
+    ],
+    "optionsEn": [
+      "Both are Knaves",
+      "A is a Knave and B is a Knight",
+      "Both are Knights",
+      "A is a Knight and B is a Knave"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "لا يمكن لـ(أ) أن يكون فارساً لأنه يصف نفسه بالمحتال (تناقض). إذن (أ) محتال وعبارته «كلانا محتال» كاذبة، فلا بد أن يكون (ب) فارساً!",
+    "explanationEn": "A Knight could never call himself a Knave, so A is a Knave; thus 'both are Knaves' is false, forcing B to be a Knight."
+  },
+  {
+    "id": "logic_puzzles_easy_019",
+    "categoryId": "logic_puzzles",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "لديك 9 كرات معدنية متطابقة شكلاً، إحداها أثقل قليلاً من الباقيات، وميزان ذو كفتين بلا أوزان. ما أقل عدد من الوزنات يكفي لضمان العثور على الكرة الأثقل في أسوأ الحالات؟",
+    "textEn": "You have 9 identical-looking balls—one is slightly heavier—and a balance scale. What is the minimum number of weighings guaranteed to identify the heavy ball?",
+    "optionsAr": [
+      "3 وزنات",
+      "4 وزنات",
+      "وزنتان فقط (2)",
+      "وزنة واحدة"
+    ],
+    "optionsEn": [
+      "3 weighings",
+      "4 weighings",
+      "2 weighings",
+      "1 weighing"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "قسّمها إلى (3، 3، 3): الوزنة الأولى بين مجموعتين تحدد المجموعة الأثقل (3 كرات)، والثانية بين كرتين منها تحدد الكرة الأثقل فوراً!",
+    "explanationEn": "Split into 3-3-3: weighing 1 isolates the heavy trio; weighing 2 compares two balls from it to pinpoint the heavy one."
+  },
+  {
+    "id": "logic_puzzles_easy_020",
+    "categoryId": "logic_puzzles",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "مجموعة من 10 أشخاص في مؤتمر تصافح كل شخص مع كل شخص آخر مرة واحدة فقط. كم عدد المصافحات الإجمالي الذي حدث؟",
+    "textEn": "At a summit of 10 delegates, every person shakes hands with every other person exactly once. How many handshakes occur in total?",
+    "optionsAr": [
+      "90 مصافحة",
+      "50 مصافحة",
+      "55 مصافحة",
+      "45 مصافحة"
+    ],
+    "optionsEn": [
+      "90 handshakes",
+      "50 handshakes",
+      "55 handshakes",
+      "45 handshakes"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "عدد المصافحات هو التوافيق C(10, 2) = (10 × 9) / 2 = 45 مصافحة.",
+    "explanationEn": "The number of unique pairs is C(10, 2) = 10 × 9 / 2 = 45."
+  },
+  {
+    "id": "logic_puzzles_easy_021",
+    "categoryId": "logic_puzzles",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "لديك فتيلان غير منتظمي السماكة، يحترق كل فتيل منهما بالكامل في 60 دقيقة بالضبط لكن ليس بسرعة ثابتة (قد يحترق نصفه في 5 دقائق ونصفه الآخر في 55 دقيقة). كيف تقيس «45 دقيقة بالضبط» باستخدامهما؟",
+    "textEn": "Two non-uniform ropes each take 60 minutes to burn completely (at uneven speeds). How can you measure EXACTLY 45 minutes?",
+    "optionsAr": [
+      "إشعال الفتيل الأول من طرفيه والثاني من طرف واحد معاً؛ وعند انطفاء الأول (بعد 30 دقيقة) إشعال الطرف الثاني للفتيل الثاني لينطفئ بعد 15 دقيقة أخرى",
+      "قص الفتيل الأول إلى أربعة أرباع وإشعال ثلاثة منها",
+      "إشعال الفتيلين معاً من طرف واحد وحساب 3/4 الطول",
+      "إشعال الفتيل الأول من المنتصف والثاني من طرفه"
+    ],
+    "optionsEn": [
+      "Light Rope 1 at both ends and Rope 2 at one end; when Rope 1 finishes (30 min), light Rope 2's other end (+15 min = 45 min)",
+      "Cut Rope 1 into quarters and burn three quarters",
+      "Burn both from one end and stop at 3/4 length",
+      "Light Rope 1 in the exact center and Rope 2 at one end"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "إشعال فتيل من طرفيه يحرقه في نصف الزمن (30 دقيقة) بغض النظر عن عدم انتظام سماكته، وحينها يتبقى في الثاني 30 دقيقة يحترق نصفها (15 دقيقة) بإشعال طرفه الآخر!",
+    "explanationEn": "Burning from both ends always halves burn time (30 min) regardless of density; lighting Rope 2's second end halves its remaining 30 min to 15 min."
+  },
+  {
+    "id": "logic_puzzles_easy_022",
+    "categoryId": "logic_puzzles",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "يوجد 3 صناديق مغلقة ملصق على كل منها بطاقة «خاطئة حتماً»: الأول مكتوب عليه (تفاح)، الثاني (برتقال)، الثالث (تفاح وبرتقال). كم ثمرة تحتاج لسحبها على الأقل لتحديد محتوى الصناديق الثلاثة بدقة 100%؟",
+    "textEn": "Three boxes are ALL mislabeled: 'Apples', 'Oranges', and 'Apples & Oranges'. What is the minimum number of fruits you must draw to label all three boxes with 100% certainty?",
+    "optionsAr": [
+      "ثمرتان من الصندوقين الأول والثاني",
+      "ثمرة واحدة فقط من الصندوق المكتوب عليه (تفاح وبرتقال)",
+      "ثلاث ثمرات، واحدة من كل صندوق",
+      "ثمرتان من الصندوق الثالث"
+    ],
+    "optionsEn": [
+      "2 fruits from the first two boxes",
+      "Just 1 fruit from the box labeled 'Apples & Oranges'",
+      "3 fruits, one from each box",
+      "2 fruits from the mixed box"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "بما أن بطاقة (تفاح وبرتقال) خاطئة حتماً، فهو إما تفاح فقط أو برتقال فقط؛ فإذا سحبت تفاحة مثلاً فهو «تفاح»، وبما أن صندوق «برتقال» خاطئ فهو «المختلط»، والأخير «برتقال»!",
+    "explanationEn": "Since 'Apples & Oranges' is mislabeled, it must be pure; drawing one fruit fixes it, forcing the other two by elimination."
+  },
+  {
+    "id": "logic_puzzles_easy_023",
+    "categoryId": "logic_puzzles",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "في اختبار منطقي صارم: إذا كانت العبارة «إذا هطل المطر، فإن الشارع مبتل» صحيحة 100%، فأي عبارة من العبارات التالية تُعد مكافئة لها منطقياً وصحيحة بالضرورة (المعاكس الإيجابي)؟",
+    "textEn": "In formal logic, if 'If it rains, then the street is wet' (P → Q) is 100% true, which statement is logically equivalent and MUST be true?",
+    "optionsAr": [
+      "إذا كان الشارع مبتلاً، فقد هطل المطر (Q → P)",
+      "إذا لم يهطل المطر، فالشارع ليس مبتلاً (¬P → ¬Q)",
+      "إذا لم يكن الشارع مبتلاً، فلم يهطل المطر (¬Q → ¬P)",
+      "إذا هطل المطر، فقد يكون الشارع جافاً"
+    ],
+    "optionsEn": [
+      "If the street is wet, then it rained (Q → P)",
+      "If it did not rain, the street is not wet (¬P → ¬Q)",
+      "If the street is NOT wet, then it did NOT rain (¬Q → ¬P)",
+      "If it rains, the street might be dry"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "المعاكس الإيجابي (Contrapositive: ¬Q → ¬P) مكافئ منطقياً دائماً لـ (P → Q)، أما العكس (Q → P) فقد يكون خاطئاً (ربما غُسِل الشارع بالماء).",
+    "explanationEn": "The contrapositive (¬Q → ¬P) is always logically equivalent to P → Q, whereas the converse and inverse are fallacies."
+  },
+  {
+    "id": "logic_puzzles_easy_024",
+    "categoryId": "logic_puzzles",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "تسلق حلزون بئراً عمقه 30 متراً؛ يصعد في النهار 3 أمتار وينزلق أثناء نومه ليلاً مترين. في أي يوم يصل الحلزون إلى حافة البئر ويخرج منها؟",
+    "textEn": "A snail climbs a 30-meter well: up 3 meters each day, slipping back 2 meters each night. On which day does it reach the top?",
+    "optionsAr": [
+      "اليوم الثلاثين (30)",
+      "اليوم التاسع والعشرين (29)",
+      "اليوم السابع والعشرين (27)",
+      "اليوم الثامن والعشرين (28)"
+    ],
+    "optionsEn": [
+      "Day 30",
+      "Day 29",
+      "Day 27",
+      "Day 28"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "بنهاية اليوم 27 يكون على ارتفاع 27 متراً؛ وفي نهار اليوم 28 يصعد 3 أمتار ليبلغ 30 متراً ويخرج قبل أن ينزلق ليلاً!",
+    "explanationEn": "After 27 full days it is at 27 m; on Day 28 it climbs 3 m to reach 30 m and escapes before nightfall."
+  },
+  {
+    "id": "logic_puzzles_easy_025",
+    "categoryId": "logic_puzzles",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "ما عدد «الأصفار في نهاية» (Trailing Zeros) ناتج مضروب العدد 100 (أي !100 = 100 × 99 × ... × 1)؟",
+    "textEn": "How many trailing zeros are at the end of 100! (100 factorial)?",
+    "optionsAr": [
+      "24 صفراً",
+      "20 صفراً",
+      "22 صفراً",
+      "25 صفراً"
+    ],
+    "optionsEn": [
+      "24 trailing zeros",
+      "20 trailing zeros",
+      "22 trailing zeros",
+      "25 trailing zeros"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "كل صفر يأتي من عامل (2 × 5) وبما أن عوامل 2 وفيرة نحسب عوامل 5 بصيغة ليجندر: ⌊100/5⌋ + ⌊100/25⌋ = 20 + 4 = 24 صفراً.",
+    "explanationEn": "By Legendre's formula, factors of 5 in 100! equal ⌊100/5⌋ + ⌊100/25⌋ = 20 + 4 = 24."
+  },
+  {
+    "id": "logic_puzzles_easy_026",
+    "categoryId": "logic_puzzles",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "سائق قطع المسافة من المدينة (أ) إلى (ب) بسرعة متوسطة 60 كم/ساعة، ثم عاد نفس المسافة من (ب) إلى (أ) بسرعة متوسطة 40 كم/ساعة. ما سرعته المتوسطة للرحلة ذهاباً وإياباً؟",
+    "textEn": "A driver travels from City A to B at 60 km/h and returns along the same route at 40 km/h. What is the exact average speed for the round trip?",
+    "optionsAr": [
+      "50 كم/ساعة",
+      "48 كم/ساعة (الوسط التوافقي)",
+      "45 كم/ساعة",
+      "52 كم/ساعة"
+    ],
+    "optionsEn": [
+      "50 km/h",
+      "48 km/h (harmonic mean)",
+      "45 km/h",
+      "52 km/h"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "لأن وقت العودة أطول من وقت الذهاب لا نأخذ المتوسط الحسابي (50)، بل الوسط التوافقي: 2×60×40 / (60+40) = 4800 / 100 = 48 كم/ساعة.",
+    "explanationEn": "Because more time is spent at the slower speed, average speed is the harmonic mean: 2(60)(40)/(60+40) = 48 km/h."
+  },
+  {
+    "id": "logic_puzzles_easy_027",
+    "categoryId": "logic_puzzles",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "ثلاثة أضواء كهربائية في غرفة مغلقة تتحكم بها 3 مفاتيح خارج الغرفة، ولا يُسمح لك بفتح الباب والدخول للغرفة إلا «مرة واحدة فقط». كيف تعرف بدقة أي مفتاح يشغل كل مصباح؟",
+    "textEn": "Three switches outside a closed room control three incandescent bulbs inside. You may enter the room ONLY ONCE. How do you match all three switches?",
+    "optionsAr": [
+      "تشغيل مفتاحين والدخول فوراً",
+      "تشغيل المفاتيح الثلاثة معاً ثم إطفاء اثنين قبل الدخول مباشرة",
+      "تشغيل المفتاح الأول لـ5 دقائق ثم إطفاؤه، وتشغيل الثاني وتركه مضاءً ثم الدخول: المضيء للثاني، المطفأ الساخن للأول، والمطفأ البارد للثالث",
+      "استحالة حل اللغز في دخول واحد"
+    ],
+    "optionsEn": [
+      "Flip two switches on and enter immediately",
+      "Flip all three on then turn two off right before entering",
+      "Turn Switch 1 ON for 5 min then OFF, turn Switch 2 ON, enter: lit = #2, off & warm = #1, off & cold = #3",
+      "It is mathematically impossible in one entry"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "الحيلة المنطقية هي استغلال بُعد إضافي للمعلومات (الحرارة) إلى جانب الضوء لتمييز 3 حالات في زيارة واحدة.",
+    "explanationEn": "Using heat as a second physical channel alongside light distinguishes all three states in a single observation."
+  },
+  {
+    "id": "logic_puzzles_easy_028",
+    "categoryId": "logic_puzzles",
+    "difficulty": "easy",
+    "questionType": "objective",
+    "textAr": "لو تضاعف عدد زهور زنبق الماء في بحيرة كل يوم، وغطت البحيرة بالكامل في اليوم الثلاثين، ففي أي يوم كانت تغطي «ربع» مساحة البحيرة فقط؟",
+    "textEn": "A patch of lily pads doubles in size every day and completely covers a lake on Day 30. On which day did it cover exactly ONE QUARTER of the lake?",
+    "optionsAr": [
+      "اليوم الخامس عشر (15)",
+      "اليوم السابع والنصف",
+      "اليوم التاسع والعشرين (29)",
+      "اليوم الثامن والعشرين (28)"
+    ],
+    "optionsEn": [
+      "Day 15",
+      "Day 7.5",
+      "Day 29",
+      "Day 28"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "بما أنها تتضاعف يومياً: في اليوم 29 غطّت النصف (1/2)، وفي اليوم 28 غطّت الربع (1/4)!",
+    "explanationEn": "Working backward from full coverage on Day 30: Day 29 was 1/2, and Day 28 was 1/4."
+  },
+  {
+    "id": "logic_puzzles_medium_001",
+    "categoryId": "logic_puzzles",
+    "difficulty": "medium",
     "questionType": "objective",
     "textAr": "لديك 8 عملات معدنية متطابقة الشكل، إحداها أثقل قليلاً من البقية. باستخدام ميزان ذي كفتين فقط، ما أقل عدد من الوزنات اللازمة لضمان اكتشاف العملة الأثقل؟",
     "textEn": "You have 8 identical-looking coins, one of which is slightly heavier. Using only a balance scale, what is the minimum number of weighings needed to guarantee finding the heavier coin?",
-    "optionsAr": ["وزنة واحدة", "وزنتان", "3 وزنات", "4 وزنات"],
-    "optionsEn": ["1 weighing", "2 weighings", "3 weighings", "4 weighings"],
-    "correctIndex": 1,
+    "optionsAr": [
+      "وزنتان",
+      "وزنة واحدة",
+      "3 وزنات",
+      "4 وزنات"
+    ],
+    "optionsEn": [
+      "2 weighings",
+      "1 weighing",
+      "3 weighings",
+      "4 weighings"
+    ],
+    "correctIndex": 0,
     "explanationAr": "نضع 3 عملات مقابل 3: إن تساوتا نزن العملتين المتبقيتين (1 مقابل 1)، وإن رجحت كفة نأخذ عملاتها الـ3 ونزن (1 مقابل 1)؛ وبذلك تكفي وزنتان فقط.",
     "explanationEn": "Weigh 3 vs. 3: if balanced, weigh the remaining 2 (1 vs. 1); if tilted, take the heavier 3 and weigh 1 vs. 1. Thus 2 weighings always suffice."
   },
   {
-    "id": "logic_puzzles_very_hard_02",
+    "id": "logic_puzzles_medium_002",
     "categoryId": "logic_puzzles",
-    "difficulty": "very_hard",
+    "difficulty": "medium",
     "questionType": "objective",
     "textAr": "في مسألة «مونتي هول» الشهيرة: خلف 3 أبواب سيارة واحدة وماعزان. اخترت الباب الأول، ففتح المذيع (العالم بمكان السيارة) الباب الثالث وكشف عن ماعز وعرض عليك تبديل اختيارك إلى الباب الثاني. ما احتمال فوزك بالسيارة إذا بدّلت اختيارك؟",
     "textEn": "In the famous Monty Hall problem: behind 3 doors are 1 car and 2 goats. You pick Door 1. The host (who knows the car's location) opens Door 3 to reveal a goat and lets you switch to Door 2. What is your probability of winning if you switch?",
-    "optionsAr": ["1/3", "1/2", "2/3", "3/4"],
-    "optionsEn": ["1/3", "1/2", "2/3", "3/4"],
-    "correctIndex": 2,
+    "optionsAr": [
+      "1/3",
+      "2/3",
+      "1/2",
+      "3/4"
+    ],
+    "optionsEn": [
+      "1/3",
+      "2/3",
+      "1/2",
+      "3/4"
+    ],
+    "correctIndex": 1,
     "explanationAr": "كان احتمال اختيارك الأول للسيارة 1/3 واحتمال وجودها خلف البابين الآخرين 2/3؛ ومع استبعاد المذيع للباب الفارغ يتركز احتمال 2/3 كاملاً في الباب المتبقي.",
     "explanationEn": "Your initial pick had a 1/3 chance; the other two doors shared 2/3. Removing a losing door concentrates the entire 2/3 probability onto the remaining unopened door."
   },
   {
-    "id": "logic_puzzles_very_hard_03",
+    "id": "logic_puzzles_medium_003",
     "categoryId": "logic_puzzles",
-    "difficulty": "very_hard",
+    "difficulty": "medium",
     "questionType": "objective",
     "textAr": "قطاران تفصل بينهما مسافة 120 كم يتحركان باتجاه بعضهما على السكة نفسها، بسرعة 60 كم/س لكل منهما. تطير نحلة ذهاباً وإياباً بين القطارين بسرعة 90 كم/س حتى لحظة اصطدامهما. ما المسافة الكلية التي تقطعها النحلة؟",
     "textEn": "Two trains 120 km apart head toward each other on the same track at 60 km/h each. A bee flies continuously back and forth between them at 90 km/h until they collide. What total distance does the bee fly?",
-    "optionsAr": ["90 كم", "60 كم", "120 كم", "180 كم"],
-    "optionsEn": ["90 km", "60 km", "120 km", "180 km"],
-    "correctIndex": 0,
+    "optionsAr": [
+      "60 كم",
+      "120 كم",
+      "90 كم",
+      "180 كم"
+    ],
+    "optionsEn": [
+      "60 km",
+      "120 km",
+      "90 km",
+      "180 km"
+    ],
+    "correctIndex": 2,
     "explanationAr": "السرعة النسبية لاقتراب القطارين 120 كم/س، لذا يصطدمان بعد ساعة واحدة بالضبط (120 ÷ 120 = 1)، وخلال ساعة تقطع النحلة 90 × 1 = 90 كم.",
     "explanationEn": "Closing speed is 60 + 60 = 120 km/h, so the trains meet in exactly 1 hour. In 1 hour at 90 km/h, the bee flies 90 km."
   },
   {
-    "id": "logic_puzzles_very_hard_04",
+    "id": "logic_puzzles_medium_004",
     "categoryId": "logic_puzzles",
-    "difficulty": "very_hard",
+    "difficulty": "medium",
     "questionType": "objective",
     "textAr": "في بطولة تنس بنظام خروج المغلوب من مباراة واحدة يشارك فيها 64 لاعباً، كم إجمالي المباريات التي تُلعب لتحديد البطل؟",
     "textEn": "In a single-elimination tennis tournament with 64 players, how many total matches must be played to crown the champion?",
-    "optionsAr": ["32 مباراة", "64 مباراة", "62 مباراة", "63 مباراة"],
-    "optionsEn": ["32 matches", "64 matches", "62 matches", "63 matches"],
+    "optionsAr": [
+      "32 مباراة",
+      "64 مباراة",
+      "62 مباراة",
+      "63 مباراة"
+    ],
+    "optionsEn": [
+      "32 matches",
+      "64 matches",
+      "62 matches",
+      "63 matches"
+    ],
     "correctIndex": 3,
     "explanationAr": "لكي يتبقى بطل واحد من أصل 64 لاعباً يجب خروج 63 لاعباً، وبما أن كل مباراة تُقصي لاعباً واحداً فإجمالي المباريات هو 63.",
     "explanationEn": "Each match eliminates 1 player; to leave 1 champion out of 64 players, exactly 63 players must be eliminated, requiring 63 matches."
   },
   {
-    "id": "logic_puzzles_very_hard_05",
+    "id": "logic_puzzles_medium_005",
     "categoryId": "logic_puzzles",
-    "difficulty": "very_hard",
+    "difficulty": "medium",
     "questionType": "objective",
     "textAr": "ما هو الحد التالي في متتالية «انظر وقل» (Look-and-say): 1، 11، 21، 1211، 111221، ...؟",
     "textEn": "What is the next term in the classic 'Look-and-say' sequence: 1, 11, 21, 1211, 111221, ...?",
-    "optionsAr": ["311221", "312211", "13112221", "211221"],
-    "optionsEn": ["311221", "312211", "13112221", "211221"],
-    "correctIndex": 1,
+    "optionsAr": [
+      "312211",
+      "311221",
+      "13112221",
+      "211221"
+    ],
+    "optionsEn": [
+      "312211",
+      "311221",
+      "13112221",
+      "211221"
+    ],
+    "correctIndex": 0,
     "explanationAr": "نصفُ العدد 111221 من اليسار إلى اليمين: ثلاث واحدات (31)، واثنتان من الرقم 2 (22)، وواحد واحد (11) ⇒ 312211.",
     "explanationEn": "Reading 111221 aloud by runs gives: three 1s (31), two 2s (22), one 1 (11) -> 312211."
   },
   {
-    "id": "logic_puzzles_very_hard_06",
+    "id": "logic_puzzles_medium_006",
     "categoryId": "logic_puzzles",
-    "difficulty": "very_hard",
+    "difficulty": "medium",
     "questionType": "objective",
     "textAr": "أمامك 3 صناديق مغلقة كُتب عليها «تفاح»، «برتقال»، «مختلط»، وتعلم يقيناً أن جميع الملصقات خاطئة. ما أقل عدد من الثمار تحتاج لسحبه دون النظر لإعادة تسمية الصناديق الثلاثة بدقة؟",
     "textEn": "Three closed boxes are labeled 'Apples', 'Oranges', and 'Mixed', and EVERY label is guaranteed to be wrong. What is the minimum number of fruits you must draw to relabel all three boxes accurately?",
-    "optionsAr": ["3 ثمرات", "ثمرتان", "ثمرة واحدة", "4 ثمرات"],
-    "optionsEn": ["3 fruits", "2 fruits", "1 fruit", "4 fruits"],
-    "correctIndex": 2,
+    "optionsAr": [
+      "3 ثمرات",
+      "ثمرة واحدة",
+      "ثمرتان",
+      "4 ثمرات"
+    ],
+    "optionsEn": [
+      "3 fruits",
+      "1 fruit",
+      "2 fruits",
+      "4 fruits"
+    ],
+    "correctIndex": 1,
     "explanationAr": "نسحب ثمرة واحدة من صندوق «مختلط»؛ وبما أن ملصقه خاطئ فإنه يحتوي على نوع واحد فقط (نوع الثمرة المسحوبة)، ومن ثم يتحدد الصندوقان الآخران فوراً لأن ملصقيهما خاطئان أيضاً.",
     "explanationEn": "Draw 1 fruit from the 'Mixed' box. Because its label is wrong, it contains only that fruit type; the remaining two boxes are then uniquely forced."
   },
   {
-    "id": "logic_puzzles_very_hard_07",
+    "id": "logic_puzzles_medium_007",
     "categoryId": "logic_puzzles",
-    "difficulty": "very_hard",
+    "difficulty": "medium",
     "questionType": "objective",
     "textAr": "أربعة أشخاص يجب أن يعبروا جسراً ليلاً بمصباح واحد، بحد أقصى شخصان في كل عبور بسرعة الأبطأ منهما، وأزمنتهم: 1، 2، 5، 10 دقائق. ما أقل زمن ممكن لعبورهم جميعاً؟",
     "textEn": "Four people must cross a dark bridge with 1 flashlight, at most 2 at a time at the slower person's pace. Their crossing times are 1, 2, 5, and 10 minutes. What is the minimum total time to get everyone across?",
-    "optionsAr": ["17 دقيقة", "19 دقيقة", "18 دقيقة", "16 دقيقة"],
-    "optionsEn": ["17 minutes", "19 minutes", "18 minutes", "16 minutes"],
-    "correctIndex": 0,
+    "optionsAr": [
+      "19 دقيقة",
+      "18 دقيقة",
+      "17 دقيقة",
+      "16 دقيقة"
+    ],
+    "optionsEn": [
+      "19 minutes",
+      "18 minutes",
+      "17 minutes",
+      "16 minutes"
+    ],
+    "correctIndex": 2,
     "explanationAr": "يعبر (1 و2) في 2 د، يعود (1) في 1 د، يعبر (5 و10) معاً في 10 د، يعود (2) في 2 د، ثم يعبر (1 و2) في 2 د؛ المجموع = 2 + 1 + 10 + 2 + 2 = 17 دقيقة.",
     "explanationEn": "(1,2) cross [2m], (1) returns [1m], (5,10) cross together [10m], (2) returns [2m], (1,2) cross [2m]. Total = 17 minutes."
   },
   {
-    "id": "logic_puzzles_very_hard_08",
+    "id": "logic_puzzles_medium_008",
     "categoryId": "logic_puzzles",
-    "difficulty": "very_hard",
+    "difficulty": "medium",
     "questionType": "objective",
     "textAr": "في جزيرة يصدق الفرسان دائماً ويكذب المحتالون دائماً. التقيت بـ(أ) و(ب)، فقال (أ): «واحد منا على الأقل محتال». ما حقيقة (أ) و(ب)؟",
     "textEn": "On an island where Knights always tell the truth and Knaves always lie, you meet A and B. A says: 'At least one of us is a knave.' What are A and B?",
-    "optionsAr": ["كلاهما فارس", "كلاهما محتال", "أ محتال، وب فارس", "أ فارس، وب محتال"],
-    "optionsEn": ["Both are Knights", "Both are Knaves", "A is a Knave, B is a Knight", "A is a Knight, B is a Knave"],
+    "optionsAr": [
+      "كلاهما فارس",
+      "كلاهما محتال",
+      "أ محتال، وب فارس",
+      "أ فارس، وب محتال"
+    ],
+    "optionsEn": [
+      "Both are Knights",
+      "Both are Knaves",
+      "A is a Knave, B is a Knight",
+      "A is a Knight, B is a Knave"
+    ],
     "correctIndex": 3,
     "explanationAr": "لو كان (أ) محتالاً لكانت عبارته صادقة وهذا تناقض؛ إذن (أ) فارس وعبارته صادقة، مما يثبت أن (ب) هو المحتال.",
     "explanationEn": "If A were a Knave, his statement would be true—a contradiction. Thus A must be a Knight, making the statement true and forcing B to be a Knave."
   },
   {
-    "id": "logic_puzzles_very_hard_09",
+    "id": "logic_puzzles_medium_009",
     "categoryId": "logic_puzzles",
-    "difficulty": "very_hard",
+    "difficulty": "medium",
     "questionType": "objective",
     "textAr": "كم مرة ينطبق عقرب الساعات وعقرب الدقائق فوق بعضهما تماماً خلال يوم كامل (24 ساعة)؟",
     "textEn": "How many times do the hour and minute hands of an analog clock overlap exactly during a full 24-hour day?",
-    "optionsAr": ["24 مرة", "22 مرة", "23 مرة", "12 مرة"],
-    "optionsEn": ["24 times", "22 times", "23 times", "12 times"],
-    "correctIndex": 1,
+    "optionsAr": [
+      "22 مرة",
+      "24 مرة",
+      "23 مرة",
+      "12 مرة"
+    ],
+    "optionsEn": [
+      "22 times",
+      "24 times",
+      "23 times",
+      "12 times"
+    ],
+    "correctIndex": 0,
     "explanationAr": "يتطابق العقربان 11 مرة كل 12 ساعة (مرة كل 12/11 ساعة)، وبذلك يتطابقان 22 مرة خلال 24 ساعة.",
     "explanationEn": "The hands align 11 times every 12 hours (once every 12/11 hours), giving 22 overlaps in 24 hours."
   },
   {
-    "id": "logic_puzzles_very_hard_10",
+    "id": "logic_puzzles_medium_010",
     "categoryId": "logic_puzzles",
-    "difficulty": "very_hard",
+    "difficulty": "medium",
     "questionType": "objective",
     "textAr": "عند كتابة جميع الأعداد الصحيحة من 1 إلى 100 (شاملاً الطرفين)، كم مرة يظهر الرقم «9»؟",
     "textEn": "When writing every integer from 1 to 100 inclusive, how many times does the digit '9' appear in total?",
-    "optionsAr": ["11 مرة", "19 مرة", "20 مرة", "18 مرة"],
-    "optionsEn": ["11 times", "19 times", "20 times", "18 times"],
-    "correctIndex": 2,
+    "optionsAr": [
+      "11 مرة",
+      "20 مرة",
+      "19 مرة",
+      "18 مرة"
+    ],
+    "optionsEn": [
+      "11 times",
+      "20 times",
+      "19 times",
+      "18 times"
+    ],
+    "correctIndex": 1,
     "explanationAr": "يظهر الرقم 9 عشر مرات في خانة الآحاد (9، 19، ...، 99) وعشر مرات في خانة العشرات (90 إلى 99)، والمجموع 20 مرة.",
     "explanationEn": "The digit 9 appears 10 times in the units place (9, 19, ..., 99) and 10 times in the tens place (90–99), totaling 20 times."
   },
   {
-    "id": "logic_puzzles_very_hard_11",
+    "id": "logic_puzzles_medium_011",
     "categoryId": "logic_puzzles",
-    "difficulty": "very_hard",
+    "difficulty": "medium",
     "questionType": "objective",
     "textAr": "لديك 25 حصاناً ومضمار سباق يتسع لـ5 خيول فقط في السباق الواحد، ولا تملك ساعة توقيت. ما أقل عدد من السباقات لضمان معرفة أسرع 3 خيول بالترتيب؟",
     "textEn": "You have 25 horses, a 5-lane racetrack, and no stopwatch. What is the minimum number of races required to guarantee identifying the fastest 3 horses in order?",
-    "optionsAr": ["7 سباقات", "6 سباقات", "8 سباقات", "9 سباقات"],
-    "optionsEn": ["7 races", "6 races", "8 races", "9 races"],
-    "correctIndex": 0,
+    "optionsAr": [
+      "6 سباقات",
+      "8 سباقات",
+      "7 سباقات",
+      "9 سباقات"
+    ],
+    "optionsEn": [
+      "6 races",
+      "8 races",
+      "7 races",
+      "9 races"
+    ],
+    "correctIndex": 2,
     "explanationAr": "نُجري 5 سباقات أولية، ثم سباقاً سادساً بين الفائزين الخمسة (فيُعرف الأول)، ثم سباقاً سابعاً بين الخيول الـ5 المرشحة للمركزين الثاني والثالث فقط.",
     "explanationEn": "Run 5 group races, a 6th race of the 5 winners (identifying #1), and a 7th race among the 5 remaining contenders for #2 and #3."
   },
   {
-    "id": "logic_puzzles_very_hard_12",
+    "id": "logic_puzzles_medium_012",
     "categoryId": "logic_puzzles",
-    "difficulty": "very_hard",
+    "difficulty": "medium",
     "questionType": "objective",
     "textAr": "لديك فتيلان يحترق كل منهما بالكامل في 60 دقيقة تماماً لكن بمعدل احتراق غير منتظم. كيف يمكنك قياس 45 دقيقة بدقة باستخدامهما وولاعة فقط؟",
     "textEn": "You have two fuses that each take exactly 60 minutes to burn completely, but they burn at non-uniform rates. How can you measure exactly 45 minutes using only the fuses and a lighter?",
-    "optionsAr": ["قص أحد الفتيلين إلى ربعين وإشعال ثلاثة أرباعه", "إشعال الفتيلين من طرف واحد في آنٍ واحد", "إشعال الفتيل الأول من طرفيه ثم إشعال الثاني بعد 15 دقيقة", "إشعال الفتيل الأول من طرفيه والثاني من طرف واحد معاً، وعند انطفاء الأول إشعال الطرف الآخر للثاني"],
-    "optionsEn": ["Cut one fuse into quarters and burn three-quarters", "Light both fuses from one end simultaneously", "Burn Fuse 1 from both ends, then wait 15 minutes", "Light both ends of Fuse 1 and one end of Fuse 2; when Fuse 1 finishes, light the other end of Fuse 2"],
+    "optionsAr": [
+      "قص أحد الفتيلين إلى ربعين وإشعال ثلاثة أرباعه",
+      "إشعال الفتيلين من طرف واحد في آنٍ واحد",
+      "إشعال الفتيل الأول من طرفيه ثم إشعال الثاني بعد 15 دقيقة",
+      "إشعال الفتيل الأول من طرفيه والثاني من طرف واحد معاً، وعند انطفاء الأول إشعال الطرف الآخر للثاني"
+    ],
+    "optionsEn": [
+      "Cut one fuse into quarters and burn three-quarters",
+      "Light both fuses from one end simultaneously",
+      "Burn Fuse 1 from both ends, then wait 15 minutes",
+      "Light both ends of Fuse 1 and one end of Fuse 2; when Fuse 1 finishes, light the other end of Fuse 2"
+    ],
     "correctIndex": 3,
     "explanationAr": "يحترق الفتيل الأول من طرفيه في 30 دقيقة، وعندها يتبقى 30 دقيقة في الفتيل الثاني؛ وبإشعال طرفه الثاني يحترق الباقي في 15 دقيقة ليكون المجموع 45 دقيقة.",
     "explanationEn": "Fuse 1 burns from both ends in 30 minutes, leaving 30 minutes on Fuse 2; lighting Fuse 2's other end burns the remainder in 15 minutes (30 + 15 = 45)."
   },
   {
-    "id": "logic_puzzles_very_hard_13",
+    "id": "logic_puzzles_medium_013",
     "categoryId": "logic_puzzles",
-    "difficulty": "very_hard",
+    "difficulty": "medium",
     "questionType": "objective",
     "textAr": "ما هو رقم الآحاد (الخانة الأخيرة) لناتج العملية الحسابية 7 مرفوعة للقوة 100 (7¹⁰⁰)؟",
     "textEn": "What is the units (last) digit of 7 raised to the power of 100 (7^100)?",
-    "optionsAr": ["7", "1", "9", "3"],
-    "optionsEn": ["7", "1", "9", "3"],
-    "correctIndex": 1,
+    "optionsAr": [
+      "1",
+      "7",
+      "9",
+      "3"
+    ],
+    "optionsEn": [
+      "1",
+      "7",
+      "9",
+      "3"
+    ],
+    "correctIndex": 0,
     "explanationAr": "تتكرر خانة آحاد قوى العدد 7 في دورة من 4 أرقام: (7، 9، 3، 1). وبما أن 100 تقبل القسمة على 4 بلا باقٍ، فإن رقم الآحاد هو 1.",
     "explanationEn": "The last digits of powers of 7 cycle every 4 terms: 7, 9, 3, 1. Since 100 is a multiple of 4, the units digit is 1."
   },
   {
-    "id": "logic_puzzles_very_hard_14",
+    "id": "logic_puzzles_medium_014",
     "categoryId": "logic_puzzles",
-    "difficulty": "very_hard",
+    "difficulty": "medium",
     "questionType": "objective",
     "textAr": "مكعب كبير بأبعاد 3×3×3 مكون من 27 مكعباً صغيراً، طُليت وجوهه الستة الخارجية باللون الأحمر ثم فُكك. كم مكعباً صغيراً يحمل طلاءً على وجهين اثنين بالضبط؟",
     "textEn": "A 3×3×3 cube made of 27 unit cubes is painted red on all 6 outer faces, then taken apart. How many unit cubes have red paint on EXACTLY two faces?",
-    "optionsAr": ["8 مكعبات", "6 مكعبات", "12 مكعباً", "16 مكعباً"],
-    "optionsEn": ["8 cubes", "6 cubes", "12 cubes", "16 cubes"],
-    "correctIndex": 2,
+    "optionsAr": [
+      "8 مكعبات",
+      "12 مكعباً",
+      "6 مكعبات",
+      "16 مكعباً"
+    ],
+    "optionsEn": [
+      "8 cubes",
+      "12 cubes",
+      "6 cubes",
+      "16 cubes"
+    ],
+    "correctIndex": 1,
     "explanationAr": "المكعبات ذات الوجهين المطليين تقع في منتصف كل حرف (ضلع) من أحرف المكعب الـ12، وبما أن لكل حرف مكعباً وسطياً واحداً فالعدد هو 12.",
     "explanationEn": "Only the center cube on each of a cube's 12 edges has paint on exactly two faces, giving 12 unit cubes."
   },
   {
-    "id": "logic_puzzles_very_hard_15",
+    "id": "logic_puzzles_medium_015",
     "categoryId": "logic_puzzles",
-    "difficulty": "very_hard",
+    "difficulty": "medium",
     "questionType": "objective",
     "textAr": "في قرية ما، يحلق الحلاق لكل رجل لا يحلق لنفسه ولا يحلق لمن يحلق لنفسه. أي مفارقة منطقية شهيرة يمثلها السؤال: «هل يحلق الحلاق لنفسه؟»؟",
     "textEn": "In a village, the barber shaves all and only those men who do not shave themselves. Which famous logical paradox is illustrated by asking 'Does the barber shave himself?'?",
-    "optionsAr": ["مفارقة راسل", "مفارقة زينون", "مفارقة الجد", "مفارقة فيرمي"],
-    "optionsEn": ["Russell's Paradox", "Zeno's Paradox", "Grandfather Paradox", "Fermi Paradox"],
-    "correctIndex": 0,
+    "optionsAr": [
+      "مفارقة زينون",
+      "مفارقة الجد",
+      "مفارقة راسل",
+      "مفارقة فيرمي"
+    ],
+    "optionsEn": [
+      "Zeno's Paradox",
+      "Grandfather Paradox",
+      "Russell's Paradox",
+      "Fermi Paradox"
+    ],
+    "correctIndex": 2,
     "explanationAr": "ابتكر الفيلسوف والرياضي برتراند راسل لغز الحلاق لتبسيط مفارقة المجموعات التي لا تنتمي إلى نفسها في نظرية المجموعات الساذجة.",
     "explanationEn": "Bertrand Russell used the Barber Paradox to illustrate the self-referential contradiction in naive set theory known as Russell's Paradox."
+  },
+  {
+    "id": "logic_puzzles_medium_016",
+    "categoryId": "logic_puzzles",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "في «مفارقة عيد الميلاد» الاحتمالية الشهيرة: ما أقل عدد من الأشخاص في قاعة واحدة لكي يتجاوز احتمال وجود شخصين لهما نفس يوم الميلاد (اليوم والشهر) نسبة 50%؟",
+    "textEn": "In the classic Birthday Paradox, what is the minimum number of people in a room needed for the probability that two share a birthday to exceed 50%?",
+    "optionsAr": [
+      "183 شخصاً",
+      "50 شخصاً",
+      "75 شخصاً",
+      "23 شخصاً فقط"
+    ],
+    "optionsEn": [
+      "183 people",
+      "50 people",
+      "75 people",
+      "Just 23 people"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "السبب أن عدد الأزواج الممكنة بين 23 شخصاً هو C(23,2) = 253 زوجاً للمقارنة؛ فيبلغ احتمال التطابق 50.73% (وعند 70 شخصاً يصل 99.9%)!",
+    "explanationEn": "23 people form 253 distinct pairs, making the shared-birthday probability 50.73% (and 99.9% with 70 people)."
+  },
+  {
+    "id": "logic_puzzles_medium_017",
+    "categoryId": "logic_puzzles",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "أربع شخصيات يريدون عبور جسر ليلاً بمصباح واحد يتسع لعبور شخصين معاً كحد أقصى وبسرعة الأبطأ منهما. أزمنة عبورهم: 1 دقيقة، 2 دقيقة، 7 دقائق، و10 دقائق. ما أقصر زمن ممكن لعبور الأربعة جميعاً؟",
+    "textEn": "Four people must cross a dark bridge with 1 torch (max 2 at a time, moving at the slower pace). Crossing times: 1, 2, 7, and 10 min. What is the minimum total time?",
+    "optionsAr": [
+      "17 دقيقة",
+      "19 دقيقة",
+      "18 دقيقة",
+      "20 دقيقة"
+    ],
+    "optionsEn": [
+      "17 minutes",
+      "19 minutes",
+      "18 minutes",
+      "20 minutes"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "الحل الأمثل (17د): (1 و2) يعبران [2د] ← يعود 1 [1د] ← يعبر الأبطآن معاً (7 و10) [10د] ← يعود 2 [2د] ← يعبر (1 و2) [2د]. المجموع = 2+1+10+2+2 = 17 دقيقة!",
+    "explanationEn": "Optimal: (1,2) cross [2] -> 1 returns [1] -> (7,10) cross together [10] -> 2 returns [2] -> (1,2) cross [2]. Total = 17 min!"
+  },
+  {
+    "id": "logic_puzzles_medium_018",
+    "categoryId": "logic_puzzles",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "إذا أُزيل مربعان متقابلان قطرياً (كلاهما أبيض) من رقعة شطرنج قياسية (8×8) ليتبقى 62 مربعاً، فهل يمكن تغطية الـ 62 مربعاً بالكامل بـ 31 قطعة دومينو (كل قطعة تغطي مربعين متجاورين)؟",
+    "textEn": "If two diagonally opposite corners (both white) are removed from an 8×8 chessboard leaving 62 squares, can 31 standard 2×1 dominoes tile the remaining board?",
+    "optionsAr": [
+      "نعم يمكن عبر ترتيب حلزوني",
+      "مستحيل رياضياً؛ لأن كل قطعة دومينو تغطي مربعاً أبيض وآخر أسود بينما تبقى 32 أسود و30 أبيض فقط",
+      "نعم بشرط إزالة مربعين متجاورين إضافيين",
+      "نعم بـ 31 قطعة في 4 طرق مختلفة"
+    ],
+    "optionsEn": [
+      "Yes, using a spiral tiling pattern",
+      "Mathematically impossible: each domino covers 1 white + 1 black square, but 32 black and only 30 white squares remain",
+      "Yes, if we rotate the board 90 degrees",
+      "Yes, in exactly 4 distinct ways"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "هذا أحد أشهر براهين «اللامتغير بالتكافؤ» (Parity Invariant): المربعان المتقابلان قطرياً لهما نفس اللون، فإزالتهما تخل بتوازن الألوان للأبد.",
+    "explanationEn": "A classic parity invariant proof: opposite corners share the same color, leaving unequal black (32) and white (30) squares."
+  },
+  {
+    "id": "logic_puzzles_medium_019",
+    "categoryId": "logic_puzzles",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "في مسألة «جسور كونيغسبرغ السبعة» التي حلّها ليونهارد أويلر عام 1736م مؤسساً نظرية الرسوم البيانية: ما الشرط الضروري لوجود مسار يعبر كل جسر مرة واحدة بالضبط دون تكرار (مسار أويلر)؟",
+    "textEn": "In Leonhard Euler's 1736 Seven Bridges of Königsberg solution, what condition is required for a connected graph to admit a path traversing every edge exactly once?",
+    "optionsAr": [
+      "أن تكون جميع الرؤوس ذات درجة فردية",
+      "أن يكون عدد الجسور زوجياً دائماً",
+      "أن يكون عدد الرؤوس (المناطق) ذات الدرجة الفردية إما صفراً أو اثنين فقط",
+      "أن تكون الخريطة خالية من أي دورات مغلقة"
+    ],
+    "optionsEn": [
+      "All vertices must have odd degree",
+      "The total number of edges must be even",
+      "The number of vertices with an ODD degree must be either 0 or 2",
+      "The graph must contain no cycles"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "في كونيغسبرغ كانت المناطق الأربع جميعها بدرجات فردية (3، 3، 3، 5)، فأثبت أويلر استحالة عبور الجسور السبعة دون تكرار.",
+    "explanationEn": "Königsberg had four odd-degree landmasses (3, 3, 3, 5), proving no Eulerian walk could exist."
+  },
+  {
+    "id": "logic_puzzles_medium_020",
+    "categoryId": "logic_puzzles",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "لديك 10 أكياس مملوءة بعملات ذهبية، تزن كل عملة أصلية 10 غرامات، لكن أحد الأكياس بالكامل يحوي عملات مزيفة تزن كل منها 9 غرامات. لديك ميزان رقمي دقيق يُسمح باستخدامه «مرة واحدة فقط». كيف تكتشف الكيس المزيف؟",
+    "textEn": "Of 10 bags of gold coins, 9 hold 10g genuine coins and 1 holds 9g counterfeits. With a digital scale usable ONLY ONCE, how do you identify the fake bag?",
+    "optionsAr": [
+      "وزن 5 أكياس معاً وحساب المتوسط",
+      "أخذ عملة واحدة من كل كيس ووزن الـ 10 عملات معاً",
+      "استحالة تحديد الكيس في وزنة رقمية واحدة",
+      "أخذ عملة واحدة من الكيس 1، وعملتين من الكيس 2... حتى 10 عملات من الكيس 10 ووزنها معاً: النقص عن 550 غرام يساوي رقم الكيس المزيف"
+    ],
+    "optionsEn": [
+      "Weigh 5 bags together and check the average",
+      "Take 1 coin from each bag and weigh all 10",
+      "Impossible in a single digital weighing",
+      "Take 1 coin from Bag 1, 2 from Bag 2, ..., 10 from Bag 10 and weigh once: (550 − weight) equals the fake bag's number"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "مجموع العملات المسحوبة 55 عملة؛ لو كانت كلها أصلية لوزنت 550غ، فإذا كان الوزن 543غ (نقص 7غ) فالكيس رقم 7 هو المزيف قطعاً!",
+    "explanationEn": "55 genuine coins weigh 550g; each missing gram uniquely identifies the bag number k (since bag k contributed k coins)."
+  },
+  {
+    "id": "logic_puzzles_medium_021",
+    "categoryId": "logic_puzzles",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "في «مفارقة الفحص الطبي» (نظرية بايز): مرض نادر يصيب 1 من كل 1,000 شخص. فحصه الطبي حساس بنسبة 100% (لا يخطئ مع المريض) لكن له خطأ إيجابي كاذب بنسبة 5% مع الأصحاء. إذا ظهرت نتيجتك «إيجابية»، فما احتمال أنك مريض فعلاً تقريباً؟",
+    "textEn": "A rare disease affects 1 in 1,000 people. A test has 100% sensitivity and a 5% false-positive rate. If you test POSITIVE, roughly what is the probability you actually have the disease?",
+    "optionsAr": [
+      "نحو 2% فقط (1 / 51 ≈ 1.96%)",
+      "95% بالتأكيد",
+      "50% تماماً",
+      "نحو 25%"
+    ],
+    "optionsEn": [
+      "Only ~2% (1 / 51 ≈ 1.96%)",
+      "95%",
+      "50%",
+      "About 25%"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "في عينة من 1,000 شخص: يوجد مريض واحد (نتيجته إيجابية) و999 سليماً يعطي 5% منهم (~50 شخصاً) نتيجة إيجابية كاذبة! فاحتمال المرض الفعلي = 1 / 51 ≈ 1.96%.",
+    "explanationEn": "Out of 1,000 people, 1 is truly sick and ~50 healthy people test false-positive, so true probability = 1/51 ≈ 1.96%!"
+  },
+  {
+    "id": "logic_puzzles_medium_022",
+    "categoryId": "logic_puzzles",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "في «معضلة السجين» (Prisoner's Dilemma) من نظرية الألعاب في جولة واحدة بلا تواصل: ما الاستراتيجية السائدة (Dominant Strategy) لكل سجين على حدة والتي تنتهي بتوازن ناش غير أمثل لكليهما؟",
+    "textEn": "In a single-shot Prisoner's Dilemma with no communication, what is each prisoner's strictly dominant strategy, yielding a mutually suboptimal Nash Equilibrium?",
+    "optionsAr": [
+      "الصمت / التعاون (Cooperate) دائماً",
+      "الاعتراف / الخيانة (Defect)، لأنها تمنح كل لاعب نتيجة أفضل فردياً مهما كان قرار شريكه رغم أن صمتهما معاً كان أفضل لكليهما",
+      "الاختيار العشوائي بنسبة 50%",
+      "الاعتراف فقط إذا كان العقاب أقل من سنة"
+    ],
+    "optionsEn": [
+      "Both always Cooperate",
+      "Both Defect—each gets a better individual outcome regardless of the partner's choice, even though mutual cooperation is better for both",
+      "Randomize 50/50",
+      "Defect only if sentences are short"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "تكشف معضلة السجين كيف يمكن للعقلانية الفردية البحتة أن تقود إلى نتيجة جماعية أسوأ من التعاون المتبادل.",
+    "explanationEn": "The Prisoner's Dilemma illustrates how individual rationality can lock players into a Pareto-inferior Nash Equilibrium."
+  },
+  {
+    "id": "logic_puzzles_medium_023",
+    "categoryId": "logic_puzzles",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "أيهما أكبر قيمةً من دون استخدام آلة حاسبة: (99^100) أم (100^99)؟",
+    "textEn": "Without a calculator, which number is larger: 99^100 or 100^99?",
+    "optionsAr": [
+      "100^99 أكبر بكثير",
+      "متساويان تقريباً",
+      "99^100 أكبر بكثير (لأن لكل a > b ≥ e يكون b^a > a^b)",
+      "100^99 أكبر بـ 100 ضعف"
+    ],
+    "optionsEn": [
+      "100^99 is far larger",
+      "They are nearly equal",
+      "99^100 is far larger (for any a > b ≥ e, b^a > a^b)",
+      "100^99 is 100x larger"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "بقسمة الطرفين على 99^99 يصبح الطرف الأول 99، بينما الطرف الثاني هو (100/99)^99 = (1 + 1/99)^99 < e ≈ 2.718! إذن 99^100 أكبر بنحو 36 ضعفاً!",
+    "explanationEn": "Dividing by 99^99 compares 99 against (1 + 1/99)^99 < e ≈ 2.718, so 99^100 is ~36 times larger!"
+  },
+  {
+    "id": "logic_puzzles_medium_024",
+    "categoryId": "logic_puzzles",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "في حديقة 100 نملة موزعة عشوائياً على عصا طولها 1 متر، تتحرك كل نملة بسرعة ثابتة 1 سم/ثانية يميناً أو يساراً. كلما اصطدمت نملتان تعكس كل منهما اتجاهها فوراً. ما أقصى زمن ممكن حتى تسقط «جميع» النملات عن العصا؟",
+    "textEn": "100 ants sit randomly on a 1-meter stick, walking left or right at 1 cm/s. Whenever two collide, both reverse immediately. What is the maximum possible time until ALL ants fall off?",
+    "optionsAr": [
+      "10,000 ثانية",
+      "50 ثانية فقط",
+      "لا يمكن تحديده دون معرفة الاتجاهات الابتدائية",
+      "100 ثانية بالضبط (كأن النملات تمر عبر بعضها البعض!)"
+    ],
+    "optionsEn": [
+      "10,000 seconds",
+      "50 seconds",
+      "Undetermined without initial directions",
+      "Exactly 100 seconds (collisions are equivalent to ants passing through each other!)"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "الاختراق الذكي: عندما تصطدم نملتان متطابقتان وتنعكسان، فالنتيجة الكلية مطابقة تماماً لتبادل هويتيهما واستمرارهما بلا انعكاس! وأطول مسافة ممكنة 100 سم ÷ 1 سم/ث = 100 ثانية.",
+    "explanationEn": "Because colliding identical ants swapping directions is indistinguishable from passing right through, max exit time is simply 100 cm / 1 cm/s = 100 s."
+  },
+  {
+    "id": "logic_puzzles_medium_025",
+    "categoryId": "logic_puzzles",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "ما أصغر عدد طبيعي موجب يقبل القسمة على جميع الأعداد الصحيحة من 1 إلى 10 بدون أي باقٍ؟",
+    "textEn": "What is the smallest positive integer evenly divisible by ALL integers from 1 through 10?",
+    "optionsAr": [
+      "2,520",
+      "1,260",
+      "5,040",
+      "3,600"
+    ],
+    "optionsEn": [
+      "2,520",
+      "1,260",
+      "5,040",
+      "3,600"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "المضاعف المشترك الأصغر هو حاصل ضرب أعلى قوى الأعداد الأولية ≤ 10: (2^3 × 3^2 × 5 × 7) = 8 × 9 × 5 × 7 = 2,520.",
+    "explanationEn": "LCM(1..10) = 2^3 × 3^2 × 5 × 7 = 8 × 9 × 5 × 7 = 2,520."
+  },
+  {
+    "id": "logic_puzzles_medium_026",
+    "categoryId": "logic_puzzles",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "لديك وعاءان بلا تدريج: الأول سعته 5 لترات والثاني سعته 3 لترات، ومصدر ماء غير محدود. ما أقل عدد من الخطوات (ملء/تفريغ/سكب) لقياس «4 لترات بالضبط»؟",
+    "textEn": "With an unmarked 5L jug, an unmarked 3L jug, and unlimited water, how do you obtain EXACTLY 4 liters in the fewest moves?",
+    "optionsAr": [
+      "3 خطوات فقط",
+      "6 خطوات: املأ الـ5 ← اسكب في الـ3 (يبقى 2) ← أفرغ الـ3 ← اسكب الـ2 في الـ3 ← املأ الـ5 ← أكمل ملء الـ3 (لتر واحد) فيبقى 4 لترات في الـ5!",
+      "مستحيل لأن 5 و3 فرديان",
+      "10 خطوات على الأقل"
+    ],
+    "optionsEn": [
+      "Only 3 moves",
+      "6 moves: Fill 5 -> pour into 3 (2 left) -> empty 3 -> pour 2 into 3 -> fill 5 -> top up 3 (1L), leaving exactly 4L in the 5L jug",
+      "Impossible because 5 and 3 are odd",
+      "At least 10 moves"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "بما أن القاسم المشترك الأكبر gcd(5, 3) = 1 يمكن توليد أي عدد صحيح بين 1 و5 (وأقل حل لـ 4 لترات هو 6 خطوات).",
+    "explanationEn": "Since gcd(5, 3) = 1, 4L is reachable in 6 moves via 5 - 3 = 2, then 5 - (3 - 2) = 4."
+  },
+  {
+    "id": "logic_puzzles_medium_027",
+    "categoryId": "logic_puzzles",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "في مسألة «إبريق الماء والبرميل»: إذا كان لديك برميلان، الأول فيه 10 لترات ماء والثاني فيه 10 لترات عصير. أخذت كوباً من الماء وسكبته في العصير وخلطته جيداً، ثم أخذت كوباً بالحجم نفسه من الخليط وأعدته للماء. أيهما أكبر الآن: كمية العصير في برميل الماء أم كمية الماء في برميل العصير؟",
+    "textEn": "Barrel A holds 10L water; Barrel B holds 10L juice. One cup of A is poured into B and mixed; then one cup of the mixture is poured back into A. Which is greater: juice in A or water in B?",
+    "optionsAr": [
+      "العصير في برميل الماء أكثر",
+      "الماء في برميل العصير أكثر",
+      "متساويان تماماً بالضبط (مهما كانت جودة الخلط!)",
+      "يعتمد على حجم الكوب ومدى الخلط"
+    ],
+    "optionsEn": [
+      "More juice in the water barrel",
+      "More water in the juice barrel",
+      "They are EXACTLY equal (regardless of how well you mixed!)",
+      "Depends on cup size and mixing"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "بما أن الحجم النهائي في كل برميل عاد 10 لترات بالضبط، فإن كل ملليلتر ناقص من الماء في البرميل الأول قد حلّ محله بالضرورة ملليلتر من العصير (والماء الناقص انتقل كله للبرميل الثاني)!",
+    "explanationEn": "Because both barrels end at 10L, whatever volume of water is missing from A must be in B—and replaced in A by an identical volume of juice!"
+  },
+  {
+    "id": "logic_puzzles_medium_028",
+    "categoryId": "logic_puzzles",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "في عالم المنطق الرياضي، إذا كان مجموع 5 أعداد صحيحة فردية متتالية يساوي 105، فما قيمة «أكبر» عدد بينها؟",
+    "textEn": "If the sum of 5 consecutive odd integers is 105, what is the LARGEST of the five integers?",
+    "optionsAr": [
+      "23",
+      "27",
+      "21",
+      "25 (الأعداد هي 17، 19، 21، 23، 25)"
+    ],
+    "optionsEn": [
+      "23",
+      "27",
+      "21",
+      "25 (the integers are 17, 19, 21, 23, 25)"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "العدد الأوسط في أي متتالية حسابية فردية العدد يساوي المتوسط: 105 ÷ 5 = 21، وبإضافة خطوتين (+2 ثم +2) يكون الأكبر 25.",
+    "explanationEn": "The middle integer equals the mean 105/5 = 21, so the five odd integers are 17, 19, 21, 23, 25."
+  },
+  {
+    "id": "logic_puzzles_medium_029",
+    "categoryId": "logic_puzzles",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "في لعبة «نيم» (Nim) الاستراتيجية: توجد كومة واحدة من 21 عود ثقاب، ويتناوب لاعبان على سحب 1 أو 2 أو 3 أعواد في كل دور، ويفوز من يسحب العود الأخير. كم عوداً يجب على اللاعب الأول سحبه ليضمن الفوز حتماً؟",
+    "textEn": "In a single-pile subtraction game with 21 matches, players alternately take 1, 2, or 3 matches; whoever takes the last match wins. How many should Player 1 take to guarantee victory?",
+    "optionsAr": [
+      "عود واحد فقط (ليترك 20 وهو مضاعف للرقم 4)",
+      "عودان (ليترك 19)",
+      "ثلاثة أعواد (ليترك 18)",
+      "اللاعب الثاني يفوز دائماً"
+    ],
+    "optionsEn": [
+      "Take 1 match (leaving 20, a multiple of 4)",
+      "Take 2 matches",
+      "Take 3 matches",
+      "Player 2 always wins"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "مضاعفات (1 + 3 = 4) هي مواضع خسارة للمنافس؛ فبترك 20 عوداً، مهما سحب الخصم (k) تسحب أنت (4 − k) لتنزل إلى 16 ثم 12 ثم 8 ثم 4 ثم 0!",
+    "explanationEn": "Leaving a multiple of 4 (20) lets Player 1 mirror every move k with (4 − k), hitting 16, 12, 8, 4, and winning on 0."
+  },
+  {
+    "id": "logic_puzzles_medium_030",
+    "categoryId": "logic_puzzles",
+    "difficulty": "medium",
+    "questionType": "objective",
+    "textAr": "في المنطق التوافقي: في حديقة دائرية غُرس 12 عمود إنارة على مسافات متساوية حول الدائرة. كم وتراً مستقيماً (خطاً واصلاً بين عمودين غير متجاورين) يمكن رسمه داخل الدائرة؟",
+    "textEn": "Twelve lampposts are spaced evenly around a circle. How many diagonals (straight lines connecting two NON-adjacent posts) can be drawn?",
+    "optionsAr": [
+      "66 وتراً",
+      "54 وتراً غير متجاور",
+      "48 وتراً",
+      "60 وتراً"
+    ],
+    "optionsEn": [
+      "66 diagonals",
+      "54 diagonals",
+      "48 diagonals",
+      "60 diagonals"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "مجموع الأقطار لأي مضلع من n رأس هو n(n − 3)/2 = 12 × 9 / 2 = 54 قطراً (أو C(12,2) − 12 = 66 − 12 = 54).",
+    "explanationEn": "A 12-gon has n(n − 3)/2 = 12 × 9 / 2 = 54 diagonals."
+  },
+  {
+    "id": "logic_puzzles_very_hard_001",
+    "categoryId": "logic_puzzles",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "في لغز «القراصنة الخمسة» الشهير في نظرية الألعاب: 5 قراصنة عقلانيين تماماً (أقواهم 1 وأضعفهم 5) يقسمون 100 قطعة ذهب. يقترح الأكبر تقسيماً، فإذا وافق 50% على الأقل (بمن فيهم هو) نُفّذ، وإلا أُلقي في البحر وتولّى التالي. ما التقسيم الأمثل الذي يضمن للقرصان (1) أكبر ربح والنجاة؟",
+    "textEn": "In the 5-Pirate Game (5 perfectly rational pirates split 100 gold coins; ≥50% vote passes, else proposer walks the plank), what proposal maximizes Pirate #1's gold?",
+    "optionsAr": [
+      "(51، 49، 0، 0، 0)",
+      "(34، 33، 33، 0، 0)",
+      "(98، 0، 1، 0، 1) — يحتفظ بـ 98 قطعة ويعطي قطعة للثالث وقطعة للخامس",
+      "(96، 1، 1، 1، 1)"
+    ],
+    "optionsEn": [
+      "(51, 49, 0, 0, 0)",
+      "(34, 33, 33, 0, 0)",
+      "(98, 0, 1, 0, 1) — keeps 98 coins and gives 1 each to Pirates #3 and #5",
+      "(96, 1, 1, 1, 1)"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "بالاستقراء العكسي: لو بقي (4،5) يأخذ 4 الكل (100،0)؛ ولو بقي (3،4،5) يعرض 3 (99،0،1)؛ ولو بقي (2،3،4،5) يعرض 2 (99،0،1،0)؛ إذن يشتري (1) صوتَي (3) و(5) بقطعة لكل منهما فيحصد 98 قطعة!",
+    "explanationEn": "By backward induction: #2 would propose (99,0,1,0), giving #3 and #5 zero; thus #1 buys #3 and #5 with 1 coin each and keeps 98!"
+  },
+  {
+    "id": "logic_puzzles_very_hard_002",
+    "categoryId": "logic_puzzles",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "لديك 12 كرة متطابقة المظهر، إحداها فقط مزيفة ولا تعلم هل هي «أثقل أم أخف» من الأخريات. ما أقل عدد من الوزنات على ميزان ذي كفتين يكفي لتحديد الكرة المزيفة ومعرفة هل هي أثقل أم أخف في كل الحالات؟",
+    "textEn": "Among 12 identical balls, 1 counterfeit differs in weight (unknown if heavier or lighter). What is the minimum number of balance-scale weighings guaranteed to identify BOTH the ball and whether it is heavier or lighter?",
+    "optionsAr": [
+      "4 وزنات على الأقل",
+      "5 وزنات",
+      "وزنتان فقط",
+      "3 وزنات فقط (تنتج 3^3 = 27 حالة ممكنة وتكفي لتمييز 24 احتمالاً)"
+    ],
+    "optionsEn": [
+      "At least 4 weighings",
+      "5 weighings",
+      "2 weighings",
+      "3 weighings (3^3 = 27 outcomes suffice to distinguish all 24 possibilities)"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "يوجد 12 × 2 = 24 احتمالاً؛ وكل وزنة تعطي 3 نتائج (يمين/يسار/توازن)، و3^3 = 27 ≥ 24! نبدأ بمقارنة (4 ضد 4) ثم التبديل الذكي في الوزنة الثانية.",
+    "explanationEn": "There are 24 outcomes (12 balls × heavy/light); 3 ternary weighings yield 27 outcomes, solved by starting 4 vs. 4."
+  },
+  {
+    "id": "logic_puzzles_very_hard_003",
+    "categoryId": "logic_puzzles",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "في «لغز العيون الزرقاء» (المنطق المشترك): في جزيرة 100 شخص بعيون زرقاء لا يرى أحد لون عينيه ولا يتحدثون عنه، ويغادر من يكتشف أن عينيه زرقاوان في منتصف الليل. أعلن زائر علناً أمام الجميع: «يوجد على الأقل شخص واحد هنا عيناه زرقاوان». ماذا يحدث ومتى؟",
+    "textEn": "On an island of 100 blue-eyed perfect logicians (no mirrors/talk; anyone who deduces their own eye color leaves at midnight), a visitor announces publicly: 'At least one of you has blue eyes.' What happens?",
+    "optionsAr": [
+      "في منتصف الليلة رقم 100 يغادر جميع الأشخاص المئة معاً في وقت واحد!",
+      "لا يحدث شيء لأن الجميع كان يعرف أصلاً وجود أصحاب عيون زرقاء",
+      "يغادر الجميع في الليلة الأولى فوراً",
+      "يغادر شخص واحد فقط كل ليلة"
+    ],
+    "optionsEn": [
+      "On the 100th night, all 100 blue-eyed islanders deduce their eye color and leave simultaneously!",
+      "Nothing happens since everyone already saw blue eyes",
+      "Everyone leaves on Night 1",
+      "Exactly one person leaves per night"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "إعلان الزائر أضاف «المعرفة المشتركة» (Common Knowledge): لو كان هناك شخص واحد لغادر ليلة 1، ولو اثنان لغادرا ليلة 2، وبالاستقراء الرياضي يغادر الـ 100 جميعاً ليلة 100!",
+    "explanationEn": "The public announcement creates Common Knowledge: by induction on k = 1, 2, ..., 100, all 100 leave together on Night 100."
+  },
+  {
+    "id": "logic_puzzles_very_hard_004",
+    "categoryId": "logic_puzzles",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "في الإحصاء والمنطق: ما اسم «مفارقة سيمبسون» (Simpson's Paradox) التي توقع الباحثين وصناع القرار في أخطاء فادحة؟",
+    "textEn": "What statistical phenomenon is known as Simpson's Paradox?",
+    "optionsAr": [
+      "تحسن دقة العينة كلما صغر حجمها",
+      "ظهور اتجاه معين في كل مجموعة فرعية على حدة، ثم «انعكاسه تماماً» عند دمج جميع المجموعات معاً بسبب متغير مربك وحجم العينات",
+      "تساوي المتوسط والوسيط دائماً في التوزيعات الملتوية",
+      "زيادة احتمالية الحدث المستقل بعد تكرار فشله"
+    ],
+    "optionsEn": [
+      "Accuracy improves as sample size shrinks",
+      "A trend appears in every separate subgroup but REVERSES when the subgroups are combined due to confounding/weighting",
+      "Mean always equals median in skewed distributions",
+      "An independent event becomes likelier after consecutive misses"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "مثالها الشهير: قد يتفوق العلاج (أ) على العلاج (ب) في كل من الحالات الخفيفة والشديدة على حدة، ومع ذلك يبدو (ب) أفضل في المجموع الكلي إذا استُخدم (أ) مع الحالات الشديدة أكثر!",
+    "explanationEn": "Treatment A can outperform B in both mild and severe cases individually, yet appear worse overall if A is mostly given to severe patients."
+  },
+  {
+    "id": "logic_puzzles_very_hard_005",
+    "categoryId": "logic_puzzles",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "في لغز «السجناء المئة والصناديق المئة»: 100 سجين مرقّمون (1..100) يدخل كل منهم وحده لغرفة بها 100 صندوق مغلق يحوي كل منها رقماً عشوائياً، ويُسمح له بفتح 50 صندوقاً فقط للعثور على رقمه، وينجون فقط إذا نجح «جميع» المئة. ما الاستراتيجية التي ترفع احتمال نجاتهم من (0.5^100 ≈ 0) إلى أكثر من 31%؟",
+    "textEn": "In the famous 100 Prisoners Problem (each may open 50 of 100 boxes to find their own number; ALL 100 must succeed), what strategy boosts collective survival from 0.5^100 to >31%?",
+    "optionsAr": [
+      "اختيار 50 صندوقاً عشوائياً مستقلّاً لكل سجين",
+      "فتح الصناديق الـ 50 الأولى من قِبل جميع السجناء",
+      "استراتيجية الحلقات (Loop Strategy): يبدأ السجين بالصندوق الذي يحمل رقمه ثم يتبع الرقم الموجود بداخله كدليل للصندوق التالي",
+      "تبديل أول صندوقين عشوائياً"
+    ],
+    "optionsEn": [
+      "Pick 50 random boxes independently",
+      "Everyone opens boxes 1 through 50",
+      "The Loop Strategy: open the box with your own number, then follow the slip inside to the next box number",
+      "Open even boxes if your number is even"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "ينجح الجميع إذا لم تحتوِ التبديلة العشوائية على أي دورة طولها أكبر من 50، واحتمال ذلك يساوي 1 − (1/51 + 1/52 + ... + 1/100) ≈ 31.18%!",
+    "explanationEn": "Following permutation cycles succeeds whenever no cycle exceeds length 50, which happens with probability ≈ 1 − ln(2) ≈ 31.18%!"
+  },
+  {
+    "id": "logic_puzzles_very_hard_006",
+    "categoryId": "logic_puzzles",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "لديك بيضتان متطابقتان تماماً ومبنى من 100 طابق، وتريد معرفة أعلى طابق آمن يمكن إسقاط البيضة منه دون أن تنكسر. ما أقل عدد من «المحاولات» يضمن لك إيجاد الطابق الحرج في أسوأ الحالات؟",
+    "textEn": "With 2 identical eggs and a 100-story building, what is the minimum number of drops guaranteed to find the highest safe floor in the worst case?",
+    "optionsAr": [
+      "10 محاولات (القفز كل 10 طوابق)",
+      "19 محاولة",
+      "50 محاولة",
+      "14 محاولة (نبدأ بالطابق 14 ثم 27 ثم 39... بنقصان 1 في كل قفزة)"
+    ],
+    "optionsEn": [
+      "10 drops (step by 10)",
+      "19 drops",
+      "50 drops",
+      "14 drops (start at floor 14, then +13=27, +12=39, ...)"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "لضمان تساوي أسوأ الحالات نبحث عن أصغر n يحقق n(n+1)/2 ≥ 100؛ وبما أن 14×15/2 = 105 ≥ 100، يكفي 14 إسقاطاً بالضبط!",
+    "explanationEn": "Minimize n such that n(n+1)/2 ≥ 100: since 14×15/2 = 105 ≥ 100 (while 13×14/2 = 91 < 100), exactly 14 drops suffice."
+  },
+  {
+    "id": "logic_puzzles_very_hard_007",
+    "categoryId": "logic_puzzles",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "في مسألة «شيريل وتاريخ ميلادها» المنطقية الشهيرة (أولمبياد سنغافورة 2015): أعطت شيريل ألبرت «الشهر» فقط وأعطت برنارد «اليوم» فقط من بين 10 تواريخ. قال ألبرت: «لا أعرف، لكني متأكد أن برنارد لا يعرف أيضاً». ما الذي استنتجه ألبرت ليقطع بأن برنارد لا يعرف؟",
+    "textEn": "In the famous 'Cheryl's Birthday' logic puzzle (Albert knows the month, Bernard the day), what allows Albert to say 'I know that Bernard does NOT know either'?",
+    "optionsAr": [
+      "أن الشهر الذي أُخبر به ألبرت لا يحتوي على أي يوم فريد غير مكرر في شهور أخرى (كـ 18 أو 19)",
+      "أن الشهر يحتوي على أكثر من ثلاثة تواريخ",
+      "أن اليوم يجب أن يكون عدداً أولياً",
+      "أن برنارد أخبره سراً برقم اليوم"
+    ],
+    "optionsEn": [
+      "Albert's month contains NO day number that appears uniquely once across the candidate list (eliminating months with unique days)",
+      "The month has more than 3 candidate dates",
+      "The day must be a prime number",
+      "Bernard hinted the day privately"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "بما أن 19 مايو و18 يونيو يومان فريدان، فإن يقين ألبرت بأن برنارد لا يعرف يثبت فوراً أن الشهر ليس مايو ولا يونيو، فيُبقي يوليو وأغسطس فقط!",
+    "explanationEn": "Because May 19 and June 18 have unique day numbers, Albert's certainty eliminates both May and June immediately."
+  },
+  {
+    "id": "logic_puzzles_very_hard_008",
+    "categoryId": "logic_puzzles",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "في نظرية الألعاب، ما اسم «مفارقة بريس» (Braess's Paradox) التي فاجأت مهندسي المرور والشبكات حول العالم؟",
+    "textEn": "What counterintuitive phenomenon in network game theory is known as Braess's Paradox?",
+    "optionsAr": [
+      "تخفيض عدد المسارات يضاعف السرعة تلقائياً في كل الطرق",
+      "إضافة طريق جديد سريع ومجاني إلى شبكة طرق مزدحمة قد «يزيد» زمن الرحلة الإجمالي لجميع السائقين لأن الجميع يندفع إليه بحثاً عن مصلحته الفردية",
+      "زيادة الإشارات الضوئية تلغي الازدحام دائماً",
+      "السائقون يختارون دائماً الطريق الأطول مسافة"
+    ],
+    "optionsEn": [
+      "Removing lanes always doubles traffic speed",
+      "Adding a new fast shortcut road to a congested network can actually INCREASE overall travel time for everyone under selfish routing",
+      "More traffic lights eliminate congestion",
+      "Drivers always pick the geometrically longest path"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "أثبتتها وقائع حقيقية مثل إزالة طريق سريع في سيول (تشونغ غي تشون) وإغلاق شارع 42 في نيويورك حيث تحسن تدفق المرور بعد إغلاقهما!",
+    "explanationEn": "Adding a shortcut shifts the Nash Equilibrium toward worse bottlenecks—confirmed when closing roads in Seoul and NYC sped up traffic!"
+  },
+  {
+    "id": "logic_puzzles_very_hard_009",
+    "categoryId": "logic_puzzles",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "على طاولة دائرية يضع لاعبان بالتناوب عملات معدنية متطابقة مسطّحة دون تداخل حتى يعجز أحدهم عن إيجاد مكان فيخسر. ما الاستراتيجية المضمونة لفوز اللاعب الأول دائماً؟",
+    "textEn": "Two players take turns placing identical flat coins on a round table without overlap; the last player able to place a coin wins. How does Player 1 ALWAYS win?",
+    "optionsAr": [
+      "وضع العملات بمحاذاة الحافة الخارجية أولاً",
+      "وضع أول عملة على مسافة نصف القطر تماماً",
+      "وضع أول عملة في «المركز الهندسي الدقيق» للطاولة ثم تقليد كل حركة للخصم بوضع عملة في النقطة المتناظرة مركزياً معها (بزاوية 180°)",
+      "اللاعب الثاني يفوز دائماً بالتماثل"
+    ],
+    "optionsEn": [
+      "Fill the outer circumference first",
+      "Place the first coin halfway to the edge",
+      "Place the first coin at the exact geometric center, then mirror every opponent move 180° symmetrically across the center",
+      "Player 2 always wins by symmetry"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "بسبب التناظر المركزي للدائرة، طالما وُجد مكان فارغ لعملة الخصم فسيوجد حتماً مكان متناظر فارغ لك على الجهة المقابلة!",
+    "explanationEn": "By central symmetry, once the center is claimed, every legal opponent spot guarantees a mirror-opposite legal spot."
+  },
+  {
+    "id": "logic_puzzles_very_hard_010",
+    "categoryId": "logic_puzzles",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "في المنطق الرياضي، ما العدد الأقصى للمناطق التي يمكن تقسيم مستوى لا نهائي إليها باستخدام 5 خطوط مستقيمة فقط؟",
+    "textEn": "What is the maximum number of regions into which 5 straight lines can divide an infinite 2D plane?",
+    "optionsAr": [
+      "15 منطقة",
+      "18 منطقة",
+      "12 منطقة",
+      "16 منطقة (وفق صيغة الكسول: n(n+1)/2 + 1)"
+    ],
+    "optionsEn": [
+      "15 regions",
+      "18 regions",
+      "12 regions",
+      "16 regions (Lazy Caterer's formula: n(n+1)/2 + 1)"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "كل خط k جديد يقطع جميع الخطوط السابقة (k−1) فيضيف k منطقة جديدة: 1 + (1+2+3+4+5) = 16 منطقة.",
+    "explanationEn": "The kth line intersects all k−1 previous lines, adding k regions: 1 + 5(6)/2 = 16."
+  },
+  {
+    "id": "logic_puzzles_very_hard_011",
+    "categoryId": "logic_puzzles",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "تأخّر عقربا ساعة رقمية؟ لا — بل في «مفارقة نيوكومب» (Newcomb's Paradox) الشهيرة في نظرية القرار: يوجد صندوق شفاف فيه 1,000 دولار وصندوق معتم قد يحوي مليون دولار أو صفراً حسب تنبؤ «متنبئ شبه معصوم» بقرارك مسبقاً؛ فلو توقع أنك ستأخذ الصندوق المعتم وحده وضع فيه المليون، ولو توقع أنك ستأخذ الاثنين تركه فارغاً. ما الصراع الفلسفي–الرياضي الذي تكشفه؟",
+    "textEn": "What fundamental clash in decision theory does Newcomb's Paradox expose (one transparent $1,000 box + one opaque box holding $1M iff a near-infallible predictor foresaw you'd take only the opaque box)?",
+    "optionsAr": [
+      "التصادم بين «نظرية القرار السببية» (تأمر بأخذ الصندوقين لأن المال موضوع سلفاً) و«نظرية القرار الدليلية» (تأمر بأخذ المعتم فقط لتعظيم القيمة المتوقعة)",
+      "التصادم بين الاحتمال الشرطي والجبر الخطي",
+      "إثبات أن القيمة المتوقعة تساوي صفراً دائماً",
+      "برهان على استحالة التنبؤ المستقبلي"
+    ],
+    "optionsEn": [
+      "Conflict between Causal Decision Theory (two-boxing via dominance) and Evidential Decision Theory (one-boxing to maximize expected value)",
+      "Conflict between probability and linear algebra",
+      "Proof that expected value is always zero",
+      "Proof that prediction is impossible"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "ما زال علماء الرياضيات والفلسفة منقسمين بشدة بين أنصار «الصندوق الواحد» وأنصار «الصندوقين» منذ طرحها روبرت نوزيك عام 1969م.",
+    "explanationEn": "Introduced by Robert Nozick in 1969, Newcomb's Paradox divides decision theorists into one-boxers and two-boxers to this day."
+  },
+  {
+    "id": "logic_puzzles_very_hard_012",
+    "categoryId": "logic_puzzles",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "يوجد 1,000 زجاجة عصير إحداها فقط مسمومة بسم يظهر أثره خلال 24 ساعة بالضبط، ولديك 24 ساعة فقط قبل الحفل. ما أقل عدد من «شرائط الفحص» (أو فئران الاختبار) اللازمة لتحديد الزجاجة المسمومة بدقة 100% في جولة اختبار واحدة؟",
+    "textEn": "Among 1,000 bottles of juice, exactly 1 is poisoned (poison takes 24h to show). With only 24h left, what is the minimum number of test strips needed to identify the poisoned bottle in ONE round?",
+    "optionsAr": [
+      "100 شريط",
+      "10 شرائط فقط (بالترميز الثنائي لأن 2^10 = 1,024 ≥ 1,000)",
+      "32 شريطاً",
+      "500 شريط"
+    ],
+    "optionsEn": [
+      "100 strips",
+      "Just 10 test strips (binary encoding, since 2^10 = 1,024 ≥ 1,000)",
+      "32 strips",
+      "500 strips"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "نرقّم الزجاجات بالنظام الثنائي من 10 بتات، ونضع قطرة من كل زجاجة على الشرائط المقابلة للبت «1» في رقمها؛ فتشكّل الشرائط المتفاعلة بعد 24 ساعة الرقم الثنائي الدقيق للزجاجة المسمومة!",
+    "explanationEn": "Label bottles 1–1000 in 10-bit binary and drip bottle k onto strip i iff bit i of k is 1; the reacting strips directly spell the poisoned bottle's binary ID!"
+  },
+  {
+    "id": "logic_puzzles_very_hard_013",
+    "categoryId": "logic_puzzles",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "في مسألة «كسر الشوكولاتة»: لديك لوح شوكولاتة مستطيل مكون من m × n مربع (مثلاً 6 × 8 = 48 مربعاً). في كل حركة يمكنك كسر قطعة واحدة فقط على طول خط مستقيم دون تكديس القطع. ما أقل عدد من الكسرات لفصل جميع الـ 48 مربعاً؟",
+    "textEn": "You have a 6×8 (48-square) chocolate bar. Each break snaps ONE single piece along a straight grid line (no stacking). What is the minimum number of breaks to separate all 48 squares?",
+    "optionsAr": [
+      "12 كسرة",
+      "24 كسرة",
+      "47 كسرة بالضبط (مهما كانت طريقتك في الكسر!)",
+      "48 كسرة"
+    ],
+    "optionsEn": [
+      "12 breaks",
+      "24 breaks",
+      "Exactly 47 breaks (every possible sequence takes 47!)",
+      "48 breaks"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "هذا لامتغير رياضي بديع: نبدأ بقطعة واحدة، وكل كسرة تزيد عدد القطع بمقدار (+1) بالضبط؛ وللوصول إلى 48 قطعة يلزم دائماً 48 − 1 = 47 كسرة!",
+    "explanationEn": "Each break increases the piece count by exactly 1; going from 1 piece to 48 always requires 48 − 1 = 47 breaks."
+  },
+  {
+    "id": "logic_puzzles_very_hard_014",
+    "categoryId": "logic_puzzles",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "في مسألة «الطفلين» الاحتمالية الشهيرة: أخبرك صديق: «لدي طفلان، وأحدهما على الأقل ولد». بافتراض تساوي احتمال الولد والبنت (50/50) واستقلالهما، ما احتمال أن يكون الطفل الآخر ولداً أيضاً؟",
+    "textEn": "In the classic Boy-or-Girl Paradox: 'I have two children, and AT LEAST ONE is a boy.' Assuming 50/50 independent genders, what is the probability BOTH are boys?",
+    "optionsAr": [
+      "النصف تماماً (1/2 = 50%)",
+      "الربع (1/4 = 25%)",
+      "الثلثان (2/3)",
+      "الثلث (1/3 ≈ 33.3%) وليس النصف!"
+    ],
+    "optionsEn": [
+      "1/2 (50%)",
+      "1/4 (25%)",
+      "2/3 (~66.7%)",
+      "1/3 (~33.3%), NOT 1/2!"
+    ],
+    "correctIndex": 3,
+    "explanationAr": "الاحتمالات الأربع الأصلية هي (ولد-ولد، ولد-بنت، بنت-ولد، بنت-بنت). استبعاد (بنت-بنت) يُبقي 3 حالات متساوية، واحدة منها فقط (ولد-ولد) فيكون الاحتمال 1/3!",
+    "explanationEn": "Eliminating (G,G) leaves 3 equally likely pairs: (B,B), (B,G), (G,B)—so only 1 of 3 is both boys!"
+  },
+  {
+    "id": "logic_puzzles_very_hard_015",
+    "categoryId": "logic_puzzles",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "في نظرية الأعداد والمنطق: أي العبارات التالية صحيحة رياضياً حول وجود «عددين غير نسبيين» (Irrational) مثل x و y بحيث يكون ناتج القوة (x^y) عدداً نسبياً صحيحاً (Rational)؟",
+    "textEn": "In mathematical logic, what is the celebrated non-constructive proof showing there exist two irrational numbers x and y such that x^y is RATIONAL?",
+    "optionsAr": [
+      "نأخذ √2^√2: إن كان نسبياً فقد تم الإثبات؛ وإن كان غير نسبي نرفعه للقوة √2 فيصبح (√2^√2)^√2 = √2^2 = 2 وهو عدد نسبي!",
+      "مستحيل لأن غير النسبي مرفوعاً لغير نسبي يبقى غير نسبي دائماً",
+      "يحدث فقط مع العدد π مرفوعاً لـ e",
+      "يحتاج لفرضية ريمان لإثباته"
+    ],
+    "optionsEn": [
+      "Consider √2^√2: if rational, done; if irrational, raise it to √2 to get (√2^√2)^√2 = (√2)^2 = 2, which is rational!",
+      "Impossible: irrational^irrational is always irrational",
+      "Only holds for π^e",
+      "Requires the Riemann Hypothesis"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "يُعد هذا البرهان من أجمل البراهين غير البنائية في تاريخ الرياضيات إذ يثبت الوجود قطعاً في سطر واحد دون حتى الحاجة لتحديد أي الحالتين صحيحة!",
+    "explanationEn": "This one-line non-constructive proof uses the Law of Excluded Middle to guarantee existence without even needing Gelfond–Schneider."
+  },
+  {
+    "id": "logic_puzzles_very_hard_016",
+    "categoryId": "logic_puzzles",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "في مسألة «الكأس والعملة» في الاحتمالات الشرطية: لديك عملتان؛ الأولى عادية (وجه/كتابة) والثانية مزيفة لها «وجهان». سحبت إحداهما عشوائياً ورميتها فظهر «وجه». ما احتمال أن يكون الوجه السفلي المخفي «وجهاً أيضاً»؟",
+    "textEn": "You have two coins: one fair (H/T) and one two-headed (H/H). You pick one at random, flip it, and see Heads. What is the probability the OTHER side of the same coin is ALSO Heads?",
+    "optionsAr": [
+      "النصف تماماً (1/2 = 50%)",
+      "الثلاثة أرباع (3/4 = 75%)",
+      "الثلثان (2/3 ≈ 66.7%) وليس النصف!",
+      "الثلث (1/3)"
+    ],
+    "optionsEn": [
+      "1/2 (50%)",
+      "3/4 (75%)",
+      "2/3 (~66.7%), NOT 1/2!",
+      "1/3 (~33.3%)"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "يوجد 3 أوجه «صورة» متساوية الاحتمال قد تكون قد ظهرت أمامك: اثنان منها على العملة المزيفة وواحد فقط على العادية؛ لذا فاحتمال أنك سحبت المزيفة = 2/3!",
+    "explanationEn": "Three equally likely 'Heads' faces could be facing up; two belong to the double-headed coin, so P(other side = H) = 2/3!"
+  },
+  {
+    "id": "logic_puzzles_very_hard_017",
+    "categoryId": "logic_puzzles",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "في «مفارقة المظروفين» (Two Envelopes Problem): يوجد مظروفان يحوي أحدهما ضعف المبلغ الموجود في الآخر. فتحت الأول فوجدت 100 دولار. هل التبديل للمظروف الثاني يرفع فعلاً القيمة المتوقعة إلى 125 دولاراً كما يوحي الحساب الساذج؟ ولماذا ينهار الاستدلال؟",
+    "textEn": "In the Two Envelopes Paradox (one holds 2x the other; you open one and see $100), why is the naive calculation E(switch) = 0.5($50) + 0.5($200) = $125 mathematically fallacious?",
+    "optionsAr": [
+      "لأنه يفترض ضمناً توزيعاً احتمالياً منتظماً على جميع الأعداد الموجبة إلى اللانهاية (مستحيل رياضياً)، كما يخلط بين حالتين مشروطتين لقيمة سابقة مختلفة (50–100 مقابل 100–200)!",
+      "لأن احتمال الـ 200 يساوي صفراً دائماً",
+      "لأن التبديل يخسرك 50 دولاراً دائماً",
+      "لأن القيمة المتوقعة لا تنطبق على النقود"
+    ],
+    "optionsEn": [
+      "It implicitly assumes an impossible improper uniform prior over all positive reals and conflates two different underlying pair distributions ($50/$100 vs. $100/$200)",
+      "The chance of $200 is always zero",
+      "Switching always loses $50",
+      "Expected value cannot apply to currency"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "لا يوجد توزيع احتمالي حقيقي يمنح كل مبلغ احتمالاً متساوياً إلى ما لا نهاية؛ وبمجرد تحديد سقف للمبالغ يختفي التناقض وتعتمد الأفضلية على معرفتك المسبقة.",
+    "explanationEn": "No proper probability distribution is uniform on (0, ∞); with any realistic prior distribution, switching is only favored below a threshold."
+  },
+  {
+    "id": "logic_puzzles_very_hard_018",
+    "categoryId": "logic_puzzles",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "كم عدد المربعات «بكل الأحجام الممكنة» (1×1، 2×2، ...، 8×8) الموجودة داخل رقعة شطرنج قياسية مقاس 8×8؟",
+    "textEn": "How many total squares of ALL sizes (1×1, 2×2, ..., up to 8×8) exist on a standard 8×8 chessboard?",
+    "optionsAr": [
+      "64 مربعاً فقط",
+      "128 مربعاً",
+      "204 مربعات (مجموع المربعات 1² + 2² + ... + 8²)",
+      "256 مربعاً"
+    ],
+    "optionsEn": [
+      "64 squares",
+      "128 squares",
+      "204 squares (1² + 2² + ... + 8²)",
+      "256 squares"
+    ],
+    "correctIndex": 2,
+    "explanationAr": "باستخدام صيغة مجموع المربعات n(n+1)(2n+1)/6 عند n=8: نحصل على 8×9×17 / 6 = 204 مربعات بالضبط.",
+    "explanationEn": "Using n(n+1)(2n+1)/6 for n = 8 gives 8 × 9 × 17 / 6 = 204 total squares."
+  },
+  {
+    "id": "logic_puzzles_very_hard_019",
+    "categoryId": "logic_puzzles",
+    "difficulty": "very_hard",
+    "questionType": "objective",
+    "textAr": "في «لغز حراس البابين»: أمامك باب للحرية وباب للهلاك، وحارسان: أحدهما صادق دائماً والآخر كاذب دائماً، ولا تعرف أيهما الصادق. يُسمح لك بسؤال واحد فقط لأحدهما. ما السؤال الذي يكشف باب الحرية قطعاً؟",
+    "textEn": "Facing two doors (Freedom vs. Doom) and two guards (one always truthful, one always lying, unknown which), what SINGLE question to either guard guarantees finding Freedom?",
+    "optionsAr": [
+      "«لو سألتُ الحارس الآخر: أي البابين يؤدي للحرية، فبأي باب سيشير؟» — ثم تختار الباب المعاكس تماماً لإجابته!",
+      "«هل أنت الحارس الصادق؟»",
+      "«أي البابين يؤدي للحرية برأيك؟»",
+      "«هل الحارس الآخر يكذب الآن؟»"
+    ],
+    "optionsEn": [
+      "'If I asked the OTHER guard which door leads to Freedom, which door would he point to?' — then pick the OPPOSITE door!",
+      "'Are you the truthful guard?'",
+      "'Which door leads to Freedom?'",
+      "'Is the other guard lying?'"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "التركيب يمرر الحقيقة عبر «صادق واحد + كاذب واحد» في الحالتين (سواء سألت الصادق أو الكاذب)، فالناتج يكون دائماً باب الهلاك، وعكسه هو باب الحرية 100%!",
+    "explanationEn": "Chaining both guards applies one truth and one lie in either case, always pointing to Doom—so the opposite door is guaranteed Freedom."
   }
 ]
