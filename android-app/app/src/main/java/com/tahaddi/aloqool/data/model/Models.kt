@@ -40,10 +40,25 @@ data class UserProfile(
     val soundEnabled: Boolean = true,
     val needsProfileSetup: Boolean = false,
     val birthDate: String? = null,
+    val countryIso: String = "IQ",
+    val dialectCode: String = "iq",
     val warningsCount: Int = 0,
     val lastWarning: String = "",
     val twoFactorEnabled: Boolean = false,
     val badges: List<BadgeDto> = emptyList()
+)
+
+data class DirectChatMessage(
+    val id: String = "",
+    val pairId: String = "",
+    val senderId: String = "",
+    val senderName: String = "",
+    val type: String = "TEXT", // TEXT, STICKER, IMAGE, AUDIO, INVITE
+    val text: String = "",
+    val mediaData: String? = null,
+    val replyToPreview: String? = null,
+    val isRead: Boolean = false,
+    val createdAt: String = ""
 )
 
 data class AuthResponse(

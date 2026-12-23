@@ -97,7 +97,15 @@ data class UiState(
     val isServerVerifiedAdmin: Boolean = false,
     val adminBypassedUpdateOnce: Boolean = false,
     val optionalUpdateDismissed: Boolean = false,
-    val previousDesignBackup: Map<String, String>? = null
+    val previousDesignBackup: Map<String, String>? = null,
+
+    // Global Ultimate Edition State (Countries, Dialects, 1-on-1 Direct Chat, Play & Learn OCR)
+    val countryIso: String = "IQ",
+    val dialectCode: String = "iq",
+    val activeDirectPeer: PlayerSummary? = null,
+    val directMessages: List<DirectChatMessage> = emptyList(),
+    val playLearnExtractedText: String = "",
+    val playLearnOcrStatus: String = ""
 ) {
     /**
      * Strictly requires BOTH the authorized owner identity AND server-verified Firestore admin check.
@@ -152,6 +160,11 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     val session = SessionStore(application)
     val firebase = FirebaseGameService(application, session)
     val sounds = SoundEffectsManager(application, session)
+    val dialectVoice = com.tahaddi.aloqool.service.DialectVoiceManager(application).apply {
+        activeDialectCode = session.dialectCode
+        enabled = session.soundEnabled
+    }
+    private var directMsgListener: ListenerRegistration? = null
 
     private val voiceTransport = object : VoiceSignalTransport {
         override fun onJoinVoice(roomId: String, onPeersReady: (List<String>) -> Unit) {
@@ -1284,8 +1297,170 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         _state.update { it.copy(info = "تم إرسال الإشعار العام لجميع اللاعبين!") }
     }
 
+    // --- Global Ultimate Edition: Countries, Dialect Voice, Direct 1-on-1 Chat, Private Voice Calls & Play & Learn OCR ---
+    fun speakDialectFeedback(eventKey: String) {
+        if (!_state.value.soundEnabled) return
+        dialectVoice.activeDialectCode = _state.value.dialectCode
+        dialectVoice.enabled = _state.value.soundEnabled
+        dialectVoice.speakEvent(eventKey)
+    }
+
+    fun updateCountryAndDialect(countryIso: String, dialectCode: String) {
+        session.countryIso = countryIso
+        session.dialectCode = dialectCode
+        dialectVoice.activeDialectCode = dialectCode
+        _state.update { it.copy(countryIso = countryIso, dialectCode = dialectCode) }
+        launchSafe {
+            val updated = firebase.updateCountryAndDialect(countryIso, dialectCode)
+            _state.update { it.copy(user = updated, info = "تم تحديث الدولة واللهجة بنجاح!") }
+        }
+    }
+
+    fun openDirectChat(peer: PlayerSummary) {
+        directMsgListener?.remove()
+        _state.update {
+            it.copy(
+                activeDirectPeer = peer,
+                directMessages = emptyList(),
+                navigationTrigger = "private_chat"
+            )
+        }
+        directMsgListener = firebase.observeDirectMessages(peer.id) { msgs ->
+            _state.update { it.copy(directMessages = msgs) }
+        }
+    }
+
+    fun closeDirectChat() {
+        directMsgListener?.remove()
+        directMsgListener = null
+    }
+
+    fun sendDirectTextMessage(text: String, replyPreview: String?) {
+        val peer = _state.value.activeDirectPeer ?: return
+        val me = _state.value.user ?: return
+        launchSafe {
+            firebase.sendDirectMessage(peer.id, me, "TEXT", text, null, replyPreview)
+        }
+    }
+
+    fun sendDirectSticker(stickerId: String, caption: String) {
+        val peer = _state.value.activeDirectPeer ?: return
+        val me = _state.value.user ?: return
+        launchSafe {
+            firebase.sendDirectMessage(peer.id, me, "STICKER", caption, stickerId, null)
+        }
+    }
+
+    fun sendDirectVoiceNote(base64Audio: String, replyPreview: String?) {
+        val peer = _state.value.activeDirectPeer ?: return
+        val me = _state.value.user ?: return
+        launchSafe {
+            firebase.sendDirectMessage(peer.id, me, "AUDIO", "رسالة صوتية", base64Audio, replyPreview)
+        }
+    }
+
+    fun sendDirectPhotoFromUri(uri: Uri) {
+        val peer = _state.value.activeDirectPeer ?: return
+        val me = _state.value.user ?: return
+        viewModelScope.launch {
+            _state.update { it.copy(loading = true) }
+            runCatching {
+                val encoded = withContext(Dispatchers.IO) {
+                    val stream = getApplication<Application>().contentResolver.openInputStream(uri)
+                        ?: throw IllegalStateException("تعذّر قراءة الصورة")
+                    val bmp = BitmapFactory.decodeStream(stream)
+                        ?: throw IllegalStateException("صيغة الصورة غير مدعومة")
+                    stream.close()
+                    val ratio = minOf(640f / bmp.width, 640f / bmp.height, 1f)
+                    val w = (bmp.width * ratio).toInt().coerceAtLeast(64)
+                    val h = (bmp.height * ratio).toInt().coerceAtLeast(64)
+                    val scaled = Bitmap.createScaledBitmap(bmp, w, h, true)
+                    val out = ByteArrayOutputStream()
+                    scaled.compress(Bitmap.CompressFormat.JPEG, 72, out)
+                    "data:image/jpeg;base64," + Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP)
+                }
+                firebase.sendDirectMessage(peer.id, me, "IMAGE", "", encoded, null)
+            }.onSuccess {
+                _state.update { it.copy(loading = false) }
+            }.onFailure { err ->
+                _state.update { it.copy(loading = false, error = err.message) }
+            }
+        }
+    }
+
+    fun deleteDirectMessage(messageId: String) {
+        val peer = _state.value.activeDirectPeer ?: return
+        launchSafe { firebase.deleteDirectMessage(peer.id, messageId) }
+    }
+
+    fun startPrivateVoiceCall() {
+        val peer = _state.value.activeDirectPeer ?: return
+        val me = _state.value.user ?: return
+        val pairId = firebase.directChatPairId(me.id, peer.id)
+        // Dedicated 1-on-1 private call channel (completely isolated from group room voice!)
+        val callRoomId = "direct_call_$pairId"
+        voice.joinVoiceChannel(callRoomId)
+        launchSafe {
+            firebase.sendDirectMessage(peer.id, me, "TEXT", "بدأ مكالمة صوتية خاصة — اضغط زر الاتصال للانضمام", null, null)
+        }
+    }
+
+    fun endPrivateVoiceCall() {
+        voice.leaveVoiceChannel()
+    }
+
+    fun extractPlayLearnFromImages(uris: List<Uri>) {
+        if (uris.isEmpty()) return
+        viewModelScope.launch {
+            _state.update { it.copy(loading = true, playLearnOcrStatus = "جاري تحليل ${uris.size} صورة لاستخراج النص...") }
+            runCatching {
+                com.tahaddi.aloqool.service.OcrTextExtractor.extractFromImageUris(getApplication(), uris)
+            }.onSuccess { (text, count) ->
+                val msg = if (text.isBlank()) {
+                    "تم فحص $count صورة — لم يُكتشف نص لاتيني واضح. إذا كان الكتاب بالعربية يمكنك لصق النص أو كتابته أدناه (محرك OCR العربي السحابي اختياري بموافقتك)."
+                } else {
+                    "تم استخراج النص من $count صورة بنجاح! راجعه ثم اضغط تحويل الدرس إلى لعبة."
+                }
+                _state.update {
+                    it.copy(
+                        loading = false,
+                        playLearnExtractedText = if (text.isNotBlank()) text else it.playLearnExtractedText,
+                        playLearnOcrStatus = msg
+                    )
+                }
+            }.onFailure { err ->
+                _state.update { it.copy(loading = false, playLearnOcrStatus = "تعذّر تحليل الصور: ${err.message}") }
+            }
+        }
+    }
+
+    fun extractPlayLearnFromPdf(uri: Uri) {
+        viewModelScope.launch {
+            _state.update { it.copy(loading = true, playLearnOcrStatus = "جاري قراءة صفحات ملف PDF...") }
+            runCatching {
+                com.tahaddi.aloqool.service.OcrTextExtractor.extractFromPdfUri(getApplication(), uri)
+            }.onSuccess { (text, pages) ->
+                val msg = if (text.isBlank()) {
+                    "تمت قراءة $pages صفحة من PDF — يمكنك لصق النص العربي مباشرة أدناه لتوليد اللعبة."
+                } else {
+                    "تم استخراج النص من $pages صفحة PDF بنجاح!"
+                }
+                _state.update {
+                    it.copy(
+                        loading = false,
+                        playLearnExtractedText = if (text.isNotBlank()) text else it.playLearnExtractedText,
+                        playLearnOcrStatus = msg
+                    )
+                }
+            }.onFailure { err ->
+                _state.update { it.copy(loading = false, playLearnOcrStatus = "تعذّر قراءة ملف PDF: ${err.message}") }
+            }
+        }
+    }
+
     fun logout() {
         voice.leaveVoiceChannel()
+        directMsgListener?.remove()
         roomListener?.remove()
         roomMsgListener?.remove()
         voiceSignalListener?.remove()
@@ -1300,6 +1475,8 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                 isServerVerifiedAdmin = false,
                 adminBypassedUpdateOnce = false,
                 activeRoom = null,
+                activeDirectPeer = null,
+                directMessages = emptyList(),
                 isSpectating = false,
                 activeMatch = null,
                 matchEnded = null,
@@ -1325,12 +1502,14 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         notifListener?.remove()
         challengeListener?.remove()
         pendingChallengeListener?.remove()
+        directMsgListener?.remove()
         roomListener?.remove()
         roomMsgListener?.remove()
         voiceSignalListener?.remove()
         matchListener?.remove()
         voice.leaveVoiceChannel()
         sounds.release()
+        dialectVoice.release()
     }
 }
 

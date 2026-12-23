@@ -1361,11 +1361,112 @@ class FirebaseGameService(
         }
     }
 
+    // --- 6A. 1-on-1 Private Friend Chat (Text, Photos, Original Stickers, Voice Notes, Read Receipts) ---
+    fun directChatPairId(uid1: String, uid2: String): String =
+        if (uid1 < uid2) "${uid1}_${uid2}" else "${uid2}_${uid1}"
+
+    fun observeDirectMessages(peerId: String, onMessages: (List<DirectChatMessage>) -> Unit): ListenerRegistration? {
+        val myUid = currentUid() ?: return null
+        val pairId = directChatPairId(myUid, peerId)
+        return db.collection("direct_chats").document(pairId).collection("messages")
+            .orderBy("createdAt", Query.Direction.ASCENDING)
+            .limitToLast(80)
+            .addSnapshotListener { snap, _ ->
+                if (snap == null) return@addSnapshotListener
+                val list = snap.documents.map { d ->
+                    val sender = d.getString("senderId").orEmpty()
+                    val isRead = d.getBoolean("isRead") == true
+                    if (sender != myUid && !isRead) {
+                        runCatching { d.reference.update("isRead", true) }
+                    }
+                    DirectChatMessage(
+                        id = d.id,
+                        pairId = pairId,
+                        senderId = sender,
+                        senderName = d.getString("senderName").orEmpty(),
+                        type = d.getString("type") ?: "TEXT",
+                        text = d.getString("text").orEmpty(),
+                        mediaData = d.getString("mediaData"),
+                        replyToPreview = d.getString("replyToPreview"),
+                        isRead = isRead,
+                        createdAt = d.getString("createdAt").orEmpty()
+                    )
+                }
+                onMessages(list)
+            }
+    }
+
+    suspend fun sendDirectMessage(
+        peerId: String,
+        me: UserProfile,
+        type: String,
+        text: String,
+        mediaData: String? = null,
+        replyToPreview: String? = null
+    ) {
+        val pairId = directChatPairId(me.id, peerId)
+        val now = nowIso()
+        db.collection("direct_chats").document(pairId)
+            .set(mapOf("participants" to listOf(me.id, peerId), "updatedAt" to now), SetOptions.merge())
+            .await()
+        db.collection("direct_chats").document(pairId).collection("messages").add(
+            mapOf(
+                "senderId" to me.id,
+                "senderName" to me.displayName,
+                "type" to type,
+                "text" to text.take(1000),
+                "mediaData" to mediaData,
+                "replyToPreview" to replyToPreview?.take(120),
+                "isRead" to false,
+                "createdAt" to now
+            )
+        ).await()
+        pushNotification(
+            peerId,
+            "DIRECT_MESSAGE",
+            "رسالة جديدة من ${me.displayName}",
+            "New message from ${me.displayName}",
+            if (type == "TEXT") text.take(80) else "أرسل ${if (type == "STICKER") "ملصقاً" else if (type == "IMAGE") "صورة" else "رسالة صوتية"}",
+            if (type == "TEXT") text.take(80) else "Sent a $type"
+        )
+    }
+
+    suspend fun deleteDirectMessage(peerId: String, messageId: String) {
+        val myUid = currentUid() ?: return
+        val pairId = directChatPairId(myUid, peerId)
+        db.collection("direct_chats").document(pairId).collection("messages").document(messageId).delete().await()
+    }
+
+    suspend fun updateCountryAndDialect(countryIso: String, dialectCode: String): UserProfile {
+        val uid = currentUid() ?: throw IllegalStateException("Not signed in")
+        db.collection("users").document(uid).update(
+            mapOf("countryIso" to countryIso.uppercase(), "dialectCode" to dialectCode.lowercase(), "updatedAt" to nowIso())
+        ).await()
+        session.countryIso = countryIso.uppercase()
+        session.dialectCode = dialectCode.lowercase()
+        return fetchMe()
+    }
+
+    private suspend fun adminLogAction(action: String, details: String) {
+        runCatching {
+            db.collection("audit_logs").add(
+                mapOf(
+                    "actorUid" to (currentUid() ?: ""),
+                    "actorEmail" to (auth.currentUser?.email ?: ""),
+                    "action" to action,
+                    "details" to details.take(400),
+                    "createdAt" to nowIso()
+                )
+            ).await()
+        }
+    }
+
     // --- 6B. In-App Live Admin Studio (Strictly restricted to pendragonartoriasama@gmail.com) ---
     suspend fun adminSaveRemoteConfig(updates: Map<String, Any>) {
         if (!isCurrentUserAdmin()) throw SecurityException("صلاحية المدير فقط")
         val payload = updates.toMutableMap().apply { put("updatedAt", nowIso()) }
         db.collection("config").document("public").set(payload, SetOptions.merge()).await()
+        adminLogAction("CONFIG_UPDATE", updates.keys.joinToString(","))
     }
 
     suspend fun adminSaveThemeMedia(logoDataUri: String? = null, bgDataUri: String? = null, clearLogo: Boolean = false, clearBg: Boolean = false) {

@@ -91,6 +91,14 @@ class SessionStore(context: Context) {
         get() = prefs.getBoolean(KEY_SOUND_ENABLED, true)
         set(value) = prefs.edit().putBoolean(KEY_SOUND_ENABLED, value).apply()
 
+    var countryIso: String
+        get() = prefs.getString("country_iso", "IQ") ?: "IQ"
+        set(value) = prefs.edit().putString("country_iso", value).apply()
+
+    var dialectCode: String
+        get() = prefs.getString("dialect_code", "iq") ?: "iq"
+        set(value) = prefs.edit().putString("dialect_code", value).apply()
+
     var fcmToken: String
         get() = prefs.getString(KEY_FCM_TOKEN, "") ?: ""
         set(value) = prefs.edit().putString(KEY_FCM_TOKEN, value).apply()

@@ -171,7 +171,7 @@ object DesignStudioCatalog {
     )
 
     fun templateByNumber(num: Int): DesignThemeConfig {
-        val n = num.coerceIn(1, 1000)
+        val n = num.coerceIn(1, 5000)
         return when (n) {
             1 -> DesignThemeConfig(1, "IOS_IPHONE", "IOS_GLASS", "IOS_CONTACT", "IOS_SHEET", "IOS_CLEAN", "IOS_GLASS", "IOS_SF_CLEAN", "NONE", "IOS_MINIMAL", 20.dp, true)
             2 -> DesignThemeConfig(2, "ROYAL_3D", "CLASSIC_3D", "ROYAL_BANNER", "LUDO_ROYAL", "ROYAL_GRID", "3D_BEVEL", "MODERN_SANS", "NONE", "ROYAL_CROWN", 24.dp, false)

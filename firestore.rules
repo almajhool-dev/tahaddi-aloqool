@@ -190,6 +190,20 @@ service cloud.firestore {
       allow read, update, delete: if isAdmin();
     }
 
+    // 1-on-1 Private Friend Chats (strictly readable/writable ONLY by the two participants)
+    match /direct_chats/{pairId} {
+      allow read, write: if isSignedIn() && isNotBanned()
+        && pairId.matches('.*' + request.auth.uid + '.*');
+      match /messages/{msgId} {
+        allow read: if isSignedIn() && isNotBanned() && pairId.matches('.*' + request.auth.uid + '.*');
+        allow create: if isSignedIn() && isNotBanned()
+          && pairId.matches('.*' + request.auth.uid + '.*')
+          && request.resource.data.senderId == request.auth.uid;
+        allow update: if isSignedIn() && isNotBanned() && pairId.matches('.*' + request.auth.uid + '.*');
+        allow delete: if isAdmin() || (isSignedIn() && resource.data.senderId == request.auth.uid);
+      }
+    }
+
     // Admin Audit Logs
     match /audit_logs/{logId} {
       allow read, write: if isAdmin();

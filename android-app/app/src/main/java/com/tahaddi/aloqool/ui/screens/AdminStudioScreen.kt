@@ -394,7 +394,7 @@ fun AdminStudioScreen(
                     // Custom Gallery Logo / Wallpaper + Dynamic Launcher Icons + 1000 Presets
                     item {
                         GameCard3D(accent = RoyalGold, modifier = Modifier.fillMaxWidth()) {
-                            Text("الشعار والخلفية وأيقونة الهاتف + قوالب #1–#1000", fontWeight = FontWeight.ExtraBold, fontSize = 14.sp, color = RoyalGold)
+                            Text("الشعار والخلفية وأيقونة الهاتف + قوالب #1–#5000", fontWeight = FontWeight.ExtraBold, fontSize = 14.sp, color = RoyalGold)
                             Spacer(Modifier.height(8.dp))
                             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
                                 AppLogo3D(size = 54.dp, customLogoUri = state.customLogoUri)
@@ -415,7 +415,7 @@ fun AdminStudioScreen(
                                 OutlinedButton(onClick = { vm.adminClearMedia(clearLogo = true, clearBg = true) }) { Text("افتراضي", fontSize = 11.sp) }
                             }
                             Spacer(Modifier.height(10.dp))
-                            Text("أيقونة التطبيق على شاشة الهاتف:", fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                            Text("أيقونة التطبيق على شاشة الهاتف (Activity Aliases أصلية):", fontWeight = FontWeight.Bold, fontSize = 12.sp)
                             Spacer(Modifier.height(6.dp))
                             LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 items(DesignStudioCatalog.launcherIcons) { (key, label, _) ->
@@ -431,17 +431,17 @@ fun AdminStudioScreen(
                                 OutlinedTextField(
                                     value = presetInput,
                                     onValueChange = { presetInput = it.filter { c -> c.isDigit() }.take(4) },
-                                    label = { Text("توليفة سريعة (1-1000)") },
+                                    label = { Text("توليفة قالب (1-5000)") },
                                     singleLine = true,
                                     modifier = Modifier.weight(1f)
                                 )
                                 Button(onClick = {
-                                    val n = (presetInput.toIntOrNull() ?: 1).coerceIn(1, 1000)
+                                    val n = (presetInput.toIntOrNull() ?: 1).coerceIn(1, 5000)
                                     presetInput = n.toString()
                                     vm.adminApplyPresetNumber(n)
                                 }) { Text("تطبيق") }
                                 OutlinedButton(onClick = {
-                                    val rnd = Random.nextInt(1, 1001)
+                                    val rnd = Random.nextInt(1, 5001)
                                     presetInput = rnd.toString()
                                     vm.adminApplyPresetNumber(rnd)
                                 }) { Text("عشوائي") }

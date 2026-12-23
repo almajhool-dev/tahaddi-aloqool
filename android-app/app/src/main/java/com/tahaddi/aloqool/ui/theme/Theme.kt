@@ -259,7 +259,7 @@ fun TahaddiTheme(
     designConfig: DesignThemeConfig = DesignThemeConfig(),
     content: @Composable () -> Unit
 ) {
-    val direction = if (language == "en") LayoutDirection.Ltr else LayoutDirection.Rtl
+    val direction = if (LocalizationEngine.isRtl(language)) LayoutDirection.Rtl else LayoutDirection.Ltr
     CompositionLocalProvider(
         LocalLayoutDirection provides direction,
         LocalDesignConfig provides designConfig
@@ -272,4 +272,4 @@ fun TahaddiTheme(
     }
 }
 
-fun tr(lang: String, ar: String, en: String): String = if (lang == "en") en else ar
+fun tr(lang: String, ar: String, en: String): String = if (LocalizationEngine.isRtl(lang)) ar else en

@@ -39,8 +39,8 @@ android {
         applicationId = "com.tahaddi.aloqool"
         minSdk = 23
         targetSdk = 35
-        versionCode = 12
-        versionName = "6.0.0"
+        versionCode = 13
+        versionName = "7.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -145,6 +145,9 @@ dependencies {
 
     // Profile Avatars Loading
     implementation("io.coil-kt:coil-compose:2.7.0")
+
+    // Play & Learn On-Device OCR (Textbook Photos & PDFs — 100% Free & Offline)
+    implementation("com.google.mlkit:text-recognition:16.0.1")
 
     testImplementation("junit:junit:4.13.2")
 }

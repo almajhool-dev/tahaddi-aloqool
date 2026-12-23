@@ -8,6 +8,12 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -18,12 +24,15 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.tahaddi.aloqool.service.NotificationHelper
+import com.tahaddi.aloqool.service.PerformanceMonitor
 import com.tahaddi.aloqool.service.SecurityGuard
 import com.tahaddi.aloqool.ui.GameViewModel
 import com.tahaddi.aloqool.ui.screens.*
@@ -34,12 +43,36 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         NotificationHelper.ensureChannel(this)
         val tamperViolation = SecurityGuard.verifyIntegrity(this)
+        val initialDeepLink = intent?.data
 
         setContent {
             val vm: GameViewModel = viewModel()
             val state by vm.state.collectAsState()
             val navController = rememberNavController()
             val snackbarHostState = remember { SnackbarHostState() }
+            var lastTabNavMs by remember { mutableLongStateOf(0L) }
+
+            /**
+             * Root-cause Navigation Fix:
+             * 1-tap direct switching to ANY main section from ANY nested screen!
+             * Uses popUpTo("home") with saveState/restoreState + launchSingleTop + 320ms debounce,
+             * eliminating multi-Back loops forever while preserving scroll/form state per section.
+             */
+            fun navigateTopLevel(dest: String) {
+                val now = System.currentTimeMillis()
+                if (now - lastTabNavMs < 280L) return
+                val cur = navController.currentDestination?.route
+                if (cur == dest) return
+                lastTabNavMs = now
+                navController.navigate(dest) {
+                    popUpTo("home") {
+                        saveState = true
+                        inclusive = false
+                    }
+                    launchSingleTop = true
+                    restoreState = true
+                }
+            }
 
             if (tamperViolation != null) {
                 TahaddiTheme(darkTheme = true, language = state.language) {
@@ -58,10 +91,34 @@ class MainActivity : ComponentActivity() {
                 if (granted) vm.joinRoomVoice()
             }
 
+            val privateCallMicLauncher = rememberLauncherForActivityResult(
+                ActivityResultContracts.RequestPermission()
+            ) { granted ->
+                if (granted) vm.startPrivateVoiceCall()
+            }
+
             val photoPicker = rememberLauncherForActivityResult(
                 ActivityResultContracts.PickVisualMedia()
             ) { uri ->
                 if (uri != null) vm.uploadAvatarFromUri(uri)
+            }
+
+            val directChatPhotoPicker = rememberLauncherForActivityResult(
+                ActivityResultContracts.PickVisualMedia()
+            ) { uri ->
+                if (uri != null) vm.sendDirectPhotoFromUri(uri)
+            }
+
+            val playLearnImagesPicker = rememberLauncherForActivityResult(
+                ActivityResultContracts.PickMultipleVisualMedia(10)
+            ) { uris ->
+                if (uris.isNotEmpty()) vm.extractPlayLearnFromImages(uris)
+            }
+
+            val playLearnPdfPicker = rememberLauncherForActivityResult(
+                ActivityResultContracts.OpenDocument()
+            ) { uri ->
+                if (uri != null) vm.extractPlayLearnFromPdf(uri)
             }
 
             val adminLogoPicker = rememberLauncherForActivityResult(
@@ -82,7 +139,7 @@ class MainActivity : ComponentActivity() {
                 }
             }
 
-            // Route automatically once Splash finishes initializing
+            // Route automatically once Splash finishes initializing (+ Deep Link support!)
             LaunchedEffect(state.initialized, state.user?.id) {
                 if (!state.initialized) return@LaunchedEffect
                 val current = navController.currentDestination?.route
@@ -90,10 +147,18 @@ class MainActivity : ComponentActivity() {
                     val dest = when {
                         state.user == null -> "login"
                         state.user?.needsProfileSetup == true -> "profile_setup"
+                        initialDeepLink?.host == "play_learn" -> "play_learn"
+                        initialDeepLink?.host == "friends" -> "friends"
+                        initialDeepLink?.host == "profile" -> "profile"
+                        initialDeepLink?.host == "founder" -> "founder_credits"
                         else -> "home"
                     }
                     navController.navigate(dest) {
                         popUpTo("splash") { inclusive = true }
+                    }
+                    if (state.user != null && initialDeepLink?.host == "room") {
+                        val code = initialDeepLink.lastPathSegment
+                        if (!code.isNullOrBlank()) vm.joinRoomByCode(code)
                     }
                 }
             }
@@ -121,11 +186,16 @@ class MainActivity : ComponentActivity() {
 
             val backStack by navController.currentBackStackEntryAsState()
             val route = backStack?.destination?.route ?: "splash"
-            val showBottomBar = route in setOf("home", "friends", "challenges", "leaderboard", "profile")
+
+            // Persistent Bottom Navigation Bar shown across ALL primary & browse sections so 1-tap switching ALWAYS works!
+            val showBottomBar = route in setOf(
+                "home", "play_learn", "friends", "challenges", "leaderboard", "profile",
+                "rooms_browser", "settings", "founder_credits"
+            )
 
             LaunchedEffect(route) {
                 val t0 = System.currentTimeMillis()
-                com.tahaddi.aloqool.service.PerformanceMonitor.recordScreenTransition(route, System.currentTimeMillis() - t0)
+                PerformanceMonitor.recordScreenTransition(route, System.currentTimeMillis() - t0)
             }
 
             TahaddiTheme(
@@ -161,7 +231,6 @@ class MainActivity : ComponentActivity() {
                 }
 
                 Box(Modifier.fillMaxSize()) {
-                    // Hardware-accelerated Background / Custom Admin Background across the entire app
                     AnimatedGameBackground(
                         style = state.animatedBgStyle,
                         customBgUri = state.customBgUri
@@ -176,60 +245,50 @@ class MainActivity : ComponentActivity() {
                                 val lang = state.language
                                 val isIos = state.designConfig.isIosMode
                                 NavigationBar(
-                                    containerColor = MaterialTheme.colorScheme.surface.copy(alpha = if (isIos) 0.88f else 0.94f),
-                                    tonalElevation = if (isIos) 0.dp else 3.dp
+                                    containerColor = MaterialTheme.colorScheme.surface.copy(alpha = if (isIos) 0.90f else 0.96f),
+                                    tonalElevation = if (isIos) 0.dp else 4.dp
                                 ) {
                                     val items = listOf(
-                                        Triple("home", tr(lang, "الرئيسية", "Home"), Icons.Default.Home),
-                                        Triple("friends", tr(lang, "الأصدقاء", "Friends"), Icons.Default.Group),
-                                        Triple("challenges", tr(lang, "التحديات", "Duels"), Icons.Default.FlashOn),
-                                        Triple("leaderboard", tr(lang, "الترتيب", "Ranks"), Icons.Default.Leaderboard),
-                                        Triple("profile", tr(lang, "حسابي", "Profile"), Icons.Default.Person)
+                                        Triple("home", LocalizationEngine.t(lang, "nav_home", "الرئيسية"), Icons.Default.Home),
+                                        Triple("play_learn", LocalizationEngine.t(lang, "nav_learn", "تعلّم"), Icons.Default.School),
+                                        Triple("friends", LocalizationEngine.t(lang, "nav_friends", "الأصدقاء"), Icons.Default.Group),
+                                        Triple("challenges", LocalizationEngine.t(lang, "nav_duels", "التحديات"), Icons.Default.FlashOn),
+                                        Triple("profile", LocalizationEngine.t(lang, "nav_profile", "حسابي"), Icons.Default.Person)
                                     )
                                     items.forEach { (r, label, icon) ->
                                         NavigationBarItem(
                                             selected = route == r,
-                                            onClick = {
-                                                navController.navigate(r) {
-                                                    popUpTo("home") { saveState = true }
-                                                    launchSingleTop = true
-                                                    restoreState = true
-                                                }
-                                            },
+                                            onClick = { navigateTopLevel(r) },
                                             icon = { Icon(icon, contentDescription = label) },
-                                            label = { Text(label, maxLines = 1) }
+                                            label = { Text(label, fontSize = 10.sp, maxLines = 1) }
                                         )
                                     }
                                 }
                             }
                         }
-                    ) { padding ->
-                        Box(Modifier.padding(padding)) {
-                            // Silky 150ms Facebook / Instagram / iOS-style fluid navigation transitions
-                            val fastSpec = androidx.compose.animation.core.tween<Float>(
-                                durationMillis = 150,
-                                easing = androidx.compose.animation.core.FastOutSlowInEasing
-                            )
-                            val slideSpec = androidx.compose.animation.core.tween<androidx.compose.ui.unit.IntOffset>(
-                                durationMillis = 170,
-                                easing = androidx.compose.animation.core.FastOutSlowInEasing
-                            )
+                    ) { innerPadding ->
+                        Box(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .padding(innerPadding)
+                        ) {
                             NavHost(
                                 navController = navController,
                                 startDestination = "splash",
                                 enterTransition = {
-                                    androidx.compose.animation.fadeIn(fastSpec) +
-                                        androidx.compose.animation.slideInHorizontally(slideSpec) { it / 14 }
+                                    fadeIn(animationSpec = tween(150, easing = FastOutSlowInEasing)) +
+                                        slideInHorizontally(animationSpec = tween(170, easing = FastOutSlowInEasing)) { it / 12 }
                                 },
                                 exitTransition = {
-                                    androidx.compose.animation.fadeOut(fastSpec)
+                                    fadeOut(animationSpec = tween(110))
                                 },
                                 popEnterTransition = {
-                                    androidx.compose.animation.fadeIn(fastSpec) +
-                                        androidx.compose.animation.slideInHorizontally(slideSpec) { -it / 14 }
+                                    fadeIn(animationSpec = tween(140, easing = FastOutSlowInEasing)) +
+                                        slideInHorizontally(animationSpec = tween(160, easing = FastOutSlowInEasing)) { -it / 14 }
                                 },
                                 popExitTransition = {
-                                    androidx.compose.animation.fadeOut(fastSpec)
+                                    fadeOut(animationSpec = tween(110)) +
+                                        slideOutHorizontally(animationSpec = tween(140)) { it / 14 }
                                 }
                             ) {
                                 composable("splash") {
@@ -237,7 +296,7 @@ class MainActivity : ComponentActivity() {
                                 }
                                 composable("login") {
                                     LoginScreen(state, vm) {
-                                        navController.navigate("local_duel")
+                                        navController.navigate("local_duel") { launchSingleTop = true }
                                     }
                                 }
                                 composable("local_duel") {
@@ -246,9 +305,47 @@ class MainActivity : ComponentActivity() {
                                     }
                                 }
                                 composable("profile_setup") { ProfileSetupScreen(state, vm) }
-                                composable("home") { HomeScreen(state, vm) { navController.navigate(it) } }
+                                composable("home") {
+                                    HomeScreen(state, vm) { dest ->
+                                        if (dest in setOf("home", "play_learn", "friends", "challenges", "profile")) {
+                                            navigateTopLevel(dest)
+                                        } else {
+                                            navController.navigate(dest) { launchSingleTop = true }
+                                        }
+                                    }
+                                }
+                                composable("play_learn") {
+                                    PlayLearnScreen(
+                                        state = state,
+                                        vm = vm,
+                                        onPickLessonImages = {
+                                            playLearnImagesPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                                        },
+                                        onPickLessonPdf = {
+                                            playLearnPdfPicker.launch(arrayOf("application/pdf"))
+                                        }
+                                    )
+                                }
                                 composable("friends") { FriendsScreen(state, vm) }
-                                composable("challenges") { ChallengesScreen(state, vm) { navController.navigate(it) } }
+                                composable("private_chat") {
+                                    PrivateChatScreen(
+                                        state = state,
+                                        vm = vm,
+                                        onBack = {
+                                            vm.closeDirectChat()
+                                            navController.popBackStack()
+                                        },
+                                        onPickChatPhoto = {
+                                            directChatPhotoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                                        },
+                                        onRequestMicForCall = {
+                                            privateCallMicLauncher.launch(Manifest.permission.RECORD_AUDIO)
+                                        }
+                                    )
+                                }
+                                composable("challenges") {
+                                    ChallengesScreen(state, vm) { navController.navigate(it) { launchSingleTop = true } }
+                                }
                                 composable("challenge_waiting") { ChallengeWaitingScreen(state) { navController.popBackStack() } }
                                 composable("leaderboard") { LeaderboardScreen(state, vm) }
                                 composable("profile") {
@@ -261,7 +358,15 @@ class MainActivity : ComponentActivity() {
                                         state = state,
                                         vm = vm,
                                         onBack = { navController.popBackStack() },
-                                        onOpenAdmin = { navController.navigate("admin_studio") }
+                                        onOpenAdmin = { navController.navigate("admin_studio") { launchSingleTop = true } },
+                                        onOpenFounderCredits = { navController.navigate("founder_credits") { launchSingleTop = true } }
+                                    )
+                                }
+                                composable("founder_credits") {
+                                    FounderCreditsScreen(
+                                        language = state.language,
+                                        customLogoUri = state.customLogoUri,
+                                        onBack = { navController.popBackStack() }
                                     )
                                 }
                                 composable("admin_studio") {
@@ -283,7 +388,7 @@ class MainActivity : ComponentActivity() {
                                         state = state,
                                         vm = vm,
                                         onBack = { navController.popBackStack() },
-                                        onNext = { navController.navigate("difficulty_setup") }
+                                        onNext = { navController.navigate("difficulty_setup") { launchSingleTop = true } }
                                     )
                                 }
                                 composable("difficulty_setup") {
@@ -308,7 +413,7 @@ class MainActivity : ComponentActivity() {
                                                     allowSpectators = r.allowSpectators
                                                 )
                                             }
-                                            navController.navigate("category_select")
+                                            navController.navigate("category_select") { launchSingleTop = true }
                                         }
                                     )
                                 }
@@ -328,18 +433,14 @@ class MainActivity : ComponentActivity() {
                                                 launchSingleTop = true
                                             }
                                         },
-                                        onBackHome = {
-                                            navController.navigate("home") {
-                                                popUpTo(0) { inclusive = true }
-                                            }
-                                        }
+                                        onBackHome = { navigateTopLevel("home") }
                                     )
                                 }
                             }
                         }
                     }
 
-                    // Optional In-App OTA Update Modal (when Admin publishes an OPTIONAL update)
+                    // Optional In-App OTA Update Modal
                     if (state.showOptionalUpdateDialog) {
                         val lang = state.language
                         ForceUpdateOverlay3D(
