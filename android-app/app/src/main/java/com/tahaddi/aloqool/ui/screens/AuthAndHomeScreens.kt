@@ -225,6 +225,7 @@ fun HomeScreen(
 
     Scaffold(
         containerColor = Color.Transparent,
+        contentColor = MaterialTheme.colorScheme.onBackground,
         topBar = {
             TopAppBar(
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
@@ -590,17 +591,7 @@ fun ArenaActionCard(
 
 @Composable
 fun PlayerAvatar(photoUrl: String?, name: String, size: Int = 48) {
-    if (!photoUrl.isNullOrBlank()) {
-        AsyncImage(
-            model = photoUrl,
-            contentDescription = name,
-            contentScale = ContentScale.Crop,
-            modifier = Modifier
-                .size(size.dp)
-                .clip(CircleShape)
-                .border(2.dp, RoyalGold, CircleShape)
-        )
-    } else {
+    val letterFallback: @Composable () -> Unit = {
         Box(
             modifier = Modifier
                 .size(size.dp)
@@ -616,5 +607,19 @@ fun PlayerAvatar(photoUrl: String?, name: String, size: Int = 48) {
                 color = Color.White
             )
         }
+    }
+    if (!photoUrl.isNullOrBlank()) {
+        SmartImage(
+            source = photoUrl,
+            contentDescription = name,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier
+                .size(size.dp)
+                .clip(CircleShape)
+                .border(2.dp, RoyalGold, CircleShape),
+            fallback = letterFallback
+        )
+    } else {
+        letterFallback()
     }
 }

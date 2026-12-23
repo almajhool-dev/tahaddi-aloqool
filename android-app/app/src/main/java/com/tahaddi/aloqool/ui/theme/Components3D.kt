@@ -1,7 +1,10 @@
 package com.tahaddi.aloqool.ui.theme
 
 import android.content.Intent
+import android.graphics.BitmapFactory
 import android.net.Uri
+import android.util.Base64
+import android.util.LruCache
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
@@ -20,9 +23,7 @@ import androidx.compose.material.icons.filled.SystemUpdate
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -30,6 +31,8 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -41,13 +44,76 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.tahaddi.aloqool.R
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
 
 /**
- * 60fps Hardware-Accelerated Live Animated Background + Custom Admin Image Background.
- * Controlled in real time by pendragonartoriasama@gmail.com from In-App Admin Studio.
+ * High-speed LRU-cached image decoder supporting BOTH `data:image/...;base64,...` data URIs
+ * (which Coil AsyncImage does NOT decode natively) AND standard `https://` URLs.
+ */
+object SmartImageCache {
+    private val cache = LruCache<String, ImageBitmap>(48)
+
+    fun keyFor(source: String): String = "${source.length}_${source.hashCode()}_${source.takeLast(16)}"
+
+    fun get(source: String): ImageBitmap? = cache.get(keyFor(source))
+
+    fun put(source: String, bitmap: ImageBitmap) {
+        cache.put(keyFor(source), bitmap)
+    }
+}
+
+@Composable
+fun SmartImage(
+    source: String,
+    contentDescription: String?,
+    modifier: Modifier = Modifier,
+    contentScale: ContentScale = ContentScale.Crop,
+    fallback: @Composable () -> Unit = {}
+) {
+    if (source.startsWith("data:image", ignoreCase = true)) {
+        val cached = remember(source) { SmartImageCache.get(source) }
+        val decoded by produceState<ImageBitmap?>(initialValue = cached, key1 = source) {
+            if (value == null) {
+                value = withContext(Dispatchers.Default) {
+                    runCatching {
+                        val commaIdx = source.indexOf(',')
+                        if (commaIdx <= 0) return@runCatching null
+                        val raw = Base64.decode(source.substring(commaIdx + 1), Base64.DEFAULT)
+                        val bmp = BitmapFactory.decodeByteArray(raw, 0, raw.size) ?: return@runCatching null
+                        val img = bmp.asImageBitmap()
+                        SmartImageCache.put(source, img)
+                        img
+                    }.getOrNull()
+                }
+            }
+        }
+        if (decoded != null) {
+            Image(
+                bitmap = decoded!!,
+                contentDescription = contentDescription,
+                contentScale = contentScale,
+                modifier = modifier
+            )
+        } else {
+            fallback()
+        }
+    } else {
+        AsyncImage(
+            model = source,
+            contentDescription = contentDescription,
+            contentScale = contentScale,
+            modifier = modifier
+        )
+    }
+}
+
+/**
+ * Smooth Hardware-Accelerated Background + Custom Admin Image Background.
+ * Static gradient mode uses 0% continuous CPU/GPU for ultra-fast battery-friendly scrolling.
  */
 @Composable
 fun AnimatedGameBackground(
@@ -59,11 +125,23 @@ fun AnimatedGameBackground(
     val primary = MaterialTheme.colorScheme.primary
     val secondary = MaterialTheme.colorScheme.secondary
 
-    Box(modifier = modifier.fillMaxSize().background(bgBase)) {
-        // Optional Admin-uploaded Custom Background Image
+    Box(
+        modifier = modifier
+            .fillMaxSize()
+            .background(
+                Brush.verticalGradient(
+                    listOf(
+                        bgBase,
+                        MaterialTheme.colorScheme.surface.copy(alpha = 0.85f),
+                        bgBase
+                    )
+                )
+            )
+    ) {
+        // Optional Admin-uploaded Custom Background Image (supports Base64 & HTTPS!)
         if (!customBgUri.isNullOrBlank()) {
-            AsyncImage(
-                model = customBgUri,
+            SmartImage(
+                source = customBgUri,
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize()
@@ -318,24 +396,28 @@ fun AppLogo3D(size: Dp = 116.dp, customLogoUri: String? = null) {
     Box(
         modifier = Modifier
             .size(size)
-            .shadow(20.dp, CircleShape, ambientColor = RoyalGold, spotColor = RoyalGold)
+            .shadow(16.dp, CircleShape, ambientColor = RoyalGold, spotColor = RoyalGold)
             .clip(CircleShape)
             .border(3.dp, Brush.linearGradient(listOf(RoyalGoldLight, RoyalGold, Color(0xFFB45309))), CircleShape)
     ) {
-        if (!customLogoUri.isNullOrBlank()) {
-            AsyncImage(
-                model = customLogoUri,
-                contentDescription = "تحدّي العقول",
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize()
-            )
-        } else {
+        val defaultLogo: @Composable () -> Unit = {
             Image(
                 painter = painterResource(id = R.drawable.app_logo_3d),
                 contentDescription = "تحدّي العقول",
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize()
             )
+        }
+        if (!customLogoUri.isNullOrBlank()) {
+            SmartImage(
+                source = customLogoUri,
+                contentDescription = "تحدّي العقول",
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize(),
+                fallback = defaultLogo
+            )
+        } else {
+            defaultLogo()
         }
     }
 }

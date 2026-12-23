@@ -157,6 +157,7 @@ class MainActivity : ComponentActivity() {
 
                     Scaffold(
                         containerColor = Color.Transparent,
+                        contentColor = MaterialTheme.colorScheme.onBackground,
                         snackbarHost = { SnackbarHost(snackbarHostState) },
                         bottomBar = {
                             if (showBottomBar) {
@@ -287,6 +288,14 @@ class MainActivity : ComponentActivity() {
                                 }
                             }
                         }
+                    }
+
+                    state.inspectedPlayer?.let { player ->
+                        PublicPlayerProfileDialog(
+                            player = player,
+                            language = state.language,
+                            onDismiss = { vm.dismissInspectedPlayer() }
+                        )
                     }
                 }
             }

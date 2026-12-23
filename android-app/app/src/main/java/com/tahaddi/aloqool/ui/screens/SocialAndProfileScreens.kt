@@ -59,14 +59,20 @@ fun FriendsScreen(state: UiState, vm: GameViewModel) {
                 item {
                     Text(tr(lang, "نتائج البحث", "Search Results"), fontWeight = FontWeight.Bold, color = RoyalGold)
                 }
-                items(state.searchResults) { player ->
-                    Card(shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth()) {
+                items(state.searchResults, key = { it.id }) { player ->
+                    Card(
+                        shape = RoundedCornerShape(16.dp),
+                        modifier = Modifier.fillMaxWidth().clickable { vm.inspectPlayer(player.id) }
+                    ) {
                         Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
                             PlayerAvatar(player.photoUrl, player.displayName, 44)
                             Spacer(Modifier.width(12.dp))
                             Column(Modifier.weight(1f)) {
                                 Text(player.displayName, fontWeight = FontWeight.Bold)
                                 Text("@${player.username ?: "..."} • Lv.${player.level}", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                if (player.bio.isNotBlank()) {
+                                    Text(player.bio, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+                                }
                             }
                             Button(onClick = { vm.sendFriendRequest(player.id) }) {
                                 Text(tr(lang, "إضافة", "Add"))
@@ -80,14 +86,17 @@ fun FriendsScreen(state: UiState, vm: GameViewModel) {
                 item {
                     Text(tr(lang, "طلبات صداقة واردة", "Incoming Friend Requests"), fontWeight = FontWeight.Bold, color = RoyalEmerald)
                 }
-                items(state.friendsPayload.incomingRequests) { req ->
-                    Card(shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth()) {
+                items(state.friendsPayload.incomingRequests, key = { it.friendshipId }) { req ->
+                    Card(
+                        shape = RoundedCornerShape(16.dp),
+                        modifier = Modifier.fillMaxWidth().clickable { vm.inspectPlayer(req.userId) }
+                    ) {
                         Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
                             PlayerAvatar(req.photoUrl, req.displayName, 42)
                             Spacer(Modifier.width(10.dp))
                             Column(Modifier.weight(1f)) {
                                 Text(req.displayName, fontWeight = FontWeight.Bold)
-                                Text("Lv.${req.level}", fontSize = 12.sp, color = RoyalGold)
+                                Text("@${req.username ?: "..."} • Lv.${req.level}", fontSize = 12.sp, color = RoyalGold)
                             }
                             IconButton(onClick = { vm.acceptFriend(req.friendshipId) }) {
                                 Icon(Icons.Default.CheckCircle, contentDescription = null, tint = RoyalEmerald)
@@ -117,8 +126,11 @@ fun FriendsScreen(state: UiState, vm: GameViewModel) {
                     )
                 }
             } else {
-                items(state.friendsPayload.friends) { friend ->
-                    Card(shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth()) {
+                items(state.friendsPayload.friends, key = { it.id }) { friend ->
+                    Card(
+                        shape = RoundedCornerShape(18.dp),
+                        modifier = Modifier.fillMaxWidth().clickable { vm.inspectPlayer(friend.id) }
+                    ) {
                         Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
                             PlayerAvatar(friend.photoUrl, friend.displayName, 48)
                             Spacer(Modifier.width(12.dp))
@@ -129,6 +141,9 @@ fun FriendsScreen(state: UiState, vm: GameViewModel) {
                                     fontSize = 12.sp,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
+                                if (friend.bio.isNotBlank()) {
+                                    Text(friend.bio, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+                                }
                             }
                             Button(
                                 onClick = { vm.startChallengeFlow(friend) },
@@ -319,9 +334,29 @@ fun ProfileScreen(state: UiState, vm: GameViewModel, onPickAvatar: () -> Unit) {
                     }
                     Spacer(Modifier.height(10.dp))
                     Text(user.displayName, fontWeight = FontWeight.ExtraBold, fontSize = 22.sp)
-                    Text("@${user.username ?: "..."} • ${user.email ?: ""}", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text("@${user.username ?: "..."}", fontSize = 13.sp, color = RoyalGold, fontWeight = FontWeight.Bold)
+                    if (!user.email.isNullOrBlank()) {
+                        Surface(
+                            shape = RoundedCornerShape(10.dp),
+                            color = MaterialTheme.colorScheme.surface.copy(alpha = 0.7f),
+                            modifier = Modifier.padding(top = 6.dp)
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Icon(Icons.Default.Lock, contentDescription = null, tint = RoyalEmerald, modifier = Modifier.size(12.dp))
+                                Spacer(Modifier.width(4.dp))
+                                Text(
+                                    "${user.email} (${tr(lang, "خاص بك فقط", "Private — Only You")})",
+                                    fontSize = 11.sp,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                        }
+                    }
                     if (user.bio.isNotBlank()) {
-                        Text(user.bio, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 6.dp), fontSize = 14.sp)
+                        Text(user.bio, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 8.dp), fontSize = 14.sp)
                     }
                     Spacer(Modifier.height(12.dp))
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
@@ -377,14 +412,19 @@ fun ProfileScreen(state: UiState, vm: GameViewModel, onPickAvatar: () -> Unit) {
         }
 
         item {
-            Text(tr(lang, "الأوسمة والإنجازات", "Badges & Achievements"), fontWeight = FontWeight.ExtraBold, fontSize = 18.sp)
+            Text(
+                tr(lang, "الأوسمة والإنجازات", "Badges & Achievements"),
+                fontWeight = FontWeight.ExtraBold,
+                fontSize = 18.sp,
+                color = MaterialTheme.colorScheme.onBackground
+            )
             Spacer(Modifier.height(8.dp))
             LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                items(state.allBadges) { b ->
+                items(state.allBadges, key = { it.code }) { b ->
                     Card(
                         shape = RoundedCornerShape(16.dp),
                         colors = CardDefaults.cardColors(
-                            containerColor = if (b.unlocked) RoyalGold.copy(alpha = 0.16f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)
+                            containerColor = if (b.unlocked) RoyalGold.copy(alpha = 0.22f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.85f)
                         ),
                         modifier = Modifier.width(140.dp)
                     ) {
@@ -392,11 +432,18 @@ fun ProfileScreen(state: UiState, vm: GameViewModel, onPickAvatar: () -> Unit) {
                             Icon(
                                 if (b.unlocked) Icons.Default.WorkspacePremium else Icons.Default.Lock,
                                 contentDescription = null,
-                                tint = if (b.unlocked) RoyalGold else Color.Gray,
+                                tint = if (b.unlocked) RoyalGold else MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.size(30.dp)
                             )
                             Spacer(Modifier.height(6.dp))
-                            Text(if (lang == "en") b.nameEn else b.nameAr, fontWeight = FontWeight.Bold, fontSize = 13.sp, textAlign = TextAlign.Center, maxLines = 1)
+                            Text(
+                                if (lang == "en") b.nameEn else b.nameAr,
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 13.sp,
+                                textAlign = TextAlign.Center,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                maxLines = 1
+                            )
                             Text(b.tier, fontSize = 10.sp, color = RoyalGold)
                         }
                     }
@@ -405,9 +452,14 @@ fun ProfileScreen(state: UiState, vm: GameViewModel, onPickAvatar: () -> Unit) {
         }
 
         item {
-            Text(tr(lang, "سجل المباريات الأخيرة", "Recent Matches"), fontWeight = FontWeight.ExtraBold, fontSize = 18.sp)
+            Text(
+                tr(lang, "سجل المباريات الأخيرة", "Recent Matches"),
+                fontWeight = FontWeight.ExtraBold,
+                fontSize = 18.sp,
+                color = MaterialTheme.colorScheme.onBackground
+            )
         }
-        items(state.matchHistory) { m ->
+        items(state.matchHistory, key = { it.matchId }) { m ->
             Card(shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth()) {
                 Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
                     Box(
@@ -445,6 +497,49 @@ private fun StatBadge(label: String, value: String, color: Color) {
 }
 
 @Composable
+fun PublicPlayerProfileDialog(
+    player: com.tahaddi.aloqool.data.model.PlayerSummary,
+    language: String,
+    onDismiss: () -> Unit
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        confirmButton = {
+            TextButton(onClick = onDismiss) {
+                Text(tr(language, "إغلاق", "Close"), fontWeight = FontWeight.Bold, color = RoyalGold)
+            }
+        },
+        text = {
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                PlayerAvatar(player.photoUrl, player.displayName, 84)
+                Spacer(Modifier.height(10.dp))
+                Text(player.displayName, fontWeight = FontWeight.ExtraBold, fontSize = 20.sp)
+                Text("@${player.username ?: "..."}", fontSize = 13.sp, color = RoyalGold, fontWeight = FontWeight.Bold)
+                if (player.bio.isNotBlank()) {
+                    Spacer(Modifier.height(8.dp))
+                    Text(
+                        player.bio,
+                        textAlign = TextAlign.Center,
+                        fontSize = 13.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                Spacer(Modifier.height(14.dp))
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+                    StatBadge(tr(language, "المستوى", "Level"), "Lv.${player.level}", RoyalGold)
+                    StatBadge(tr(language, "فوز", "Wins"), "${player.wins}", RoyalEmerald)
+                    StatBadge(tr(language, "خسارة", "Losses"), "${player.losses}", RoyalCrimson)
+                    StatBadge(tr(language, "النقاط", "Score"), "${player.rankScore}", RoyalBlue)
+                }
+            }
+        }
+    )
+}
+
+@Composable
 fun LeaderboardScreen(state: UiState, vm: GameViewModel) {
     val lang = state.language
     LaunchedEffect(Unit) { vm.refreshLeaderboard(state.leaderboardScope) }
@@ -459,24 +554,26 @@ fun LeaderboardScreen(state: UiState, vm: GameViewModel) {
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             FilterChip(
                 selected = state.leaderboardScope == "global",
-                onClick = { vm.refreshLeaderboard("global") },
+                onClick = { vm.refreshLeaderboard("global", force = true) },
                 label = { Text(tr(lang, "الترتيب العالمي", "Global")) }
             )
             FilterChip(
                 selected = state.leaderboardScope == "friends",
-                onClick = { vm.refreshLeaderboard("friends") },
+                onClick = { vm.refreshLeaderboard("friends", force = true) },
                 label = { Text(tr(lang, "بين الأصدقاء", "Friends")) }
             )
         }
         Spacer(Modifier.height(12.dp))
         LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            items(state.leaderboard) { entry ->
+            items(state.leaderboard, key = { it.userId }) { entry ->
                 Card(
                     shape = RoundedCornerShape(16.dp),
                     colors = CardDefaults.cardColors(
                         containerColor = if (entry.isCurrentUser) RoyalGold.copy(alpha = 0.2f) else MaterialTheme.colorScheme.surfaceVariant
                     ),
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable { vm.inspectPlayer(entry.userId) }
                 ) {
                     Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
                         Text(
@@ -495,7 +592,11 @@ fun LeaderboardScreen(state: UiState, vm: GameViewModel) {
                         Spacer(Modifier.width(10.dp))
                         Column(Modifier.weight(1f)) {
                             Text(entry.displayName, fontWeight = FontWeight.Bold)
-                            Text("Lv.${entry.level} • ${entry.wins}W / ${entry.losses}L", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(
+                                "@${entry.username ?: "..."} • Lv.${entry.level} • ${entry.wins}W / ${entry.losses}L",
+                                fontSize = 12.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
                         }
                         Text("${entry.rankScore}", fontWeight = FontWeight.ExtraBold, color = RoyalGold)
                     }

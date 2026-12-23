@@ -6,6 +6,7 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
 import android.util.Base64
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.firebase.firestore.ListenerRegistration
@@ -89,7 +90,8 @@ data class UiState(
     // In-App Admin Studio State (loaded strictly for pendragonartoriasama@gmail.com)
     val adminUsers: List<AdminUserItem> = emptyList(),
     val adminRooms: List<RoomDto> = emptyList(),
-    val adminQuestions: List<AdminQuestionItem> = emptyList()
+    val adminQuestions: List<AdminQuestionItem> = emptyList(),
+    val inspectedPlayer: PlayerSummary? = null
 ) {
     val isAdmin: Boolean
         get() = user?.email?.equals(FirebaseGameService.OWNER_ADMIN_EMAIL, ignoreCase = true) == true
@@ -98,7 +100,7 @@ data class UiState(
         get() = remoteConfig["uiTemplate"]?.takeIf { it.isNotBlank() } ?: "ROYAL_3D"
 
     val animatedBgStyle: String
-        get() = remoteConfig["animatedBg"]?.takeIf { it.isNotBlank() } ?: "ROYAL_AURORA"
+        get() = remoteConfig["animatedBg"]?.takeIf { it.isNotBlank() } ?: "NONE"
 
     val customAppTitle: String?
         get() = remoteConfig["appTitleAr"]?.takeIf { it.isNotBlank() }
@@ -324,20 +326,51 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    private var lastProfileRefreshMs = 0L
+    private var lastFriendsRefreshMs = 0L
+    private var lastLeaderboardRefreshMs = 0L
+
     fun refreshHomeData() {
-        refreshProfile()
+        refreshProfile(force = true)
         refreshCategories()
-        refreshFriends()
+        refreshFriends(force = true)
         refreshChallenges()
         refreshPublicRooms()
-        refreshLeaderboard(_state.value.leaderboardScope)
+        refreshLeaderboard(_state.value.leaderboardScope, force = true)
     }
 
-    fun refreshProfile() = launchSafe {
+    fun refreshProfile(force: Boolean = false) = launchSafe {
+        val now = System.currentTimeMillis()
+        if (!force && _state.value.user != null && now - lastProfileRefreshMs < 6000L) return@launchSafe
+        lastProfileRefreshMs = now
         val user = firebase.fetchMe()
         val badges = firebase.getBadges(user)
         val history = runCatching { firebase.getMatchHistory() }.getOrDefault(emptyList())
         _state.update { it.copy(user = user, allBadges = badges, matchHistory = history) }
+    }
+
+    fun inspectPlayer(userId: String) = launchSafe {
+        val fresh = firebase.getPublicPlayerProfile(userId) ?: return@launchSafe
+        _state.update { it.copy(inspectedPlayer = fresh) }
+    }
+
+    fun dismissInspectedPlayer() {
+        _state.update { it.copy(inspectedPlayer = null) }
+    }
+
+    private suspend fun syncUpdatedProfileToActiveRoom(user: UserProfile) {
+        val roomId = _state.value.activeRoom?.id ?: return
+        if (_state.value.isSpectating) return
+        runCatching {
+            firebase.updateRoomMemberFlag(roomId, user.id) {
+                it.copy(
+                    displayName = user.displayName,
+                    username = user.username,
+                    photoUrl = user.photoUrl,
+                    level = user.level
+                )
+            }
+        }
     }
 
     fun saveProfile(displayName: String, username: String, bio: String, navigateHomeAfter: Boolean = false) {
@@ -346,11 +379,14 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             runCatching {
                 firebase.updateProfile(displayName = displayName, username = username, bio = bio)
             }.onSuccess { user ->
+                syncUpdatedProfileToActiveRoom(user)
+                lastLeaderboardRefreshMs = 0L
+                lastFriendsRefreshMs = 0L
                 _state.update {
                     it.copy(
                         loading = false,
                         user = user,
-                        info = if (it.language == "en") "Profile saved" else "تم حفظ الملف الشخصي بنجاح",
+                        info = if (it.language == "en") "Profile updated for everyone!" else "تم حفظ التعديلات وظهورها لجميع اللاعبين!",
                         navigationTrigger = if (navigateHomeAfter) "home" else null
                     )
                 }
@@ -364,20 +400,31 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             _state.update { it.copy(loading = true, error = null) }
             runCatching {
-                val dataUri = withContext(Dispatchers.IO) {
+                val (dataUri, bmpScaled) = withContext(Dispatchers.IO) {
                     val stream = getApplication<Application>().contentResolver.openInputStream(uri)
                         ?: throw IllegalStateException("تعذّر قراءة الصورة")
                     val bmp = BitmapFactory.decodeStream(stream)
+                        ?: throw IllegalStateException("صيغة الصورة غير مدعومة")
                     stream.close()
-                    val scaled = Bitmap.createScaledBitmap(bmp, 180, 180, true)
+                    // Center-crop square for sharp circular avatar
+                    val side = minOf(bmp.width, bmp.height)
+                    val x = (bmp.width - side) / 2
+                    val y = (bmp.height - side) / 2
+                    val square = Bitmap.createBitmap(bmp, x, y, side, side)
+                    val scaled = Bitmap.createScaledBitmap(square, 220, 220, true)
                     val out = ByteArrayOutputStream()
-                    scaled.compress(Bitmap.CompressFormat.JPEG, 78, out)
-                    "data:image/jpeg;base64," + Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP)
+                    scaled.compress(Bitmap.CompressFormat.JPEG, 82, out)
+                    val encoded = "data:image/jpeg;base64," + Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP)
+                    encoded to scaled
                 }
+                com.tahaddi.aloqool.ui.theme.SmartImageCache.put(dataUri, bmpScaled.asImageBitmap())
                 firebase.updateProfile(photoDataUri = dataUri)
             }.onSuccess { user ->
+                syncUpdatedProfileToActiveRoom(user)
+                lastLeaderboardRefreshMs = 0L
+                lastFriendsRefreshMs = 0L
                 _state.update {
-                    it.copy(loading = false, user = user, info = if (it.language == "en") "Avatar updated" else "تم تحديث صورتك الشخصية")
+                    it.copy(loading = false, user = user, info = if (it.language == "en") "Avatar updated for everyone!" else "تم تحديث صورتك الشخصية وظهورها للجميع!")
                 }
             }.onFailure { err ->
                 _state.update { it.copy(loading = false, error = err.message) }
@@ -420,7 +467,10 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         _state.update { it.copy(searchResults = list) }
     }
 
-    fun refreshFriends() = launchSafe {
+    fun refreshFriends(force: Boolean = false) = launchSafe {
+        val now = System.currentTimeMillis()
+        if (!force && _state.value.friendsPayload.friends.isNotEmpty() && now - lastFriendsRefreshMs < 6000L) return@launchSafe
+        lastFriendsRefreshMs = now
         val payload = firebase.getFriends()
         _state.update { it.copy(friendsPayload = payload) }
     }
@@ -867,7 +917,12 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         _state.update { it.copy(publicRooms = pub, spectatableRooms = spec) }
     }
 
-    fun refreshLeaderboard(scope: String) = launchSafe {
+    fun refreshLeaderboard(scope: String, force: Boolean = false) = launchSafe {
+        val now = System.currentTimeMillis()
+        if (!force && scope == _state.value.leaderboardScope && _state.value.leaderboard.isNotEmpty() && now - lastLeaderboardRefreshMs < 6000L) {
+            return@launchSafe
+        }
+        lastLeaderboardRefreshMs = now
         val list = firebase.getLeaderboard(scope)
         _state.update { it.copy(leaderboardScope = scope, leaderboard = list) }
     }

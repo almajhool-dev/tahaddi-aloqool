@@ -69,6 +69,11 @@ service cloud.firestore {
         && (request.resource.data.rankScore - resource.data.rankScore) <= 60
       );
       allow delete: if isAdmin();
+
+      // Strictly private user data (email) — visible ONLY to the owner and Admin!
+      match /private/{privDoc} {
+        allow read, write: if isOwner(uid) || isAdmin();
+      }
     }
 
     // Unique username reservation registry

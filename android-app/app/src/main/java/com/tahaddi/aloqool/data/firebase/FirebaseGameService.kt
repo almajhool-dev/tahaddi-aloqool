@@ -5,6 +5,7 @@ import android.content.Context
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.GoogleAuthProvider
 import com.google.firebase.auth.OAuthProvider
+import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.FirebaseFirestoreSettings
 import com.google.firebase.firestore.ListenerRegistration
@@ -133,10 +134,17 @@ class FirebaseGameService(
         val snap = ref.get().await()
         val now = nowIso()
 
+        // Store private email ONLY in owner-only /users/{uid}/private/account (never readable by other players!)
+        if (email.isNotBlank()) {
+            runCatching {
+                ref.collection("private").document("account")
+                    .set(mapOf("email" to email, "updatedAt" to now), SetOptions.merge()).await()
+            }
+        }
+
         if (!snap.exists()) {
             val data = hashMapOf<String, Any?>(
                 "uid" to uid,
-                "email" to email,
                 "displayName" to displayName,
                 "username" to null,
                 "photoUrl" to photoUrl,
@@ -167,7 +175,12 @@ class FirebaseGameService(
                 auth.signOut()
                 throw IllegalStateException(snap.getString("banReason")?.ifBlank { "هذا الحساب محظور من الإدارة" } ?: "الحساب محظور")
             }
-            ref.update("lastActiveAt", now).await()
+            val patch = mutableMapOf<String, Any>("lastActiveAt" to now)
+            // Automatically scrub legacy public email field if present so no other player can read it
+            if (snap.contains("email")) {
+                patch["email"] = FieldValue.delete()
+            }
+            ref.update(patch).await()
         }
         return fetchMe()
     }
@@ -185,6 +198,12 @@ class FirebaseGameService(
         return profile
     }
 
+    suspend fun getPublicPlayerProfile(userId: String): PlayerSummary? {
+        val snap = db.collection("users").document(userId).get().await()
+        if (!snap.exists() || snap.getBoolean("isBanned") == true) return null
+        return mapPlayerSummary(snap.id, snap.data ?: emptyMap())
+    }
+
     suspend fun updateProfile(
         displayName: String? = null,
         username: String? = null,
@@ -196,6 +215,7 @@ class FirebaseGameService(
         photoDataUri: String? = null
     ): UserProfile {
         val uid = currentUid() ?: throw IllegalStateException("Not signed in")
+        val userRef = db.collection("users").document(uid)
         val updates = mutableMapOf<String, Any>("updatedAt" to nowIso())
 
         if (!username.isNullOrBlank()) {
@@ -203,13 +223,20 @@ class FirebaseGameService(
             if (!Regex("^[a-z0-9_]{3,24}$").matches(clean)) {
                 throw IllegalArgumentException("اسم المستخدم يجب أن يكون 3-24 حرفاً إنجليزياً أو أرقاماً")
             }
-            val unameRef = db.collection("usernames").document(clean)
-            val existing = unameRef.get().await()
-            if (existing.exists() && existing.getString("uid") != uid) {
-                throw IllegalStateException("اسم المستخدم محجوز بالفعل، اختر اسماً آخر")
-            }
-            if (!existing.exists()) {
-                unameRef.set(mapOf("uid" to uid, "createdAt" to nowIso())).await()
+            val currentSnap = userRef.get().await()
+            val oldUsername = currentSnap.getString("username")?.trim()?.lowercase()
+            if (clean != oldUsername) {
+                val unameRef = db.collection("usernames").document(clean)
+                val existing = unameRef.get().await()
+                if (existing.exists() && existing.getString("uid") != uid) {
+                    throw IllegalStateException("اسم المستخدم محجوز بالفعل، اختر اسماً آخر")
+                }
+                if (!existing.exists()) {
+                    unameRef.set(mapOf("uid" to uid, "createdAt" to nowIso())).await()
+                }
+                if (!oldUsername.isNullOrBlank()) {
+                    runCatching { db.collection("usernames").document(oldUsername).delete().await() }
+                }
             }
             updates["username"] = clean
         }
@@ -222,7 +249,7 @@ class FirebaseGameService(
         soundEnabled?.let { updates["soundEnabled"] = it }
         photoDataUri?.let { updates["photoUrl"] = it }
 
-        db.collection("users").document(uid).update(updates).await()
+        userRef.update(updates).await()
         return fetchMe()
     }
 
@@ -1506,7 +1533,7 @@ class FirebaseGameService(
 
         return UserProfile(
             id = uid,
-            email = data["email"] as? String,
+            email = if (uid == currentUid()) auth.currentUser?.email else null,
             displayName = data["displayName"] as? String ?: "لاعب",
             username = data["username"] as? String,
             photoUrl = data["photoUrl"] as? String,

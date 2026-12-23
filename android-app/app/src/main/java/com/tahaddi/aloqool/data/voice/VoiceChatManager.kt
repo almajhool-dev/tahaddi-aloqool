@@ -48,7 +48,12 @@ class VoiceChatManager(
         PeerConnection.IceServer.builder("stun:stun1.l.google.com:19302").createIceServer(),
         PeerConnection.IceServer.builder("stun:stun2.l.google.com:19302").createIceServer(),
         PeerConnection.IceServer.builder("stun:stun3.l.google.com:19302").createIceServer(),
-        PeerConnection.IceServer.builder("stun:stun.cloudflare.com:3478").createIceServer()
+        PeerConnection.IceServer.builder("stun:stun4.l.google.com:19302").createIceServer(),
+        PeerConnection.IceServer.builder("stun:stun.cloudflare.com:3478").createIceServer(),
+        PeerConnection.IceServer.builder("stun:global.stun.twilio.com:3478").createIceServer(),
+        PeerConnection.IceServer.builder("stun:stun.nextcloud.com:443").createIceServer(),
+        PeerConnection.IceServer.builder("stun:stun.sipnet.net:3478").createIceServer(),
+        PeerConnection.IceServer.builder("stun:stun.ekiga.net:3478").createIceServer()
     )
 
     private val peers = ConcurrentHashMap<String, PeerConnection>()
