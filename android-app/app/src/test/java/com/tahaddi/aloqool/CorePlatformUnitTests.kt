@@ -194,15 +194,18 @@ class CorePlatformUnitTests {
     }
 
     @Test
-    fun builtInVisualTemplateLibraryHas10CategoriesAndUniqueIds() {
-        val items = com.tahaddi.aloqool.ui.theme.buildAllBuiltInTemplateItems()
+    fun builtInVisualTemplateLibraryHas13CategoriesAndUniqueIds() {
+        val items = com.tahaddi.aloqool.ui.theme.BuiltInTemplatesCache.all
         assertEquals(DesignStudioCatalog.realBuiltInTemplateCount(), items.size)
-        assertTrue("Expected >= 80 distinct built-in templates, got ${items.size}", items.size >= 80)
+        assertTrue("Expected >= 500 distinct built-in templates, got ${items.size}", items.size >= 500)
         assertEquals(items.size, items.map { it.id }.distinct().size)
-        val cats = items.map { it.category }.toSet()
-        for (req in listOf("BG", "LOGO", "BUTTON", "PROFILE", "LOGIN", "HOME", "QUESTION", "RESULT", "ROOM", "TRANSITION")) {
-            assertTrue("Missing category $req", cats.contains(req))
+        val cats = items.groupingBy { it.category }.eachCount()
+        for (req in listOf("BG", "LOGO", "BUTTON", "SETTINGS", "PROFILE", "LOGIN", "HOME", "QUESTION", "RESULT", "ROOM", "TRANSITION", "PALETTE", "FONT")) {
+            assertTrue("Missing category $req", (cats[req] ?: 0) > 0)
         }
+        assertTrue("Expected BUTTON >= 60, got ${cats["BUTTON"]}", (cats["BUTTON"] ?: 0) >= 60)
+        assertTrue("Expected SETTINGS >= 60, got ${cats["SETTINGS"]}", (cats["SETTINGS"] ?: 0) >= 60)
+        assertEquals(8, DesignStudioCatalog.launcherIcons.size)
     }
 
     @Test

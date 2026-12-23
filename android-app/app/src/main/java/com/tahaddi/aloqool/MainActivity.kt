@@ -3,11 +3,14 @@ package com.tahaddi.aloqool
 import android.Manifest
 import android.os.Build
 import android.os.Bundle
+import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -41,6 +44,8 @@ import com.tahaddi.aloqool.ui.theme.*
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        @Suppress("DEPRECATION")
+        window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
         NotificationHelper.ensureChannel(this)
         val tamperViolation = SecurityGuard.verifyIntegrity(this)
         val initialDeepLink = intent?.data
@@ -48,22 +53,28 @@ class MainActivity : ComponentActivity() {
         setContent {
             val vm: GameViewModel = viewModel()
             val state by vm.state.collectAsState()
+            val designConfig = remember(state.remoteConfig) { state.designConfig }
             val navController = rememberNavController()
             val snackbarHostState = remember { SnackbarHostState() }
-            var lastTabNavMs by remember { mutableLongStateOf(0L) }
 
             /**
-             * Root-cause Navigation Fix:
-             * 1-tap direct switching to ANY main section from ANY nested screen!
-             * Uses popUpTo("home") with saveState/restoreState + launchSingleTop + 320ms debounce,
-             * eliminating multi-Back loops forever while preserving scroll/form state per section.
+             * Zero-lag direct navigation:
+             * - No artificial 280ms lockout blocking fast taps.
+             * - Jumping to "home" pops directly to the existing Home entry in O(1) without saveState stalls.
+             * - Other primary tabs switch instantaneously with singleTop and lightweight state preservation.
              */
             fun navigateTopLevel(dest: String) {
-                val now = System.currentTimeMillis()
-                if (now - lastTabNavMs < 280L) return
                 val cur = navController.currentDestination?.route
                 if (cur == dest) return
-                lastTabNavMs = now
+                if (dest == "home") {
+                    if (!navController.popBackStack("home", inclusive = false)) {
+                        navController.navigate("home") {
+                            popUpTo(0) { inclusive = true }
+                            launchSingleTop = true
+                        }
+                    }
+                    return
+                }
                 navController.navigate(dest) {
                     popUpTo("home") {
                         saveState = true
@@ -71,6 +82,15 @@ class MainActivity : ComponentActivity() {
                     }
                     launchSingleTop = true
                     restoreState = true
+                }
+            }
+
+            fun safeBack() {
+                val cur = navController.currentDestination?.route
+                if (cur !in setOf("home", "login", "splash")) {
+                    if (!navController.popBackStack()) {
+                        navigateTopLevel("home")
+                    }
                 }
             }
 
@@ -207,7 +227,7 @@ class MainActivity : ComponentActivity() {
             TahaddiTheme(
                 darkTheme = state.isDarkTheme,
                 language = state.language,
-                designConfig = state.designConfig
+                designConfig = designConfig
             ) {
                 val ota = state.otaConfig
                 if (state.forceUpdateRequired) {
@@ -249,7 +269,7 @@ class MainActivity : ComponentActivity() {
                         bottomBar = {
                             if (showBottomBar) {
                                 val lang = state.language
-                                val isIos = state.designConfig.isIosMode
+                                val isIos = designConfig.isIosMode
                                 NavigationBar(
                                     containerColor = MaterialTheme.colorScheme.surface.copy(alpha = if (isIos) 0.90f else 0.96f),
                                     tonalElevation = if (isIos) 0.dp else 4.dp
@@ -278,36 +298,39 @@ class MainActivity : ComponentActivity() {
                                 .fillMaxSize()
                                 .padding(innerPadding)
                         ) {
-                            val trStyle = state.designConfig.transitionStyle
-                            val enterMs = when (trStyle) {
-                                "INSTANT_FAST" -> 0
-                                "IOS_SPRING" -> 190
-                                "CROSSFADE_PURE" -> 130
-                                else -> 150
-                            }
+                            val trStyle = designConfig.transitionStyle
                             NavHost(
                                 navController = navController,
                                 startDestination = "splash",
                                 enterTransition = {
                                     when (trStyle) {
-                                        "INSTANT_FAST" -> fadeIn(tween(1))
-                                        "CROSSFADE_PURE" -> fadeIn(tween(enterMs))
-                                        "ZOOM_FADE" -> fadeIn(tween(160)) + androidx.compose.animation.scaleIn(tween(160), initialScale = 0.94f)
-                                        "VERTICAL_RISE" -> fadeIn(tween(150)) + androidx.compose.animation.slideInVertically(tween(170)) { it / 10 }
-                                        else -> fadeIn(animationSpec = tween(enterMs, easing = FastOutSlowInEasing)) +
-                                            slideInHorizontally(animationSpec = tween(enterMs + 20, easing = FastOutSlowInEasing)) { it / 12 }
+                                        "INSTANT_FAST" -> EnterTransition.None
+                                        "IOS_SPRING" -> fadeIn(tween(140, easing = FastOutSlowInEasing)) +
+                                            slideInHorizontally(tween(150, easing = FastOutSlowInEasing)) { it / 14 }
+                                        "ZOOM_FADE" -> fadeIn(tween(120)) + androidx.compose.animation.scaleIn(tween(120), initialScale = 0.96f)
+                                        "VERTICAL_RISE" -> fadeIn(tween(110)) + androidx.compose.animation.slideInVertically(tween(120)) { it / 14 }
+                                        else -> fadeIn(animationSpec = tween(90, easing = FastOutSlowInEasing))
                                     }
                                 },
                                 exitTransition = {
-                                    fadeOut(animationSpec = tween(if (trStyle == "INSTANT_FAST") 1 else 110))
+                                    if (trStyle == "INSTANT_FAST") ExitTransition.None
+                                    else fadeOut(animationSpec = tween(75))
                                 },
                                 popEnterTransition = {
-                                    fadeIn(animationSpec = tween(if (trStyle == "INSTANT_FAST") 1 else 140, easing = FastOutSlowInEasing)) +
-                                        slideInHorizontally(animationSpec = tween(if (trStyle == "INSTANT_FAST") 1 else 160, easing = FastOutSlowInEasing)) { -it / 14 }
+                                    when (trStyle) {
+                                        "INSTANT_FAST" -> EnterTransition.None
+                                        "IOS_SPRING" -> fadeIn(tween(120, easing = FastOutSlowInEasing)) +
+                                            slideInHorizontally(tween(130, easing = FastOutSlowInEasing)) { -it / 16 }
+                                        else -> fadeIn(animationSpec = tween(90, easing = FastOutSlowInEasing))
+                                    }
                                 },
                                 popExitTransition = {
-                                    fadeOut(animationSpec = tween(if (trStyle == "INSTANT_FAST") 1 else 110)) +
-                                        slideOutHorizontally(animationSpec = tween(if (trStyle == "INSTANT_FAST") 1 else 140)) { it / 14 }
+                                    when (trStyle) {
+                                        "INSTANT_FAST" -> ExitTransition.None
+                                        "IOS_SPRING" -> fadeOut(tween(90)) +
+                                            slideOutHorizontally(tween(120)) { it / 16 }
+                                        else -> fadeOut(animationSpec = tween(75))
+                                    }
                                 }
                             ) {
                                 composable("splash") {
@@ -320,7 +343,7 @@ class MainActivity : ComponentActivity() {
                                 }
                                 composable("local_duel") {
                                     LocalDuelScreen(state.language, vm) {
-                                        navController.popBackStack()
+                                        safeBack()
                                     }
                                 }
                                 composable("profile_setup") { ProfileSetupScreen(state, vm) }
@@ -352,7 +375,7 @@ class MainActivity : ComponentActivity() {
                                         vm = vm,
                                         onBack = {
                                             vm.closeDirectChat()
-                                            navController.popBackStack()
+                                            safeBack()
                                         },
                                         onPickChatPhoto = {
                                             directChatPhotoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
@@ -365,7 +388,7 @@ class MainActivity : ComponentActivity() {
                                 composable("challenges") {
                                     ChallengesScreen(state, vm) { navController.navigate(it) { launchSingleTop = true } }
                                 }
-                                composable("challenge_waiting") { ChallengeWaitingScreen(state) { navController.popBackStack() } }
+                                composable("challenge_waiting") { ChallengeWaitingScreen(state) { safeBack() } }
                                 composable("leaderboard") { LeaderboardScreen(state, vm) }
                                 composable("profile") {
                                     ProfileScreen(state, vm) {
@@ -376,7 +399,7 @@ class MainActivity : ComponentActivity() {
                                     SettingsScreen(
                                         state = state,
                                         vm = vm,
-                                        onBack = { navController.popBackStack() },
+                                        onBack = { safeBack() },
                                         onOpenAdmin = { navController.navigate("admin_studio") { launchSingleTop = true } },
                                         onOpenFounderCredits = { navController.navigate("founder_credits") { launchSingleTop = true } }
                                     )
@@ -385,14 +408,14 @@ class MainActivity : ComponentActivity() {
                                     FounderCreditsScreen(
                                         language = state.language,
                                         customLogoUri = state.customLogoUri,
-                                        onBack = { navController.popBackStack() }
+                                        onBack = { safeBack() }
                                     )
                                 }
                                 composable("admin_studio") {
                                     AdminStudioScreen(
                                         state = state,
                                         vm = vm,
-                                        onBack = { navController.popBackStack() },
+                                        onBack = { safeBack() },
                                         onPickHeroLogoForCrop = {
                                             adminLogoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
                                         },
@@ -404,17 +427,17 @@ class MainActivity : ComponentActivity() {
                                         }
                                     )
                                 }
-                                composable("rooms_browser") { RoomsBrowserScreen(state, vm) { navController.popBackStack() } }
+                                composable("rooms_browser") { RoomsBrowserScreen(state, vm) { safeBack() } }
                                 composable("category_select") {
                                     CategorySelectionScreen(
                                         state = state,
                                         vm = vm,
-                                        onBack = { navController.popBackStack() },
+                                        onBack = { safeBack() },
                                         onNext = { navController.navigate("difficulty_setup") { launchSingleTop = true } }
                                     )
                                 }
                                 composable("difficulty_setup") {
-                                    DifficultySetupScreen(state, vm) { navController.popBackStack() }
+                                    DifficultySetupScreen(state, vm) { safeBack() }
                                 }
                                 composable("room_lobby") {
                                     RoomLobbyScreen(

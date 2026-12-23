@@ -84,89 +84,98 @@ fun PrivateChatScreen(
         }
     }
 
-    Scaffold(
-        containerColor = Color.Transparent,
-        contentColor = MaterialTheme.colorScheme.onBackground,
-        topBar = {
-            TopAppBar(
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.92f)),
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "رجوع")
-                    }
-                },
-                title = {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        PlayerAvatar(peer.photoUrl, peer.displayName, 36)
-                        Spacer(Modifier.width(10.dp))
-                        Column {
-                            Text(peer.displayName, fontWeight = FontWeight.ExtraBold, fontSize = 15.sp, maxLines = 1)
-                            Text("@${peer.username ?: "..."} • Lv.${peer.level}", fontSize = 11.sp, color = RoyalGold)
-                        }
-                    }
-                },
-                actions = {
-                    // Dedicated 1-on-1 Private Voice Call Button (WebRTC)
-                    IconButton(
-                        onClick = {
-                            if (inVoice) vm.endPrivateVoiceCall()
-                            else onRequestMicForCall()
-                        }
-                    ) {
-                        Icon(
-                            if (inVoice) Icons.Default.CallEnd else Icons.Default.Call,
-                            contentDescription = "مكالمة صوتية",
-                            tint = if (inVoice) RoyalCrimson else RoyalEmerald
-                        )
-                    }
-                    IconButton(onClick = { vm.startChallengeFlow(peer) }) {
-                        Icon(Icons.Default.FlashOn, contentDescription = "تحدي", tint = RoyalGold)
-                    }
-                }
-            )
+    val listState = androidx.compose.foundation.lazy.rememberLazyListState()
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    val imeBottom = WindowInsets.ime.getBottom(density)
+    val imeVisible = imeBottom > 0
+
+    LaunchedEffect(state.directMessages.size, imeVisible) {
+        if (state.directMessages.isNotEmpty()) {
+            listState.animateScrollToItem(state.directMessages.lastIndex)
         }
-    ) { padding ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding)
+    }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .imePadding()
+    ) {
+        Surface(
+            color = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f),
+            tonalElevation = 2.dp,
+            modifier = Modifier.fillMaxWidth()
         ) {
-            // Active 1-on-1 Private Voice Call Banner
-            if (inVoice) {
-                Surface(
-                    color = RoyalEmerald.copy(alpha = 0.22f),
-                    border = BorderStroke(1.dp, RoyalEmerald),
-                    modifier = Modifier.fillMaxWidth()
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .statusBarsPadding()
+                    .padding(horizontal = 4.dp, vertical = 6.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                IconButton(onClick = onBack) {
+                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "رجوع")
+                }
+                PlayerAvatar(peer.photoUrl, peer.displayName, 38)
+                Spacer(Modifier.width(10.dp))
+                Column(Modifier.weight(1f)) {
+                    Text(peer.displayName, fontWeight = FontWeight.ExtraBold, fontSize = 15.sp, maxLines = 1)
+                    Text("\u200E@${peer.username ?: "..."} • Lv.${peer.level}", fontSize = 11.sp, color = RoyalGold)
+                }
+                IconButton(
+                    onClick = {
+                        if (inVoice) vm.endPrivateVoiceCall()
+                        else onRequestMicForCall()
+                    }
                 ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Icon(Icons.Default.GraphicEq, contentDescription = null, tint = RoyalEmerald)
-                        Spacer(Modifier.width(8.dp))
-                        Text("مكالمة صوتية خاصة نشطة مع ${peer.displayName}", fontWeight = FontWeight.Bold, fontSize = 12.sp, modifier = Modifier.weight(1f))
-                        IconButton(onClick = { vm.toggleSpeakerphone() }, modifier = Modifier.size(34.dp)) {
-                            Icon(if (speakerOn) Icons.Default.VolumeUp else Icons.Default.Hearing, contentDescription = null, tint = RoyalGold)
-                        }
-                        IconButton(onClick = { vm.toggleMicMute() }, modifier = Modifier.size(34.dp)) {
-                            Icon(if (micMuted) Icons.Default.MicOff else Icons.Default.Mic, contentDescription = null, tint = if (micMuted) RoyalCrimson else RoyalEmerald)
-                        }
-                        IconButton(onClick = { vm.endPrivateVoiceCall() }, modifier = Modifier.size(34.dp)) {
-                            Icon(Icons.Default.CallEnd, contentDescription = null, tint = RoyalCrimson)
-                        }
+                    Icon(
+                        if (inVoice) Icons.Default.CallEnd else Icons.Default.Call,
+                        contentDescription = "مكالمة صوتية",
+                        tint = if (inVoice) RoyalCrimson else RoyalEmerald
+                    )
+                }
+                IconButton(onClick = { vm.startChallengeFlow(peer) }) {
+                    Icon(Icons.Default.FlashOn, contentDescription = "تحدي", tint = RoyalGold)
+                }
+            }
+        }
+
+        // Active 1-on-1 Private Voice Call Banner
+        if (inVoice) {
+            Surface(
+                color = RoyalEmerald.copy(alpha = 0.22f),
+                border = BorderStroke(1.dp, RoyalEmerald),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(Icons.Default.GraphicEq, contentDescription = null, tint = RoyalEmerald)
+                    Spacer(Modifier.width(8.dp))
+                    Text("مكالمة صوتية خاصة نشطة مع ${peer.displayName}", fontWeight = FontWeight.Bold, fontSize = 12.sp, modifier = Modifier.weight(1f))
+                    IconButton(onClick = { vm.toggleSpeakerphone() }, modifier = Modifier.size(34.dp)) {
+                        Icon(if (speakerOn) Icons.Default.VolumeUp else Icons.Default.Hearing, contentDescription = null, tint = RoyalGold)
+                    }
+                    IconButton(onClick = { vm.toggleMicMute() }, modifier = Modifier.size(34.dp)) {
+                        Icon(if (micMuted) Icons.Default.MicOff else Icons.Default.Mic, contentDescription = null, tint = if (micMuted) RoyalCrimson else RoyalEmerald)
+                    }
+                    IconButton(onClick = { vm.endPrivateVoiceCall() }, modifier = Modifier.size(34.dp)) {
+                        Icon(Icons.Default.CallEnd, contentDescription = null, tint = RoyalCrimson)
                     }
                 }
             }
+        }
 
-            // Messages Feed
-            LazyColumn(
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxWidth()
-                    .padding(horizontal = 12.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-                contentPadding = PaddingValues(vertical = 10.dp)
-            ) {
+        // Messages Feed (auto-scrolls above keyboard)
+        LazyColumn(
+            state = listState,
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth()
+                .padding(horizontal = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+            contentPadding = PaddingValues(vertical = 10.dp)
+        ) {
                 items(state.directMessages, key = { it.id }) { msg ->
                     val isMe = msg.senderId == myId
                     Row(
@@ -354,7 +363,6 @@ fun PrivateChatScreen(
                 }
             }
         }
-    }
 
     // Original Stickers Picker Sheet
     if (showStickerSheet) {

@@ -10,6 +10,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -839,8 +840,11 @@ fun SettingsScreen(
     var totpCodeInput by remember { mutableStateOf("") }
     var copiedSecret by remember { mutableStateOf(false) }
 
-    val activeCountry = com.tahaddi.aloqool.data.local.GlobalCountriesCatalog.byIso(state.countryIso)
-    val activeDialect = com.tahaddi.aloqool.service.DialectVoiceManager.packByCode(state.dialectCode)
+    val activeCountry = remember(state.countryIso) { com.tahaddi.aloqool.data.local.GlobalCountriesCatalog.byIso(state.countryIso) }
+    val activeDialect = remember(state.dialectCode) { com.tahaddi.aloqool.service.DialectVoiceManager.packByCode(state.dialectCode) }
+    val settingsAccent = remember(state.designConfig.settingsAccentHex, state.designConfig.paletteKey) {
+        DesignStudioCatalog.parseHexColor(state.designConfig.settingsAccentHex, RoyalGold)
+    }
 
     LazyColumn(
         modifier = Modifier
@@ -851,7 +855,7 @@ fun SettingsScreen(
     ) {
         item {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                IconButton(onClick = onBack) { Icon(Icons.Default.ArrowBack, contentDescription = null) }
+                IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null) }
                 Text(LocalizationEngine.t(lang, "settings_title", "الإعدادات والأمان"), fontSize = 22.sp, fontWeight = FontWeight.ExtraBold)
             }
         }
@@ -859,14 +863,14 @@ fun SettingsScreen(
         // Protected Server-Verified Admin Portal (strictly invisible to all non-admin users & removed from Home Screen!)
         if (state.isAdmin && onOpenAdmin != null) {
             item {
-                GameCard3D(accent = RoyalGold, modifier = Modifier.fillMaxWidth()) {
+                GameCard3D(accent = settingsAccent, modifier = Modifier.fillMaxWidth()) {
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(Icons.Default.AdminPanelSettings, contentDescription = null, tint = RoyalGold, modifier = Modifier.size(26.dp))
+                            Icon(Icons.Default.AdminPanelSettings, contentDescription = null, tint = settingsAccent, modifier = Modifier.size(26.dp))
                             Spacer(Modifier.width(10.dp))
                             Column(Modifier.weight(1f)) {
-                                Text("لوحة تحكم المالك والمدير المحمية", fontWeight = FontWeight.ExtraBold, color = RoyalGold, fontSize = 15.sp)
-                                Text("الهوية، الـ 5000 قالب، التحديثات OTA، الإحصائيات، المستخدمون والبلاغات", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Text("لوحة تحكم المالك والمدير المحمية", fontWeight = FontWeight.ExtraBold, color = settingsAccent, fontSize = 15.sp)
+                                Text("الهوية، 520 قالباً، التحديثات OTA، الإحصائيات، المستخدمون والبلاغات", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                         }
                         GameButton3D(
@@ -883,9 +887,9 @@ fun SettingsScreen(
 
         // Global Language (6 Languages) + Country (195 Countries) + Dialect Voice Feedback
         item {
-            GameCard3D(accent = RoyalGold, modifier = Modifier.fillMaxWidth()) {
+            GameCard3D(accent = settingsAccent, modifier = Modifier.fillMaxWidth()) {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Text(tr(lang, "اللغة، الدولة، واللهجة الصوتية", "Global Language, Country & Dialect"), fontWeight = FontWeight.ExtraBold, color = RoyalGold, fontSize = 14.sp)
+                    Text(tr(lang, "اللغة، الدولة، واللهجة الصوتية", "Global Language, Country & Dialect"), fontWeight = FontWeight.ExtraBold, color = settingsAccent, fontSize = 14.sp)
 
                     LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         items(com.tahaddi.aloqool.data.local.GlobalCountriesCatalog.supportedLanguages) { (code, nativeName, _) ->
@@ -955,49 +959,10 @@ fun SettingsScreen(
                     shape = RoundedCornerShape(16.dp),
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Icon(Icons.Default.Verified, contentDescription = null, tint = RoyalGold)
+                    Icon(Icons.Default.Verified, contentDescription = null, tint = settingsAccent)
                     Spacer(Modifier.width(8.dp))
                     Text("المبرمج المجهول (محمد حمزه هاشم) • المطورون والخصوصية", fontWeight = FontWeight.Bold)
                 }
-            }
-        }
-
-        if (showCountryDialog) {
-            item {
-                AlertDialog(
-                    onDismissRequest = { showCountryDialog = false },
-                    title = { Text("اختر دولتك (195 دولة)") },
-                    text = {
-                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            OutlinedTextField(
-                                value = countryQuery,
-                                onValueChange = { countryQuery = it },
-                                placeholder = { Text("ابحث باسم الدولة أو ISO...") },
-                                singleLine = true,
-                                modifier = Modifier.fillMaxWidth()
-                            )
-                            LazyColumn(modifier = Modifier.height(280.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                items(com.tahaddi.aloqool.data.local.GlobalCountriesCatalog.search(countryQuery), key = { it.iso }) { c ->
-                                    Surface(
-                                        shape = RoundedCornerShape(10.dp),
-                                        color = if (c.iso == state.countryIso) RoyalGold.copy(alpha = 0.2f) else MaterialTheme.colorScheme.surfaceVariant,
-                                        modifier = Modifier.fillMaxWidth().clickable {
-                                            val autoDialect = com.tahaddi.aloqool.service.DialectVoiceManager.defaultDialectForCountry(c.iso)
-                                            vm.updateCountryAndDialect(c.iso, autoDialect)
-                                            showCountryDialog = false
-                                        }
-                                    ) {
-                                        Row(Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
-                                            Text("${c.flag}  ${c.nameAr} (${c.nameEn})", fontWeight = FontWeight.Bold, fontSize = 13.sp, modifier = Modifier.weight(1f))
-                                            Text(c.iso, fontSize = 11.sp, color = RoyalGold, fontWeight = FontWeight.ExtraBold)
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    },
-                    confirmButton = { TextButton(onClick = { showCountryDialog = false }) { Text("إغلاق") } }
-                )
             }
         }
 
@@ -1125,6 +1090,44 @@ fun SettingsScreen(
                 modifier = Modifier.fillMaxWidth()
             )
         }
+    }
+
+    if (showCountryDialog) {
+        val matches = remember(countryQuery) { com.tahaddi.aloqool.data.local.GlobalCountriesCatalog.search(countryQuery) }
+        AlertDialog(
+            onDismissRequest = { showCountryDialog = false },
+            title = { Text("اختر دولتك (195 دولة)") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedTextField(
+                        value = countryQuery,
+                        onValueChange = { countryQuery = it },
+                        placeholder = { Text("ابحث باسم الدولة أو ISO...") },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    LazyColumn(modifier = Modifier.height(280.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        items(matches, key = { it.iso }) { c ->
+                            Surface(
+                                shape = RoundedCornerShape(10.dp),
+                                color = if (c.iso == state.countryIso) settingsAccent.copy(alpha = 0.2f) else MaterialTheme.colorScheme.surfaceVariant,
+                                modifier = Modifier.fillMaxWidth().clickable {
+                                    val autoDialect = com.tahaddi.aloqool.service.DialectVoiceManager.defaultDialectForCountry(c.iso)
+                                    vm.updateCountryAndDialect(c.iso, autoDialect)
+                                    showCountryDialog = false
+                                }
+                            ) {
+                                Row(Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                                    Text("${c.flag}  ${c.nameAr} (${c.nameEn})", fontWeight = FontWeight.Bold, fontSize = 13.sp, modifier = Modifier.weight(1f))
+                                    Text(c.iso, fontSize = 11.sp, color = settingsAccent, fontWeight = FontWeight.ExtraBold)
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            confirmButton = { TextButton(onClick = { showCountryDialog = false }) { Text("إغلاق") } }
+        )
     }
 
     if (showPasswordDialog) {

@@ -23,6 +23,7 @@ import com.tahaddi.aloqool.service.SoundEffectsManager
 import com.tahaddi.aloqool.service.findActivity
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
@@ -1197,23 +1198,59 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         _state.update { it.copy(adminBypassedUpdateOnce = true) }
     }
 
-    fun loadAdminDashboardData() = launchSafe {
+    private var lastAdminLoadMs = 0L
+
+    fun loadAdminDashboardData(force: Boolean = true) = launchSafe {
         if (!_state.value.isAdmin) return@launchSafe
-        val users = firebase.adminListUsers()
-        val rooms = firebase.adminListActiveRooms()
-        val qs = firebase.adminListCustomQuestions()
-        val reports = firebase.adminListReports()
-        val matchCount = firebase.adminCountMatches()
-        val templates = firebase.listCustomTemplates(includeHidden = true)
-        _state.update {
-            it.copy(
-                adminUsers = users,
-                adminRooms = rooms,
-                adminQuestions = qs,
-                adminReports = reports,
-                adminTotalMatches = matchCount,
-                customTemplates = templates
-            )
+        val now = System.currentTimeMillis()
+        if (!force && _state.value.adminUsers.isNotEmpty() && now - lastAdminLoadMs < 15_000L) return@launchSafe
+        lastAdminLoadMs = now
+        kotlinx.coroutines.coroutineScope {
+            val usersDef = async { firebase.adminListUsers() }
+            val roomsDef = async { firebase.adminListActiveRooms() }
+            val qsDef = async { firebase.adminListCustomQuestions() }
+            val reportsDef = async { firebase.adminListReports() }
+            val matchesDef = async { firebase.adminCountMatches() }
+            val templatesDef = async { firebase.listCustomTemplates(includeHidden = true) }
+            val users = usersDef.await()
+            val rooms = roomsDef.await()
+            val qs = qsDef.await()
+            val reports = reportsDef.await()
+            val matchCount = matchesDef.await()
+            val templates = templatesDef.await()
+            _state.update {
+                it.copy(
+                    adminUsers = users,
+                    adminRooms = rooms,
+                    adminQuestions = qs,
+                    adminReports = reports,
+                    adminTotalMatches = matchCount,
+                    customTemplates = templates
+                )
+            }
+        }
+    }
+
+    fun pinCurrentLogoShortcut(context: Context) {
+        viewModelScope.launch {
+            val customUri = _state.value.customLogoUri
+            val title = _state.value.customAppTitle ?: "تحدّي العقول"
+            val bmp = withContext(Dispatchers.IO) {
+                if (!customUri.isNullOrBlank()) {
+                    com.tahaddi.aloqool.ui.theme.IconCropMath.decodeDataUriBitmap(customUri)
+                } else {
+                    BitmapFactory.decodeResource(context.resources, com.tahaddi.aloqool.R.drawable.app_logo_3d)
+                }
+            }
+            if (bmp == null) {
+                _state.update { it.copy(error = "تعذّر تجهيز صورة الأيقونة للاختصار") }
+                return@launch
+            }
+            val ok = com.tahaddi.aloqool.service.LauncherIconManager.pinCustomHomeShortcut(context, bmp, title)
+            _state.update {
+                if (ok) it.copy(info = "تم إرسال طلب تثبيت الأيقونة على الشاشة الرئيسية لهاتفك!")
+                else it.copy(info = "واجهة هاتفك لا تدعم التثبيت المباشر — استخدم إحدى الأيقونات الثماني المدمجة بالأسفل.")
+            }
         }
     }
 
@@ -1483,7 +1520,8 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
 
     private val designKeys = setOf(
         "designPresetNumber", "uiTemplate", "questionTemplate", "profileTemplate",
-        "roomTemplate", "homeStyle", "buttonStyle", "fontStyle", "animatedBg",
+        "roomTemplate", "homeStyle", "buttonStyle", "buttonAccentHex", "settingsStyle",
+        "settingsAccentHex", "fontStyle", "animatedBg", "bgTintHex",
         "launcherIcon", "loginStyle", "resultStyle", "transitionStyle", "logoStyle", "iosMode"
     )
 

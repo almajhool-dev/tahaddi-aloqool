@@ -20,7 +20,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
@@ -36,16 +35,50 @@ import com.tahaddi.aloqool.data.model.CustomTemplateItem
 
 data class VisualTemplatePreviewItem(
     val id: String,
-    val category: String, // BG, LOGO, BUTTON, PROFILE, LOGIN, HOME, QUESTION, RESULT, ROOM, TRANSITION, PALETTE, FONT
+    val category: String, // BUTTON, SETTINGS, BG, HOME, PROFILE, QUESTION, ROOM, LOGO, LOGIN, RESULT, PALETTE, TRANSITION, FONT
     val key: String,
     val title: String,
     val description: String,
-    val accent: Color
+    val accent: Color,
+    val secondaryColor: Color = accent.copy(alpha = 0.7f),
+    val configUpdates: Map<String, String> = emptyMap()
+)
+
+private data class AccentFinish(val code: String, val nameAr: String, val hex: String, val color: Color)
+
+private val finishes12 = listOf(
+    AccentFinish("gold", "ذهبي ملكي", "#F59E0B", Color(0xFFF59E0B)),
+    AccentFinish("cyan", "سايبر سماوي", "#22D3EE", Color(0xFF22D3EE)),
+    AccentFinish("emerald", "زمردي", "#10B981", Color(0xFF10B981)),
+    AccentFinish("crimson", "قرمزي ناري", "#F43F5E", Color(0xFFF43F5E)),
+    AccentFinish("violet", "بنفسجي نيون", "#A855F7", Color(0xFFA855F7)),
+    AccentFinish("iosblue", "أزرق iOS", "#0A84FF", Color(0xFF0A84FF)),
+    AccentFinish("rose", "وردي أنيق", "#EC4899", Color(0xFFEC4899)),
+    AccentFinish("amber", "كهرماني", "#F97316", Color(0xFFF97316)),
+    AccentFinish("teal", "فيروزي", "#14B8A6", Color(0xFF14B8A6)),
+    AccentFinish("silver", "فضي بلاتيني", "#CBD5E1", Color(0xFFCBD5E1)),
+    AccentFinish("lime", "ليموني حيوي", "#84CC16", Color(0xFF84CC16)),
+    AccentFinish("indigo", "نيلي عميق", "#6366F1", Color(0xFF6366F1))
+)
+
+private val bgGrades8 = listOf(
+    AccentFinish("pure", "أصلي نقي", "", Color(0xFF38BDF8)),
+    AccentFinish("cyan", "توهّج سايبر", "#22D3EE", Color(0xFF22D3EE)),
+    AccentFinish("gold", "دفء ذهبي", "#F59E0B", Color(0xFFF59E0B)),
+    AccentFinish("emerald", "ضباب زمردي", "#10B981", Color(0xFF10B981)),
+    AccentFinish("violet", "سديم بنفسجي", "#A855F7", Color(0xFFA855F7)),
+    AccentFinish("crimson", "صدام ناري", "#F43F5E", Color(0xFFF43F5E)),
+    AccentFinish("obsidian", "أوبسيديان داكن", "#090D16", Color(0xFF94A3B8)),
+    AccentFinish("rose", "شفق وردي", "#EC4899", Color(0xFFEC4899))
 )
 
 /**
- * Maps built-in illustrated background keys to their bundled high-art WebP drawables.
+ * Lazily cached 520 distinct visual templates — ZERO main-thread allocation on Admin open.
  */
+object BuiltInTemplatesCache {
+    val all: List<VisualTemplatePreviewItem> by lazy { buildAllBuiltInTemplateItems() }
+}
+
 fun backgroundDrawableFor(style: String): Int? = when (style) {
     "ART_CYBER" -> R.drawable.tpl_bg_cyber
     "ART_SPACE" -> R.drawable.tpl_bg_space
@@ -54,55 +87,210 @@ fun backgroundDrawableFor(style: String): Int? = when (style) {
     "ART_NEON_CITY" -> R.drawable.tpl_bg_neon_city
     "ART_CRIMSON_DUEL" -> R.drawable.tpl_bg_crimson_duel
     "ART_ARCTIC_GLASS" -> R.drawable.tpl_bg_arctic_glass
+    "ART_DUEL_SWORDS" -> R.drawable.art_challenge_duel
+    "ART_VAULT_GATE" -> R.drawable.art_private_room
+    "ART_GLOBAL_STADIUM" -> R.drawable.art_public_rooms
     else -> null
 }
 
 fun buildAllBuiltInTemplateItems(): List<VisualTemplatePreviewItem> {
-    val out = mutableListOf<VisualTemplatePreviewItem>()
+    val out = ArrayList<VisualTemplatePreviewItem>(520)
     var idx = 1
-    DesignStudioCatalog.animatedBgs.forEach { (k, label) ->
-        out += VisualTemplatePreviewItem("TPL-${idx++}", "BG", k, label, "خلفية ألعاب كاملة تنعكس على جميع الشاشات", RoyalBlue)
+    fun nextId(): String = "TPL-${idx++.toString().padStart(3, '0')}"
+
+    // 1. BUTTONS: 6 architectures × 12 finishes = 72
+    DesignStudioCatalog.buttonStyles.forEach { (arch, archName) ->
+        finishes12.forEach { f ->
+            out += VisualTemplatePreviewItem(
+                id = nextId(),
+                category = "BUTTON",
+                key = "${arch}_${f.code}",
+                title = "$archName — ${f.nameAr}",
+                description = "يطبق شكل الزر ($archName) مع اللون (${f.nameAr}) على جميع أزرار اللعبة.",
+                accent = f.color,
+                configUpdates = mapOf("buttonStyle" to arch, "buttonAccentHex" to f.hex)
+            )
+        }
     }
-    DesignStudioCatalog.logoStyles.forEach { (k, label) ->
-        out += VisualTemplatePreviewItem("TPL-${idx++}", "LOGO", k, label, "إطار ومظهر شعار وهوية اللعبة", RoyalGold)
+
+    // 2. SETTINGS: 5 architectures × 12 finishes = 60
+    DesignStudioCatalog.settingsStyles.forEach { (arch, archName) ->
+        finishes12.forEach { f ->
+            out += VisualTemplatePreviewItem(
+                id = nextId(),
+                category = "SETTINGS",
+                key = "${arch}_${f.code}",
+                title = "$archName — ${f.nameAr}",
+                description = "يطبق تصميم شاشة الإعدادات والقوائم ($archName) بلون (${f.nameAr}).",
+                accent = f.color,
+                configUpdates = mapOf("settingsStyle" to arch, "settingsAccentHex" to f.hex)
+            )
+        }
     }
-    DesignStudioCatalog.buttonStyles.forEach { (k, label) ->
-        out += VisualTemplatePreviewItem("TPL-${idx++}", "BUTTON", k, label, "تصميم وشكل جميع أزرار التفاعل", RoyalEmerald)
+
+    // 3. BACKGROUNDS: 8 illustrated WebP scenes × 8 atmospheric color grades = 64
+    DesignStudioCatalog.animatedBgs.forEach { (bgKey, bgName) ->
+        bgGrades8.forEach { g ->
+            out += VisualTemplatePreviewItem(
+                id = nextId(),
+                category = "BG",
+                key = "${bgKey}_${g.code}",
+                title = "$bgName — ${g.nameAr}",
+                description = "خلفية مصوّرة عالية الدقة ($bgName) بدرجة (${g.nameAr}) لكافة الشاشات.",
+                accent = g.color,
+                secondaryColor = if (g.hex.isNotBlank()) DesignStudioCatalog.parseHexColor(g.hex, g.color) else Color.Transparent,
+                configUpdates = mapOf("animatedBg" to bgKey, "bgTintHex" to g.hex)
+            )
+        }
     }
-    DesignStudioCatalog.profileStyles.forEach { (k, label) ->
-        out += VisualTemplatePreviewItem("TPL-${idx++}", "PROFILE", k, label, "تصميم بطاقة وبانر الملف الشخصي", RoyalPurple)
+
+    // 4. HOME: 8 styles × 6 finishes = 48
+    DesignStudioCatalog.homeStyles.forEach { (k, name) ->
+        finishes12.take(6).forEach { f ->
+            out += VisualTemplatePreviewItem(
+                id = nextId(),
+                category = "HOME",
+                key = "${k}_${f.code}",
+                title = "$name — ${f.nameAr}",
+                description = "تصميم وتنسيق الصفحة الرئيسية بنمط $name.",
+                accent = f.color,
+                configUpdates = mapOf("homeStyle" to k, "buttonAccentHex" to f.hex)
+            )
+        }
     }
-    DesignStudioCatalog.loginStyles.forEach { (k, label) ->
-        out += VisualTemplatePreviewItem("TPL-${idx++}", "LOGIN", k, label, "تصميم شاشة تسجيل الدخول والترحيب", RoyalGold)
+
+    // 5. PROFILE: 8 styles × 6 finishes = 48
+    DesignStudioCatalog.profileStyles.forEach { (k, name) ->
+        finishes12.take(6).forEach { f ->
+            out += VisualTemplatePreviewItem(
+                id = nextId(),
+                category = "PROFILE",
+                key = "${k}_${f.code}",
+                title = "$name — ${f.nameAr}",
+                description = "بطاقة ملف شخصي مستقيمة ومتماثلة بنمط $name.",
+                accent = f.color,
+                configUpdates = mapOf("profileTemplate" to k)
+            )
+        }
     }
-    DesignStudioCatalog.homeStyles.forEach { (k, label) ->
-        out += VisualTemplatePreviewItem("TPL-${idx++}", "HOME", k, label, "تنظيم وشكل الصفحة الرئيسية للعبة", RoyalBlue)
+
+    // 6. QUESTION: 8 styles × 6 finishes = 48
+    DesignStudioCatalog.questionStyles.forEach { (k, name) ->
+        finishes12.take(6).forEach { f ->
+            out += VisualTemplatePreviewItem(
+                id = nextId(),
+                category = "QUESTION",
+                key = "${k}_${f.code}",
+                title = "$name — ${f.nameAr}",
+                description = "تصميم بطاقة السؤال وخيارات الإجابة بنمط $name.",
+                accent = f.color,
+                configUpdates = mapOf("questionTemplate" to k)
+            )
+        }
     }
-    DesignStudioCatalog.questionStyles.forEach { (k, label) ->
-        out += VisualTemplatePreviewItem("TPL-${idx++}", "QUESTION", k, label, "تصميم بطاقة السؤال وأزرار الخيارات", RoyalGold)
+
+    // 7. ROOM: 8 styles × 6 finishes = 48
+    DesignStudioCatalog.roomStyles.forEach { (k, name) ->
+        finishes12.take(6).forEach { f ->
+            out += VisualTemplatePreviewItem(
+                id = nextId(),
+                category = "ROOM",
+                key = "${k}_${f.code}",
+                title = "$name — ${f.nameAr}",
+                description = "تصميم غرف اللعب والدردشة الصوتية بنمط $name.",
+                accent = f.color,
+                configUpdates = mapOf("roomTemplate" to k)
+            )
+        }
     }
-    DesignStudioCatalog.resultStyles.forEach { (k, label) ->
-        out += VisualTemplatePreviewItem("TPL-${idx++}", "RESULT", k, label, "تصميم شاشة النتائج والتتويج", RoyalEmerald)
+
+    // 8. LOGO: 6 styles × 6 finishes = 36
+    DesignStudioCatalog.logoStyles.forEach { (k, name) ->
+        finishes12.take(6).forEach { f ->
+            out += VisualTemplatePreviewItem(
+                id = nextId(),
+                category = "LOGO",
+                key = "${k}_${f.code}",
+                title = "$name — ${f.nameAr}",
+                description = "إطار شعار اللعبة داخل البداية والدخول والرئيسية.",
+                accent = f.color,
+                configUpdates = mapOf("logoStyle" to k)
+            )
+        }
     }
-    DesignStudioCatalog.roomStyles.forEach { (k, label) ->
-        out += VisualTemplatePreviewItem("TPL-${idx++}", "ROOM", k, label, "تصميم غرف اللعب والدردشة الصوتية", RoyalPurple)
+
+    // 9. LOGIN: 6 styles × 6 finishes = 36
+    DesignStudioCatalog.loginStyles.forEach { (k, name) ->
+        finishes12.take(6).forEach { f ->
+            out += VisualTemplatePreviewItem(
+                id = nextId(),
+                category = "LOGIN",
+                key = "${k}_${f.code}",
+                title = "$name — ${f.nameAr}",
+                description = "تصميم شاشة تسجيل الدخول عبر Google.",
+                accent = f.color,
+                configUpdates = mapOf("loginStyle" to k)
+            )
+        }
     }
-    DesignStudioCatalog.transitionStyles.forEach { (k, label) ->
-        out += VisualTemplatePreviewItem("TPL-${idx++}", "TRANSITION", k, label, "حركة وسرعة التنقل بين الصفحات", Color(0xFF38BDF8))
+
+    // 10. RESULT: 6 styles × 6 finishes = 36
+    DesignStudioCatalog.resultStyles.forEach { (k, name) ->
+        finishes12.take(6).forEach { f ->
+            out += VisualTemplatePreviewItem(
+                id = nextId(),
+                category = "RESULT",
+                key = "${k}_${f.code}",
+                title = "$name — ${f.nameAr}",
+                description = "تصميم شاشة نتائج المباراة والتتويج.",
+                accent = f.color,
+                configUpdates = mapOf("resultStyle" to k)
+            )
+        }
     }
+
+    // 11. PALETTE: 12
     DesignStudioCatalog.palettes.forEach { (k, label, c) ->
-        out += VisualTemplatePreviewItem("TPL-${idx++}", "PALETTE", k, label, "لوحة ألوان وهوية متكاملة للتطبيق", c)
+        out += VisualTemplatePreviewItem(
+            id = nextId(),
+            category = "PALETTE",
+            key = k,
+            title = label,
+            description = "لوحة ألوان وهوية متكاملة للتطبيق.",
+            accent = c,
+            configUpdates = mapOf("uiTemplate" to k, "iosMode" to (k == "IOS_IPHONE").toString())
+        )
     }
+
+    // 12. TRANSITION: 6
+    DesignStudioCatalog.transitionStyles.forEach { (k, label) ->
+        out += VisualTemplatePreviewItem(
+            id = nextId(),
+            category = "TRANSITION",
+            key = k,
+            title = label,
+            description = "حركة وسرعة الانتقال بين صفحات اللعبة.",
+            accent = Color(0xFF38BDF8),
+            configUpdates = mapOf("transitionStyle" to k)
+        )
+    }
+
+    // 13. FONT: 6
     DesignStudioCatalog.fontStyles.forEach { (k, label) ->
-        out += VisualTemplatePreviewItem("TPL-${idx++}", "FONT", k, label, "خط عربي واضح لقراءة الأسئلة والقوائم", RoyalGold)
+        out += VisualTemplatePreviewItem(
+            id = nextId(),
+            category = "FONT",
+            key = k,
+            title = label,
+            description = "خط عربي واضح لقراءة الأسئلة والقوائم.",
+            accent = RoyalGold,
+            configUpdates = mapOf("fontStyle" to k)
+        )
     }
+
     return out
 }
 
-/**
- * Full Visual Preview Modal — opens when tapping any built-in template card.
- * Shows large real artwork preview, template ID, description, Favorite toggle, Apply, Undo, and Back.
- */
 @Composable
 fun VisualTemplatePreviewDialog(
     item: VisualTemplatePreviewItem,
@@ -129,7 +317,7 @@ fun VisualTemplatePreviewDialog(
                 ) {
                     Icon(Icons.Default.Visibility, contentDescription = null, tint = item.accent)
                     Column {
-                        Text(item.title, fontWeight = FontWeight.ExtraBold, fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(item.title, fontWeight = FontWeight.ExtraBold, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         Text("${item.id} • ${categoryArabicLabel(item.category)}", fontSize = 11.sp, color = RoyalGold)
                     }
                 }
@@ -147,7 +335,7 @@ fun VisualTemplatePreviewDialog(
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(230.dp)
+                        .height(225.dp)
                         .clip(RoundedCornerShape(20.dp))
                         .border(1.5.dp, item.accent.copy(alpha = 0.75f), RoundedCornerShape(20.dp))
                 ) {
@@ -182,17 +370,12 @@ fun VisualTemplatePreviewDialog(
                         Text("استعادة السابق", color = RoyalGold, fontWeight = FontWeight.Bold, fontSize = 12.sp)
                     }
                 }
-                TextButton(onClick = onDismiss) {
-                    Text("رجوع", fontSize = 12.sp)
-                }
+                TextButton(onClick = onDismiss) { Text("رجوع", fontSize = 12.sp) }
             }
         }
     )
 }
 
-/**
- * Dialog for Owner to upload a new custom visual template directly from phone gallery.
- */
 @Composable
 fun CustomTemplateUploadDialog(
     photoUri: Uri,
@@ -221,35 +404,14 @@ fun CustomTemplateUploadDialog(
                         .clip(RoundedCornerShape(16.dp))
                         .border(1.5.dp, RoyalEmerald, RoundedCornerShape(16.dp))
                 ) {
-                    AsyncImage(
-                        model = photoUri,
-                        contentDescription = null,
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxSize()
-                    )
+                    AsyncImage(model = photoUri, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
                 }
-                OutlinedTextField(
-                    value = name,
-                    onValueChange = { name = it },
-                    label = { Text("اسم القالب") },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth()
-                )
-                OutlinedTextField(
-                    value = desc,
-                    onValueChange = { desc = it },
-                    label = { Text("وصف القالب") },
-                    maxLines = 2,
-                    modifier = Modifier.fillMaxWidth()
-                )
+                OutlinedTextField(value = name, onValueChange = { name = it }, label = { Text("اسم القالب") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(value = desc, onValueChange = { desc = it }, label = { Text("وصف القالب") }, maxLines = 2, modifier = Modifier.fillMaxWidth())
                 Text("اختر التصنيف:", fontWeight = FontWeight.Bold, fontSize = 12.sp)
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     items(DesignStudioCatalog.templateCategories10.take(10)) { (code, label) ->
-                        FilterChip(
-                            selected = selectedCat == code,
-                            onClick = { selectedCat = code },
-                            label = { Text(label, fontSize = 11.sp) }
-                        )
+                        FilterChip(selected = selectedCat == code, onClick = { selectedCat = code }, label = { Text(label, fontSize = 11.sp) })
                     }
                 }
             }
@@ -263,15 +425,10 @@ fun CustomTemplateUploadDialog(
                 Text(if (loading) "جاري الرفع..." else "نشر القالب الآن", color = Color.White, fontWeight = FontWeight.ExtraBold)
             }
         },
-        dismissButton = {
-            TextButton(onClick = onDismiss) { Text("إلغاء") }
-        }
+        dismissButton = { TextButton(onClick = onDismiss) { Text("إلغاء") } }
     )
 }
 
-/**
- * Dialog for previewing, editing, publishing/hiding, applying, or deleting an Owner-uploaded cloud template.
- */
 @Composable
 fun CustomTemplateManageDialog(
     item: CustomTemplateItem,
@@ -326,31 +483,14 @@ fun CustomTemplateManageDialog(
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 Button(
                     colors = ButtonDefaults.buttonColors(containerColor = RoyalEmerald),
-                    onClick = {
-                        onApply()
-                        onDismiss()
-                    }
-                ) {
-                    Text("تطبيق", color = Color.White, fontWeight = FontWeight.ExtraBold)
-                }
-                Button(
-                    onClick = {
-                        onSaveEdit(name, desc, sortText.toIntOrNull() ?: 0, published)
-                        onDismiss()
-                    }
-                ) {
-                    Text("حفظ التعديل")
-                }
+                    onClick = { onApply(); onDismiss() }
+                ) { Text("تطبيق", color = Color.White, fontWeight = FontWeight.ExtraBold) }
+                Button(onClick = { onSaveEdit(name, desc, sortText.toIntOrNull() ?: 0, published); onDismiss() }) { Text("حفظ التعديل") }
             }
         },
         dismissButton = {
             Row {
-                TextButton(onClick = {
-                    onDelete()
-                    onDismiss()
-                }) {
-                    Text("حذف", color = RoyalCrimson, fontWeight = FontWeight.Bold)
-                }
+                TextButton(onClick = { onDelete(); onDismiss() }) { Text("حذف", color = RoyalCrimson, fontWeight = FontWeight.Bold) }
                 TextButton(onClick = onDismiss) { Text("إغلاق") }
             }
         }
@@ -383,11 +523,10 @@ fun VisualTemplateGridCard(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(116.dp)
+                    .height(112.dp)
                     .clip(RoundedCornerShape(13.dp))
             ) {
                 TemplateArtworkRenderer(item = item, large = false, customLogoUri = customLogoUri)
-                // Template ID chip
                 Surface(
                     shape = RoundedCornerShape(8.dp),
                     color = Color.Black.copy(alpha = 0.65f),
@@ -401,7 +540,6 @@ fun VisualTemplateGridCard(
                         modifier = Modifier.padding(horizontal = 5.dp, vertical = 2.dp)
                     )
                 }
-                // Favorite heart toggle
                 Box(
                     modifier = Modifier
                         .align(Alignment.TopEnd)
@@ -436,93 +574,17 @@ fun VisualTemplateGridCard(
                 }
             }
             Spacer(Modifier.height(6.dp))
-            Text(
-                item.title,
-                fontSize = 12.sp,
-                fontWeight = FontWeight.ExtraBold,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-            Text(
-                categoryArabicLabel(item.category),
-                fontSize = 10.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-            Spacer(Modifier.height(6.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(5.dp), modifier = Modifier.fillMaxWidth()) {
-                Surface(
-                    shape = RoundedCornerShape(8.dp),
-                    color = item.accent.copy(alpha = 0.16f),
-                    modifier = Modifier.weight(1f)
-                ) {
-                    Text(
-                        "معاينة وتطبيق",
-                        color = item.accent,
-                        fontSize = 10.sp,
-                        fontWeight = FontWeight.ExtraBold,
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier.padding(vertical = 5.dp)
-                    )
-                }
-            }
-        }
-    }
-}
-
-@Composable
-fun TemplateArtworkRenderer(
-    item: VisualTemplatePreviewItem,
-    large: Boolean,
-    customLogoUri: String?
-) {
-    when (item.category) {
-        "BG" -> MiniBackgroundArtwork(item.key, large)
-        "LOGO" -> MiniLogoArtwork(item.key, customLogoUri, large)
-        "BUTTON" -> MiniButtonArtwork(item.key, item.accent, large)
-        "PROFILE" -> MiniProfileCardArtwork(item.key, item.accent, large)
-        "LOGIN" -> MiniLoginArtwork(item.key, customLogoUri, large)
-        "HOME" -> MiniHomeArtwork(item.key, large)
-        "QUESTION" -> MiniQuestionCardArtwork(item.key, item.accent, large)
-        "RESULT" -> MiniResultArtwork(item.key, large)
-        "ROOM" -> MiniRoomArtwork(item.key, large)
-        "TRANSITION" -> MiniTransitionArtwork(item.key, large)
-        "PALETTE" -> MiniPaletteArtwork(item.key, item.accent, large)
-        "FONT" -> MiniFontArtwork(item.key, item.accent, large)
-    }
-}
-
-@Composable
-private fun MiniBackgroundArtwork(style: String, large: Boolean) {
-    val drawableId = backgroundDrawableFor(style)
-    if (drawableId != null) {
-        Image(
-            painter = painterResource(drawableId),
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxSize()
-        )
-        return
-    }
-    Canvas(modifier = Modifier.fillMaxSize()) {
-        val w = size.width
-        val h = size.height
-        val base = when (style) {
-            "COSMIC_STARS" -> listOf(Color(0xFF050714), Color(0xFF1F1147))
-            "GOLDEN_PARTICLES" -> listOf(Color(0xFF1C1304), Color(0xFF422806))
-            else -> listOf(Color(0xFF0A0F1E), Color(0xFF141E36))
-        }
-        drawRect(Brush.verticalGradient(base))
-        if (style != "NONE") {
-            val count = if (large) 32 else 16
-            for (i in 0 until count) {
-                val x = ((i * 73 + 19) % 100) / 100f * w
-                val y = ((i * 41 + 11) % 100) / 100f * h
-                drawCircle(
-                    color = if (style == "GOLDEN_PARTICLES") RoyalGoldLight else Color.White.copy(alpha = 0.85f),
-                    radius = if (large) 3.2f else 2f,
-                    center = Offset(x, y)
+            Text(item.title, fontSize = 11.5.sp, fontWeight = FontWeight.ExtraBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(categoryArabicLabel(item.category), fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+            Spacer(Modifier.height(5.dp))
+            Surface(shape = RoundedCornerShape(8.dp), color = item.accent.copy(alpha = 0.16f), modifier = Modifier.fillMaxWidth()) {
+                Text(
+                    "معاينة وتطبيق",
+                    color = item.accent,
+                    fontSize = 10.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.padding(vertical = 5.dp)
                 )
             }
         }
@@ -530,7 +592,158 @@ private fun MiniBackgroundArtwork(style: String, large: Boolean) {
 }
 
 @Composable
-private fun MiniLogoArtwork(style: String, customLogoUri: String?, large: Boolean) {
+fun TemplateArtworkRenderer(item: VisualTemplatePreviewItem, large: Boolean, customLogoUri: String?) {
+    val arch = item.configUpdates.values.firstOrNull().orEmpty()
+    when (item.category) {
+        "BUTTON" -> MiniButtonArtwork(item.configUpdates["buttonStyle"] ?: arch, item.accent, large)
+        "SETTINGS" -> MiniSettingsArtwork(item.configUpdates["settingsStyle"] ?: arch, item.accent, large)
+        "BG" -> MiniBackgroundArtwork(item.configUpdates["animatedBg"] ?: arch, item.configUpdates["bgTintHex"].orEmpty(), large)
+        "LOGO" -> MiniLogoArtwork(item.configUpdates["logoStyle"] ?: arch, item.accent, customLogoUri, large)
+        "PROFILE" -> MiniProfileCardArtwork(item.configUpdates["profileTemplate"] ?: arch, item.accent, large)
+        "LOGIN" -> MiniLoginArtwork(item.configUpdates["loginStyle"] ?: arch, item.accent, customLogoUri, large)
+        "HOME" -> MiniHomeArtwork(item.configUpdates["homeStyle"] ?: arch, item.accent, large)
+        "QUESTION" -> MiniQuestionCardArtwork(item.configUpdates["questionTemplate"] ?: arch, item.accent, large)
+        "RESULT" -> MiniResultArtwork(item.configUpdates["resultStyle"] ?: arch, item.accent, large)
+        "ROOM" -> MiniRoomArtwork(item.configUpdates["roomTemplate"] ?: arch, item.accent, large)
+        "TRANSITION" -> MiniTransitionArtwork(item.key, large)
+        "PALETTE" -> MiniPaletteArtwork(item.key, item.accent, large)
+        "FONT" -> MiniFontArtwork(item.key, item.accent, large)
+    }
+}
+
+@Composable
+private fun MiniBackgroundArtwork(style: String, tintHex: String, large: Boolean) {
+    val drawableId = backgroundDrawableFor(style)
+    if (drawableId != null) {
+        Box(Modifier.fillMaxSize()) {
+            Image(painter = painterResource(drawableId), contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+            if (tintHex.isNotBlank()) {
+                val tint = DesignStudioCatalog.parseHexColor(tintHex, Color.Transparent)
+                Box(Modifier.fillMaxSize().background(tint.copy(alpha = 0.28f)))
+            }
+        }
+        return
+    }
+    Canvas(modifier = Modifier.fillMaxSize()) {
+        drawRect(Brush.verticalGradient(listOf(Color(0xFF0A0F1E), Color(0xFF141E36))))
+    }
+}
+
+@Composable
+private fun MiniSettingsArtwork(style: String, accent: Color, large: Boolean) {
+    val bg = when (style) {
+        "CYBER_CONSOLE" -> Color(0xFF070C1E)
+        "IOS_GROUPED" -> Color(0xFF0C0F14)
+        "ESPORTS_TACTICAL" -> Color(0xFF140B10)
+        "GLASS_FROST" -> Color(0xFF121A2F)
+        else -> Color(0xFF111629)
+    }
+    val rowCorner = if (style == "ESPORTS_TACTICAL") 6.dp else if (style == "IOS_GROUPED") 12.dp else 10.dp
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(bg)
+            .padding(if (large) 14.dp else 7.dp),
+        verticalArrangement = Arrangement.spacedBy(if (large) 8.dp else 5.dp)
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Box(Modifier.size(if (large) 10.dp else 6.dp).clip(CircleShape).background(accent))
+            Text("إعدادات اللعبة", color = Color.White, fontWeight = FontWeight.ExtraBold, fontSize = if (large) 12.sp else 7.5.sp)
+        }
+        repeat(if (large) 4 else 3) { i ->
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(rowCorner))
+                    .background(Color.White.copy(alpha = if (style == "GLASS_FROST") 0.12f else 0.06f))
+                    .border(0.8.dp, accent.copy(alpha = if (i == 0) 0.7f else 0.25f), RoundedCornerShape(rowCorner))
+                    .padding(horizontal = if (large) 10.dp else 6.dp, vertical = if (large) 8.dp else 4.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Box(Modifier.fillMaxWidth(0.55f).height(if (large) 6.dp else 3.dp).clip(RoundedCornerShape(4.dp)).background(Color.White.copy(alpha = 0.7f)))
+                Box(
+                    Modifier
+                        .size(width = if (large) 26.dp else 16.dp, height = if (large) 13.dp else 8.dp)
+                        .clip(CircleShape)
+                        .background(if (i % 2 == 0) accent else Color.White.copy(alpha = 0.22f))
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun MiniButtonArtwork(style: String, accent: Color, large: Boolean) {
+    val cornerDp = when (style) {
+        "PILL_GRADIENT" -> 50.dp
+        "ESPORTS_SHARP" -> 5.dp
+        "IOS_GLASS" -> 14.dp
+        "NEON_OUTLINE" -> 10.dp
+        "SOFT_FLAT" -> 12.dp
+        else -> 16.dp
+    }
+    val isNeon = style == "NEON_OUTLINE"
+    val hasLip = style == "3D_BEVEL" || style == "ESPORTS_SHARP"
+    val botColor = Color(
+        red = (accent.red * 0.72f).coerceIn(0f, 1f),
+        green = (accent.green * 0.72f).coerceIn(0f, 1f),
+        blue = (accent.blue * 0.72f).coerceIn(0f, 1f),
+        alpha = 1f
+    )
+    val lipColor = Color(
+        red = (accent.red * 0.45f).coerceIn(0f, 1f),
+        green = (accent.green * 0.45f).coerceIn(0f, 1f),
+        blue = (accent.blue * 0.45f).coerceIn(0f, 1f),
+        alpha = 1f
+    )
+    val h = if (large) 56.dp else 36.dp
+    val lum = 0.299f * accent.red + 0.587f * accent.green + 0.114f * accent.blue
+    val txtColor = if (isNeon) accent else if (lum > 0.65f) Color(0xFF0F172A) else Color.White
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color(0xFF090E1E))
+            .padding(if (large) 24.dp else 10.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Box(modifier = Modifier.fillMaxWidth().height(if (hasLip) h + 7.dp else h)) {
+            if (hasLip) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(h)
+                        .align(Alignment.BottomCenter)
+                        .clip(RoundedCornerShape(cornerDp))
+                        .background(lipColor)
+                )
+            }
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(h)
+                    .align(Alignment.TopCenter)
+                    .clip(RoundedCornerShape(cornerDp))
+                    .background(
+                        if (isNeon) Brush.horizontalGradient(listOf(accent.copy(alpha = 0.24f), accent.copy(alpha = 0.08f)))
+                        else Brush.horizontalGradient(listOf(accent, botColor))
+                    )
+                    .border(
+                        width = if (isNeon) 2.2.dp else 1.2.dp,
+                        color = if (isNeon) accent else Color.White.copy(alpha = 0.45f),
+                        shape = RoundedCornerShape(cornerDp)
+                    ),
+                contentAlignment = Alignment.Center
+            ) {
+                Text("العب الآن", color = txtColor, fontWeight = FontWeight.ExtraBold, fontSize = if (large) 16.sp else 10.sp)
+            }
+        }
+    }
+}
+
+@Composable
+private fun MiniLogoArtwork(style: String, accent: Color, customLogoUri: String?, large: Boolean) {
     val bgRes = when (style) {
         "NEON_HEX_GLOW" -> R.drawable.tpl_bg_cyber
         "IOS_SQUIRCLE" -> R.drawable.tpl_bg_arctic_glass
@@ -544,14 +757,6 @@ private fun MiniLogoArtwork(style: String, customLogoUri: String?, large: Boolea
         "NEON_HEX_GLOW" -> RoundedCornerShape(if (large) 16.dp else 10.dp)
         else -> CircleShape
     }
-    val ring = when (style) {
-        "NEON_HEX_GLOW" -> Color(0xFF22D3EE)
-        "IOS_SQUIRCLE" -> Color(0xFF0A84FF)
-        "ESPORTS_SHIELD" -> Color(0xFFF43F5E)
-        "EMERALD_CREST" -> RoyalEmerald
-        "MINIMAL_CLEAN" -> Color.White
-        else -> RoyalGold
-    }
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         Image(painterResource(bgRes), contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
         Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.35f)))
@@ -560,89 +765,16 @@ private fun MiniLogoArtwork(style: String, customLogoUri: String?, large: Boolea
                 .size(if (large) 112.dp else 62.dp)
                 .shadow(6.dp, shape)
                 .clip(shape)
-                .border(3.dp, ring, shape)
+                .border(3.dp, accent, shape)
         ) {
-            if (!customLogoUri.isNullOrBlank()) {
-                SmartImage(source = customLogoUri, contentDescription = null, modifier = Modifier.fillMaxSize())
-            } else {
-                Image(painterResource(R.drawable.ic_launcher_foreground), contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
-            }
-        }
-    }
-}
-
-private data class ButtonPreviewSpec(
-    val bg: Color,
-    val topColor: Color,
-    val botColor: Color,
-    val lipColor: Color,
-    val cornerDp: androidx.compose.ui.unit.Dp,
-    val isNeon: Boolean,
-    val hasLip: Boolean,
-    val label: String
-)
-
-@Composable
-private fun MiniButtonArtwork(style: String, accent: Color, large: Boolean) {
-    val spec = when (style) {
-        "3D_BEVEL" -> ButtonPreviewSpec(Color(0xFF0E1630), Color(0xFFFBBF24), Color(0xFFD97706), Color(0xFF92400E), 16.dp, false, true, "زر 3D بارز")
-        "NEON_OUTLINE" -> ButtonPreviewSpec(Color(0xFF06091A), Color(0xFF22D3EE), Color(0xFFA855F7), Color.Transparent, 10.dp, true, false, "زر نيون متوهج")
-        "PILL_GRADIENT" -> ButtonPreviewSpec(Color(0xFF140B29), Color(0xFFA855F7), Color(0xFFEC4899), Color.Transparent, 50.dp, false, false, "زر كبسولة متدرج")
-        "IOS_GLASS" -> ButtonPreviewSpec(Color(0xFF0B1C38), Color(0xFF0A84FF), Color(0xFF005BBB), Color.Transparent, 14.dp, false, false, "زر iOS زجاجي")
-        "ESPORTS_SHARP" -> ButtonPreviewSpec(Color(0xFF17080E), Color(0xFFF43F5E), Color(0xFFBE123C), Color(0xFF881337), 5.dp, false, true, "زر Esports حاد")
-        else -> ButtonPreviewSpec(Color(0xFF0F172A), Color(0xFF334155), Color(0xFF1E293B), Color.Transparent, 12.dp, false, false, "زر مسطّح هادئ")
-    }
-    val h = if (large) 56.dp else 36.dp
-
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(spec.bg)
-            .padding(if (large) 24.dp else 10.dp),
-        contentAlignment = Alignment.Center
-    ) {
-        Box(modifier = Modifier.fillMaxWidth().height(if (spec.hasLip) h + 7.dp else h)) {
-            if (spec.hasLip) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(h)
-                        .align(Alignment.BottomCenter)
-                        .clip(RoundedCornerShape(spec.cornerDp))
-                        .background(spec.lipColor)
-                )
-            }
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(h)
-                    .align(Alignment.TopCenter)
-                    .clip(RoundedCornerShape(spec.cornerDp))
-                    .background(
-                        if (spec.isNeon) Brush.horizontalGradient(listOf(spec.topColor.copy(alpha = 0.22f), spec.botColor.copy(alpha = 0.14f)))
-                        else Brush.horizontalGradient(listOf(spec.topColor, spec.botColor))
-                    )
-                    .border(
-                        width = if (spec.isNeon) 2.5.dp else 1.2.dp,
-                        brush = if (spec.isNeon) Brush.horizontalGradient(listOf(spec.topColor, spec.botColor))
-                        else Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.5f), Color.Transparent)),
-                        shape = RoundedCornerShape(spec.cornerDp)
-                    ),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    spec.label,
-                    color = if (spec.isNeon) spec.topColor else if (style == "3D_BEVEL") Color(0xFF111827) else Color.White,
-                    fontWeight = FontWeight.ExtraBold,
-                    fontSize = if (large) 16.sp else 10.sp
-                )
-            }
+            if (!customLogoUri.isNullOrBlank()) SmartImage(source = customLogoUri, contentDescription = null, modifier = Modifier.fillMaxSize())
+            else Image(painterResource(R.drawable.ic_launcher_foreground), contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
         }
     }
 }
 
 @Composable
-private fun MiniLoginArtwork(style: String, customLogoUri: String?, large: Boolean) {
+private fun MiniLoginArtwork(style: String, accent: Color, customLogoUri: String?, large: Boolean) {
     val bgRes = when (style) {
         "CYBER_PORTAL" -> R.drawable.tpl_bg_cyber
         "IOS_MINIMAL" -> R.drawable.tpl_bg_arctic_glass
@@ -650,13 +782,6 @@ private fun MiniLoginArtwork(style: String, customLogoUri: String?, large: Boole
         "COSMIC_WELCOME" -> R.drawable.tpl_bg_space
         "GOLD_VIP" -> R.drawable.tpl_bg_golden_arena
         else -> R.drawable.tpl_bg_royal_palace
-    }
-    val accent = when (style) {
-        "CYBER_PORTAL" -> Color(0xFF22D3EE)
-        "IOS_MINIMAL" -> Color(0xFF0A84FF)
-        "ESPORTS_GATE" -> Color(0xFFF43F5E)
-        "COSMIC_WELCOME" -> Color(0xFFA855F7)
-        else -> RoyalGold
     }
     Box(Modifier.fillMaxSize()) {
         Image(painterResource(bgRes), contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
@@ -677,10 +802,7 @@ private fun MiniLoginArtwork(style: String, customLogoUri: String?, large: Boole
                 else Image(painterResource(R.drawable.ic_launcher_foreground), null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
             }
             Text("تحدّي العقول", color = Color.White, fontWeight = FontWeight.ExtraBold, fontSize = if (large) 14.sp else 8.sp)
-            Box(
-                Modifier.fillMaxWidth().height(if (large) 30.dp else 16.dp).clip(RoundedCornerShape(8.dp)).background(accent),
-                contentAlignment = Alignment.Center
-            ) {
+            Box(Modifier.fillMaxWidth().height(if (large) 30.dp else 16.dp).clip(RoundedCornerShape(8.dp)).background(accent), contentAlignment = Alignment.Center) {
                 Text("دخول Google", color = Color.White, fontWeight = FontWeight.Bold, fontSize = if (large) 11.sp else 7.sp)
             }
         }
@@ -688,28 +810,26 @@ private fun MiniLoginArtwork(style: String, customLogoUri: String?, large: Boole
 }
 
 @Composable
-private fun MiniHomeArtwork(style: String, large: Boolean) {
+private fun MiniHomeArtwork(style: String, accent: Color, large: Boolean) {
     val bgRes = when (style) {
         "ESPORTS_DECK" -> R.drawable.tpl_bg_crimson_duel
         "IOS_CLEAN" -> R.drawable.tpl_bg_arctic_glass
         "LUXURY_GOLD" -> R.drawable.tpl_bg_golden_arena
-        "GLASS_CARDS" -> R.drawable.tpl_bg_space
+        "GLASS_CARDS", "COSMIC_STAGE" -> R.drawable.tpl_bg_space
+        "CYBER_HUB" -> R.drawable.tpl_bg_cyber
         "COMPACT_FAST" -> R.drawable.tpl_bg_neon_city
         else -> R.drawable.tpl_bg_royal_palace
     }
     Box(Modifier.fillMaxSize()) {
         Image(painterResource(bgRes), null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
         Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.45f)))
-        Column(
-            modifier = Modifier.fillMaxSize().padding(if (large) 12.dp else 6.dp),
-            verticalArrangement = Arrangement.spacedBy(if (large) 8.dp else 4.dp)
-        ) {
+        Column(modifier = Modifier.fillMaxSize().padding(if (large) 12.dp else 6.dp), verticalArrangement = Arrangement.spacedBy(if (large) 8.dp else 4.dp)) {
             Box(
-                Modifier.fillMaxWidth().height(if (large) 42.dp else 22.dp).clip(RoundedCornerShape(8.dp)).background(Color(0xCC162040))
-                    .padding(horizontal = 8.dp),
+                Modifier.fillMaxWidth().height(if (large) 42.dp else 22.dp).clip(RoundedCornerShape(8.dp)).background(Color(0xEE131C36))
+                    .border(1.dp, accent, RoundedCornerShape(8.dp)).padding(horizontal = 8.dp),
                 contentAlignment = Alignment.CenterStart
             ) {
-                Text("فارس العقول • Lv.45", color = RoyalGoldLight, fontSize = if (large) 12.sp else 7.sp, fontWeight = FontWeight.ExtraBold)
+                Text("فارس العقول • Lv.45", color = accent, fontSize = if (large) 12.sp else 7.sp, fontWeight = FontWeight.ExtraBold)
             }
             Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 Image(painterResource(R.drawable.art_private_room), null, contentScale = ContentScale.Crop, modifier = Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(10.dp)))
@@ -720,21 +840,11 @@ private fun MiniHomeArtwork(style: String, large: Boolean) {
 }
 
 @Composable
-private fun MiniResultArtwork(style: String, large: Boolean) {
-    val accent = when (style) {
-        "ESPORTS_PODIUM" -> Color(0xFFF43F5E)
-        "NEON_VICTORY" -> Color(0xFF22D3EE)
-        "IOS_CLEAN" -> Color(0xFF0A84FF)
-        "ROYAL_CROWN" -> Color(0xFFA855F7)
-        else -> RoyalGold
-    }
+private fun MiniResultArtwork(style: String, accent: Color, large: Boolean) {
     Box(Modifier.fillMaxSize()) {
         Image(painterResource(R.drawable.art_leaderboard_trophy), null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
         Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color.Black.copy(alpha = 0.3f), Color.Black.copy(alpha = 0.82f)))))
-        Column(
-            modifier = Modifier.align(Alignment.BottomCenter).padding(if (large) 14.dp else 6.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
+        Column(modifier = Modifier.align(Alignment.BottomCenter).padding(if (large) 14.dp else 6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Text("انتصار أسطوري!", color = accent, fontWeight = FontWeight.Black, fontSize = if (large) 18.sp else 10.sp)
             Text("+180 XP • #1", color = Color.White, fontWeight = FontWeight.Bold, fontSize = if (large) 12.sp else 8.sp)
         }
@@ -742,21 +852,11 @@ private fun MiniResultArtwork(style: String, large: Boolean) {
 }
 
 @Composable
-private fun MiniRoomArtwork(style: String, large: Boolean) {
-    val accent = when (style) {
-        "ESPORTS_LOBBY" -> Color(0xFFF43F5E)
-        "NEON_ARENA" -> Color(0xFF22D3EE)
-        "IOS_SHEET" -> Color(0xFF0A84FF)
-        "MAJLIS_GOLD" -> RoyalEmerald
-        else -> RoyalGold
-    }
+private fun MiniRoomArtwork(style: String, accent: Color, large: Boolean) {
     Box(Modifier.fillMaxSize()) {
         Image(painterResource(R.drawable.art_public_rooms), null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
         Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.55f)))
-        Column(
-            modifier = Modifier.fillMaxSize().padding(if (large) 14.dp else 6.dp),
-            verticalArrangement = Arrangement.SpaceBetween
-        ) {
+        Column(modifier = Modifier.fillMaxSize().padding(if (large) 14.dp else 6.dp), verticalArrangement = Arrangement.SpaceBetween) {
             Surface(shape = RoundedCornerShape(8.dp), color = accent.copy(alpha = 0.85f)) {
                 Text("غرفة صوتية • #4821", color = Color.White, fontSize = if (large) 11.sp else 7.sp, fontWeight = FontWeight.ExtraBold, modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp))
             }
@@ -767,9 +867,7 @@ private fun MiniRoomArtwork(style: String, large: Boolean) {
                             .background(if (i < 2) accent.copy(alpha = 0.35f) else Color.White.copy(alpha = 0.15f))
                             .border(1.5.dp, if (i < 2) accent else Color.White.copy(alpha = 0.3f), CircleShape),
                         contentAlignment = Alignment.Center
-                    ) {
-                        Icon(Icons.Default.Mic, null, tint = Color.White, modifier = Modifier.size(if (large) 18.dp else 10.dp))
-                    }
+                    ) { Icon(Icons.Default.Mic, null, tint = Color.White, modifier = Modifier.size(if (large) 18.dp else 10.dp)) }
                 }
             }
         }
@@ -779,18 +877,15 @@ private fun MiniRoomArtwork(style: String, large: Boolean) {
 @Composable
 private fun MiniTransitionArtwork(style: String, large: Boolean) {
     val (color, badge, speed) = when (style) {
-        "IOS_SPRING" -> Triple(Color(0xFF0A84FF), "Spring iOS", "180ms")
-        "ZOOM_FADE" -> Triple(Color(0xFFA855F7), "Zoom + Fade", "160ms")
-        "VERTICAL_RISE" -> Triple(RoyalEmerald, "Slide Up", "150ms")
-        "CROSSFADE_PURE" -> Triple(RoyalGold, "Pure Fade", "130ms")
+        "IOS_SPRING" -> Triple(Color(0xFF0A84FF), "Spring iOS", "160ms")
+        "ZOOM_FADE" -> Triple(Color(0xFFA855F7), "Zoom + Fade", "130ms")
+        "VERTICAL_RISE" -> Triple(RoyalEmerald, "Slide Up", "130ms")
+        "CROSSFADE_PURE" -> Triple(RoyalGold, "Pure Fade", "90ms")
         "INSTANT_FAST" -> Triple(Color(0xFFF43F5E), "Instant 0ms", "0ms")
-        else -> Triple(Color(0xFF38BDF8), "60fps Slide", "150ms")
+        else -> Triple(Color(0xFF38BDF8), "Fast Slide", "120ms")
     }
     Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(Brush.linearGradient(listOf(Color(0xFF0B1124), color.copy(alpha = 0.35f))))
-            .padding(if (large) 16.dp else 8.dp),
+        modifier = Modifier.fillMaxSize().background(Brush.linearGradient(listOf(Color(0xFF0B1124), color.copy(alpha = 0.35f)))).padding(if (large) 16.dp else 8.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
@@ -824,10 +919,7 @@ private fun paletteColors(key: String): Triple<Color, Color, Color> = when (key)
 private fun MiniPaletteArtwork(key: String, accent: Color, large: Boolean) {
     val (bg, card, primary) = paletteColors(key)
     Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(bg, card.copy(alpha = 0.7f))))
-            .padding(if (large) 14.dp else 7.dp),
+        modifier = Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(bg, card.copy(alpha = 0.7f)))).padding(if (large) 14.dp else 7.dp),
         verticalArrangement = Arrangement.SpaceBetween
     ) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
@@ -836,31 +928,18 @@ private fun MiniPaletteArtwork(key: String, accent: Color, large: Boolean) {
             Box(Modifier.size(if (large) 14.dp else 8.dp).clip(CircleShape).background(RoyalEmerald))
         }
         Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(if (large) 12.dp else 7.dp))
-                .background(card)
-                .border(1.dp, primary.copy(alpha = 0.6f), RoundedCornerShape(if (large) 12.dp else 7.dp))
-                .padding(if (large) 10.dp else 5.dp),
+            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(if (large) 12.dp else 7.dp)).background(card)
+                .border(1.dp, primary.copy(alpha = 0.6f), RoundedCornerShape(if (large) 12.dp else 7.dp)).padding(if (large) 10.dp else 5.dp),
             verticalArrangement = Arrangement.spacedBy(if (large) 6.dp else 3.dp)
         ) {
             Text("تحدّي العقول", color = Color.White, fontSize = if (large) 13.sp else 8.sp, fontWeight = FontWeight.ExtraBold)
             Box(Modifier.fillMaxWidth(0.75f).height(if (large) 6.dp else 3.dp).clip(RoundedCornerShape(4.dp)).background(primary))
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            Box(
-                Modifier.weight(1f).height(if (large) 36.dp else 18.dp).clip(RoundedCornerShape(8.dp))
-                    .background(Brush.horizontalGradient(listOf(primary, accent))),
-                contentAlignment = Alignment.Center
-            ) {
+            Box(Modifier.weight(1f).height(if (large) 36.dp else 18.dp).clip(RoundedCornerShape(8.dp)).background(Brush.horizontalGradient(listOf(primary, accent))), contentAlignment = Alignment.Center) {
                 Text("العب الآن", color = Color.White, fontSize = if (large) 11.sp else 7.sp, fontWeight = FontWeight.ExtraBold)
             }
-            Box(
-                Modifier.weight(1f).height(if (large) 36.dp else 18.dp).clip(RoundedCornerShape(8.dp))
-                    .background(card)
-                    .border(1.dp, primary.copy(alpha = 0.4f), RoundedCornerShape(8.dp)),
-                contentAlignment = Alignment.Center
-            ) {
+            Box(Modifier.weight(1f).height(if (large) 36.dp else 18.dp).clip(RoundedCornerShape(8.dp)).background(card).border(1.dp, primary.copy(alpha = 0.4f), RoundedCornerShape(8.dp)), contentAlignment = Alignment.Center) {
                 Text("الغرف", color = Color.White, fontSize = if (large) 11.sp else 7.sp, fontWeight = FontWeight.Bold)
             }
         }
@@ -869,56 +948,23 @@ private fun MiniPaletteArtwork(key: String, accent: Color, large: Boolean) {
 
 @Composable
 private fun MiniQuestionCardArtwork(style: String, accent: Color, large: Boolean) {
-    val borderColor = when (style) {
-        "MILLIONAIRE_STAGE" -> Color(0xFF38BDF8)
-        "NEON_BORDER" -> Color(0xFF22D3EE)
-        "ESPORTS_HUD" -> Color(0xFFF43F5E)
-        "ROYAL_FRAME" -> RoyalGold
-        "IOS_GLASS" -> Color.White.copy(alpha = 0.35f)
-        else -> accent
-    }
-    val corner = when (style) {
-        "ESPORTS_HUD" -> 5.dp
-        "IOS_GLASS" -> 18.dp
-        else -> 12.dp
-    }
+    val corner = if (style == "ESPORTS_HUD") 5.dp else if (style == "IOS_GLASS") 18.dp else 12.dp
     Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(Color(0xFF0A1024))
-            .padding(if (large) 14.dp else 6.dp),
+        modifier = Modifier.fillMaxSize().background(Color(0xFF0A1024)).padding(if (large) 14.dp else 6.dp),
         verticalArrangement = Arrangement.SpaceBetween
     ) {
         Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(corner))
-                .background(
-                    if (style == "GRADIENT_POP") Brush.linearGradient(listOf(Color(0xFF312E81), Color(0xFF701A75)))
-                    else Brush.verticalGradient(listOf(Color(0xFF1C274E), Color(0xFF131B38)))
-                )
-                .border(1.8.dp, borderColor, RoundedCornerShape(corner))
-                .padding(if (large) 12.dp else 5.dp)
+            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(corner))
+                .background(Brush.verticalGradient(listOf(Color(0xFF1C274E), Color(0xFF131B38))))
+                .border(1.8.dp, accent, RoundedCornerShape(corner)).padding(if (large) 12.dp else 5.dp)
         ) {
-            Text(
-                "ما هي عاصمة الدولة العباسية؟",
-                color = Color.White,
-                fontWeight = FontWeight.ExtraBold,
-                fontSize = if (large) 13.sp else 7.5.sp,
-                maxLines = 2
-            )
+            Text("ما هي عاصمة الدولة العباسية؟", color = Color.White, fontWeight = FontWeight.ExtraBold, fontSize = if (large) 13.sp else 7.5.sp, maxLines = 2)
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-            Box(
-                Modifier.weight(1f).clip(RoundedCornerShape(8.dp)).background(RoyalEmerald.copy(alpha = 0.25f)).border(1.dp, RoyalEmerald, RoundedCornerShape(8.dp)).padding(vertical = if (large) 8.dp else 3.dp),
-                contentAlignment = Alignment.Center
-            ) {
+            Box(Modifier.weight(1f).clip(RoundedCornerShape(8.dp)).background(RoyalEmerald.copy(alpha = 0.25f)).border(1.dp, RoyalEmerald, RoundedCornerShape(8.dp)).padding(vertical = if (large) 8.dp else 3.dp), contentAlignment = Alignment.Center) {
                 Text("أ. بغداد", color = Color.White, fontSize = if (large) 11.sp else 7.sp, fontWeight = FontWeight.Bold)
             }
-            Box(
-                Modifier.weight(1f).clip(RoundedCornerShape(8.dp)).background(Color(0xFF1E293B)).border(1.dp, borderColor.copy(alpha = 0.45f), RoundedCornerShape(8.dp)).padding(vertical = if (large) 8.dp else 3.dp),
-                contentAlignment = Alignment.Center
-            ) {
+            Box(Modifier.weight(1f).clip(RoundedCornerShape(8.dp)).background(Color(0xFF1E293B)).border(1.dp, accent.copy(alpha = 0.45f), RoundedCornerShape(8.dp)).padding(vertical = if (large) 8.dp else 3.dp), contentAlignment = Alignment.Center) {
                 Text("ب. دمشق", color = Color.White, fontSize = if (large) 11.sp else 7.sp)
             }
         }
@@ -935,66 +981,27 @@ private fun MiniProfileCardArtwork(style: String, accent: Color, large: Boolean)
         "IOS_CONTACT" -> null
         else -> R.drawable.tpl_bg_space
     }
-    val ring = when (style) {
-        "GOLD_VIP", "ROYAL_BANNER" -> RoyalGold
-        "ESPORTS_CARD" -> Color(0xFFF43F5E)
-        "NEON_GAMER" -> Color(0xFF22D3EE)
-        "IOS_CONTACT" -> Color(0xFF0A84FF)
-        else -> accent
-    }
     Box(Modifier.fillMaxSize()) {
         if (bgRes != null) {
             Image(painterResource(bgRes), null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
             Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.45f)))
         } else {
-            Box(
-                Modifier
-                    .fillMaxSize()
-                    .background(Brush.verticalGradient(listOf(Color(0xFF0E213E), Color(0xFF131D30))))
-            )
-            Box(
-                Modifier
-                    .fillMaxWidth()
-                    .height(1.dp)
-                    .align(Alignment.Center)
-                    .background(ring.copy(alpha = 0.45f))
-            )
+            Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0xFF0E213E), Color(0xFF131D30)))))
+            Box(Modifier.fillMaxWidth().height(1.dp).align(Alignment.Center).background(accent.copy(alpha = 0.55f)))
         }
-        Column(
-            modifier = Modifier.fillMaxSize().padding(if (large) 14.dp else 6.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
-        ) {
+        Column(modifier = Modifier.fillMaxSize().padding(if (large) 14.dp else 6.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
             Box(
-                modifier = Modifier
-                    .size(if (large) 58.dp else 30.dp)
-                    .clip(CircleShape)
-                    .background(Color(0xFF10182F))
-                    .border(2.2.dp, ring, CircleShape)
-                    .padding(2.dp),
+                modifier = Modifier.size(if (large) 58.dp else 30.dp).clip(CircleShape).background(Color(0xFF10182F)).border(2.2.dp, accent, CircleShape).padding(2.dp),
                 contentAlignment = Alignment.Center
             ) {
-                Box(
-                    Modifier
-                        .fillMaxSize()
-                        .clip(CircleShape)
-                        .background(ring.copy(alpha = 0.25f))
-                        .border(1.dp, Color.White.copy(alpha = 0.22f), CircleShape),
-                    contentAlignment = Alignment.Center
-                ) {
+                Box(Modifier.fillMaxSize().clip(CircleShape).background(accent.copy(alpha = 0.25f)).border(1.dp, Color.White.copy(alpha = 0.22f), CircleShape), contentAlignment = Alignment.Center) {
                     Text("ف", color = Color.White, fontWeight = FontWeight.ExtraBold, fontSize = if (large) 22.sp else 12.sp)
                 }
             }
             Spacer(Modifier.height(if (large) 8.dp else 3.dp))
             Text("فارس العقول", color = Color.White, fontWeight = FontWeight.ExtraBold, fontSize = if (large) 14.sp else 8.sp)
-            Surface(shape = RoundedCornerShape(8.dp), color = ring.copy(alpha = 0.28f)) {
-                Text(
-                    "Lv.42 • 85 فوز",
-                    color = Color.White,
-                    fontSize = if (large) 11.sp else 7.sp,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
-                )
+            Surface(shape = RoundedCornerShape(8.dp), color = accent.copy(alpha = 0.28f)) {
+                Text("Lv.42 • 85 فوز", color = Color.White, fontSize = if (large) 11.sp else 7.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp))
             }
         }
     }
@@ -1009,28 +1016,12 @@ private fun MiniFontArtwork(fontStyle: String, accent: Color, large: Boolean) {
         else -> FontWeight.Bold
     }
     Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(Color(0xFF0F172A))
-            .padding(if (large) 16.dp else 8.dp),
+        modifier = Modifier.fillMaxSize().background(Color(0xFF0F172A)).padding(if (large) 16.dp else 8.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        Text(
-            "تحدّي العقول",
-            fontFamily = family,
-            fontWeight = weight,
-            color = accent,
-            fontSize = if (large) 24.sp else 13.sp
-        )
+        Text("تحدّي العقول", fontFamily = family, fontWeight = weight, color = accent, fontSize = if (large) 24.sp else 13.sp)
         Spacer(Modifier.height(4.dp))
-        Text(
-            "ساحة الذكاء والمنافسة • 123",
-            fontFamily = family,
-            fontWeight = FontWeight.Normal,
-            color = Color.White.copy(alpha = 0.85f),
-            fontSize = if (large) 13.sp else 8.sp,
-            textAlign = TextAlign.Center
-        )
+        Text("ساحة الذكاء والمنافسة • 123", fontFamily = family, fontWeight = FontWeight.Normal, color = Color.White.copy(alpha = 0.85f), fontSize = if (large) 13.sp else 8.sp, textAlign = TextAlign.Center)
     }
 }

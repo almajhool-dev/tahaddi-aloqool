@@ -21,9 +21,12 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
@@ -417,46 +420,84 @@ fun HomeScreen(
                 }
             }
 
-            // 2. Player Hero HUD Card (Avatar + Frame + Level + Title + XP Bar + Wins + Rank)
+            // 2. Player Hero HUD Card — 100% solid opaque, level, symmetrically balanced (zero bleed-through!)
             item(key = "hero_player_hud") {
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(22.dp))
                         .background(
-                            Brush.linearGradient(
-                                listOf(
-                                    MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.96f),
-                                    MaterialTheme.colorScheme.surface.copy(alpha = 0.92f)
-                                )
+                            Brush.verticalGradient(
+                                listOf(Color(0xFF151E3A), Color(0xFF0F162C))
                             )
                         )
-                        .border(1.4.dp, earnedFrame.ringColor.copy(alpha = 0.55f), RoundedCornerShape(22.dp))
+                        .border(1.5.dp, earnedFrame.ringColor.copy(alpha = 0.72f), RoundedCornerShape(22.dp))
                         .clickable { onNavigate("profile") }
-                        .padding(14.dp)
+                        .padding(horizontal = 14.dp, vertical = 14.dp)
                 ) {
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            PlayerAvatar(
-                                photoUrl = user?.photoUrl,
-                                name = user?.displayName ?: "?",
-                                size = 58,
-                                borderColor = earnedFrame.ringColor
-                            )
-                            Spacer(Modifier.width(12.dp))
-                            Column(modifier = Modifier.weight(1f)) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Box(
+                                modifier = Modifier.size(62.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                PlayerAvatar(
+                                    photoUrl = user?.photoUrl,
+                                    name = user?.displayName ?: "?",
+                                    size = 62,
+                                    borderColor = earnedFrame.ringColor
+                                )
+                                Box(
+                                    modifier = Modifier
+                                        .size(20.dp)
+                                        .align(Alignment.BottomEnd)
+                                        .clip(CircleShape)
+                                        .background(earnedFrame.ringColor)
+                                        .border(1.5.dp, Color(0xFF0F162C), CircleShape)
+                                        .clickable {
+                                            if (!user?.photoUrl.isNullOrBlank()) vm.openExistingAvatarStraightener()
+                                            else onNavigate("profile")
+                                        },
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Icon(
+                                        Icons.Default.CropRotate,
+                                        contentDescription = tr(lang, "ضبط الصورة", "Straighten"),
+                                        tint = Color(0xFF0F172A),
+                                        modifier = Modifier.size(11.dp)
+                                    )
+                                }
+                            }
+                            Column(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .padding(horizontal = 12.dp),
+                                verticalArrangement = Arrangement.spacedBy(3.dp)
+                            ) {
                                 Text(
                                     user?.displayName ?: "",
                                     fontWeight = FontWeight.ExtraBold,
                                     fontSize = 18.sp,
+                                    color = Color.White,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis
                                 )
-                                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                    Text("\u200E@${user?.username ?: "..."}", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                ) {
+                                    Text(
+                                        "\u200E@${user?.username ?: "..."}",
+                                        color = Color(0xFFCBD5E1),
+                                        fontSize = 12.sp,
+                                        fontWeight = FontWeight.SemiBold
+                                    )
                                     Surface(
                                         shape = RoundedCornerShape(8.dp),
-                                        color = earnedTitle.badgeColor.copy(alpha = 0.18f)
+                                        color = earnedTitle.badgeColor.copy(alpha = 0.22f)
                                     ) {
                                         Text(
                                             if (lang == "en") earnedTitle.labelEn else earnedTitle.labelAr,
@@ -469,41 +510,45 @@ fun HomeScreen(
                                 }
                             }
                             Surface(
-                                shape = RoundedCornerShape(14.dp),
-                                color = RoyalGold.copy(alpha = 0.18f),
-                                border = BorderStroke(1.2.dp, RoyalGold)
+                                shape = RoundedCornerShape(16.dp),
+                                color = RoyalGold.copy(alpha = 0.16f),
+                                border = BorderStroke(1.2.dp, RoyalGold),
+                                modifier = Modifier.size(width = 66.dp, height = 56.dp)
                             ) {
                                 Column(
-                                    modifier = Modifier.padding(horizontal = 11.dp, vertical = 5.dp),
-                                    horizontalAlignment = Alignment.CenterHorizontally
+                                    modifier = Modifier.fillMaxSize(),
+                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                    verticalArrangement = Arrangement.Center
                                 ) {
-                                    Text("Lv.$playerLevel", color = RoyalGold, fontWeight = FontWeight.ExtraBold, fontSize = 15.sp)
-                                    Text("${user?.xp ?: 0} XP", fontSize = 9.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    Text("\u200ELv.$playerLevel", color = RoyalGold, fontWeight = FontWeight.ExtraBold, fontSize = 15.sp)
+                                    Text("\u200E${user?.xp ?: 0} XP", fontSize = 9.sp, color = Color(0xFFCBD5E1))
                                 }
                             }
                         }
+
+                        HorizontalDivider(color = Color.White.copy(alpha = 0.08f), thickness = 1.dp)
 
                         // Sleek XP Progress Bar + Wins / Rank Stats Row
                         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             LinearProgressIndicator(
                                 progress = { (user?.levelProgressPercent ?: 0) / 100f },
                                 color = RoyalGold,
-                                trackColor = RoyalNavy.copy(alpha = 0.45f),
+                                trackColor = Color(0xFF263354),
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .height(7.dp)
                                     .clip(RoundedCornerShape(8.dp))
                             )
-                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                                     Icon(Icons.Default.EmojiEvents, contentDescription = null, tint = RoyalEmerald, modifier = Modifier.size(14.dp))
                                     Text("${tr(lang, "الانتصارات", "Wins")}: $playerWins", fontSize = 12.sp, color = RoyalEmerald, fontWeight = FontWeight.Bold)
                                 }
                                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                                     Icon(Icons.Default.Leaderboard, contentDescription = null, tint = RoyalGold, modifier = Modifier.size(14.dp))
-                                    Text("${tr(lang, "الترتيب العالمي", "Rank")}: #${user?.globalRank ?: 1}", fontSize = 12.sp, color = RoyalGold, fontWeight = FontWeight.Bold)
+                                    Text("${tr(lang, "الترتيب العالمي", "Rank")}: \u200E#${user?.globalRank ?: 1}", fontSize = 12.sp, color = RoyalGold, fontWeight = FontWeight.Bold)
                                 }
-                                Text("${user?.levelProgressPercent ?: 0}%", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, fontWeight = FontWeight.Bold)
+                                Text("\u200E${user?.levelProgressPercent ?: 0}%", fontSize = 11.sp, color = Color(0xFFCBD5E1), fontWeight = FontWeight.Bold)
                             }
                         }
                     }
@@ -844,14 +889,15 @@ fun IllustratedBannerTile(
 
 @Composable
 fun PlayerAvatar(photoUrl: String?, name: String, size: Int = 48, borderColor: Color = RoyalGold) {
-    val outerStroke = if (size >= 80) 3.dp else 2.dp
-    val ringGap = if (size >= 80) 3.5.dp else 2.dp
+    val outerStrokeDp = if (size >= 80) 3.dp else 2.dp
+    val gapDp = if (size >= 80) 3.dp else 2.dp
+    val totalInsetDp = outerStrokeDp + gapDp
     val letterFallback: @Composable () -> Unit = {
         Box(
             modifier = Modifier
                 .fillMaxSize()
                 .clip(CircleShape)
-                .background(RoyalBlue.copy(alpha = 0.42f)),
+                .background(RoyalBlue.copy(alpha = 0.45f)),
             contentAlignment = Alignment.Center
         ) {
             Text(
@@ -865,18 +911,38 @@ fun PlayerAvatar(photoUrl: String?, name: String, size: Int = 48, borderColor: C
     Box(
         modifier = Modifier
             .size(size.dp)
-            .clip(CircleShape)
-            .background(Color(0xFF10182F))
-            .border(outerStroke, borderColor, CircleShape)
-            .padding(ringGap),
+            .drawWithContent {
+                val center = Offset(this.size.width / 2f, this.size.height / 2f)
+                val maxR = this.size.minDimension / 2f
+                val outerStrokePx = outerStrokeDp.toPx()
+                val gapPx = gapDp.toPx()
+                val hairlinePx = 1.dp.toPx()
+                // Exact solid dark backing circle so transparent/dark images never bleed diagonally
+                drawCircle(color = Color(0xFF10182F), radius = maxR, center = center)
+                drawContent()
+                // Inner crisp uniform 360° hairline
+                drawCircle(
+                    color = Color.White.copy(alpha = 0.28f),
+                    radius = (maxR - outerStrokePx - gapPx).coerceAtLeast(1f),
+                    center = center,
+                    style = Stroke(width = hairlinePx)
+                )
+                // Outer mathematically centered uniform 360° ring (zero wobble/tilt on any DPI)
+                drawCircle(
+                    color = borderColor,
+                    radius = (maxR - outerStrokePx / 2f).coerceAtLeast(1f),
+                    center = center,
+                    style = Stroke(width = outerStrokePx)
+                )
+            },
         contentAlignment = Alignment.Center
     ) {
         Box(
             modifier = Modifier
                 .fillMaxSize()
+                .padding(totalInsetDp)
                 .clip(CircleShape)
-                .background(Color(0xFF1B264B))
-                .border(1.dp, Color.White.copy(alpha = 0.24f), CircleShape),
+                .background(Color(0xFF1B264B)),
             contentAlignment = Alignment.Center
         ) {
             if (!photoUrl.isNullOrBlank()) {

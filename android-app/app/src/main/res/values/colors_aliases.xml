@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="alias_bg_anon">#0B0D14</color>
+    <color name="alias_bg_cyber">#060B1E</color>
+    <color name="alias_bg_esports">#1A050C</color>
+    <color name="alias_bg_emerald">#032118</color>
+    <color name="alias_bg_ios">#08244E</color>
+    <color name="alias_bg_obsidian">#09090B</color>
+    <color name="alias_bg_cosmic">#13072A</color>
+</resources>

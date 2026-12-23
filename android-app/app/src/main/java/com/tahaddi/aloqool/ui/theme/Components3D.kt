@@ -141,6 +141,7 @@ fun AnimatedGameBackground(
             )
     ) {
         // 1. Optional Admin-uploaded Custom Background Image (supports Base64 & HTTPS!)
+        val designCfg = LocalDesignConfig.current
         val builtInArtRes = backgroundDrawableFor(style)
         if (!customBgUri.isNullOrBlank()) {
             SmartImage(
@@ -161,10 +162,14 @@ fun AnimatedGameBackground(
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize()
             )
+            if (designCfg.bgTintHex.isNotBlank()) {
+                val grade = DesignStudioCatalog.parseHexColor(designCfg.bgTintHex, Color.Transparent)
+                Box(modifier = Modifier.fillMaxSize().background(grade.copy(alpha = 0.24f)))
+            }
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(bgBase.copy(alpha = 0.46f))
+                    .background(bgBase.copy(alpha = 0.44f))
             )
         }
 
@@ -340,6 +345,20 @@ fun GameButton3D(
     var lastTapMs by remember { mutableLongStateOf(0L) }
     val isInteractive = enabled && !loading
 
+    val overrideHex = design.buttonAccentHex
+    val isDefaultGoldBtn = topColor == Color(0xFFFBBF24) && bottomColor == Color(0xFFD97706)
+    val effTop = if (isDefaultGoldBtn && overrideHex.isNotBlank()) DesignStudioCatalog.parseHexColor(overrideHex, topColor) else topColor
+    val effBot = if (isDefaultGoldBtn && overrideHex.isNotBlank()) {
+        Color((effTop.red * 0.72f).coerceIn(0f, 1f), (effTop.green * 0.72f).coerceIn(0f, 1f), (effTop.blue * 0.72f).coerceIn(0f, 1f), 1f)
+    } else bottomColor
+    val effLip = if (isDefaultGoldBtn && overrideHex.isNotBlank()) {
+        Color((effTop.red * 0.45f).coerceIn(0f, 1f), (effTop.green * 0.45f).coerceIn(0f, 1f), (effTop.blue * 0.45f).coerceIn(0f, 1f), 1f)
+    } else lipColor
+    val effText = if (isDefaultGoldBtn && overrideHex.isNotBlank()) {
+        val lum = 0.299f * effTop.red + 0.587f * effTop.green + 0.114f * effTop.blue
+        if (lum > 0.65f) Color(0xFF111827) else Color.White
+    } else textColor
+
     val corner = when (design.buttonStyle) {
         "PILL_GRADIENT" -> 50.dp
         "ESPORTS_SHARP" -> 10.dp
@@ -365,7 +384,7 @@ fun GameButton3D(
                 enabled = isInteractive,
                 onClick = {
                     val now = System.currentTimeMillis()
-                    if (now - lastTapMs < 420L) return@clickable
+                    if (now - lastTapMs < 110L) return@clickable
                     lastTapMs = now
                     val t0 = System.currentTimeMillis()
                     haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove)
@@ -382,26 +401,26 @@ fun GameButton3D(
                     .align(Alignment.BottomCenter)
                     .shadow(2.dp, RoundedCornerShape(corner))
                     .clip(RoundedCornerShape(corner))
-                    .background(if (isInteractive) lipColor else Color(0xFF334155))
+                    .background(if (isInteractive) effLip else Color(0xFF334155))
             )
         }
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(height)
-                .offset(y = topOffset)
+                .graphicsLayer { translationY = topOffset.toPx() }
                 .clip(RoundedCornerShape(corner))
                 .background(
                     when {
                         !isInteractive -> Brush.verticalGradient(listOf(Color(0xFF475569), Color(0xFF334155)))
-                        isOutlineNeon -> Brush.verticalGradient(listOf(topColor.copy(alpha = 0.22f), bottomColor.copy(alpha = 0.14f)))
-                        design.buttonStyle == "IOS_GLASS" -> Brush.verticalGradient(listOf(topColor.copy(alpha = 0.92f), bottomColor.copy(alpha = 0.96f)))
-                        else -> Brush.verticalGradient(listOf(topColor, bottomColor))
+                        isOutlineNeon -> Brush.verticalGradient(listOf(effTop.copy(alpha = 0.22f), effBot.copy(alpha = 0.14f)))
+                        design.buttonStyle == "IOS_GLASS" -> Brush.verticalGradient(listOf(effTop.copy(alpha = 0.92f), effBot.copy(alpha = 0.96f)))
+                        else -> Brush.verticalGradient(listOf(effTop, effBot))
                     }
                 )
                 .border(
                     width = if (isOutlineNeon) 2.dp else 1.2.dp,
-                    brush = if (isOutlineNeon) Brush.horizontalGradient(listOf(topColor, bottomColor))
+                    brush = if (isOutlineNeon) Brush.horizontalGradient(listOf(effTop, effBot))
                     else Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.45f), Color.Transparent)),
                     shape = RoundedCornerShape(corner)
                 ),
@@ -414,8 +433,8 @@ fun GameButton3D(
             ) {
                 val effectiveTextColor = when {
                     !isInteractive -> Color(0xFFCBD5E1)
-                    isOutlineNeon -> topColor
-                    else -> textColor
+                    isOutlineNeon -> effTop
+                    else -> effText
                 }
                 if (loading) {
                     androidx.compose.material3.CircularProgressIndicator(

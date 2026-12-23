@@ -59,10 +59,17 @@ fun AdminStudioScreen(
         return
     }
 
-    LaunchedEffect(Unit) { vm.loadAdminDashboardData() }
+    LaunchedEffect(Unit) {
+        kotlinx.coroutines.delay(120)
+        vm.loadAdminDashboardData(force = false)
+    }
 
+    val context = androidx.compose.ui.platform.LocalContext.current
     val perf by PerformanceMonitor.snapshot.collectAsState()
     var selectedTab by remember { mutableIntStateOf(0) }
+    LaunchedEffect(selectedTab) {
+        if (selectedTab == 2) PerformanceMonitor.refreshSnapshotNow()
+    }
     val cfg = state.remoteConfig
     val design = state.designConfig
     val ota = state.otaConfig
@@ -72,10 +79,11 @@ fun AdminStudioScreen(
     var notifyOnIconChange by remember { mutableStateOf(true) }
     var showCurrentIconPreview by remember { mutableStateOf(false) }
 
-    // Tab 1: Real 10-Category Template Library + Cloud Templates
-    val allBuiltInTemplates = remember { buildAllBuiltInTemplateItems() }
-    var selectedCategory by remember { mutableStateOf("BG") } // BG, LOGO, BUTTON, PROFILE, LOGIN, HOME, QUESTION, RESULT, ROOM, TRANSITION, PALETTE, FONT, FAVORITES, CLOUD
-    var currentPage by remember(selectedCategory) { mutableIntStateOf(0) }
+    // Tab 1: Real 13-Category 520-Template Library + Cloud Templates
+    val allBuiltInTemplates = BuiltInTemplatesCache.all
+    var selectedCategory by remember { mutableStateOf("BUTTON") }
+    var templateSearch by remember { mutableStateOf("") }
+    var currentPage by remember(selectedCategory, templateSearch) { mutableIntStateOf(0) }
     var presetInput by remember(design.templateNumber) { mutableStateOf(design.templateNumber.toString()) }
     var previewingItem by remember { mutableStateOf<VisualTemplatePreviewItem?>(null) }
     var managingCustomTemplate by remember { mutableStateOf<CustomTemplateItem?>(null) }
@@ -125,15 +133,19 @@ fun AdminStudioScreen(
     val adoptionPct = if (totalUsers > 0) (updatedUsersCount * 100) / totalUsers else 100
 
     fun isTemplateSelected(item: VisualTemplatePreviewItem): Boolean = when (item.category) {
-        "BG" -> design.animatedBg == item.key && state.customBgUri.isNullOrBlank()
-        "LOGO" -> design.logoStyle == item.key
-        "BUTTON" -> design.buttonStyle == item.key
-        "PROFILE" -> design.profileStyle == item.key
-        "LOGIN" -> design.loginStyle == item.key
-        "HOME" -> design.homeStyle == item.key
-        "QUESTION" -> design.questionStyle == item.key
-        "RESULT" -> design.resultStyle == item.key
-        "ROOM" -> design.roomStyle == item.key
+        "BUTTON" -> item.configUpdates["buttonStyle"] == design.buttonStyle &&
+            (item.configUpdates["buttonAccentHex"].orEmpty() == design.buttonAccentHex)
+        "SETTINGS" -> item.configUpdates["settingsStyle"] == design.settingsStyle &&
+            (item.configUpdates["settingsAccentHex"].orEmpty() == design.settingsAccentHex)
+        "BG" -> item.configUpdates["animatedBg"] == design.animatedBg &&
+            item.configUpdates["bgTintHex"].orEmpty() == design.bgTintHex && state.customBgUri.isNullOrBlank()
+        "LOGO" -> item.configUpdates["logoStyle"] == design.logoStyle
+        "PROFILE" -> item.configUpdates["profileTemplate"] == design.profileStyle
+        "LOGIN" -> item.configUpdates["loginStyle"] == design.loginStyle
+        "HOME" -> item.configUpdates["homeStyle"] == design.homeStyle
+        "QUESTION" -> item.configUpdates["questionTemplate"] == design.questionStyle
+        "RESULT" -> item.configUpdates["resultStyle"] == design.resultStyle
+        "ROOM" -> item.configUpdates["roomTemplate"] == design.roomStyle
         "TRANSITION" -> design.transitionStyle == item.key
         "PALETTE" -> design.paletteKey == item.key
         "FONT" -> design.fontStyle == item.key
@@ -302,6 +314,18 @@ fun AdminStudioScreen(
                                 }
                             }
 
+                            Spacer(Modifier.height(10.dp))
+
+                            OutlinedButton(
+                                onClick = { vm.pinCurrentLogoShortcut(context) },
+                                enabled = !state.loading,
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Icon(Icons.Default.AddToHomeScreen, contentDescription = null, tint = RoyalEmerald, modifier = Modifier.size(16.dp))
+                                Spacer(Modifier.width(6.dp))
+                                Text("تثبيت أيقونتك المخصصة على شاشة الهاتف مباشرة", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = RoyalEmerald)
+                            }
+
                             Spacer(Modifier.height(12.dp))
 
                             // Honest Technical Distinction Callout
@@ -312,14 +336,14 @@ fun AdminStudioScreen(
                                 modifier = Modifier.fillMaxWidth()
                             ) {
                                 Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                    Text("توضيح تقني صادق حول نظام أندرويد:", fontWeight = FontWeight.ExtraBold, fontSize = 12.sp, color = RoyalBlue)
+                                    Text("توضيح تقني حول تغيير أيقونة الهاتف:", fontWeight = FontWeight.ExtraBold, fontSize = 12.sp, color = RoyalBlue)
                                     Text(
-                                        "1) الشعار داخل اللعبة: عند اختيار صورة من معرض هاتفك واعتمادها، تُحفظ سحابياً وتتغيّر فوراً عند جميع اللاعبين في البداية وتسجيل الدخول والصفحة الرئيسية والملفات.",
+                                        "1) أيقونات أندرويد الثماني المدمجة بالأسفل تغيّر الأيقونة الأصلية على شاشة هاتفك وهواتف جميع اللاعبين مباشرة عبر Activity Alias (@mipmap متكيّف).",
                                         fontSize = 11.sp,
                                         color = MaterialTheme.colorScheme.onSurface
                                     )
                                     Text(
-                                        "2) أيقونة الشاشة الرئيسية لهاتف Android: يسمح نظام أندرويد بالتبديل الفوري بين الأيقونات الست المدمجة أدناه (Activity Aliases). أما وضع صورة عشوائية جديدة من المعرض على أيقونة مشغّل الهاتف فيتطلب إصدار APK موقّع بنفس الشهادة وإيصاله عبر OTA الداخلي.",
+                                        "2) صورة مخصصة من معرض هاتفك: تتحدّث فوراً داخل اللعبة للجميع، ويمكنك تثبيتها كاختصار مباشر على شاشة هاتفك عبر الزر الأخضر أعلاه (Android 8+).",
                                         fontSize = 11.sp,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -328,11 +352,11 @@ fun AdminStudioScreen(
                         }
                     }
 
-                    // 6 Real Pre-Packaged Android Launcher Icon Activity Aliases with Real Drawables
+                    // 8 Real Pre-Packaged 3D Adaptive Android Launcher Icon Activity Aliases
                     item {
                         GameCard3D(accent = RoyalPurple, modifier = Modifier.fillMaxWidth()) {
-                            Text("أيقونة الشاشة الرئيسية للهاتف (6 أيقونات أندرويد أصلية)", fontWeight = FontWeight.ExtraBold, fontSize = 14.sp, color = RoyalGold)
-                            Text("اضغط أي أيقونة لتفعيلها كأيقونة أصلية على مشغّل أندرويد عبر Activity Alias:", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text("أيقونة الشاشة الرئيسية للهاتف (8 أيقونات 3D أصلية)", fontWeight = FontWeight.ExtraBold, fontSize = 14.sp, color = RoyalGold)
+                            Text("اضغط أي أيقونة لتفعيلها فوراً على مشغّل أندرويد عندك وعند جميع المستخدمين:", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             Spacer(Modifier.height(10.dp))
                             LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                                 items(DesignStudioCatalog.launcherIcons) { (key, label, _) ->
@@ -451,17 +475,23 @@ fun AdminStudioScreen(
                     }
                 }
 
-                // TAB 1: مكتبة القوالب الحقيقية (10 تصنيفات + صور حقيقية + رفع قوالب من الهاتف + Pagination + المفضلة)
+                // TAB 1: مكتبة القوالب الحقيقية (520 قالباً عبر 13 تصنيفاً تشمل الأزرار والإعدادات + رفع قوالب من الهاتف)
                 1 -> {
-                    val filteredBuiltIn = remember(selectedCategory, state.favoriteTemplateIds, allBuiltInTemplates) {
-                        when (selectedCategory) {
+                    val filteredBuiltIn = remember(selectedCategory, templateSearch, state.favoriteTemplateIds, allBuiltInTemplates) {
+                        val base = when (selectedCategory) {
                             "ALL" -> allBuiltInTemplates
                             "FAVORITES" -> allBuiltInTemplates.filter { state.favoriteTemplateIds.contains(it.id) }
                             "CLOUD" -> emptyList()
                             else -> allBuiltInTemplates.filter { it.category == selectedCategory }
                         }
+                        val q = templateSearch.trim()
+                        if (q.isBlank()) base else base.filter {
+                            it.title.contains(q, ignoreCase = true) ||
+                                it.id.contains(q, ignoreCase = true) ||
+                                it.description.contains(q, ignoreCase = true)
+                        }
                     }
-                    val pageSize = 8
+                    val pageSize = 12
                     val totalPages = ((filteredBuiltIn.size + pageSize - 1) / pageSize).coerceAtLeast(1)
                     val safePage = currentPage.coerceIn(0, totalPages - 1)
                     val pageItems = filteredBuiltIn.drop(safePage * pageSize).take(pageSize)
@@ -472,17 +502,26 @@ fun AdminStudioScreen(
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                         contentPadding = PaddingValues(vertical = 12.dp)
                     ) {
-                        // Library Header + Upload New Template from Phone + Undo
                         item {
                             GameCard3D(accent = RoyalGold, modifier = Modifier.fillMaxWidth()) {
-                                Text("مكتبة القوالب المصوّرة الحقيقية", fontWeight = FontWeight.ExtraBold, color = RoyalGold, fontSize = 16.sp)
+                                Text("مكتبة الـ ${allBuiltInTemplates.size} قالباً المصوّرة", fontWeight = FontWeight.ExtraBold, color = RoyalGold, fontSize = 16.sp)
                                 Spacer(Modifier.height(4.dp))
                                 Text(
-                                    "قوالب جاهزة بتصاميم حقيقية مدمجة: ${allBuiltInTemplates.size} قالب (عبر 12 تصنيفاً) • قوالب المالك السحابية: ${state.customTemplates.size} • المفضلة: ${state.favoriteTemplateIds.size}",
+                                    "تشمل 72 قالب أزرار • 60 قالب إعدادات • 64 خلفية مصوّرة • 48 رئيسية/ملف/أسئلة/غرف • 36 شعار/دخول/نتائج • ألوان وانتقالات وخطوط • السحابية: ${state.customTemplates.size}",
                                     fontSize = 11.sp,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
-                                Spacer(Modifier.height(10.dp))
+                                Spacer(Modifier.height(8.dp))
+                                OutlinedTextField(
+                                    value = templateSearch,
+                                    onValueChange = { templateSearch = it },
+                                    leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
+                                    placeholder = { Text("بحث في ${allBuiltInTemplates.size} قالباً (أزرار، إعدادات، نيون، ذهبي...)", fontSize = 12.sp) },
+                                    singleLine = true,
+                                    shape = RoundedCornerShape(14.dp),
+                                    modifier = Modifier.fillMaxWidth()
+                                )
+                                Spacer(Modifier.height(8.dp))
                                 GameButton3D(
                                     text = "رفع قالب جديد من معرض الهاتف",
                                     icon = Icons.Default.CloudUpload,
@@ -1090,21 +1129,7 @@ fun AdminStudioScreen(
             customLogoUri = state.customLogoUri,
             onToggleFavorite = { vm.toggleFavoriteTemplate(item.id) },
             onApply = {
-                val updates: Map<String, Any> = when (item.category) {
-                    "BG" -> mapOf("animatedBg" to item.key)
-                    "LOGO" -> mapOf("logoStyle" to item.key)
-                    "BUTTON" -> mapOf("buttonStyle" to item.key)
-                    "PROFILE" -> mapOf("profileTemplate" to item.key)
-                    "LOGIN" -> mapOf("loginStyle" to item.key)
-                    "HOME" -> mapOf("homeStyle" to item.key)
-                    "QUESTION" -> mapOf("questionTemplate" to item.key)
-                    "RESULT" -> mapOf("resultStyle" to item.key)
-                    "ROOM" -> mapOf("roomTemplate" to item.key)
-                    "TRANSITION" -> mapOf("transitionStyle" to item.key)
-                    "PALETTE" -> mapOf("uiTemplate" to item.key, "iosMode" to (item.key == "IOS_IPHONE").toString())
-                    "FONT" -> mapOf("fontStyle" to item.key)
-                    else -> emptyMap()
-                }
+                val updates: Map<String, Any> = item.configUpdates.mapValues { it.value }
                 if (updates.isNotEmpty()) {
                     vm.adminSaveRemoteConfig(updates, "تم تطبيق القالب (${item.title}) فوراً على اللعبة!")
                 }
@@ -1148,12 +1173,14 @@ fun AdminStudioScreen(
 }
 
 private fun launcherIconResFor(key: String): Int = when (key) {
-    "IOS_MINIMAL" -> R.drawable.ic_launcher_ios
-    "ESPORTS_FIRE" -> R.drawable.ic_launcher_esports
-    "CYBER_NEON" -> R.drawable.ic_launcher_cyber
-    "EMERALD_PRO" -> R.drawable.ic_launcher_emerald
-    "OBSIDIAN_VIP" -> R.drawable.ic_launcher_obsidian
-    else -> R.drawable.ic_launcher_foreground
+    "ANON_CODER" -> R.drawable.ic_launcher_anon_3d
+    "CYBER_NEON" -> R.drawable.ic_launcher_cyber_3d
+    "ESPORTS_FIRE" -> R.drawable.ic_launcher_esports_3d
+    "EMERALD_PRO" -> R.drawable.ic_launcher_emerald_3d
+    "IOS_MINIMAL" -> R.drawable.ic_launcher_ios_3d
+    "OBSIDIAN_VIP" -> R.drawable.ic_launcher_obsidian_3d
+    "COSMIC_MIND" -> R.drawable.ic_launcher_cosmic_3d
+    else -> R.drawable.app_logo_3d
 }
 
 @Composable

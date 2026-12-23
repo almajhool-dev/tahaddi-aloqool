@@ -11,6 +11,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicInteger
+import java.util.concurrent.atomic.AtomicLong
 
 data class PerformanceSnapshot(
     val startupMs: Long = 0L,
@@ -26,18 +27,21 @@ data class PerformanceSnapshot(
 )
 
 /**
- * Lightweight, privacy-safe runtime performance & network quality telemetry.
- * Measures real app startup latency, screen transitions, action responsiveness, memory usage,
- * and Android ConnectivityManager online/offline state without collecting any user chat or PII.
+ * Zero-recomposition-overhead runtime telemetry.
+ * Button taps and screen transitions write ONLY to lock-free atomics — NEVER triggering
+ * full-app Compose recompositions or Runtime.getRuntime() heap queries on the UI thread!
  */
 object PerformanceMonitor {
     private val processStartMs = System.currentTimeMillis()
     private val screenTimings = ConcurrentHashMap<String, Long>()
     private val errorCounter = AtomicInteger(0)
-    private var actionCount = 0L
-    private var actionTotalMs = 0L
-    private var startupRecorded = false
-    private var networkRegistered = false
+    private val actionCount = AtomicLong(0L)
+    private val actionTotalMs = AtomicLong(0L)
+    private val lastRouteRef = java.util.concurrent.atomic.AtomicReference("splash")
+    private val lastLoadMs = AtomicLong(0L)
+    private val startupMsAtom = AtomicLong(0L)
+    @Volatile private var startupRecorded = false
+    @Volatile private var networkRegistered = false
 
     private val _snapshot = MutableStateFlow(PerformanceSnapshot())
     val snapshot: StateFlow<PerformanceSnapshot> = _snapshot.asStateFlow()
@@ -69,44 +73,52 @@ object PerformanceMonitor {
             caps.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) -> "4G/5G"
             else -> "ONLINE"
         }
-        refreshMemoryAndEmit { it.copy(isNetworkOnline = online, networkType = type) }
+        val cur = _snapshot.value
+        if (cur.isNetworkOnline != online || cur.networkType != type) {
+            _snapshot.update { it.copy(isNetworkOnline = online, networkType = type) }
+        }
     }
 
     fun markHomeReady() {
         if (startupRecorded) return
         startupRecorded = true
-        val elapsed = (System.currentTimeMillis() - processStartMs).coerceAtLeast(1L)
-        refreshMemoryAndEmit { it.copy(startupMs = elapsed) }
+        startupMsAtom.set((System.currentTimeMillis() - processStartMs).coerceAtLeast(1L))
     }
 
     fun recordScreenTransition(route: String, durationMs: Long) {
         val safeMs = durationMs.coerceIn(0L, 10_000L)
         screenTimings[route] = safeMs
-        refreshMemoryAndEmit {
-            it.copy(
-                lastScreenRoute = route,
-                lastScreenLoadMs = safeMs,
-                recentScreenTimings = screenTimings.toMap()
-            )
-        }
+        lastRouteRef.set(route)
+        lastLoadMs.set(safeMs)
     }
 
     fun recordActionLatency(durationMs: Long) {
-        actionCount++
-        actionTotalMs += durationMs.coerceIn(0L, 10_000L)
-        val avg = actionTotalMs / actionCount.coerceAtLeast(1L)
-        refreshMemoryAndEmit { it.copy(avgActionLatencyMs = avg) }
+        actionCount.incrementAndGet()
+        actionTotalMs.addAndGet(durationMs.coerceIn(0L, 10_000L))
     }
 
     fun recordError() {
-        val total = errorCounter.incrementAndGet()
-        refreshMemoryAndEmit { it.copy(errorCount = total) }
+        errorCounter.incrementAndGet()
     }
 
-    private fun refreshMemoryAndEmit(transform: (PerformanceSnapshot) -> PerformanceSnapshot) {
+    /** Called only when opening Admin diagnostics — zero hot-path overhead. */
+    fun refreshSnapshotNow() {
         val rt = Runtime.getRuntime()
         val usedMb = ((rt.totalMemory() - rt.freeMemory()) / (1024 * 1024)).toInt()
         val maxMb = (rt.maxMemory() / (1024 * 1024)).toInt()
-        _snapshot.update { cur -> transform(cur).copy(usedHeapMb = usedMb, maxHeapMb = maxMb) }
+        val count = actionCount.get().coerceAtLeast(1L)
+        val avg = actionTotalMs.get() / count
+        _snapshot.update { cur ->
+            cur.copy(
+                startupMs = startupMsAtom.get(),
+                lastScreenRoute = lastRouteRef.get(),
+                lastScreenLoadMs = lastLoadMs.get(),
+                avgActionLatencyMs = avg,
+                usedHeapMb = usedMb,
+                maxHeapMb = maxMb,
+                errorCount = errorCounter.get(),
+                recentScreenTimings = screenTimings.toMap()
+            )
+        }
     }
 }

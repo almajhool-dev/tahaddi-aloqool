@@ -22,6 +22,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -380,12 +381,54 @@ fun RoomLobbyScreen(
 
     var chatInput by remember { mutableStateOf("") }
     var showInviteDialog by remember { mutableStateOf(false) }
+    var chatFieldFocused by remember { mutableStateOf(false) }
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    val imeBottom = WindowInsets.ime.getBottom(density)
+    val compactForKeyboard = !isSpectating && (imeBottom > 0 || chatFieldFocused)
+    val focusManager = androidx.compose.ui.platform.LocalFocusManager.current
+    val roomChatListState = androidx.compose.foundation.lazy.rememberLazyListState()
+
+    LaunchedEffect(state.roomMessages.size, compactForKeyboard) {
+        if (state.roomMessages.isNotEmpty()) {
+            roomChatListState.animateScrollToItem(state.roomMessages.lastIndex)
+        }
+    }
 
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .imePadding()
             .padding(14.dp)
     ) {
+        if (compactForKeyboard) {
+            // Compact top bar while typing so Room Chat & Input rise clearly above the keyboard
+            Surface(
+                shape = RoundedCornerShape(14.dp),
+                color = MaterialTheme.colorScheme.surfaceVariant,
+                modifier = Modifier.fillMaxWidth().height(44.dp)
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxSize().padding(horizontal = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Box(Modifier.size(8.dp).clip(CircleShape).background(if (inVoice) RoyalEmerald else RoyalGold))
+                        Text("${room.name} (${room.code})", fontWeight = FontWeight.ExtraBold, fontSize = 13.sp, maxLines = 1)
+                    }
+                    TextButton(
+                        onClick = {
+                            chatFieldFocused = false
+                            focusManager.clearFocus()
+                        },
+                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp)
+                    ) {
+                        Text(tr(lang, "إخفاء الكيبورد ✓", "Done ✓"), color = RoyalGold, fontWeight = FontWeight.ExtraBold, fontSize = 12.sp)
+                    }
+                }
+            }
+            Spacer(Modifier.height(8.dp))
+        } else {
         // Room Header + Copy Code + Leave
         Card(
             shape = RoundedCornerShape(20.dp),
@@ -609,6 +652,7 @@ fun RoomLobbyScreen(
         }
 
         Spacer(Modifier.height(10.dp))
+        } // end !compactForKeyboard
 
         // Live Room Text Chat (PLAYERS ONLY — COMPLETELY HIDDEN & BLOCKED FOR SPECTATORS!)
         if (!isSpectating) {
@@ -621,6 +665,7 @@ fun RoomLobbyScreen(
                 Column(Modifier.fillMaxSize().padding(10.dp)) {
                     Text(tr(lang, "دردشة الغرفة (خاصة باللاعبين)", "Room Chat (Players Only)"), fontWeight = FontWeight.Bold, fontSize = 13.sp, color = RoyalGold)
                     LazyColumn(
+                        state = roomChatListState,
                         modifier = Modifier.weight(1f).padding(vertical = 6.dp),
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
@@ -637,11 +682,15 @@ fun RoomLobbyScreen(
                             onValueChange = { chatInput = it },
                             placeholder = { Text(tr(lang, "اكتب رسالة...", "Type message..."), fontSize = 13.sp) },
                             singleLine = true,
-                            modifier = Modifier.weight(1f)
+                            modifier = Modifier
+                                .weight(1f)
+                                .onFocusChanged { chatFieldFocused = it.isFocused }
                         )
                         IconButton(onClick = {
-                            vm.sendRoomChat(chatInput)
-                            chatInput = ""
+                            if (chatInput.isNotBlank()) {
+                                vm.sendRoomChat(chatInput)
+                                chatInput = ""
+                            }
                         }) {
                             Icon(Icons.Default.Send, contentDescription = null, tint = RoyalGold)
                         }
@@ -649,36 +698,38 @@ fun RoomLobbyScreen(
                 }
             }
 
-            Spacer(Modifier.height(10.dp))
+            if (!compactForKeyboard) {
+                Spacer(Modifier.height(10.dp))
 
-            // Start Match / Ready CTA
-            if (isHost) {
-                Button(
-                    onClick = { vm.startActiveRoomMatch() },
-                    enabled = room.members.size >= 2 && !state.loading,
-                    shape = RoundedCornerShape(16.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = RoyalGold, contentColor = Color(0xFF111827)),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(52.dp)
-                ) {
-                    Icon(Icons.Default.PlayArrow, contentDescription = null)
-                    Spacer(Modifier.width(8.dp))
-                    Text(
-                        if (room.members.size < 2) tr(lang, "بانتظار انضمام لاعب ثانٍ...", "Waiting for at least 2 players...")
-                        else tr(lang, "ابدأ المباراة المباشرة الآن!", "Start Live Match!"),
-                        fontWeight = FontWeight.ExtraBold
-                    )
-                }
-            } else {
-                Button(
-                    onClick = { vm.toggleReady() },
-                    shape = RoundedCornerShape(16.dp),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(50.dp)
-                ) {
-                    Text(tr(lang, "تبديل حالة الاستعداد (جاهز)", "Toggle Ready"), fontWeight = FontWeight.Bold)
+                // Start Match / Ready CTA
+                if (isHost) {
+                    Button(
+                        onClick = { vm.startActiveRoomMatch() },
+                        enabled = room.members.size >= 2 && !state.loading,
+                        shape = RoundedCornerShape(16.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = RoyalGold, contentColor = Color(0xFF111827)),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(52.dp)
+                    ) {
+                        Icon(Icons.Default.PlayArrow, contentDescription = null)
+                        Spacer(Modifier.width(8.dp))
+                        Text(
+                            if (room.members.size < 2) tr(lang, "بانتظار انضمام لاعب ثانٍ...", "Waiting for at least 2 players...")
+                            else tr(lang, "ابدأ المباراة المباشرة الآن!", "Start Live Match!"),
+                            fontWeight = FontWeight.ExtraBold
+                        )
+                    }
+                } else {
+                    Button(
+                        onClick = { vm.toggleReady() },
+                        shape = RoundedCornerShape(16.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(50.dp)
+                    ) {
+                        Text(tr(lang, "تبديل حالة الاستعداد (جاهز)", "Toggle Ready"), fontWeight = FontWeight.Bold)
+                    }
                 }
             }
         }
