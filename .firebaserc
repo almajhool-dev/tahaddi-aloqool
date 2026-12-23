@@ -1,0 +1,6 @@
+{
+  "projects": {
+    "default": "tahaddi-aloqool-app",
+    "production": "tahaddi-aloqool-app"
+  }
+}

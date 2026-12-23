@@ -29,7 +29,7 @@ val defaultServerUrl = localProps.getProperty("SERVER_URL")
 
 val googleWebClientId = localProps.getProperty("GOOGLE_WEB_CLIENT_ID")
     ?: project.findProperty("GOOGLE_WEB_CLIENT_ID")?.toString()
-    ?: ""
+    ?: "464686274968-jmo12h7ena71cpm3gnrf7slscdspveis.apps.googleusercontent.com"
 
 android {
     namespace = "com.tahaddi.aloqool"
@@ -39,8 +39,8 @@ android {
         applicationId = "com.tahaddi.aloqool"
         minSdk = 23
         targetSdk = 35
-        versionCode = 3
-        versionName = "2.0.0"
+        versionCode = 4
+        versionName = "2.1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {

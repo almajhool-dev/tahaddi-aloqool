@@ -24,8 +24,10 @@ services:
       - key: CORS_ORIGINS
         value: "*"
       - key: GOOGLE_CLIENT_IDS
-        sync: false
+        value: "464686274968-jmo12h7ena71cpm3gnrf7slscdspveis.apps.googleusercontent.com"
       - key: ADMIN_EMAILS
-        sync: false
+        value: "pendragonartoriasama@gmail.com"
+      - key: PUBLIC_BASE_URL
+        value: "https://tahaddi-aloqool-server.onrender.com"
       - key: GEMINI_API_KEY
         sync: false
