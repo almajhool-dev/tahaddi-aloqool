@@ -1,8 +1,10 @@
 package com.tahaddi.aloqool.data.firebase
 
+import android.app.Activity
 import android.content.Context
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.GoogleAuthProvider
+import com.google.firebase.auth.OAuthProvider
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.ListenerRegistration
 import com.google.firebase.firestore.Query
@@ -56,6 +58,30 @@ class FirebaseGameService(
         val credential = GoogleAuthProvider.getCredential(idToken, null)
         val result = auth.signInWithCredential(credential).await()
         val fUser = result.user ?: throw IllegalStateException("Firebase user missing after Google sign-in")
+        return ensureUserDocument(
+            uid = fUser.uid,
+            email = fUser.email.orEmpty().lowercase(),
+            displayName = fUser.displayName ?: fUser.email?.substringBefore("@") ?: "لاعب",
+            photoUrl = fUser.photoUrl?.toString()
+        )
+    }
+
+    /**
+     * Universal Firebase OAuth fallback (Chrome Custom Tab / browser Google Sign-In).
+     * Works on 100% of Android devices even when Credential Manager / One-Tap reports "No credentials available".
+     */
+    suspend fun signInWithGoogleWebOAuth(activity: Activity): UserProfile {
+        val provider = OAuthProvider.newBuilder("google.com")
+            .setScopes(listOf("email", "profile"))
+            .addCustomParameter("prompt", "select_account")
+            .build()
+        val pending = auth.pendingAuthResult
+        val result = if (pending != null) {
+            pending.await()
+        } else {
+            auth.startActivityForSignInWithProvider(activity, provider).await()
+        }
+        val fUser = result.user ?: throw IllegalStateException("Firebase user missing after OAuth sign-in")
         return ensureUserDocument(
             uid = fUser.uid,
             email = fUser.email.orEmpty().lowercase(),

@@ -19,6 +19,7 @@ import com.tahaddi.aloqool.data.voice.VoiceSignalTransport
 import com.tahaddi.aloqool.service.GoogleAuthHelper
 import com.tahaddi.aloqool.service.NotificationHelper
 import com.tahaddi.aloqool.service.SoundEffectsManager
+import com.tahaddi.aloqool.service.findActivity
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -240,34 +241,42 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             _state.update { it.copy(loading = true, error = null) }
             val tokenResult = GoogleAuthHelper(activityContext).signInAndGetIdToken(null)
-            tokenResult.fold(
+            val signInResult = tokenResult.fold(
                 onSuccess = { idToken ->
                     runCatching { firebase.signInWithGoogleIdToken(idToken) }
-                        .onSuccess { user ->
-                            _state.update {
-                                it.copy(
-                                    loading = false,
-                                    user = user,
-                                    socketConnected = true,
-                                    navigationTrigger = if (user.needsProfileSetup) "profile_setup" else "home"
-                                )
-                            }
-                            attachUserListeners()
-                            refreshHomeData()
-                        }
-                        .onFailure { err ->
-                            _state.update { it.copy(loading = false, error = err.message ?: "خطأ في تسجيل الدخول") }
-                        }
                 },
-                onFailure = { err ->
-                    _state.update {
-                        it.copy(
-                            loading = false,
-                            error = err.localizedMessage ?: "تعذّر فتح نافذة Google، تأكد من وجود حساب Google على الهاتف"
-                        )
+                onFailure = { credErr ->
+                    if (credErr is androidx.credentials.exceptions.GetCredentialCancellationException) {
+                        Result.failure(Exception("تم إلغاء تسجيل الدخول"))
+                    } else {
+                        val activity = activityContext.findActivity()
+                        if (activity != null) {
+                            runCatching { firebase.signInWithGoogleWebOAuth(activity) }
+                        } else {
+                            Result.failure(credErr)
+                        }
                     }
                 }
             )
+            signInResult.onSuccess { user ->
+                _state.update {
+                    it.copy(
+                        loading = false,
+                        user = user,
+                        socketConnected = true,
+                        navigationTrigger = if (user.needsProfileSetup) "profile_setup" else "home"
+                    )
+                }
+                attachUserListeners()
+                refreshHomeData()
+            }.onFailure { err ->
+                _state.update {
+                    it.copy(
+                        loading = false,
+                        error = err.localizedMessage ?: "تعذّر تسجيل الدخول بواسطة Google، حاول مجدداً"
+                    )
+                }
+            }
         }
     }
 
