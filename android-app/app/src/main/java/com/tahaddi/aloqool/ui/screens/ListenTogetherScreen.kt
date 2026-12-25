@@ -1,7 +1,5 @@
 package com.tahaddi.aloqool.ui.screens
 
-import android.media.AudioAttributes
-import android.media.MediaPlayer
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -37,17 +35,16 @@ import com.tahaddi.aloqool.service.PerformanceMonitor
 import com.tahaddi.aloqool.ui.GameViewModel
 import com.tahaddi.aloqool.ui.UiState
 import com.tahaddi.aloqool.ui.theme.*
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.abs
 
 /**
- * «MUSIC & AUDIO CENTER — استمع مع صديق»
- * - Multi-provider LEGAL global audio search (Apple iTunes Search API + Deezer Public API + HTTP-verified Internet Archive CC/PD + Owner Firestore tracks).
- * - Resolves 302 redirects & verifies HTTP 200/206 audio streams BEFORE Android MediaPlayer loads them, with automatic failover to secondary legal provider!
- * - Strictly Audio-Only UI (ZERO video, ZERO YouTube/Spotify scraping).
- * - Consent-Gated Synchronized Listening («صديقك يريد الاستماع معك» موافقة / رفض) with cover art, picker name, and automatic re-sync on reconnect!
+ * «MUSIC & AUDIO CENTER — استمع مع صديق» (v11.0.0 Full-Length Persistent Edition — Section 2):
+ * - Powered by `vm.globalAudio` (`GlobalAudioPlayerController`) so full-length audio NEVER stops when leaving the screen!
+ * - Synchronized seamlessly with the Persistent Mini-Player bar AND Android Lock-Screen / Notification Media Controls!
+ * - Legal Full-Length Search: **Audius Open Full-Length API** + **Internet Archive Open Full Audio** + **Owner Cloud Tracks**.
+ * - «المقاطع الكاملة فقط» toggle is ON by default (never mislabels 30s previews as full tracks!).
+ * - Supports Next/Previous queue navigation, -10s/+10s, Seek bar, Custom User Playlists, Favorites, Listening History, and Consent-Gated Listen Together!
  */
 @Composable
 fun ListenTogetherScreen(
@@ -59,143 +56,65 @@ fun ListenTogetherScreen(
     val scope = rememberCoroutineScope()
     val myUid = state.user?.id.orEmpty()
     val perf by PerformanceMonitor.snapshot.collectAsState()
+    val audioState by vm.globalAudio.state.collectAsState()
 
     var selectedCategory by remember { mutableStateOf("all") }
     var searchQuery by remember { mutableStateOf("") }
+    var fullTracksOnly by remember { mutableStateOf(true) }
     var remoteResults by remember { mutableStateOf<List<LicensedAudioTrack>>(emptyList()) }
     var searchingRemote by remember { mutableStateOf(false) }
     var searchStatusNote by remember { mutableStateOf<String?>(null) }
 
     var favoriteIds by remember { mutableStateOf(vm.session.getFavoriteAudioIds()) }
     var recentIds by remember { mutableStateOf(vm.session.getRecentAudioHistory()) }
-
-    var currentTrack by remember { mutableStateOf<LicensedAudioTrack?>(null) }
-    var isPlaying by remember { mutableStateOf(false) }
-    var isBuffering by remember { mutableStateOf(false) }
-    var durationMs by remember { mutableLongStateOf(0L) }
-    var positionMs by remember { mutableLongStateOf(0L) }
-    var volumeLevel by remember { mutableFloatStateOf(0.88f) }
-    var playerError by remember { mutableStateOf<String?>(null) }
     var showInviteFriendDialog by remember { mutableStateOf(false) }
+    var showCreatePlaylistDialog by remember { mutableStateOf(false) }
+    var newPlaylistName by remember { mutableStateOf("") }
+    var trackForPlaylist by remember { mutableStateOf<LicensedAudioTrack?>(null) }
+    var activePlaylistId by remember { mutableStateOf<String?>(null) }
 
-    val mediaPlayerHolder = remember { mutableStateOf<MediaPlayer?>(null) }
-    var playLaunchJob by remember { mutableStateOf<Job?>(null) }
-
-    fun releasePlayer() {
-        runCatching {
-            mediaPlayerHolder.value?.stop()
-            mediaPlayerHolder.value?.release()
-        }
-        mediaPlayerHolder.value = null
-        isPlaying = false
-        isBuffering = false
+    LaunchedEffect(Unit) {
+        vm.refreshCloudAudioTracks()
     }
 
-    fun startMediaPlayerWithDirectUrl(
-        track: LicensedAudioTrack,
-        resolvedUrl: String,
-        fallbackCandidate: String?,
-        startAtMs: Long,
-        autoStart: Boolean
+    val currentTrack = audioState.currentTrack
+    val isPlaying = audioState.isPlaying
+    val isBuffering = audioState.isBuffering
+    val durationMs = audioState.durationMs
+    val positionMs = audioState.positionMs
+    val volumeLevel = audioState.volume
+    val playerError = audioState.error
+
+    val allLocalAndCloud = remember(state.cloudAudioTracks, remoteResults) {
+        (remoteResults + state.cloudAudioTracks + LicensedAudioCatalog.curatedTracks).distinctBy { it.streamUrl }
+    }
+
+    val visibleTracks = remember(
+        allLocalAndCloud, selectedCategory, searchQuery, favoriteIds, recentIds, remoteResults, fullTracksOnly, activePlaylistId, audioState.playlists
     ) {
-        runCatching {
-            val mp = MediaPlayer().apply {
-                setAudioAttributes(
-                    AudioAttributes.Builder()
-                        .setUsage(AudioAttributes.USAGE_MEDIA)
-                        .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
-                        .build()
-                )
-                setDataSource(resolvedUrl)
-                setVolume(volumeLevel, volumeLevel)
-                setOnPreparedListener { ready ->
-                    isBuffering = false
-                    playerError = null
-                    durationMs = ready.duration.toLong().coerceAtLeast(1000L)
-                    if (startAtMs > 0L && startAtMs < durationMs) {
-                        runCatching { ready.seekTo(startAtMs.toInt()) }
-                    }
-                    if (autoStart) {
-                        ready.start()
-                        isPlaying = true
-                    } else {
-                        isPlaying = false
-                    }
-                }
-                setOnCompletionListener {
-                    isPlaying = false
-                    positionMs = 0L
-                }
-                setOnErrorListener { _, _, _ ->
-                    isBuffering = false
-                    isPlaying = false
-                    if (!fallbackCandidate.isNullOrBlank() && fallbackCandidate != resolvedUrl) {
-                        // Automatic failover to secondary verified legal audio stream!
-                        isBuffering = true
-                        scope.launch {
-                            val fbResolved = LicensedAudioCatalog.resolvePlayableDirectUrl(fallbackCandidate)
-                            if (fbResolved != null) {
-                                releasePlayer()
-                                isBuffering = true
-                                startMediaPlayerWithDirectUrl(track, fbResolved, null, startAtMs, autoStart)
-                            } else {
-                                isBuffering = false
-                                playerError = "تعذّر الوصول لخادم الصوت حالياً — جرّب مقطعاً آخر أو تحقّق من الاتصال."
-                            }
-                        }
-                    } else {
-                        playerError = "تعذّر تشغيل هذا المقطع الصوتي حالياً — جرّب مقطعاً آخر."
-                    }
-                    true
-                }
-                prepareAsync()
+        if (selectedCategory == "playlists" && !activePlaylistId.isNullOrBlank()) {
+            return@remember audioState.playlists.firstOrNull { it.id == activePlaylistId }?.tracks.orEmpty()
+        }
+        val q = searchQuery.trim().lowercase()
+        allLocalAndCloud.filter { t ->
+            if (fullTracksOnly && t.isPreview) return@filter false
+            val fromRemoteSearch = remoteResults.any { it.id == t.id }
+            val catOk = when (selectedCategory) {
+                "all" -> true
+                "favorites" -> t.id in favoriteIds
+                "recent" -> t.id in recentIds
+                "playlists" -> false
+                else -> fromRemoteSearch || t.category == selectedCategory
             }
-            mediaPlayerHolder.value = mp
-        }.onFailure { err ->
-            isBuffering = false
-            playerError = "خطأ في تشغيل الصوت: ${err.message}"
+            val qOk = q.isBlank() || fromRemoteSearch || t.title.lowercase().contains(q) || t.artist.lowercase().contains(q)
+            catOk && qOk
         }
     }
 
-    fun playTrack(track: LicensedAudioTrack, startAtMs: Long = 0L, autoStart: Boolean = true) {
-        if (!LicensedAudioPolicy.isAllowedLicense(track.licenseUrl, track.streamUrl)) {
-            playerError = "تم رفض الرابط — نسمح فقط بالصوتيات المرخّصة قانونياً."
-            return
-        }
-        playLaunchJob?.cancel()
-        releasePlayer()
-        currentTrack = track
-        playerError = null
-        isBuffering = true
-        positionMs = startAtMs
-        durationMs = track.durationMs
-        vm.session.recordAudioPlayed(track.id)
+    fun playFromHere(track: LicensedAudioTrack, startAtMs: Long = 0L, autoStart: Boolean = true) {
+        val queue = visibleTracks.ifEmpty { listOf(track) }
+        vm.globalAudio.playTrack(track, queueList = queue, startAtMs = startAtMs, autoStart = autoStart)
         recentIds = vm.session.getRecentAudioHistory()
-
-        // Resolve 302 redirects & verify HTTP 200/206 BEFORE calling MediaPlayer.setDataSource!
-        playLaunchJob = scope.launch {
-            val primaryResolved = LicensedAudioCatalog.resolvePlayableDirectUrl(track.streamUrl)
-            if (primaryResolved != null) {
-                startMediaPlayerWithDirectUrl(
-                    track = track,
-                    resolvedUrl = primaryResolved,
-                    fallbackCandidate = track.fallbackStreamUrl.takeIf { it.isNotBlank() },
-                    startAtMs = startAtMs,
-                    autoStart = autoStart
-                )
-            } else if (track.fallbackStreamUrl.isNotBlank()) {
-                val fbResolved = LicensedAudioCatalog.resolvePlayableDirectUrl(track.fallbackStreamUrl)
-                if (fbResolved != null) {
-                    startMediaPlayerWithDirectUrl(track, fbResolved, null, startAtMs, autoStart)
-                } else {
-                    isBuffering = false
-                    playerError = "انتهت صلاحية رابط المصدر أو تعذّر الوصول إليه — اختر نتيجة أخرى."
-                }
-            } else {
-                isBuffering = false
-                playerError = "تعذّر تشغيل هذا المقطع من المصدر — اختر مقطعاً آخر من النتائج."
-            }
-        }
     }
 
     fun runGlobalAudioSearch(qText: String = searchQuery) {
@@ -205,44 +124,22 @@ fun ListenTogetherScreen(
         searchingRemote = true
         searchStatusNote = null
         scope.launch {
-            val res = LicensedAudioCatalog.searchGlobalLicensedAudio(clean, selectedCategory)
+            val res = LicensedAudioCatalog.searchGlobalLicensedAudio(clean, selectedCategory, fullTracksOnly = fullTracksOnly)
             remoteResults = res
             searchingRemote = false
+            val fullCount = res.count { !it.isPreview }
             searchStatusNote = if (res.isEmpty()) {
-                "لم نعثر على مقاطع قابلة للتشغيل لـ «$clean» — جرّب كتابة اسم الفنان أو الرادود أو عنوان آخر."
+                if (fullTracksOnly) "لم نجد مقاطع كاملة مرخّصة لـ «$clean» — جرّب اسماً آخر أو أوقف خيار «الكاملة فقط» لعرض معاينات 30 ثانية."
+                else "لم نعثر على مقاطع صوتية لـ «$clean» — جرّب اسم الفنان أو الرادود."
             } else {
-                "تم العثور على ${res.size} نتيجة صوتية قابلة للتشغيل الفوري لـ «$clean»"
+                "تم العثور على ${res.size} نتيجة ($fullCount مقطع كامل مرخّص) لـ «$clean»"
             }
-        }
-    }
-
-    DisposableEffect(Unit) {
-        vm.refreshCloudAudioTracks()
-        onDispose {
-            playLaunchJob?.cancel()
-            releasePlayer()
-        }
-    }
-
-    // Track live playback progress
-    LaunchedEffect(isPlaying, mediaPlayerHolder.value) {
-        while (isPlaying) {
-            val mp = mediaPlayerHolder.value
-            if (mp != null) {
-                runCatching {
-                    if (mp.isPlaying) {
-                        positionMs = mp.currentPosition.toLong()
-                        durationMs = mp.duration.toLong().coerceAtLeast(1000L)
-                    }
-                }
-            }
-            delay(450)
         }
     }
 
     val activeSession = state.activeListenSession
 
-    // Auto-resync playback on accepted session change OR network reconnect!
+    // Auto-resync playback on accepted Listen Together session change OR reconnect
     LaunchedEffect(
         activeSession?.id,
         activeSession?.status,
@@ -263,7 +160,7 @@ fun ListenTogetherScreen(
         )
 
         if (currentTrack?.streamUrl != sess.trackUrl) {
-            playTrack(
+            vm.globalAudio.playTrack(
                 LicensedAudioTrack(
                     id = sess.trackId.ifBlank { "sync_${sess.id}" },
                     title = sess.trackTitle.ifBlank { "مقطع صوتي مشترك" },
@@ -272,6 +169,8 @@ fun ListenTogetherScreen(
                     artworkUrl = sess.artworkUrl,
                     licenseName = sess.licenseName.ifBlank { "Licensed Audio" },
                     licenseUrl = when {
+                        sess.licenseName.contains("Audius", ignoreCase = true) -> "audius_open_stream"
+                        sess.licenseName.contains("Archive", ignoreCase = true) -> "archive_public_audio"
                         sess.licenseName.contains("iTunes", ignoreCase = true) -> "itunes_official_preview"
                         sess.licenseName.contains("Deezer", ignoreCase = true) -> "deezer_official_preview"
                         else -> "https://creativecommons.org/licenses/"
@@ -280,63 +179,16 @@ fun ListenTogetherScreen(
                 startAtMs = targetPos,
                 autoStart = sess.isPlaying
             )
-        } else {
-            val mp = mediaPlayerHolder.value
-            if (mp != null && !isBuffering) {
-                runCatching {
-                    val cur = mp.currentPosition.toLong()
-                    if (abs(cur - targetPos) > 1800L) {
-                        mp.seekTo(targetPos.toInt())
-                        positionMs = targetPos
-                    }
-                    if (sess.isPlaying && !mp.isPlaying) {
-                        mp.start()
-                        isPlaying = true
-                    } else if (!sess.isPlaying && mp.isPlaying) {
-                        mp.pause()
-                        isPlaying = false
-                    }
-                }
-            }
-        }
-    }
-
-    val allLocalAndCloud = remember(state.cloudAudioTracks, remoteResults) {
-        (remoteResults + state.cloudAudioTracks + LicensedAudioCatalog.curatedTracks).distinctBy { it.streamUrl }
-    }
-
-    val visibleTracks = remember(allLocalAndCloud, selectedCategory, searchQuery, favoriteIds, recentIds, remoteResults) {
-        val q = searchQuery.trim().lowercase()
-        allLocalAndCloud.filter { t ->
-            val fromRemoteSearch = remoteResults.any { it.id == t.id }
-            val catOk = when (selectedCategory) {
-                "all" -> true
-                "favorites" -> t.id in favoriteIds
-                "recent" -> t.id in recentIds
-                else -> fromRemoteSearch || t.category == selectedCategory
-            }
-            val qOk = q.isBlank() || fromRemoteSearch || t.title.lowercase().contains(q) || t.artist.lowercase().contains(q)
-            catOk && qOk
+        } else if (!isBuffering) {
+            if (abs(positionMs - targetPos) > 1800L) vm.globalAudio.seekTo(targetPos)
+            if (sess.isPlaying && !isPlaying) vm.globalAudio.resume()
+            else if (!sess.isPlaying && isPlaying) vm.globalAudio.pause()
         }
     }
 
     fun formatTime(ms: Long): String {
         val totalSec = (ms / 1000L).coerceAtLeast(0L)
-        val m = totalSec / 60
-        val s = totalSec % 60
-        return "%02d:%02d".format(m, s)
-    }
-
-    fun seekByDelta(deltaMs: Long) {
-        val active = currentTrack ?: return
-        val mp = mediaPlayerHolder.value ?: return
-        val maxD = durationMs.coerceAtLeast(1000L)
-        val target = (positionMs + deltaMs).coerceIn(0L, maxD)
-        positionMs = target
-        runCatching { mp.seekTo(target.toInt()) }
-        if (activeSession != null && LicensedAudioPolicy.canSyncPlayback(activeSession.status)) {
-            vm.syncListenPlaybackState(activeSession.id, active, isPlaying, target)
-        }
+        return "%02d:%02d".format(totalSec / 60, totalSec % 60)
     }
 
     LazyColumn(
@@ -346,7 +198,7 @@ fun ListenTogetherScreen(
             .navigationBarsPadding()
             .padding(horizontal = 14.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
-        contentPadding = PaddingValues(top = 10.dp, bottom = 36.dp)
+        contentPadding = PaddingValues(top = 10.dp, bottom = 128.dp)
     ) {
         item {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -363,12 +215,12 @@ fun ListenTogetherScreen(
                 Spacer(Modifier.width(10.dp))
                 Column(Modifier.weight(1f)) {
                     Text(tr(lang, "MUSIC & AUDIO CENTER", "MUSIC & AUDIO CENTER"), fontWeight = FontWeight.ExtraBold, fontSize = 17.sp, color = RoyalGold)
-                    Text("بحث صوتي عالمي مباشر (لطميات، أغاني، أناشيد، موسيقى هادئة) + استمع مع صديقك", fontSize = 10.sp, color = RoyalEmerald)
+                    Text("صوتيات كاملة مرخّصة (Audius + Internet Archive) • تشغيل مستمر بالخلفية", fontSize = 10.sp, color = RoyalEmerald)
                 }
             }
         }
 
-        // Incoming Consent-Gated Listen Invite Banner («صديقك يريد الاستماع معك»)
+        // Incoming Listen Together Invite Banner
         val pendingInvite = state.incomingListenInvite
         if (pendingInvite != null && pendingInvite.status == "INVITED") {
             item {
@@ -389,12 +241,7 @@ fun ListenTogetherScreen(
                         }
                         Column(Modifier.weight(1f)) {
                             Text("صديقك يريد الاستماع معك!", fontWeight = FontWeight.ExtraBold, color = RoyalGold, fontSize = 14.sp)
-                            Text(
-                                "اختار «${pendingInvite.pickerName.ifBlank { pendingInvite.hostName }}» المقطع: «${pendingInvite.trackTitle}»",
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 12.sp
-                            )
-                            Text("لن يبدأ الصوت إلا بعد ضغط «موافقة».", fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text("اختار «${pendingInvite.pickerName.ifBlank { pendingInvite.hostName }}»: ${pendingInvite.trackTitle}", fontWeight = FontWeight.Bold, fontSize = 12.sp)
                         }
                     }
                     Spacer(Modifier.height(10.dp))
@@ -413,62 +260,38 @@ fun ListenTogetherScreen(
             }
         }
 
-        // Active Synchronized Session Status Bar (shows Picker Name + Sync Now + Leave)
+        // Active Synced Session Bar
         if (activeSession != null && activeSession.status in setOf("INVITED", "ACCEPTED")) {
             val partnerName = if (activeSession.hostId == myUid) activeSession.guestName else activeSession.hostName
             item {
                 GameCard3D(accent = if (activeSession.status == "ACCEPTED") RoyalEmerald else RoyalGold, modifier = Modifier.fillMaxWidth()) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(
-                            if (activeSession.status == "ACCEPTED") Icons.Default.Sync else Icons.Default.HourglassTop,
-                            contentDescription = null,
-                            tint = if (activeSession.status == "ACCEPTED") RoyalEmerald else RoyalGold
-                        )
+                        Icon(if (activeSession.status == "ACCEPTED") Icons.Default.Sync else Icons.Default.HourglassTop, contentDescription = null, tint = RoyalEmerald)
                         Spacer(Modifier.width(8.dp))
                         Column(Modifier.weight(1f)) {
                             Text(
-                                if (activeSession.status == "ACCEPTED") "متزامن صوتياً مع $partnerName"
-                                else "بانتظار موافقة $partnerName على الاستماع معاً...",
+                                if (activeSession.status == "ACCEPTED") "متزامن صوتياً مع $partnerName" else "بانتظار موافقة $partnerName...",
                                 fontWeight = FontWeight.ExtraBold,
                                 fontSize = 13.sp,
-                                color = if (activeSession.status == "ACCEPTED") RoyalEmerald else RoyalGold
-                            )
-                            Text(
-                                "اختار المقطع: ${activeSession.pickerName.ifBlank { activeSession.hostName }} • التشغيل والتقديم متزامن تلقائياً",
-                                fontSize = 10.sp,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                                color = RoyalEmerald
                             )
                         }
-                        if (activeSession.status == "ACCEPTED" && currentTrack != null) {
-                            IconButton(onClick = {
-                                val target = LicensedAudioPolicy.computeSyncedPositionMs(
-                                    activeSession.positionMs,
-                                    activeSession.isPlaying,
-                                    activeSession.updatedAtMs
-                                )
-                                runCatching { mediaPlayerHolder.value?.seekTo(target.toInt()) }
-                                positionMs = target
-                            }) {
-                                Icon(Icons.Default.Refresh, contentDescription = "إعادة مزامنة", tint = RoyalGold)
-                            }
+                        TextButton(onClick = { vm.endListenSession(activeSession.id) }) {
+                            Text("مغادرة", color = RoyalCrimson, fontWeight = FontWeight.Bold)
                         }
-                        TextButton(onClick = {
-                            vm.endListenSession(activeSession.id)
-                            releasePlayer()
-                        }) { Text("مغادرة", color = RoyalCrimson, fontWeight = FontWeight.Bold) }
                     }
                 }
             }
         }
 
-        // Active Audio-Only Music Player Card (with Cover Art, ±10s Seek, Volume, Favorites)
+        // Full-Featured Persistent Audio Player Card
         item {
             val active = currentTrack
             GameCard3D(accent = RoyalPurple, modifier = Modifier.fillMaxWidth()) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Box(
                         modifier = Modifier
-                            .size(62.dp)
+                            .size(64.dp)
                             .clip(RoundedCornerShape(16.dp))
                             .background(Brush.linearGradient(listOf(RoyalPurple, RoyalBlue))),
                         contentAlignment = Alignment.Center
@@ -481,17 +304,12 @@ fun ListenTogetherScreen(
                                 modifier = Modifier.fillMaxSize()
                             )
                         } else {
-                            Icon(
-                                if (isPlaying) Icons.Default.GraphicEq else Icons.Default.MusicNote,
-                                contentDescription = null,
-                                tint = RoyalGold,
-                                modifier = Modifier.size(30.dp)
-                            )
+                            Icon(if (isPlaying) Icons.Default.GraphicEq else Icons.Default.MusicNote, contentDescription = null, tint = RoyalGold, modifier = Modifier.size(30.dp))
                         }
                     }
                     Column(Modifier.weight(1f)) {
                         Text(
-                            active?.title ?: "ابحث عن أي فنان أو رادود أو اختر مقطعاً أدناه",
+                            active?.title ?: "اختر مقطعاً كاملاً أو ابحث عن فنان / رادود أدناه",
                             fontWeight = FontWeight.ExtraBold,
                             fontSize = 15.sp,
                             maxLines = 1,
@@ -500,7 +318,8 @@ fun ListenTogetherScreen(
                         if (active != null) {
                             Text("${active.artist} • ${active.sourceName}", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
                             Text(
-                                "${active.durationLabel.ifBlank { active.licenseName }}",
+                                text = if (active.isPreview) "معاينة رسمية 0:30 فقط (${active.licenseName})"
+                                else "مقطع كامل • ${formatTime(durationMs.coerceAtLeast(active.durationMs))}",
                                 fontSize = 10.sp,
                                 color = if (active.isPreview) RoyalGold else RoyalEmerald,
                                 fontWeight = FontWeight.Bold
@@ -520,7 +339,7 @@ fun ListenTogetherScreen(
 
                 if (playerError != null) {
                     Spacer(Modifier.height(6.dp))
-                    Text(playerError!!, color = RoyalCrimson, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                    Text(playerError, color = RoyalCrimson, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                 }
 
                 if (active != null) {
@@ -533,49 +352,44 @@ fun ListenTogetherScreen(
                         value = if (durationMs > 0L) (positionMs.toFloat() / durationMs.toFloat()).coerceIn(0f, 1f) else 0f,
                         onValueChange = { frac ->
                             val target = (frac * durationMs).toLong()
-                            positionMs = target
-                            runCatching { mediaPlayerHolder.value?.seekTo(target.toInt()) }
+                            vm.globalAudio.seekTo(target)
                             if (activeSession != null && LicensedAudioPolicy.canSyncPlayback(activeSession.status)) {
                                 vm.syncListenPlaybackState(activeSession.id, active, isPlaying, target)
                             }
                         },
                         modifier = Modifier.fillMaxWidth().height(28.dp)
                     )
+
                     Row(
                         Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
-                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                            IconButton(onClick = { seekByDelta(-10_000L) }, modifier = Modifier.size(38.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                            IconButton(onClick = { vm.globalAudio.playPrevious() }, modifier = Modifier.size(34.dp)) {
+                                Icon(Icons.Default.SkipPrevious, contentDescription = "السابق", tint = Color.White)
+                            }
+                            IconButton(onClick = { vm.globalAudio.skipBy(-10_000L) }, modifier = Modifier.size(34.dp)) {
                                 Icon(Icons.Default.Replay10, contentDescription = "-10s", tint = RoyalGold)
                             }
                             Button(
                                 onClick = {
-                                    val mp = mediaPlayerHolder.value
-                                    if (mp == null) {
-                                        playTrack(active)
-                                    } else {
-                                        val nextPlaying = !isPlaying
-                                        runCatching {
-                                            if (nextPlaying) mp.start() else mp.pause()
-                                            isPlaying = nextPlaying
-                                        }
-                                        if (activeSession != null && LicensedAudioPolicy.canSyncPlayback(activeSession.status)) {
-                                            vm.syncListenPlaybackState(activeSession.id, active, nextPlaying, positionMs)
-                                        }
+                                    vm.globalAudio.togglePlayPause()
+                                    if (activeSession != null && LicensedAudioPolicy.canSyncPlayback(activeSession.status)) {
+                                        vm.syncListenPlaybackState(activeSession.id, active, !isPlaying, positionMs)
                                     }
                                 },
                                 colors = ButtonDefaults.buttonColors(containerColor = RoyalGold, contentColor = Color(0xFF111827)),
                                 shape = RoundedCornerShape(14.dp),
-                                contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp)
+                                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)
                             ) {
                                 Icon(if (isPlaying) Icons.Default.Pause else Icons.Default.PlayArrow, contentDescription = null)
-                                Spacer(Modifier.width(4.dp))
-                                Text(if (isPlaying) "إيقاف" else "تشغيل", fontWeight = FontWeight.ExtraBold, fontSize = 13.sp)
                             }
-                            IconButton(onClick = { seekByDelta(10_000L) }, modifier = Modifier.size(38.dp)) {
+                            IconButton(onClick = { vm.globalAudio.skipBy(10_000L) }, modifier = Modifier.size(34.dp)) {
                                 Icon(Icons.Default.Forward10, contentDescription = "+10s", tint = RoyalGold)
+                            }
+                            IconButton(onClick = { vm.globalAudio.playNext() }, modifier = Modifier.size(34.dp)) {
+                                Icon(Icons.Default.SkipNext, contentDescription = "التالي", tint = Color.White)
                             }
                         }
 
@@ -584,9 +398,9 @@ fun ListenTogetherScreen(
                             shape = RoundedCornerShape(14.dp),
                             contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp)
                         ) {
-                            Icon(Icons.Default.GroupAdd, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Icon(Icons.Default.GroupAdd, contentDescription = null, modifier = Modifier.size(15.dp))
                             Spacer(Modifier.width(4.dp))
-                            Text("استمع مع صديق", fontWeight = FontWeight.Bold, fontSize = 11.sp)
+                            Text("مع صديق", fontWeight = FontWeight.Bold, fontSize = 11.sp)
                         }
                     }
 
@@ -594,10 +408,7 @@ fun ListenTogetherScreen(
                         Icon(Icons.Default.VolumeDown, contentDescription = null, modifier = Modifier.size(18.dp), tint = RoyalGold)
                         Slider(
                             value = volumeLevel,
-                            onValueChange = { v ->
-                                volumeLevel = v
-                                runCatching { mediaPlayerHolder.value?.setVolume(v, v) }
-                            },
+                            onValueChange = { vm.globalAudio.setVolume(it) },
                             valueRange = 0f..1f,
                             modifier = Modifier.weight(1f).height(26.dp)
                         )
@@ -607,14 +418,14 @@ fun ListenTogetherScreen(
             }
         }
 
-        // Global Live Audio Search Bar (Apple iTunes + Deezer + Verified Internet Archive CC/PD)
+        // Global Full-Length Audio Search + Full-Only Toggle
         item {
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     OutlinedTextField(
                         value = searchQuery,
                         onValueChange = { searchQuery = it },
-                        placeholder = { Text("ابحث: باسم الكربلائي، كاظم، موسيقى هادئة، أناشيد...", fontSize = 12.sp) },
+                        placeholder = { Text("ابحث: باسم الكربلائي، لطميات، أغاني، موسيقى...", fontSize = 12.sp) },
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                         keyboardActions = KeyboardActions(onSearch = { runGlobalAudioSearch() }),
@@ -638,7 +449,28 @@ fun ListenTogetherScreen(
                     }
                 }
 
-                // Quick 1-Tap Global Audio Discovery Chips (Latmiyat, Arabic, Iraqi, Calm, Sad, Nature, Nasheed)
+                // Transparent Full-Length Only Toggle
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Text(
+                        if (fullTracksOnly) "عرض المقاطع الكاملة فقط (Audius + Archive)" else "شامل المقاطع الكاملة + معاينات 30 ثانية (بشارة واضحة)",
+                        fontSize = 11.sp,
+                        color = if (fullTracksOnly) RoyalEmerald else RoyalGold,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.weight(1f)
+                    )
+                    Switch(
+                        checked = fullTracksOnly,
+                        onCheckedChange = {
+                            fullTracksOnly = it
+                            if (searchQuery.trim().length >= 2) runGlobalAudioSearch()
+                        }
+                    )
+                }
+
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     items(LicensedAudioCatalog.quickSearchSuggestions) { (queryStr, chipLabel) ->
                         AssistChip(
@@ -654,29 +486,87 @@ fun ListenTogetherScreen(
             }
         }
 
-        // Category Chips
+        // Category + Playlists Chips
         item {
+            val allCats = LicensedAudioCatalog.categories + ("playlists" to "قوائم التشغيل (${audioState.playlists.size})")
             LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                items(LicensedAudioCatalog.categories) { (key, label) ->
+                items(allCats) { (key, label) ->
                     FilterChip(
                         selected = selectedCategory == key,
-                        onClick = { selectedCategory = key },
+                        onClick = {
+                            selectedCategory = key
+                            if (key != "playlists") activePlaylistId = null
+                        },
                         label = { Text(label, fontSize = 11.sp, fontWeight = FontWeight.Bold) }
                     )
                 }
             }
         }
 
-        // Tracks List (with Cover Art, Artist/Radood, Duration, Legal Source Badge, Favorite)
-        if (visibleTracks.isEmpty()) {
+        // User Custom Playlists Management Section
+        if (selectedCategory == "playlists") {
+            item {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text("قوائم التشغيل الخاصة بك", fontWeight = FontWeight.ExtraBold, fontSize = 15.sp, color = RoyalGold)
+                    Button(onClick = { showCreatePlaylistDialog = true }) {
+                        Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(16.dp))
+                        Spacer(Modifier.width(4.dp))
+                        Text("إنشاء قائمة", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                    }
+                }
+            }
+            if (audioState.playlists.isEmpty()) {
+                item {
+                    Text("لم تنشئ قائمة تشغيل بعد — اضغط «إنشاء قائمة» أو اضغط أيقونة (+) بجانب أي مقطع.", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            } else {
+                items(audioState.playlists, key = { it.id }) { pl ->
+                    val isOpen = activePlaylistId == pl.id
+                    Surface(
+                        shape = RoundedCornerShape(14.dp),
+                        color = if (isOpen) RoyalPurple.copy(alpha = 0.22f) else MaterialTheme.colorScheme.surfaceVariant,
+                        modifier = Modifier.fillMaxWidth().clickable {
+                            activePlaylistId = if (isOpen) null else pl.id
+                        }
+                    ) {
+                        Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Icon(Icons.Default.QueueMusic, contentDescription = null, tint = RoyalGold)
+                            Spacer(Modifier.width(10.dp))
+                            Column(Modifier.weight(1f)) {
+                                Text(pl.name, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                                Text("${pl.tracks.size} مقطع", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
+                            if (pl.tracks.isNotEmpty()) {
+                                IconButton(onClick = { vm.globalAudio.playTrack(pl.tracks.first(), queueList = pl.tracks) }) {
+                                    Icon(Icons.Default.PlayCircle, contentDescription = "تشغيل القائمة", tint = RoyalEmerald)
+                                }
+                            }
+                            IconButton(onClick = {
+                                if (activePlaylistId == pl.id) activePlaylistId = null
+                                vm.globalAudio.deletePlaylist(pl.id)
+                            }) {
+                                Icon(Icons.Default.Delete, contentDescription = "حذف", tint = RoyalCrimson)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        // Tracks List
+        if (visibleTracks.isEmpty() && selectedCategory != "playlists") {
             item {
                 Text(
-                    "لا توجد مقاطع مطابقة محلياً — اضغط زر «بحث» أعلاه للبحث المباشر عالمياً في اللطميات والأغاني والأناشيد والموسيقى.",
+                    "لا توجد مقاطع مطابقة محلياً — اضغط زر «بحث» أعلاه للبحث المباشر عن مقاطع كاملة مرخّصة.",
                     fontSize = 12.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
-        } else {
+        } else if (visibleTracks.isNotEmpty()) {
             items(visibleTracks, key = { "${it.id}_${it.streamUrl.hashCode()}" }) { track ->
                 val isCurrent = currentTrack?.streamUrl == track.streamUrl
                 Surface(
@@ -684,7 +574,7 @@ fun ListenTogetherScreen(
                     color = if (isCurrent) RoyalPurple.copy(alpha = 0.22f) else MaterialTheme.colorScheme.surfaceVariant,
                     border = BorderStroke(1.dp, if (isCurrent) RoyalGold else Color.Transparent),
                     modifier = Modifier.fillMaxWidth().clickable {
-                        playTrack(track)
+                        playFromHere(track)
                         if (activeSession != null && LicensedAudioPolicy.canSyncPlayback(activeSession.status)) {
                             vm.syncListenPlaybackState(activeSession.id, track, true, 0L)
                         }
@@ -706,32 +596,24 @@ fun ListenTogetherScreen(
                                     modifier = Modifier.fillMaxSize()
                                 )
                             } else {
-                                Icon(
-                                    if (isCurrent && isPlaying) Icons.Default.PauseCircle else Icons.Default.PlayCircle,
-                                    contentDescription = null,
-                                    tint = if (isCurrent) RoyalGold else RoyalEmerald,
-                                    modifier = Modifier.size(30.dp)
-                                )
+                                Icon(if (isCurrent && isPlaying) Icons.Default.PauseCircle else Icons.Default.PlayCircle, contentDescription = null, tint = RoyalGold, modifier = Modifier.size(30.dp))
                             }
                         }
                         Spacer(Modifier.width(10.dp))
                         Column(Modifier.weight(1f)) {
                             Text(track.title, fontWeight = FontWeight.Bold, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                             Text(
-                                "${track.artist} • ${track.durationLabel.ifBlank { track.licenseName }}",
+                                "${track.artist} • ${track.durationLabel.ifBlank { if (track.isPreview) "معاينة 0:30" else formatTime(track.durationMs) }}",
                                 fontSize = 11.sp,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                color = if (track.isPreview) RoyalGold else RoyalEmerald,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
                             )
                         }
-                        Icon(
-                            if (isCurrent && isPlaying) Icons.Default.PauseCircle else Icons.Default.PlayCircle,
-                            contentDescription = null,
-                            tint = if (isCurrent) RoyalGold else RoyalEmerald,
-                            modifier = Modifier.size(28.dp)
-                        )
-                        IconButton(onClick = { favoriteIds = vm.session.toggleFavoriteAudio(track.id) }, modifier = Modifier.size(34.dp)) {
+                        IconButton(onClick = { trackForPlaylist = track }, modifier = Modifier.size(32.dp)) {
+                            Icon(Icons.Default.PlaylistAdd, contentDescription = "إضافة لقائمة", tint = Color(0xFF38BDF8), modifier = Modifier.size(20.dp))
+                        }
+                        IconButton(onClick = { favoriteIds = vm.session.toggleFavoriteAudio(track.id) }, modifier = Modifier.size(32.dp)) {
                             Icon(
                                 if (track.id in favoriteIds) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
                                 contentDescription = null,
@@ -743,6 +625,65 @@ fun ListenTogetherScreen(
                 }
             }
         }
+    }
+
+    if (showCreatePlaylistDialog) {
+        AlertDialog(
+            onDismissRequest = { showCreatePlaylistDialog = false },
+            title = { Text("إنشاء قائمة تشغيل جديدة", fontWeight = FontWeight.ExtraBold) },
+            text = {
+                OutlinedTextField(
+                    value = newPlaylistName,
+                    onValueChange = { newPlaylistName = it },
+                    placeholder = { Text("مثلاً: لطميات مختارة / موسيقى تركيز") },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            },
+            confirmButton = {
+                Button(onClick = {
+                    val created = vm.globalAudio.createPlaylist(newPlaylistName)
+                    activePlaylistId = created.id
+                    newPlaylistName = ""
+                    showCreatePlaylistDialog = false
+                }) { Text("إنشاء") }
+            },
+            dismissButton = {
+                TextButton(onClick = { showCreatePlaylistDialog = false }) { Text("إلغاء") }
+            }
+        )
+    }
+
+    trackForPlaylist?.let { targetTrack ->
+        AlertDialog(
+            onDismissRequest = { trackForPlaylist = null },
+            title = { Text("إضافة «${targetTrack.title}» إلى قائمة", fontWeight = FontWeight.Bold, fontSize = 15.sp) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (audioState.playlists.isEmpty()) {
+                        Text("لا توجد قوائم بعد — اضغط بالأسفل لإنشاء قائمة وإضافة المقطع إليها.")
+                    } else {
+                        audioState.playlists.forEach { pl ->
+                            OutlinedButton(
+                                onClick = {
+                                    vm.globalAudio.addTrackToPlaylist(pl.id, targetTrack)
+                                    trackForPlaylist = null
+                                },
+                                modifier = Modifier.fillMaxWidth()
+                            ) { Text(pl.name) }
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                Button(onClick = {
+                    val created = vm.globalAudio.createPlaylist("مفضلتي ${audioState.playlists.size + 1}")
+                    vm.globalAudio.addTrackToPlaylist(created.id, targetTrack)
+                    trackForPlaylist = null
+                }) { Text("قائمة جديدة + إضافة") }
+            },
+            dismissButton = { TextButton(onClick = { trackForPlaylist = null }) { Text("إغلاق") } }
+        )
     }
 
     if (showInviteFriendDialog && currentTrack != null) {
@@ -760,7 +701,7 @@ fun ListenTogetherScreen(
                                 Spacer(Modifier.width(8.dp))
                                 Text(f.displayName, modifier = Modifier.weight(1f), fontWeight = FontWeight.Bold)
                                 Button(onClick = {
-                                    vm.inviteFriendToListenTogether(f, currentTrack!!)
+                                    vm.inviteFriendToListenTogether(f, currentTrack)
                                     showInviteFriendDialog = false
                                 }) { Text("دعوة") }
                             }

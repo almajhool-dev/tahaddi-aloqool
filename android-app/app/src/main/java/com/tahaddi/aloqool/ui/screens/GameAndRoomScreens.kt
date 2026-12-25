@@ -434,6 +434,8 @@ fun RoomLobbyScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .statusBarsPadding()
+            .navigationBarsPadding()
             .imePadding()
             .padding(14.dp)
     ) {
@@ -706,6 +708,10 @@ fun RoomLobbyScreen(
                         Column(Modifier.weight(1f)) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Text(member.displayName, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                                if (member.isVerified || member.isOwner) {
+                                    Spacer(Modifier.width(4.dp))
+                                    VerifiedBadgeIcon(isVerified = member.isVerified, isOwner = member.isOwner, size = 14.dp)
+                                }
                                 if (member.role == "HOST") {
                                     Spacer(Modifier.width(6.dp))
                                     Text(tr(lang, "المضيف", "Host"), fontSize = 10.sp, fontWeight = FontWeight.ExtraBold, color = RoyalGold)
@@ -800,8 +806,9 @@ fun RoomLobbyScreen(
                                             )
                                         }
                                     }
-                                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                                         Text(msg.displayName, fontWeight = FontWeight.ExtraBold, fontSize = 12.sp, color = RoyalGold)
+                                        VerifiedBadgeIcon(isVerified = msg.isVerified, isOwner = msg.isOwner, size = 13.dp)
                                         Text("Lv.${msg.level}", fontSize = 10.sp, color = RoyalEmerald)
                                     }
                                     if (stickerObj != null) {

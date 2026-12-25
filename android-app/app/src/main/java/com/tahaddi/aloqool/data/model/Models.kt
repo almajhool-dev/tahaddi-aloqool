@@ -47,6 +47,12 @@ data class UserProfile(
     val warningsCount: Int = 0,
     val lastWarning: String = "",
     val twoFactorEnabled: Boolean = false,
+    val isVerified: Boolean = false,
+    val isOwner: Boolean = false,
+    val preferredServerRegion: String = "AUTO",
+    val lastSeenMs: Long = 0L,
+    val readReceiptsEnabled: Boolean = true,
+    val showLastSeen: Boolean = true,
     val badges: List<BadgeDto> = emptyList()
 )
 
@@ -55,11 +61,19 @@ data class DirectChatMessage(
     val pairId: String = "",
     val senderId: String = "",
     val senderName: String = "",
-    val type: String = "TEXT", // TEXT, STICKER, IMAGE, AUDIO, INVITE
+    val type: String = "TEXT", // TEXT, STICKER, IMAGE, AUDIO, FILE, INVITE
     val text: String = "",
     val mediaData: String? = null,
+    val fileName: String? = null,
+    val audioDurationSec: Int = 0,
     val replyToPreview: String? = null,
     val isRead: Boolean = false,
+    val deliveryStatus: String = "SENT", // SENT | DELIVERED | READ
+    val deliveredAtMs: Long = 0L,
+    val readAtMs: Long = 0L,
+    val likedBy: List<String> = emptyList(),
+    val heartedBy: List<String> = emptyList(),
+    val isPinned: Boolean = false,
     val createdAt: String = ""
 )
 
@@ -79,7 +93,13 @@ data class PlayerSummary(
     val level: Int = 1,
     val rankScore: Int = 1000,
     val wins: Int = 0,
-    val losses: Int = 0
+    val losses: Int = 0,
+    val isVerified: Boolean = false,
+    val isOwner: Boolean = false,
+    val countryIso: String = "IQ",
+    val preferredServerRegion: String = "AUTO",
+    val lastSeenMs: Long = 0L,
+    val showLastSeen: Boolean = true
 )
 
 data class FriendRequestItem(
@@ -143,7 +163,9 @@ data class RoomMember(
     val isReady: Boolean = false,
     val isConnected: Boolean = true,
     val inVoice: Boolean = false,
-    val isMicMuted: Boolean = false
+    val isMicMuted: Boolean = false,
+    val isVerified: Boolean = false,
+    val isOwner: Boolean = false
 )
 
 data class RoomDto(
@@ -182,7 +204,9 @@ data class AdminUserItem(
     val banReason: String = "",
     val appVersionCode: Int = 0,
     val appVersionName: String = "",
-    val deviceModel: String = ""
+    val deviceModel: String = "",
+    val isVerified: Boolean = false,
+    val isOwner: Boolean = false
 )
 
 enum class OtaDecision { NONE, OPTIONAL, MANDATORY }
@@ -286,6 +310,8 @@ data class RoomChatMessage(
     val stickerId: String? = null,
     val likedBy: List<String> = emptyList(),
     val heartedBy: List<String> = emptyList(),
+    val isVerified: Boolean = false,
+    val isOwner: Boolean = false,
     val createdAt: String = ""
 )
 
@@ -421,6 +447,8 @@ data class LeaderboardEntry(
     val weeklyScore: Int = 0,
     val monthlyScore: Int = 0,
     val categoryScore: Int = 0,
+    val isVerified: Boolean = false,
+    val isOwner: Boolean = false,
     val isCurrentUser: Boolean = false
 )
 
@@ -518,4 +546,22 @@ data class GameInviteDto(
     val receiverId: String = "",
     val status: String = "PENDING", // PENDING | ACCEPTED | REJECTED
     val createdAtMs: Long = 0L
+)
+
+/**
+ * Dedicated 1-on-1 Private Voice Call session stored in Firestore `direct_calls/{callId}`
+ * with isolated WebRTC signaling subcollection `direct_calls/{callId}/signals`!
+ */
+data class DirectCallDto(
+    val id: String = "",
+    val callerId: String = "",
+    val callerName: String = "",
+    val callerPhotoUrl: String? = null,
+    val calleeId: String = "",
+    val calleeName: String = "",
+    val calleePhotoUrl: String? = null,
+    val status: String = "RINGING", // RINGING | ACCEPTED | REJECTED | ENDED | MISSED
+    val createdAtMs: Long = 0L,
+    val acceptedAtMs: Long = 0L,
+    val endedAtMs: Long = 0L
 )

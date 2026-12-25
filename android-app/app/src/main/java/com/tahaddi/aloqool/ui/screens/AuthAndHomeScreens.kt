@@ -323,30 +323,12 @@ fun HomeScreen(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         AppLogo3D(size = 34.dp, customLogoUri = state.customLogoUri)
                         Spacer(Modifier.width(10.dp))
-                        Column {
-                            Text(
-                                text = state.customAppTitle ?: tr(lang, "تحدّي العقول", "Mind Challenge"),
-                                fontWeight = FontWeight.ExtraBold,
-                                fontSize = 18.sp,
-                                maxLines = 1
-                            )
-                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-                                Box(
-                                    modifier = Modifier
-                                        .size(7.dp)
-                                        .clip(CircleShape)
-                                        .background(if (perf.isNetworkOnline && state.socketConnected) RoyalEmerald else RoyalCrimson)
-                                )
-                                Text(
-                                    text = if (perf.isNetworkOnline && state.socketConnected)
-                                        tr(lang, "متصل مباشر • ${perf.networkType}", "Live • ${perf.networkType}")
-                                    else tr(lang, "جارٍ إعادة الاتصال...", "Reconnecting..."),
-                                    fontSize = 10.sp,
-                                    color = if (perf.isNetworkOnline) RoyalEmerald else RoyalCrimson,
-                                    fontWeight = FontWeight.Bold
-                                )
-                            }
-                        }
+                        Text(
+                            text = state.customAppTitle ?: tr(lang, "تحدّي العقول", "Mind Challenge"),
+                            fontWeight = FontWeight.ExtraBold,
+                            fontSize = 19.sp,
+                            maxLines = 1
+                        )
                     }
                 },
                 actions = {
@@ -373,7 +355,7 @@ fun HomeScreen(
                 .padding(padding)
                 .padding(horizontal = 14.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
-            contentPadding = PaddingValues(top = 6.dp, bottom = 20.dp)
+            contentPadding = PaddingValues(top = 6.dp, bottom = 120.dp)
         ) {
             // Official Admin Warning Banner if player received a moderation warning
             if ((user?.warningsCount ?: 0) > 0 && !user?.lastWarning.isNullOrBlank()) {
@@ -545,14 +527,22 @@ fun HomeScreen(
                                     .padding(horizontal = 12.dp),
                                 verticalArrangement = Arrangement.spacedBy(3.dp)
                             ) {
-                                Text(
-                                    user?.displayName ?: "",
-                                    fontWeight = FontWeight.ExtraBold,
-                                    fontSize = 18.sp,
-                                    color = Color.White,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
-                                )
+                                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                                    Text(
+                                        user?.displayName ?: "",
+                                        fontWeight = FontWeight.ExtraBold,
+                                        fontSize = 18.sp,
+                                        color = Color.White,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                        modifier = Modifier.weight(1f, fill = false)
+                                    )
+                                    VerifiedBadgeIcon(
+                                        isVerified = user?.isVerified == true,
+                                        isOwner = user?.isOwner == true,
+                                        size = 17.dp
+                                    )
+                                }
                                 Row(
                                     verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.spacedBy(6.dp)
@@ -834,6 +824,72 @@ fun HomeScreen(
                             )
                         }
                         Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, tint = RoyalGold)
+                    }
+                }
+            }
+
+            // 6c. Quick Studio & Global Platform Tiles (Voice Studio, 150 SFX, 150 Chat Wallpapers, Global Servers)
+            item(key = "v11_studio_quick_grid") {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                        Surface(
+                            shape = RoundedCornerShape(16.dp),
+                            color = Color(0xCC141E38),
+                            border = BorderStroke(1.dp, Color(0xFF38BDF8).copy(alpha = 0.45f)),
+                            modifier = Modifier.weight(1f).clickable { onNavigate("voice_studio") }
+                        ) {
+                            Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Icon(Icons.Default.Mic, contentDescription = null, tint = Color(0xFF38BDF8), modifier = Modifier.size(20.dp))
+                                Column {
+                                    Text("VOICE STUDIO", fontWeight = FontWeight.Black, fontSize = 12.sp, color = Color.White)
+                                    Text("أصواتك الحقيقية", fontSize = 10.sp, color = Color(0xFF94A3B8))
+                                }
+                            }
+                        }
+                        Surface(
+                            shape = RoundedCornerShape(16.dp),
+                            color = Color(0xCC141E38),
+                            border = BorderStroke(1.dp, RoyalGold.copy(alpha = 0.45f)),
+                            modifier = Modifier.weight(1f).clickable { onNavigate("sfx_library") }
+                        ) {
+                            Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Icon(Icons.Default.MusicNote, contentDescription = null, tint = RoyalGold, modifier = Modifier.size(20.dp))
+                                Column {
+                                    Text("150 مؤثر صوتي", fontWeight = FontWeight.Black, fontSize = 12.sp, color = Color.White)
+                                    Text("أزرار وألعاب", fontSize = 10.sp, color = Color(0xFF94A3B8))
+                                }
+                            }
+                        }
+                    }
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                        Surface(
+                            shape = RoundedCornerShape(16.dp),
+                            color = Color(0xCC141E38),
+                            border = BorderStroke(1.dp, RoyalPurple.copy(alpha = 0.45f)),
+                            modifier = Modifier.weight(1f).clickable { onNavigate("chat_wallpapers") }
+                        ) {
+                            Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Icon(Icons.Default.Wallpaper, contentDescription = null, tint = RoyalPurple, modifier = Modifier.size(20.dp))
+                                Column {
+                                    Text("150 خلفية شات", fontWeight = FontWeight.Black, fontSize = 12.sp, color = Color.White)
+                                    Text("معاينة فورية", fontSize = 10.sp, color = Color(0xFF94A3B8))
+                                }
+                            }
+                        }
+                        Surface(
+                            shape = RoundedCornerShape(16.dp),
+                            color = Color(0xCC141E38),
+                            border = BorderStroke(1.dp, RoyalEmerald.copy(alpha = 0.45f)),
+                            modifier = Modifier.weight(1f).clickable { onNavigate("global_servers") }
+                        ) {
+                            Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Icon(Icons.Default.Public, contentDescription = null, tint = RoyalEmerald, modifier = Modifier.size(20.dp))
+                                Column {
+                                    Text("السيرفرات والخصوصية", fontWeight = FontWeight.Black, fontSize = 11.sp, color = Color.White, maxLines = 1)
+                                    Text("Ping مباشر وإشعارات", fontSize = 10.sp, color = Color(0xFF94A3B8))
+                                }
+                            }
+                        }
                     }
                 }
             }

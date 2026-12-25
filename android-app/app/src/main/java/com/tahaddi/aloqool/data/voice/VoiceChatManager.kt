@@ -128,7 +128,7 @@ class VoiceChatManager(
     private var statsExecutor: ScheduledExecutorService? = null
     private val mainHandler = Handler(Looper.getMainLooper())
 
-    private val iceServers: List<PeerConnection.IceServer> = listOf(
+    private val defaultStunServers: List<PeerConnection.IceServer> = listOf(
         PeerConnection.IceServer.builder("stun:stun.l.google.com:19302").createIceServer(),
         PeerConnection.IceServer.builder("stun:stun1.l.google.com:19302").createIceServer(),
         PeerConnection.IceServer.builder("stun:stun2.l.google.com:19302").createIceServer(),
@@ -137,9 +137,36 @@ class VoiceChatManager(
         PeerConnection.IceServer.builder("stun:stun.cloudflare.com:3478").createIceServer(),
         PeerConnection.IceServer.builder("stun:global.stun.twilio.com:3478").createIceServer(),
         PeerConnection.IceServer.builder("stun:stun.nextcloud.com:443").createIceServer(),
-        PeerConnection.IceServer.builder("stun:stun.sipnet.net:3478").createIceServer(),
-        PeerConnection.IceServer.builder("stun:stun.ekiga.net:3478").createIceServer()
+        PeerConnection.IceServer.builder("stun:stun.relay.metered.ca:80").createIceServer()
     )
+
+    @Volatile
+    private var dynamicTurnServers: List<PeerConnection.IceServer> = emptyList()
+
+    private fun currentIceServers(): List<PeerConnection.IceServer> =
+        defaultStunServers + dynamicTurnServers
+
+    /**
+     * Configures TURN relay servers dynamically from Firestore `config/public`
+     * (`turnUrls` comma-separated, `turnUsername`, `turnCredential`) for symmetric mobile 4G/5G NAT traversal!
+     */
+    fun configureTurnServers(urlsCsv: String?, username: String?, credential: String?) {
+        val urls = urlsCsv.orEmpty().split(',').map { it.trim() }.filter { it.startsWith("turn:") || it.startsWith("turns:") }
+        if (urls.isEmpty()) {
+            dynamicTurnServers = emptyList()
+            return
+        }
+        val built = mutableListOf<PeerConnection.IceServer>()
+        for (u in urls) {
+            runCatching {
+                val b = PeerConnection.IceServer.builder(u)
+                if (!username.isNullOrBlank()) b.setUsername(username.trim())
+                if (!credential.isNullOrBlank()) b.setPassword(credential.trim())
+                built.add(b.createIceServer())
+            }
+        }
+        dynamicTurnServers = built
+    }
 
     private val peers = ConcurrentHashMap<String, PeerConnection>()
     private val remoteTracks = ConcurrentHashMap<String, AudioTrack>()
@@ -336,10 +363,18 @@ class VoiceChatManager(
     fun joinVoiceChannel(roomId: String, myUid: String = localUserId) {
         if (myUid.isNotBlank()) localUserId = myUid
         if (_inVoice.value && currentRoomId == roomId && localAudioTrack != null) {
+            // Re-apply audio routing AND ask transport for fresh peer list so returning from a match ALWAYS heals dead tracks!
             configureCommunicationAudio(_speakerOn.value)
+            localAudioTrack?.setEnabled(!_micMuted.value)
+            transport.onJoinVoice(roomId) { existingPeerIds ->
+                ensureHealthyAfterRoomReturn(roomId, existingPeerIds)
+            }
             return
         }
-        leaveVoiceChannel()
+        // CRITICAL FIX: pass notifyTransport = false when transitioning cleanly into a new/same channel
+        // so an async onLeaveVoice(inVoice=false) can NEVER race and overwrite our new onJoinVoice(inVoice=true)!
+        val previousRoom = currentRoomId
+        leaveVoiceChannel(notifyTransport = previousRoom != null && previousRoom != roomId)
         ensureFactory()
 
         currentRoomId = roomId
@@ -677,14 +712,14 @@ class VoiceChatManager(
         removePeerState(peerUserId)
     }
 
-    fun leaveVoiceChannel() {
+    fun leaveVoiceChannel(notifyTransport: Boolean = true) {
         stopActiveSpeakerMonitor()
         unregisterAudioDeviceWatcher()
         val roomId = currentRoomId
         currentRoomId = null
         _inVoice.value = false
         _micMuted.value = false
-        if (roomId != null) {
+        if (notifyTransport && roomId != null) {
             transport.onLeaveVoice(roomId)
         }
         peers.values.forEach { pc ->
@@ -778,7 +813,7 @@ class VoiceChatManager(
             }
             destroyPeerConnectionOnly(peerUserId)
         }
-        val rtcConfig = PeerConnection.RTCConfiguration(iceServers).apply {
+        val rtcConfig = PeerConnection.RTCConfiguration(currentIceServers()).apply {
             sdpSemantics = PeerConnection.SdpSemantics.UNIFIED_PLAN
             continualGatheringPolicy = PeerConnection.ContinualGatheringPolicy.GATHER_CONTINUALLY
             iceCandidatePoolSize = 4

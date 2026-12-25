@@ -951,7 +951,13 @@ fun AdminStudioScreen(
                         val isOutdated = u.appVersionCode < targetCode
                         GameCard3D(accent = if (u.isBanned) RoyalCrimson else if (isOutdated) RoyalGold else RoyalEmerald, modifier = Modifier.fillMaxWidth()) {
                             Column(Modifier.fillMaxWidth()) {
-                                Text(u.displayName, fontWeight = FontWeight.ExtraBold, fontSize = 15.sp)
+                                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                                    Text(u.displayName, fontWeight = FontWeight.ExtraBold, fontSize = 15.sp)
+                                    VerifiedBadgeIcon(isVerified = u.isVerified, isOwner = u.isOwner, size = 16.dp)
+                                    if (u.isOwner) {
+                                        Text("(المالك)", fontSize = 10.sp, color = RoyalGold, fontWeight = FontWeight.Bold)
+                                    }
+                                }
                                 Text("@${u.username ?: "..."} • Lv.${u.level} • ${u.wins} فوز / ${u.losses} خسارة", fontSize = 12.sp, color = RoyalGold)
                                 if (u.email.isNotBlank()) Text("البريد: ${u.email}", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 if (u.lastIp.isNotBlank()) Text("IP: ${u.lastIp}", fontSize = 11.sp, color = RoyalBlue)
@@ -964,6 +970,22 @@ fun AdminStudioScreen(
                                 if (u.birthDate.isNotBlank()) Text("الميلاد: ${u.birthDate} • تحذيرات: ${u.warningsCount}", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                             Spacer(Modifier.height(8.dp))
+                            if (!u.isOwner) {
+                                Button(
+                                    onClick = { vm.adminSetUserVerified(u.uid, !u.isVerified) },
+                                    colors = ButtonDefaults.buttonColors(
+                                        containerColor = if (u.isVerified) Color(0xFF334155) else Color(0xFF1D9BF0)
+                                    ),
+                                    modifier = Modifier.fillMaxWidth().padding(bottom = 6.dp)
+                                ) {
+                                    Text(
+                                        if (u.isVerified) "إزالة شارة التوثيق الزرقاء" else "منح شارة التوثيق الزرقاء ✓",
+                                        fontSize = 12.sp,
+                                        color = Color.White,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                }
+                            }
                             Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
                                 OutlinedButton(onClick = { warnTargetUser = u.uid to u.displayName }, modifier = Modifier.weight(1f)) {
                                     Text("تحذير", fontSize = 11.sp, color = RoyalGold)
@@ -1112,6 +1134,63 @@ fun AdminStudioScreen(
                                         Text(if (isRecThis) "إيقاف ونشر" else "تسجيل", fontSize = 11.sp, fontWeight = FontWeight.Bold)
                                     }
                                 }
+                            }
+                        }
+                    }
+
+                    item {
+                        var turnUrlsInput by remember(state.remoteConfig["turnUrls"]) { mutableStateOf(state.remoteConfig["turnUrls"].orEmpty()) }
+                        var turnUserInput by remember(state.remoteConfig["turnUsername"]) { mutableStateOf(state.remoteConfig["turnUsername"].orEmpty()) }
+                        var turnPassInput by remember(state.remoteConfig["turnCredential"]) { mutableStateOf(state.remoteConfig["turnCredential"].orEmpty()) }
+                        GameCard3D(accent = Color(0xFF38BDF8), modifier = Modifier.fillMaxWidth()) {
+                            Text("خادم TURN Relay للمكالمات والغرف الصوتية (اختياري لـ 4G/5G)", fontWeight = FontWeight.ExtraBold, fontSize = 14.sp, color = Color(0xFF38BDF8))
+                            Spacer(Modifier.height(4.dp))
+                            Text(
+                                "أدخل بيانات خادم TURN (مثل Metered Free TURN أو Coturn) لتعزيز عبور شبكات الجوال المقيدة NAT فوراً لجميع اللاعبين دون تحديث التطبيق.",
+                                fontSize = 11.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            Spacer(Modifier.height(8.dp))
+                            OutlinedTextField(
+                                value = turnUrlsInput,
+                                onValueChange = { turnUrlsInput = it },
+                                label = { Text("TURN URLs (مثال: turn:a.relay.metered.ca:80)") },
+                                singleLine = true,
+                                modifier = Modifier.fillMaxWidth()
+                            )
+                            Spacer(Modifier.height(6.dp))
+                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
+                                OutlinedTextField(
+                                    value = turnUserInput,
+                                    onValueChange = { turnUserInput = it },
+                                    label = { Text("Username") },
+                                    singleLine = true,
+                                    modifier = Modifier.weight(1f)
+                                )
+                                OutlinedTextField(
+                                    value = turnPassInput,
+                                    onValueChange = { turnPassInput = it },
+                                    label = { Text("Credential") },
+                                    singleLine = true,
+                                    modifier = Modifier.weight(1f)
+                                )
+                            }
+                            Spacer(Modifier.height(8.dp))
+                            Button(
+                                onClick = {
+                                    vm.adminSaveRemoteConfig(
+                                        mapOf(
+                                            "turnUrls" to turnUrlsInput.trim(),
+                                            "turnUsername" to turnUserInput.trim(),
+                                            "turnCredential" to turnPassInput.trim()
+                                        ),
+                                        "تم حفظ وتفعيل إعدادات TURN للصوت للجميع فوراً!"
+                                    )
+                                },
+                                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF0EA5E9)),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Text("حفظ وتفعيل TURN للجميع", color = Color.White, fontWeight = FontWeight.Bold)
                             }
                         }
                     }

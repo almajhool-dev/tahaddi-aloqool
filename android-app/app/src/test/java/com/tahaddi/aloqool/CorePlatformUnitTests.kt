@@ -1279,5 +1279,132 @@ class CorePlatformUnitTests {
         assertEquals("hard", logic.normalizeThreeTier("very_hard"))
         assertEquals("hard", logic.normalizeThreeTier("genius"))
     }
+
+    // =========================================================================
+    // v11.0.0 GLOBAL AAA PLATFORM VERIFICATION SUITE
+    // =========================================================================
+
+    @Test
+    fun sfx150LibraryExactCountUniqueIdsAndNonSilentPcmSynthesisTest() {
+        val cat = com.tahaddi.aloqool.service.Sfx150Catalog
+        assertEquals("Must have exact 150 SFX presets", 150, cat.all150.size)
+        assertEquals("Must have exact 10 SFX categories", 10, cat.categories.size)
+        assertEquals("All 150 SFX IDs must be unique", 150, cat.all150.map { it.id }.distinct().size)
+        assertEquals("sfx_001", cat.all150.first().id)
+        assertEquals("sfx_150", cat.all150.last().id)
+
+        // Verify 15 presets per category
+        for ((catId, _) in cat.categories) {
+            assertEquals("Category $catId must contain 15 presets", 15, cat.byCategory(catId).size)
+        }
+        // Synthesize PCM for EVERY SINGLE preset (all 150!) and verify real audible energy (non-silent!)
+        for (preset in cat.all150) {
+            val pcm = cat.synthesizePcm(preset)
+            assertTrue("Preset ${preset.id} PCM too short", pcm.size >= 320)
+            val peak = pcm.maxOf { kotlin.math.abs(it.toInt()) }
+            assertTrue("Preset ${preset.id} must synthesize audible non-silent PCM (peak=$peak)", peak > 1000)
+        }
+    }
+
+    @Test
+    fun chatWallpaper150CatalogExactCountUniqueVisualsTest() {
+        val cat = com.tahaddi.aloqool.data.local.ChatWallpaperCatalog
+        assertEquals("Must have exact 150 chat wallpapers", 150, cat.all150.size)
+        assertEquals("All 150 wallpaper IDs must be unique", 150, cat.all150.map { it.id }.distinct().size)
+        assertEquals("All 150 wallpaper titles must be unique", 150, cat.all150.map { it.titleAr }.distinct().size)
+        assertEquals("cw_001", cat.all150.first().id)
+        assertEquals("cw_150", cat.all150.last().id)
+
+        val nonAllCats = cat.categories.filter { it.first != "all" }
+        assertEquals(10, nonAllCats.size)
+        for ((catId, _) in nonAllCats) {
+            assertEquals("Wallpaper category $catId must have 15 wallpapers", 15, cat.byCategory(catId).size)
+        }
+    }
+
+    @Test
+    fun voiceStudioCatalog11EventsAndAudioFormatValidationTest() {
+        val vs = com.tahaddi.aloqool.service.VoiceStudioCatalog
+        assertEquals("Voice Studio must expose all 11 requested events", 11, vs.events.size)
+        assertEquals(5, vs.gameScopes.size)
+        val ids = vs.events.map { it.id }.toSet()
+        assertTrue(ids.containsAll(listOf(
+            "correct_answer", "wrong_answer", "match_win", "match_lose",
+            "match_start", "match_end", "friend_joined", "friend_left",
+            "achievement_unlocked", "level_up", "invite_received"
+        )))
+        assertTrue(vs.isSupportedAudioFormat("clip.mp3"))
+        assertTrue(vs.isSupportedAudioFormat("voice.WAV"))
+        assertTrue(vs.isSupportedAudioFormat("rec.m4a"))
+        assertTrue(vs.isSupportedAudioFormat("track.aac"))
+        assertTrue(vs.isSupportedAudioFormat("audio/mpeg"))
+        assertFalse(vs.isSupportedAudioFormat("malware.exe"))
+        assertFalse(vs.isSupportedAudioFormat("document.pdf"))
+        assertEquals("DOMINO_match_win", vs.clipKey("domino", "match_win"))
+    }
+
+    @Test
+    fun fullLengthLicensedAudioPolicyAndDurationParserTest() {
+        val policy = com.tahaddi.aloqool.data.local.LicensedAudioPolicy
+        // Legal full-length providers MUST pass
+        assertTrue(policy.isAllowedLicense("audius_open_stream", "https://api.audius.co/v1/tracks/abc/stream"))
+        assertTrue(policy.isAllowedLicense("archive_public_audio", "https://archive.org/download/BasimKarbalaei/track.mp3"))
+        assertTrue(policy.isAllowedLicense("owner_licensed", "https://almajhool-dev.github.io/tahaddi-aloqool/track.mp3"))
+        // Unauthorized / scraping / cleartext HTTP URLs MUST be strictly blocked
+        assertFalse(policy.isAllowedLicense("audius_open_stream", "https://www.youtube.com/watch?v=123"))
+        assertFalse(policy.isAllowedLicense("audius_open_stream", "https://open.spotify.com/track/123"))
+        assertFalse(policy.isAllowedLicense("archive_public_audio", "http://archive.org/download/insecure.mp3"))
+        // Real Internet Archive duration parsing (seconds float, MM:SS, HH:MM:SS)
+        assertEquals(563_890L, com.tahaddi.aloqool.data.local.LicensedAudioCatalog.parseArchiveDurationMs("563.89"))
+        assertEquals(272_000L, com.tahaddi.aloqool.data.local.LicensedAudioCatalog.parseArchiveDurationMs("04:32"))
+        assertEquals(3_730_000L, com.tahaddi.aloqool.data.local.LicensedAudioCatalog.parseArchiveDurationMs("1:02:10"))
+    }
+
+    @Test
+    fun globalServerRegistryHonestMapRegionResolutionAndRateLimiterTest() {
+        val reg = com.tahaddi.aloqool.data.local.GlobalServerRegistry
+        assertEquals("IRAQ", reg.regionForCountry("IQ").code)
+        assertEquals("GULF", reg.regionForCountry("SA").code)
+        assertEquals("LEVANT", reg.regionForCountry("JO").code)
+        assertEquals("EGYPT", reg.regionForCountry("EG").code)
+        assertEquals("MAGHREB", reg.regionForCountry("MA").code)
+        assertEquals("EUROPE", reg.regionForCountry("DE").code)
+        assertEquals("AMERICAS", reg.regionForCountry("US").code)
+        assertEquals("ASIA", reg.regionForCountry("JP").code)
+        assertEquals("AUTO", reg.regionForCountry("ZZ").code)
+        assertEquals(5, reg.activeLiveServices.size)
+        assertTrue(reg.activeLiveServices.all { it.isLiveNow && it.probeUrl.startsWith("https://") })
+
+        // Sliding-window anti-spam rate limiter
+        val rl = com.tahaddi.aloqool.data.local.ClientRateLimiter
+        rl.reset("test_bucket")
+        assertTrue(rl.allow("test_bucket", maxRequests = 3, windowMs = 5000L, nowMs = 1000L))
+        assertTrue(rl.allow("test_bucket", maxRequests = 3, windowMs = 5000L, nowMs = 2000L))
+        assertTrue(rl.allow("test_bucket", maxRequests = 3, windowMs = 5000L, nowMs = 3000L))
+        assertFalse("4th request within 5s window must be throttled!", rl.allow("test_bucket", maxRequests = 3, windowMs = 5000L, nowMs = 4000L))
+        assertTrue("Request after window slides past t=1000 must succeed!", rl.allow("test_bucket", maxRequests = 3, windowMs = 5000L, nowMs = 6500L))
+    }
+
+    @Test
+    fun directCallLifecycleAndWhatsAppThreeStateReceiptContractTest() {
+        val call = com.tahaddi.aloqool.data.model.DirectCallDto(
+            id = "call_1",
+            callerId = "u1",
+            callerName = "محمد",
+            calleeId = "u2",
+            calleeName = "علي",
+            status = "RINGING"
+        )
+        assertEquals("RINGING", call.status)
+        val msgSent = com.tahaddi.aloqool.data.model.DirectChatMessage(id = "m1", deliveryStatus = "SENT", isRead = false)
+        val msgDelivered = msgSent.copy(deliveryStatus = "DELIVERED", deliveredAtMs = 1000L)
+        val msgRead = msgDelivered.copy(deliveryStatus = "READ", isRead = true, readAtMs = 2000L)
+        assertEquals("SENT", msgSent.deliveryStatus)
+        assertEquals("DELIVERED", msgDelivered.deliveryStatus)
+        assertFalse(msgDelivered.isRead)
+        assertEquals("READ", msgRead.deliveryStatus)
+        assertTrue(msgRead.isRead)
+    }
 }
+
 

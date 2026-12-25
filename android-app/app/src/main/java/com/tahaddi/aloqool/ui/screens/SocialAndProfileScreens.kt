@@ -62,7 +62,10 @@ fun FriendsScreen(state: UiState, vm: GameViewModel) {
 
         Spacer(Modifier.height(12.dp))
 
-        LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        LazyColumn(
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+            contentPadding = PaddingValues(bottom = 115.dp)
+        ) {
             if (query.trim().length >= 2) {
                 item {
                     Text(tr(lang, "نتائج البحث", "Search Results"), fontWeight = FontWeight.Bold, color = RoyalGold)
@@ -76,7 +79,10 @@ fun FriendsScreen(state: UiState, vm: GameViewModel) {
                             PlayerAvatar(player.photoUrl, player.displayName, 44)
                             Spacer(Modifier.width(12.dp))
                             Column(Modifier.weight(1f)) {
-                                Text(player.displayName, fontWeight = FontWeight.Bold)
+                                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                                    Text(player.displayName, fontWeight = FontWeight.Bold, maxLines = 1)
+                                    VerifiedBadgeIcon(isVerified = player.isVerified, isOwner = player.isOwner, size = 15.dp)
+                                }
                                 Text("@${player.username ?: "..."} • Lv.${player.level}", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 if (player.bio.isNotBlank()) {
                                     Text(player.bio, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
@@ -143,7 +149,10 @@ fun FriendsScreen(state: UiState, vm: GameViewModel) {
                             PlayerAvatar(friend.photoUrl, friend.displayName, 48)
                             Spacer(Modifier.width(12.dp))
                             Column(Modifier.weight(1f)) {
-                                Text(friend.displayName, fontWeight = FontWeight.Bold)
+                                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                                    Text(friend.displayName, fontWeight = FontWeight.Bold, maxLines = 1)
+                                    VerifiedBadgeIcon(isVerified = friend.isVerified, isOwner = friend.isOwner, size = 15.dp)
+                                }
                                 Text(
                                     "@${friend.username ?: "..."} • Lv.${friend.level} • ${friend.wins}W/${friend.losses}L",
                                     fontSize = 12.sp,
@@ -403,7 +412,8 @@ fun ProfileScreen(state: UiState, vm: GameViewModel, onPickAvatar: () -> Unit) {
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
-            .padding(16.dp),
+            .padding(horizontal = 16.dp),
+        contentPadding = PaddingValues(top = 14.dp, bottom = 120.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         item {
@@ -506,7 +516,26 @@ fun ProfileScreen(state: UiState, vm: GameViewModel, onPickAvatar: () -> Unit) {
                             }
                         }
                         Spacer(Modifier.height(10.dp))
-                        Text(user.displayName, fontWeight = FontWeight.ExtraBold, fontSize = 22.sp, textAlign = TextAlign.Center)
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.Center
+                        ) {
+                            Text(user.displayName, fontWeight = FontWeight.ExtraBold, fontSize = 22.sp, textAlign = TextAlign.Center)
+                            if (user.isVerified || user.isOwner) {
+                                Spacer(Modifier.width(6.dp))
+                                VerifiedBadgeIcon(isVerified = user.isVerified, isOwner = user.isOwner, size = 20.dp)
+                            }
+                        }
+                        if (user.isVerified || user.isOwner) {
+                            Spacer(Modifier.height(3.dp))
+                            Text(
+                                text = if (user.isOwner) "حساب موثّق رسمياً داخل تحدّي العقول • المالك والمؤسّس"
+                                else "حساب موثّق داخل تحدّي العقول ✓",
+                                fontSize = 11.sp,
+                                color = Color(0xFF38BDF8),
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
                         Text("\u200E@${user.username ?: "..."}", fontSize = 13.sp, color = profAccent, fontWeight = FontWeight.Bold)
 
                         // Quick Photo Actions: Change Photo & One-Tap Straighten/Clarify Current Photo
@@ -802,7 +831,24 @@ fun PublicPlayerProfileDialog(
                     PlayerAvatar(player.photoUrl, player.displayName, 96, RoyalGold)
                 }
                 Spacer(Modifier.height(10.dp))
-                Text(player.displayName, fontWeight = FontWeight.ExtraBold, fontSize = 20.sp, textAlign = TextAlign.Center)
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.Center
+                ) {
+                    Text(player.displayName, fontWeight = FontWeight.ExtraBold, fontSize = 20.sp, textAlign = TextAlign.Center)
+                    if (player.isVerified || player.isOwner) {
+                        Spacer(Modifier.width(5.dp))
+                        VerifiedBadgeIcon(isVerified = player.isVerified, isOwner = player.isOwner, size = 18.dp)
+                    }
+                }
+                if (player.isVerified || player.isOwner) {
+                    Text(
+                        text = if (player.isOwner) "حساب موثّق • المالك والمؤسّس" else "حساب موثّق داخل تحدّي العقول ✓",
+                        fontSize = 11.sp,
+                        color = Color(0xFF38BDF8),
+                        fontWeight = FontWeight.Bold
+                    )
+                }
                 Text("\u200E@${player.username ?: "..."}", fontSize = 13.sp, color = RoyalGold, fontWeight = FontWeight.Bold)
                 if (player.bio.isNotBlank()) {
                     Spacer(Modifier.height(8.dp))
@@ -848,6 +894,7 @@ fun LeaderboardScreen(state: UiState, vm: GameViewModel) {
 
     val scopes = listOf(
         "global" to tr(lang, "العالم", "World"),
+        "regional" to tr(lang, "إقليمي", "Regional"),
         "country" to tr(lang, "دولتي", "My Country"),
         "friends" to tr(lang, "الأصدقاء", "Friends"),
         "weekly" to tr(lang, "الأسبوع", "Weekly"),
@@ -860,7 +907,7 @@ fun LeaderboardScreen(state: UiState, vm: GameViewModel) {
             .fillMaxSize()
             .padding(horizontal = 16.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
-        contentPadding = PaddingValues(vertical = 14.dp)
+        contentPadding = PaddingValues(top = 14.dp, bottom = 120.dp)
     ) {
         item {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
@@ -874,7 +921,7 @@ fun LeaderboardScreen(state: UiState, vm: GameViewModel) {
             }
         }
 
-        // 6 Scopes Selector
+        // 7 Scopes Selector (Global / Regional / Country / Friends / Weekly / Monthly / Category)
         item {
             LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 items(scopes) { (key, lbl) ->
@@ -935,7 +982,10 @@ fun LeaderboardScreen(state: UiState, vm: GameViewModel) {
                         PlayerAvatar(top1.photoUrl, top1.displayName, 58, borderColor = RoyalGold)
                         Column(Modifier.weight(1f)) {
                             Text("TOP 1 • بطل الصدارة", fontSize = 11.sp, fontWeight = FontWeight.ExtraBold, color = RoyalGold)
-                            Text("${cInfo.flag} ${top1.displayName}", fontWeight = FontWeight.ExtraBold, fontSize = 17.sp)
+                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Text("${cInfo.flag} ${top1.displayName}", fontWeight = FontWeight.ExtraBold, fontSize = 17.sp, maxLines = 1)
+                                VerifiedBadgeIcon(isVerified = top1.isVerified, isOwner = top1.isOwner, size = 16.dp)
+                            }
                             Text(
                                 "المستوى ${top1.level} • ${top1.wins} فوز • نسبة الفوز ${top1.winRate}%",
                                 fontSize = 11.sp,
@@ -995,7 +1045,10 @@ fun LeaderboardScreen(state: UiState, vm: GameViewModel) {
                     PlayerAvatar(entry.photoUrl, entry.displayName, 42, borderColor = rankBadgeColor)
                     Spacer(Modifier.width(10.dp))
                     Column(Modifier.weight(1f)) {
-                        Text("${cInfo.flag} ${entry.displayName}", fontWeight = FontWeight.Bold, maxLines = 1)
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text("${cInfo.flag} ${entry.displayName}", fontWeight = FontWeight.Bold, maxLines = 1)
+                            VerifiedBadgeIcon(isVerified = entry.isVerified, isOwner = entry.isOwner, size = 14.dp)
+                        }
                         Text(
                             "@${entry.username ?: "..."} • Lv.${entry.level} • ${entry.wins}W/${entry.losses}L • ${entry.winRate}%",
                             fontSize = 11.sp,
@@ -1015,7 +1068,8 @@ fun SettingsScreen(
     vm: GameViewModel,
     onBack: () -> Unit,
     onOpenAdmin: (() -> Unit)? = null,
-    onOpenFounderCredits: (() -> Unit)? = null
+    onOpenFounderCredits: (() -> Unit)? = null,
+    onOpenRoute: (String) -> Unit = {}
 ) {
     val lang = state.language
     val user = state.user
@@ -1051,12 +1105,41 @@ fun SettingsScreen(
             .fillMaxSize()
             .padding(horizontal = 16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
-        contentPadding = PaddingValues(vertical = 14.dp)
+        contentPadding = PaddingValues(top = 14.dp, bottom = 125.dp)
     ) {
         item {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null) }
                 Text(LocalizationEngine.t(lang, "settings_title", "الإعدادات والأمان"), fontSize = 22.sp, fontWeight = FontWeight.ExtraBold)
+            }
+        }
+
+        // v11.0.0 Studio, SFX, Wallpapers & Global Servers/Privacy Hub
+        item {
+            GameCard3D(accent = Color(0xFF38BDF8), modifier = Modifier.fillMaxWidth()) {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("استوديو الأصوات، الخلفيات، والسيرفرات العالمية", fontWeight = FontWeight.ExtraBold, color = Color(0xFF38BDF8), fontSize = 14.sp)
+                    OutlinedButton(onClick = { onOpenRoute("voice_studio") }, modifier = Modifier.fillMaxWidth()) {
+                        Icon(Icons.Default.Mic, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(Modifier.width(8.dp))
+                        Text("VOICE STUDIO — تخصيص أصواتك الحقيقية (11 حدثاً)", fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                    }
+                    OutlinedButton(onClick = { onOpenRoute("sfx_library") }, modifier = Modifier.fillMaxWidth()) {
+                        Icon(Icons.Default.MusicNote, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(Modifier.width(8.dp))
+                        Text("مكتبة 150 مؤثر صوتي للأزرار والألعاب", fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                    }
+                    OutlinedButton(onClick = { onOpenRoute("chat_wallpapers") }, modifier = Modifier.fillMaxWidth()) {
+                        Icon(Icons.Default.Wallpaper, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(Modifier.width(8.dp))
+                        Text("مكتبة 150 خلفية للمحادثات + صورة من المعرض", fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                    }
+                    OutlinedButton(onClick = { onOpenRoute("global_servers") }, modifier = Modifier.fillMaxWidth()) {
+                        Icon(Icons.Default.Public, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(Modifier.width(8.dp))
+                        Text("السيرفرات العالمية، فحص Ping، الإشعارات والخصوصية", fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                    }
+                }
             }
         }
 

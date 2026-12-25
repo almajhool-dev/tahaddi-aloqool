@@ -1,6 +1,7 @@
 package com.tahaddi.aloqool
 
 import android.Manifest
+import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import android.view.WindowManager
@@ -17,19 +18,29 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.view.WindowCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -40,32 +51,50 @@ import com.tahaddi.aloqool.service.SecurityGuard
 import com.tahaddi.aloqool.ui.GameViewModel
 import com.tahaddi.aloqool.ui.screens.*
 import com.tahaddi.aloqool.ui.theme.*
+import kotlinx.coroutines.flow.MutableStateFlow
 
 class MainActivity : ComponentActivity() {
+    private val latestNotificationIntent = MutableStateFlow<Intent?>(null)
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        latestNotificationIntent.value = intent
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // ROOT IME & EDGE-TO-EDGE FIX (Section 7): Ensures Jetpack Compose `WindowInsets.ime` ALWAYS delivers exact keyboard height across Android 10-15!
+        WindowCompat.setDecorFitsSystemWindows(window, false)
         @Suppress("DEPRECATION")
         window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
         NotificationHelper.ensureChannel(this)
         val tamperViolation = SecurityGuard.verifyIntegrity(this)
         val initialDeepLink = intent?.data
+        latestNotificationIntent.value = intent
 
         setContent {
             val vm: GameViewModel = viewModel()
             val state by vm.state.collectAsState()
+            val audioState by vm.globalAudio.state.collectAsState()
+            val dcMicMuted by vm.directCallMicMuted.collectAsState()
+            val dcSpeakerOn by vm.directCallSpeakerOn.collectAsState()
+            val dcVoiceStatus by vm.directCallVoiceStatus.collectAsState()
+            val pendingNotifIntent by latestNotificationIntent.collectAsState()
+
             val designConfig = remember(state.remoteConfig) { state.designConfig }
             val navController = rememberNavController()
             val snackbarHostState = remember { SnackbarHostState() }
 
-            /**
-             * Zero-lag direct navigation:
-             * - No artificial 280ms lockout blocking fast taps.
-             * - Jumping to "home" pops directly to the existing Home entry in O(1) without saveState stalls.
-             * - Other primary tabs switch instantaneously with singleTop and lightweight state preservation.
-             */
+            // Dynamic context holders for file/audio/wallpaper pickers
+            var pendingVoiceStudioTarget by remember { mutableStateOf<Pair<String, String>?>(null) }
+            var pendingWallpaperPairId by remember { mutableStateOf<String?>(null) }
+            var activeWallpaperGalleryPairId by remember { mutableStateOf<String?>(null) }
+
             fun navigateTopLevel(dest: String) {
                 val cur = navController.currentDestination?.route
                 if (cur == dest) return
+                vm.sfx150.playAction("page_open")
                 if (dest == "home") {
                     if (!navController.popBackStack("home", inclusive = false)) {
                         navController.navigate("home") {
@@ -117,6 +146,12 @@ class MainActivity : ComponentActivity() {
                 if (granted) vm.startPrivateVoiceCall()
             }
 
+            val acceptCallMicLauncher = rememberLauncherForActivityResult(
+                ActivityResultContracts.RequestPermission()
+            ) { granted ->
+                if (granted) vm.acceptIncomingDirectCall()
+            }
+
             val photoPicker = rememberLauncherForActivityResult(
                 ActivityResultContracts.PickVisualMedia()
             ) { uri ->
@@ -127,6 +162,29 @@ class MainActivity : ComponentActivity() {
                 ActivityResultContracts.PickVisualMedia()
             ) { uri ->
                 if (uri != null) vm.sendDirectPhotoFromUri(uri)
+            }
+
+            val directChatFilePicker = rememberLauncherForActivityResult(
+                ActivityResultContracts.OpenDocument()
+            ) { uri ->
+                if (uri != null) vm.sendDirectFileFromUri(uri)
+            }
+
+            val chatWallpaperPhotoPicker = rememberLauncherForActivityResult(
+                ActivityResultContracts.PickVisualMedia()
+            ) { uri ->
+                if (uri != null) vm.applyCustomChatWallpaperFromUri(uri, pendingWallpaperPairId)
+            }
+
+            val voiceStudioAudioPicker = rememberLauncherForActivityResult(
+                ActivityResultContracts.OpenDocument()
+            ) { uri ->
+                val target = pendingVoiceStudioTarget
+                if (uri != null && target != null) {
+                    val uid = state.user?.id.orEmpty()
+                    vm.voiceStudio.importAudioFromUri(uid, target.first, target.second, uri)
+                    vm.notifyVoiceStudioChanged()
+                }
             }
 
             val playLearnImagesPicker = rememberLauncherForActivityResult(
@@ -189,6 +247,20 @@ class MainActivity : ComponentActivity() {
                 }
             }
 
+            // Forward Notification Deep-Link / Call Actions on Launch or Warm Resume
+            LaunchedEffect(pendingNotifIntent, state.initialized, state.user?.id) {
+                val itn = pendingNotifIntent ?: return@LaunchedEffect
+                if (!state.initialized || state.user == null) return@LaunchedEffect
+                val nRoute = itn.getStringExtra(NotificationHelper.EXTRA_ROUTE)
+                val nTarget = itn.getStringExtra(NotificationHelper.EXTRA_TARGET_ID)
+                val nCallId = itn.getStringExtra(NotificationHelper.EXTRA_CALL_ID)
+                val nCallAction = itn.getStringExtra(NotificationHelper.EXTRA_CALL_ACTION)
+                if (!nRoute.isNullOrBlank() || !nCallId.isNullOrBlank()) {
+                    vm.handleNotificationDeepLink(nRoute, nTarget, nCallId, nCallAction)
+                    latestNotificationIntent.value = null
+                }
+            }
+
             // Handle reactive navigation triggers from ViewModel
             LaunchedEffect(state.navigationTrigger) {
                 val target = state.navigationTrigger ?: return@LaunchedEffect
@@ -213,10 +285,14 @@ class MainActivity : ComponentActivity() {
             val backStack by navController.currentBackStackEntryAsState()
             val route = backStack?.destination?.route ?: "splash"
 
-            // Persistent Bottom Navigation Bar shown across ALL primary & browse sections so 1-tap switching ALWAYS works!
-            val showBottomBar = route in setOf(
+            val density = LocalDensity.current
+            val imeVisible = WindowInsets.ime.getBottom(density) > 0
+
+            // Translucent Floating Bottom Navigation Bar shown ONLY on browse/primary tabs AND hidden when keyboard is open!
+            val showBottomBar = !imeVisible && route in setOf(
                 "home", "play_learn", "friends", "challenges", "leaderboard", "profile",
-                "rooms_browser", "settings", "founder_credits", "listen_together"
+                "rooms_browser", "settings", "founder_credits", "listen_together",
+                "voice_studio", "sfx_library", "chat_wallpapers", "global_servers"
             )
 
             LaunchedEffect(route) {
@@ -262,40 +338,24 @@ class MainActivity : ComponentActivity() {
                         customBgUri = state.customBgUri
                     )
 
+                    // Zero contentWindowInsets so child chat screens receive raw full WindowInsets.ime!
                     Scaffold(
                         containerColor = Color.Transparent,
                         contentColor = MaterialTheme.colorScheme.onBackground,
-                        snackbarHost = { SnackbarHost(snackbarHostState) },
-                        bottomBar = {
-                            if (showBottomBar) {
-                                val lang = state.language
-                                val isIos = designConfig.isIosMode
-                                NavigationBar(
-                                    containerColor = MaterialTheme.colorScheme.surface.copy(alpha = if (isIos) 0.90f else 0.96f),
-                                    tonalElevation = if (isIos) 0.dp else 4.dp
-                                ) {
-                                    val items = listOf(
-                                        Triple("home", LocalizationEngine.t(lang, "nav_home", "الرئيسية"), Icons.Default.Home),
-                                        Triple("play_learn", LocalizationEngine.t(lang, "nav_learn", "تعلّم"), Icons.Default.School),
-                                        Triple("friends", LocalizationEngine.t(lang, "nav_friends", "الأصدقاء"), Icons.Default.Group),
-                                        Triple("challenges", LocalizationEngine.t(lang, "nav_duels", "التحديات"), Icons.Default.FlashOn),
-                                        Triple("profile", LocalizationEngine.t(lang, "nav_profile", "حسابي"), Icons.Default.Person)
-                                    )
-                                    items.forEach { (r, label, icon) ->
-                                        NavigationBarItem(
-                                            selected = route == r,
-                                            onClick = { navigateTopLevel(r) },
-                                            icon = { Icon(icon, contentDescription = label) },
-                                            label = { Text(label, fontSize = 10.sp, maxLines = 1) }
-                                        )
-                                    }
-                                }
-                            }
+                        contentWindowInsets = WindowInsets(0, 0, 0, 0),
+                        snackbarHost = {
+                            SnackbarHost(
+                                hostState = snackbarHostState,
+                                modifier = Modifier
+                                    .navigationBarsPadding()
+                                    .padding(bottom = if (showBottomBar) 82.dp else 12.dp)
+                            )
                         }
                     ) { innerPadding ->
                         Box(
                             modifier = Modifier
                                 .fillMaxSize()
+                                .statusBarsPadding()
                                 .padding(innerPadding)
                         ) {
                             val trStyle = designConfig.transitionStyle
@@ -342,9 +402,7 @@ class MainActivity : ComponentActivity() {
                                     }
                                 }
                                 composable("local_duel") {
-                                    LocalDuelScreen(state.language, vm) {
-                                        safeBack()
-                                    }
+                                    LocalDuelScreen(state.language, vm) { safeBack() }
                                 }
                                 composable("profile_setup") { ProfileSetupScreen(state, vm) }
                                 composable("home") {
@@ -352,6 +410,7 @@ class MainActivity : ComponentActivity() {
                                         if (dest in setOf("home", "play_learn", "friends", "challenges", "profile")) {
                                             navigateTopLevel(dest)
                                         } else {
+                                            if (dest == "chat_wallpapers") activeWallpaperGalleryPairId = null
                                             navController.navigate(dest) { launchSingleTop = true }
                                         }
                                     }
@@ -380,6 +439,13 @@ class MainActivity : ComponentActivity() {
                                         onPickChatPhoto = {
                                             directChatPhotoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
                                         },
+                                        onPickChatFile = {
+                                            directChatFilePicker.launch(arrayOf("*/*"))
+                                        },
+                                        onOpenWallpaperGallery = { pairId ->
+                                            activeWallpaperGalleryPairId = pairId
+                                            navController.navigate("chat_wallpapers") { launchSingleTop = true }
+                                        },
                                         onRequestMicForCall = {
                                             privateCallMicLauncher.launch(Manifest.permission.RECORD_AUDIO)
                                         }
@@ -397,26 +463,41 @@ class MainActivity : ComponentActivity() {
                                         onBack = { safeBack() }
                                     )
                                 }
-                                composable("domino") {
-                                    DominoScreen(
-                                        state = state,
+                                composable("voice_studio") {
+                                    VoiceStudioScreen(
                                         vm = vm,
+                                        onPickAudioFile = { scopeKey, evId ->
+                                            pendingVoiceStudioTarget = scopeKey to evId
+                                            voiceStudioAudioPicker.launch(arrayOf("audio/*"))
+                                        },
                                         onBack = { safeBack() }
                                     )
+                                }
+                                composable("sfx_library") {
+                                    Sfx150LibraryScreen(vm = vm, onBack = { safeBack() })
+                                }
+                                composable("chat_wallpapers") {
+                                    ChatWallpaperGalleryScreen(
+                                        vm = vm,
+                                        targetPairId = activeWallpaperGalleryPairId,
+                                        onPickCustomPhoto = { pid ->
+                                            pendingWallpaperPairId = pid
+                                            chatWallpaperPhotoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                                        },
+                                        onBack = { safeBack() }
+                                    )
+                                }
+                                composable("global_servers") {
+                                    GlobalServersAndPrivacyScreen(vm = vm, onBack = { safeBack() })
+                                }
+                                composable("domino") {
+                                    DominoScreen(state = state, vm = vm, onBack = { safeBack() })
                                 }
                                 composable("ludo") {
-                                    LudoScreen(
-                                        state = state,
-                                        vm = vm,
-                                        onBack = { safeBack() }
-                                    )
+                                    LudoScreen(state = state, vm = vm, onBack = { safeBack() })
                                 }
                                 composable("billiards") {
-                                    BilliardsScreen(
-                                        state = state,
-                                        vm = vm,
-                                        onBack = { safeBack() }
-                                    )
+                                    BilliardsScreen(state = state, vm = vm, onBack = { safeBack() })
                                 }
                                 composable("profile") {
                                     ProfileScreen(state, vm) {
@@ -429,7 +510,11 @@ class MainActivity : ComponentActivity() {
                                         vm = vm,
                                         onBack = { safeBack() },
                                         onOpenAdmin = { navController.navigate("admin_studio") { launchSingleTop = true } },
-                                        onOpenFounderCredits = { navController.navigate("founder_credits") { launchSingleTop = true } }
+                                        onOpenFounderCredits = { navController.navigate("founder_credits") { launchSingleTop = true } },
+                                        onOpenRoute = { dest ->
+                                            if (dest == "chat_wallpapers") activeWallpaperGalleryPairId = null
+                                            navController.navigate(dest) { launchSingleTop = true }
+                                        }
                                     )
                                 }
                                 composable("founder_credits") {
@@ -517,6 +602,87 @@ class MainActivity : ComponentActivity() {
                         }
                     }
 
+                    // Bottom Dock: Persistent Audio Mini-Player + Translucent Floating Glass Bottom Bar (Sections 2 & 13)
+                    Column(
+                        modifier = Modifier
+                            .align(Alignment.BottomCenter)
+                            .fillMaxWidth()
+                            .navigationBarsPadding()
+                    ) {
+                        if (audioState.currentTrack != null && route != "listen_together" && !imeVisible) {
+                            PersistentAudioMiniPlayer(
+                                audioState = audioState,
+                                onTogglePlay = { vm.globalAudio.togglePlayPause() },
+                                onNext = { vm.globalAudio.playNext() },
+                                onPrev = { vm.globalAudio.playPrevious() },
+                                onClose = { vm.globalAudio.stopAndClear() },
+                                onOpenFullPlayer = { navController.navigate("listen_together") { launchSingleTop = true } }
+                            )
+                        }
+
+                        if (showBottomBar) {
+                            val lang = state.language
+                            val navTabs = listOf(
+                                Triple("home", LocalizationEngine.t(lang, "nav_home", "الرئيسية"), Icons.Default.Home),
+                                Triple("friends", LocalizationEngine.t(lang, "nav_friends", "الأصدقاء"), Icons.Default.Group),
+                                Triple("challenges", LocalizationEngine.t(lang, "nav_duels", "التحديات"), Icons.Default.FlashOn),
+                                Triple("play_learn", tr(lang, "العب وتعلم", "Play & Learn"), Icons.Default.School),
+                                Triple("profile", LocalizationEngine.t(lang, "nav_profile", "حسابي"), Icons.Default.Person)
+                            )
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 12.dp, vertical = 8.dp)
+                                    .shadow(16.dp, RoundedCornerShape(26.dp), ambientColor = Color.Black, spotColor = Color(0xFF38BDF8))
+                                    .clip(RoundedCornerShape(26.dp))
+                                    .background(
+                                        Brush.horizontalGradient(
+                                            listOf(
+                                                Color(0xD40A1024),
+                                                Color(0xDE101B38),
+                                                Color(0xD40A1024)
+                                            )
+                                        )
+                                    )
+                                    .border(1.dp, Color.White.copy(alpha = 0.16f), RoundedCornerShape(26.dp))
+                                    .padding(horizontal = 6.dp, vertical = 6.dp)
+                            ) {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.SpaceAround,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    navTabs.forEach { (r, label, icon) ->
+                                        val selected = route == r
+                                        val tint = if (selected) RoyalGold else Color(0xFFB4C2DB)
+                                        Column(
+                                            horizontalAlignment = Alignment.CenterHorizontally,
+                                            modifier = Modifier
+                                                .weight(1f)
+                                                .clip(RoundedCornerShape(18.dp))
+                                                .background(if (selected) RoyalGold.copy(alpha = 0.15f) else Color.Transparent)
+                                                .clickable(
+                                                    interactionSource = remember { MutableInteractionSource() },
+                                                    indication = null
+                                                ) { navigateTopLevel(r) }
+                                                .padding(vertical = 6.dp, horizontal = 2.dp)
+                                        ) {
+                                            Icon(icon, contentDescription = label, tint = tint, modifier = Modifier.size(21.dp))
+                                            Spacer(Modifier.height(2.dp))
+                                            Text(
+                                                text = label,
+                                                color = tint,
+                                                fontSize = 9.5.sp,
+                                                fontWeight = if (selected) FontWeight.Black else FontWeight.SemiBold,
+                                                maxLines = 1
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+
                     // Optional In-App OTA Update Modal
                     if (state.showOptionalUpdateDialog) {
                         val lang = state.language
@@ -555,6 +721,23 @@ class MainActivity : ComponentActivity() {
                             isAvatarMode = true,
                             onApprove = { cropped -> vm.approveCroppedUserAvatar(cropped) },
                             onCancel = { vm.dismissAvatarCropEditor() }
+                        )
+                    }
+
+                    // Top Z-Order Full-Screen 1-on-1 Incoming & Active Private Voice Call Overlay!
+                    if (state.incomingDirectCall != null || state.activeDirectCall != null) {
+                        IncomingAndActiveDirectCallOverlay(
+                            incomingCall = state.incomingDirectCall,
+                            activeCall = state.activeDirectCall,
+                            myUserId = state.user?.id.orEmpty(),
+                            micMuted = dcMicMuted,
+                            speakerOn = dcSpeakerOn,
+                            voiceStatus = dcVoiceStatus,
+                            onAccept = { acceptCallMicLauncher.launch(Manifest.permission.RECORD_AUDIO) },
+                            onReject = { vm.rejectIncomingDirectCall() },
+                            onEnd = { vm.endPrivateVoiceCall() },
+                            onToggleMute = { vm.toggleDirectCallMicMute() },
+                            onToggleSpeaker = { vm.toggleDirectCallSpeaker() }
                         )
                     }
                 }

@@ -666,7 +666,9 @@ class FirebaseGameService(
             "isReady" to true,
             "isConnected" to true,
             "inVoice" to false,
-            "isMicMuted" to false
+            "isMicMuted" to false,
+            "isVerified" to host.isVerified,
+            "isOwner" to host.isOwner
         )
         val data = hashMapOf<String, Any?>(
             "code" to code,
@@ -745,7 +747,9 @@ class FirebaseGameService(
             level = me.level,
             role = "PLAYER",
             isReady = false,
-            isConnected = true
+            isConnected = true,
+            isVerified = me.isVerified,
+            isOwner = me.isOwner
         )
         val updatedPlayerIds = updatedMembers.map { it.userId }.distinct()
         ref.update(
@@ -887,6 +891,8 @@ class FirebaseGameService(
                         stickerId = d.getString("stickerId"),
                         likedBy = (d.get("likedBy") as? List<String>).orEmpty(),
                         heartedBy = (d.get("heartedBy") as? List<String>).orEmpty(),
+                        isVerified = d.getBoolean("isVerified") == true,
+                        isOwner = d.getBoolean("isOwner") == true,
                         createdAt = d.getString("createdAt").orEmpty()
                     )
                 }
@@ -918,6 +924,8 @@ class FirebaseGameService(
             "stickerId" to stickerId,
             "likedBy" to emptyList<String>(),
             "heartedBy" to emptyList<String>(),
+            "isVerified" to me.isVerified,
+            "isOwner" to me.isOwner,
             "createdAt" to nowIso()
         )
         db.collection("rooms").document(roomId).collection("messages").add(payload).await()
@@ -1529,24 +1537,56 @@ class FirebaseGameService(
         }
     }
 
-    // --- 6A. 1-on-1 Private Friend Chat (Text, Photos, Original Stickers, Voice Notes, Read Receipts) ---
+    // --- 6A. WhatsApp-Grade 1-on-1 Private Friend Chat (3-State Receipts, Typing, Pin, Reactions, Files, Voice Notes) ---
     fun directChatPairId(uid1: String, uid2: String): String =
         if (uid1 < uid2) "${uid1}_${uid2}" else "${uid2}_${uid1}"
 
-    fun observeDirectMessages(peerId: String, onMessages: (List<DirectChatMessage>) -> Unit): ListenerRegistration? {
+    @Suppress("UNCHECKED_CAST")
+    fun observeDirectMessages(
+        peerId: String,
+        sendReadReceipts: Boolean = true,
+        onMessages: (List<DirectChatMessage>) -> Unit
+    ): ListenerRegistration? {
         val myUid = currentUid() ?: return null
         val pairId = directChatPairId(myUid, peerId)
         return db.collection("direct_chats").document(pairId).collection("messages")
             .orderBy("createdAt", Query.Direction.ASCENDING)
-            .limitToLast(80)
+            .limitToLast(100)
             .addSnapshotListener { snap, _ ->
                 if (snap == null) return@addSnapshotListener
+                val nowMs = System.currentTimeMillis()
                 val list = snap.documents.map { d ->
                     val sender = d.getString("senderId").orEmpty()
                     val isRead = d.getBoolean("isRead") == true
-                    if (sender != myUid && !isRead) {
-                        runCatching { d.reference.update("isRead", true) }
+                    val rawStatus = d.getString("deliveryStatus") ?: if (isRead) "READ" else "SENT"
+                    val deliveredAt = (d.get("deliveredAtMs") as? Number)?.toLong() ?: 0L
+                    val readAt = (d.get("readAtMs") as? Number)?.toLong() ?: 0L
+
+                    // Real 3-state WhatsApp receipt progression (SENT -> DELIVERED -> READ)
+                    if (sender != myUid) {
+                        if (sendReadReceipts && (!isRead || rawStatus != "READ")) {
+                            runCatching {
+                                d.reference.update(
+                                    mapOf(
+                                        "isRead" to true,
+                                        "deliveryStatus" to "READ",
+                                        "deliveredAtMs" to if (deliveredAt > 0L) deliveredAt else nowMs,
+                                        "readAtMs" to nowMs
+                                    )
+                                )
+                            }
+                        } else if (!sendReadReceipts && rawStatus == "SENT") {
+                            runCatching {
+                                d.reference.update(
+                                    mapOf(
+                                        "deliveryStatus" to "DELIVERED",
+                                        "deliveredAtMs" to nowMs
+                                    )
+                                )
+                            }
+                        }
                     }
+
                     DirectChatMessage(
                         id = d.id,
                         pairId = pairId,
@@ -1555,13 +1595,54 @@ class FirebaseGameService(
                         type = d.getString("type") ?: "TEXT",
                         text = d.getString("text").orEmpty(),
                         mediaData = d.getString("mediaData"),
+                        fileName = d.getString("fileName"),
+                        audioDurationSec = (d.get("audioDurationSec") as? Number)?.toInt() ?: 0,
                         replyToPreview = d.getString("replyToPreview"),
-                        isRead = isRead,
+                        isRead = isRead || rawStatus == "READ",
+                        deliveryStatus = rawStatus,
+                        deliveredAtMs = deliveredAt,
+                        readAtMs = readAt,
+                        likedBy = (d.get("likedBy") as? List<String>) ?: emptyList(),
+                        heartedBy = (d.get("heartedBy") as? List<String>) ?: emptyList(),
+                        isPinned = d.getBoolean("isPinned") == true,
                         createdAt = d.getString("createdAt").orEmpty()
                     )
                 }
                 onMessages(list)
             }
+    }
+
+    fun observeDirectChatMeta(
+        peerId: String,
+        onMeta: (peerTyping: Boolean, pinnedMessageId: String?) -> Unit
+    ): ListenerRegistration? {
+        val myUid = currentUid() ?: return null
+        val pairId = directChatPairId(myUid, peerId)
+        return db.collection("direct_chats").document(pairId).addSnapshotListener { snap, _ ->
+            val data = snap?.data ?: emptyMap()
+            @Suppress("UNCHECKED_CAST")
+            val typingMap = data["typingAtMs"] as? Map<String, Any?> ?: emptyMap()
+            val peerTypingTs = (typingMap[peerId] as? Number)?.toLong() ?: 0L
+            val isTyping = peerTypingTs > 0L && (System.currentTimeMillis() - peerTypingTs) < 5500L
+            val pinnedId = data["pinnedMessageId"] as? String
+            onMeta(isTyping, pinnedId?.takeIf { it.isNotBlank() })
+        }
+    }
+
+    suspend fun setDirectChatTyping(peerId: String, isTyping: Boolean) {
+        val myUid = currentUid() ?: return
+        val pairId = directChatPairId(myUid, peerId)
+        runCatching {
+            db.collection("direct_chats").document(pairId)
+                .set(
+                    mapOf(
+                        "participants" to listOf(myUid, peerId),
+                        "typingAtMs" to mapOf(myUid to if (isTyping) System.currentTimeMillis() else 0L)
+                    ),
+                    SetOptions.merge()
+                )
+                .await()
+        }
     }
 
     suspend fun sendDirectMessage(
@@ -1570,12 +1651,21 @@ class FirebaseGameService(
         type: String,
         text: String,
         mediaData: String? = null,
-        replyToPreview: String? = null
+        replyToPreview: String? = null,
+        fileName: String? = null,
+        audioDurationSec: Int = 0
     ) {
         val pairId = directChatPairId(me.id, peerId)
         val now = nowIso()
         db.collection("direct_chats").document(pairId)
-            .set(mapOf("participants" to listOf(me.id, peerId), "updatedAt" to now), SetOptions.merge())
+            .set(
+                mapOf(
+                    "participants" to listOf(me.id, peerId),
+                    "updatedAt" to now,
+                    "typingAtMs" to mapOf(me.id to 0L)
+                ),
+                SetOptions.merge()
+            )
             .await()
         db.collection("direct_chats").document(pairId).collection("messages").add(
             mapOf(
@@ -1584,8 +1674,16 @@ class FirebaseGameService(
                 "type" to type,
                 "text" to text.take(1000),
                 "mediaData" to mediaData,
+                "fileName" to fileName?.take(120),
+                "audioDurationSec" to audioDurationSec,
                 "replyToPreview" to replyToPreview?.take(120),
                 "isRead" to false,
+                "deliveryStatus" to "SENT",
+                "deliveredAtMs" to 0L,
+                "readAtMs" to 0L,
+                "likedBy" to emptyList<String>(),
+                "heartedBy" to emptyList<String>(),
+                "isPinned" to false,
                 "createdAt" to now
             )
         ).await()
@@ -1594,9 +1692,36 @@ class FirebaseGameService(
             "DIRECT_MESSAGE",
             "رسالة جديدة من ${me.displayName}",
             "New message from ${me.displayName}",
-            if (type == "TEXT") text.take(80) else "أرسل ${if (type == "STICKER") "ملصقاً" else if (type == "IMAGE") "صورة" else "رسالة صوتية"}",
+            when (type) {
+                "TEXT" -> text.take(80)
+                "STICKER" -> "أرسل لك ملصقاً"
+                "IMAGE" -> "أرسل لك صورة"
+                "AUDIO" -> "أرسل لك بصمة صوتية"
+                "FILE" -> "أرسل لك ملفاً: ${fileName.orEmpty()}"
+                else -> text.take(80)
+            },
             if (type == "TEXT") text.take(80) else "Sent a $type"
         )
+    }
+
+    suspend fun toggleDirectMessageReaction(peerId: String, messageId: String, field: String, add: Boolean) {
+        val myUid = currentUid() ?: return
+        val pairId = directChatPairId(myUid, peerId)
+        val safeField = if (field == "heartedBy") "heartedBy" else "likedBy"
+        val op = if (add) FieldValue.arrayUnion(myUid) else FieldValue.arrayRemove(myUid)
+        db.collection("direct_chats").document(pairId)
+            .collection("messages").document(messageId)
+            .update(safeField, op)
+            .await()
+    }
+
+    suspend fun togglePinDirectMessage(peerId: String, messageId: String, pin: Boolean) {
+        val myUid = currentUid() ?: return
+        val pairId = directChatPairId(myUid, peerId)
+        db.collection("direct_chats").document(pairId).collection("messages").document(messageId)
+            .update("isPinned", pin).await()
+        db.collection("direct_chats").document(pairId)
+            .set(mapOf("pinnedMessageId" to if (pin) messageId else ""), SetOptions.merge()).await()
     }
 
     suspend fun deleteDirectMessage(peerId: String, messageId: String) {
@@ -1815,7 +1940,12 @@ class FirebaseGameService(
                     banReason = d.getString("banReason").orEmpty(),
                     appVersionCode = (priv?.getLong("appVersionCode") ?: 0L).toInt(),
                     appVersionName = priv?.getString("appVersionName").orEmpty(),
-                    deviceModel = priv?.getString("deviceModel").orEmpty()
+                    deviceModel = priv?.getString("deviceModel").orEmpty(),
+                    isOwner = d.getBoolean("isOwner") == true ||
+                        (priv?.getString("email") ?: d.getString("email")).orEmpty().equals(OWNER_ADMIN_EMAIL, ignoreCase = true),
+                    isVerified = d.getBoolean("isVerified") == true ||
+                        d.getBoolean("isOwner") == true ||
+                        (priv?.getString("email") ?: d.getString("email")).orEmpty().equals(OWNER_ADMIN_EMAIL, ignoreCase = true)
                 )
             }
         }.awaitAll().sortedByDescending { it.level }
@@ -1992,13 +2122,21 @@ class FirebaseGameService(
             getFriends().friends.map { it.id }.toSet() + uid
         } else null
 
+        val myRegionCountries = if (scope == "regional") {
+            com.tahaddi.aloqool.data.local.GlobalServerRegistry.regionForCountry(countryIso).countryIsoCodes
+        } else emptySet()
+
         @Suppress("UNCHECKED_CAST")
         val mapped = snap.documents
             .filter { it.getBoolean("isBanned") != true }
             .filter { friendIds == null || friendIds.contains(it.id) }
             .filter { d ->
-                if (scope == "country") (d.getString("countryIso") ?: "IQ").equals(countryIso, ignoreCase = true)
-                else true
+                val userIso = (d.getString("countryIso") ?: "IQ").uppercase()
+                when (scope) {
+                    "country" -> userIso.equals(countryIso, ignoreCase = true)
+                    "regional" -> myRegionCountries.isEmpty() || userIso in myRegionCountries
+                    else -> true
+                }
             }
             .map { d ->
                 val wins = (d.getLong("wins") ?: 0L).toInt()
@@ -2006,6 +2144,11 @@ class FirebaseGameService(
                 val total = (wins + losses).coerceAtLeast(1)
                 val catMap = d.get("categoryScores") as? Map<String, Any?>
                 val catScore = (catMap?.get(categoryId) as? Number)?.toInt() ?: (d.getLong("rankScore") ?: 1000L).toInt()
+                val roleStr = d.getString("role") ?: "USER"
+                val isOwn = d.getBoolean("isOwner") == true ||
+                    roleStr.equals("OWNER", ignoreCase = true) ||
+                    roleStr.equals("ADMIN", ignoreCase = true)
+                val isVer = isOwn || d.getBoolean("isVerified") == true
                 LeaderboardEntry(
                     rank = 1,
                     userId = d.id,
@@ -2022,6 +2165,8 @@ class FirebaseGameService(
                     weeklyScore = (d.getLong("weeklyScore") ?: 0L).toInt(),
                     monthlyScore = (d.getLong("monthlyScore") ?: 0L).toInt(),
                     categoryScore = catScore,
+                    isVerified = isVer,
+                    isOwner = isOwn,
                     isCurrentUser = d.id == uid
                 )
             }
@@ -2157,6 +2302,14 @@ class FirebaseGameService(
         @Suppress("UNCHECKED_CAST")
         val badgeCodes = (data["badges"] as? List<String>) ?: emptyList()
 
+        val roleStr = data["role"] as? String ?: "USER"
+        val emailLower = (if (uid == currentUid()) auth.currentUser?.email else data["email"] as? String)?.trim()?.lowercase()
+        val isOwnerAcct = data["isOwner"] as? Boolean == true ||
+            emailLower == "pendragonartoriasama@gmail.com" ||
+            roleStr.equals("OWNER", ignoreCase = true) ||
+            roleStr.equals("ADMIN", ignoreCase = true)
+        val isVerifiedAcct = isOwnerAcct || (data["isVerified"] as? Boolean == true)
+
         return UserProfile(
             id = uid,
             email = if (uid == currentUid()) auth.currentUser?.email else null,
@@ -2179,30 +2332,52 @@ class FirebaseGameService(
             bestStreak = (data["bestStreak"] as? Number)?.toInt() ?: 0,
             rankScore = (data["rankScore"] as? Number)?.toInt() ?: 1000,
             globalRank = 1,
-            role = data["role"] as? String ?: "USER",
+            role = roleStr,
             allowEmbarrassing = data["allowEmbarrassing"] as? Boolean ?: true,
             language = data["language"] as? String ?: session.language,
             theme = data["theme"] as? String ?: "dark",
             soundEnabled = data["soundEnabled"] as? Boolean ?: true,
             needsProfileSetup = (data["username"] as? String).isNullOrBlank(),
             birthDate = data["birthDate"] as? String,
+            countryIso = (data["countryIso"] as? String)?.ifBlank { "IQ" } ?: "IQ",
+            dialectCode = (data["dialectCode"] as? String)?.ifBlank { "iq" } ?: "iq",
             warningsCount = (data["warningsCount"] as? Number)?.toInt() ?: 0,
             lastWarning = data["lastWarning"] as? String ?: "",
+            twoFactorEnabled = data["twoFactorEnabled"] as? Boolean ?: false,
+            isVerified = isVerifiedAcct,
+            isOwner = isOwnerAcct,
+            preferredServerRegion = (data["preferredServerRegion"] as? String)?.ifBlank { "AUTO" } ?: "AUTO",
+            lastSeenMs = (data["lastSeenMs"] as? Number)?.toLong() ?: 0L,
+            readReceiptsEnabled = data["readReceiptsEnabled"] as? Boolean ?: true,
+            showLastSeen = data["showLastSeen"] as? Boolean ?: true,
             badges = badgeCodes.map { BadgeDto(code = it, nameAr = it, nameEn = it, unlocked = true) }
         )
     }
 
-    private fun mapPlayerSummary(uid: String, data: Map<String, Any>) = PlayerSummary(
-        id = uid,
-        displayName = data["displayName"] as? String ?: "لاعب",
-        username = data["username"] as? String,
-        photoUrl = data["photoUrl"] as? String,
-        bio = data["bio"] as? String ?: "",
-        level = (data["level"] as? Number)?.toInt() ?: 1,
-        rankScore = (data["rankScore"] as? Number)?.toInt() ?: 1000,
-        wins = (data["wins"] as? Number)?.toInt() ?: 0,
-        losses = (data["losses"] as? Number)?.toInt() ?: 0
-    )
+    private fun mapPlayerSummary(uid: String, data: Map<String, Any>): PlayerSummary {
+        val roleStr = data["role"] as? String ?: "USER"
+        val isOwnerAcct = data["isOwner"] as? Boolean == true ||
+            roleStr.equals("OWNER", ignoreCase = true) ||
+            roleStr.equals("ADMIN", ignoreCase = true)
+        val isVerifiedAcct = isOwnerAcct || (data["isVerified"] as? Boolean == true)
+        return PlayerSummary(
+            id = uid,
+            displayName = data["displayName"] as? String ?: "لاعب",
+            username = data["username"] as? String,
+            photoUrl = data["photoUrl"] as? String,
+            bio = data["bio"] as? String ?: "",
+            level = (data["level"] as? Number)?.toInt() ?: 1,
+            rankScore = (data["rankScore"] as? Number)?.toInt() ?: 1000,
+            wins = (data["wins"] as? Number)?.toInt() ?: 0,
+            losses = (data["losses"] as? Number)?.toInt() ?: 0,
+            isVerified = isVerifiedAcct,
+            isOwner = isOwnerAcct,
+            countryIso = (data["countryIso"] as? String)?.ifBlank { "IQ" } ?: "IQ",
+            preferredServerRegion = (data["preferredServerRegion"] as? String)?.ifBlank { "AUTO" } ?: "AUTO",
+            lastSeenMs = (data["lastSeenMs"] as? Number)?.toLong() ?: 0L,
+            showLastSeen = data["showLastSeen"] as? Boolean ?: true
+        )
+    }
 
     private fun mapChallenge(id: String, d: Map<String, Any?>, myUid: String): ChallengeItem {
         val senderId = d["senderId"] as? String ?: ""
@@ -2238,7 +2413,9 @@ class FirebaseGameService(
                 isReady = m["isReady"] as? Boolean ?: false,
                 isConnected = m["isConnected"] as? Boolean ?: true,
                 inVoice = m["inVoice"] as? Boolean ?: false,
-                isMicMuted = m["isMicMuted"] as? Boolean ?: false
+                isMicMuted = m["isMicMuted"] as? Boolean ?: false,
+                isVerified = m["isVerified"] as? Boolean ?: false,
+                isOwner = m["isOwner"] as? Boolean ?: false
             )
         }
         val playerIds = (d["playerIds"] as? List<String>) ?: members.map { it.userId }
@@ -2275,7 +2452,9 @@ class FirebaseGameService(
         "isReady" to m.isReady,
         "isConnected" to m.isConnected,
         "inVoice" to m.inVoice,
-        "isMicMuted" to m.isMicMuted
+        "isMicMuted" to m.isMicMuted,
+        "isVerified" to m.isVerified,
+        "isOwner" to m.isOwner
     )
 
     private fun matchPlayerToMap(p: MatchPlayerDto) = mapOf(
@@ -3175,5 +3354,156 @@ class FirebaseGameService(
                     ?.maxByOrNull { it.createdAtMs }
                 onInvite(latest)
             }
+    }
+
+    // =========================================================================
+    // v11.0.0 — Dedicated 1-on-1 Private Voice Calls (`direct_calls/{callId}`),
+    // Verification Management, Privacy/Server Preferences, & FCM Token Sync
+    // =========================================================================
+
+    private fun mapDirectCall(id: String, d: Map<String, Any?>): DirectCallDto = DirectCallDto(
+        id = id,
+        callerId = d["callerId"] as? String ?: "",
+        callerName = d["callerName"] as? String ?: "مستخدم",
+        callerPhotoUrl = d["callerPhotoUrl"] as? String,
+        calleeId = d["calleeId"] as? String ?: "",
+        calleeName = d["calleeName"] as? String ?: "صديق",
+        calleePhotoUrl = d["calleePhotoUrl"] as? String,
+        status = d["status"] as? String ?: "RINGING",
+        createdAtMs = (d["createdAtMs"] as? Number)?.toLong() ?: 0L,
+        acceptedAtMs = (d["acceptedAtMs"] as? Number)?.toLong() ?: 0L,
+        endedAtMs = (d["endedAtMs"] as? Number)?.toLong() ?: 0L
+    )
+
+    suspend fun startDirectCall(peer: PlayerSummary, me: UserProfile): DirectCallDto {
+        val nowMs = System.currentTimeMillis()
+        val ref = db.collection("direct_calls").document()
+        val payload = mapOf(
+            "callerId" to me.id,
+            "callerName" to me.displayName,
+            "callerPhotoUrl" to me.photoUrl,
+            "calleeId" to peer.id,
+            "calleeName" to peer.displayName,
+            "calleePhotoUrl" to peer.photoUrl,
+            "status" to "RINGING",
+            "createdAtMs" to nowMs,
+            "acceptedAtMs" to 0L,
+            "endedAtMs" to 0L
+        )
+        ref.set(payload).await()
+        pushNotification(
+            peer.id,
+            "INCOMING_CALL",
+            "مكالمة صوتية واردة من ${me.displayName}",
+            "Incoming call from ${me.displayName}",
+            "اضغط للرد على المكالمة الصوتية الآن",
+            "Tap to answer voice call"
+        )
+        return mapDirectCall(ref.id, payload)
+    }
+
+    suspend fun updateDirectCallStatus(callId: String, status: String) {
+        val nowMs = System.currentTimeMillis()
+        val updates = mutableMapOf<String, Any>("status" to status)
+        if (status == "ACCEPTED") updates["acceptedAtMs"] = nowMs
+        if (status in setOf("ENDED", "REJECTED", "MISSED")) updates["endedAtMs"] = nowMs
+        runCatching { db.collection("direct_calls").document(callId).update(updates).await() }
+    }
+
+    fun observeIncomingDirectCalls(onCall: (DirectCallDto?) -> Unit): ListenerRegistration? {
+        val uid = currentUid() ?: return null
+        return db.collection("direct_calls")
+            .whereEqualTo("calleeId", uid)
+            .whereEqualTo("status", "RINGING")
+            .limit(5)
+            .addSnapshotListener { snap, _ ->
+                val cutoff = System.currentTimeMillis() - 60_000L
+                val active = snap?.documents
+                    ?.map { mapDirectCall(it.id, it.data ?: emptyMap()) }
+                    ?.filter { it.createdAtMs >= cutoff }
+                    ?.maxByOrNull { it.createdAtMs }
+                onCall(active)
+            }
+    }
+
+    fun observeDirectCallById(callId: String, onUpdate: (DirectCallDto?) -> Unit): ListenerRegistration {
+        return db.collection("direct_calls").document(callId).addSnapshotListener { snap, _ ->
+            if (snap == null || !snap.exists()) onUpdate(null)
+            else onUpdate(mapDirectCall(snap.id, snap.data ?: emptyMap()))
+        }
+    }
+
+    fun sendDirectCallSignal(callId: String, targetUid: String, type: String, payload: org.json.JSONObject) {
+        val fromUid = currentUid() ?: return
+        db.collection("direct_calls").document(callId).collection("signals").add(
+            mapOf(
+                "from" to fromUid,
+                "to" to targetUid,
+                "type" to type,
+                "payload" to payload.toString(),
+                "createdAtMs" to System.currentTimeMillis()
+            )
+        )
+    }
+
+    fun observeDirectCallSignals(
+        callId: String,
+        onSignal: (fromUid: String, type: String, payload: org.json.JSONObject) -> Unit
+    ): ListenerRegistration? {
+        val myUid = currentUid() ?: return null
+        val seenIds = mutableSetOf<String>()
+        return db.collection("direct_calls").document(callId).collection("signals")
+            .whereEqualTo("to", myUid)
+            .addSnapshotListener { snap, _ ->
+                snap?.documentChanges?.forEach { ch ->
+                    val doc = ch.document
+                    if (seenIds.add(doc.id)) {
+                        val from = doc.getString("from") ?: return@forEach
+                        val type = doc.getString("type") ?: return@forEach
+                        val raw = doc.getString("payload") ?: "{}"
+                        runCatching { onSignal(from, type, org.json.JSONObject(raw)) }
+                    }
+                }
+            }
+    }
+
+    suspend fun adminSetUserVerified(userId: String, verified: Boolean) {
+        db.collection("users").document(userId).update(
+            mapOf("isVerified" to verified, "updatedAt" to nowIso())
+        ).await()
+        adminLogAction(if (verified) "VERIFY_USER" else "UNVERIFY_USER", "uid=$userId")
+    }
+
+    suspend fun updatePrivacyAndServerPrefs(
+        preferredServerRegion: String? = null,
+        readReceiptsEnabled: Boolean? = null,
+        showLastSeen: Boolean? = null
+    ): UserProfile {
+        val uid = currentUid() ?: throw IllegalStateException("Not signed in")
+        val updates = mutableMapOf<String, Any>("updatedAt" to nowIso())
+        if (!preferredServerRegion.isNullOrBlank()) updates["preferredServerRegion"] = preferredServerRegion.uppercase()
+        if (readReceiptsEnabled != null) updates["readReceiptsEnabled"] = readReceiptsEnabled
+        if (showLastSeen != null) updates["showLastSeen"] = showLastSeen
+        db.collection("users").document(uid).update(updates).await()
+        return fetchMe()
+    }
+
+    suspend fun pingMyLastSeen() {
+        val uid = currentUid() ?: return
+        runCatching {
+            db.collection("users").document(uid)
+                .set(mapOf("lastSeenMs" to System.currentTimeMillis()), SetOptions.merge())
+                .await()
+        }
+    }
+
+    suspend fun syncFcmTokenToFirestore(token: String) {
+        val uid = currentUid() ?: return
+        if (token.isBlank()) return
+        runCatching {
+            db.collection("users").document(uid)
+                .set(mapOf("fcmToken" to token, "fcmUpdatedAtMs" to System.currentTimeMillis()), SetOptions.merge())
+                .await()
+        }
     }
 }

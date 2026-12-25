@@ -118,9 +118,9 @@ fun BoxScope.InMatchChatOverlay(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .fillMaxWidth()
-                .heightIn(min = 240.dp, max = 360.dp)
                 .navigationBarsPadding()
                 .imePadding()
+                .heightIn(min = 220.dp, max = 340.dp)
         ) {
             Column(modifier = Modifier.fillMaxSize().padding(10.dp)) {
                 Row(
@@ -189,6 +189,10 @@ fun BoxScope.InMatchChatOverlay(
                                     }
                                     Row(verticalAlignment = Alignment.CenterVertically) {
                                         Text(msg.displayName, fontWeight = FontWeight.ExtraBold, fontSize = 11.sp, color = RoyalGold)
+                                        if (msg.isVerified || msg.isOwner) {
+                                            Spacer(Modifier.width(4.dp))
+                                            VerifiedBadgeIcon(isVerified = msg.isVerified, isOwner = msg.isOwner, size = 13.dp)
+                                        }
                                         Spacer(Modifier.width(6.dp))
                                         if (stickerObj != null) {
                                             Surface(shape = RoundedCornerShape(8.dp), color = RoyalPurple.copy(alpha = 0.3f)) {

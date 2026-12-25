@@ -819,3 +819,371 @@ fun SecurityTamperOverlay3D(language: String, reason: String) {
         }
     }
 }
+
+/**
+ * In-App Blue Verified Account Badge (Section 14):
+ * Shown for the Founder/Owner account and Admin-verified player accounts across Profile, Friends, Chats, Rooms & Leaderboards.
+ * Clearly represents in-app verification within Tahaddi Al-Oqool.
+ */
+@Composable
+fun VerifiedBadgeIcon(
+    isVerified: Boolean,
+    isOwner: Boolean = false,
+    size: Dp = 17.dp,
+    modifier: Modifier = Modifier
+) {
+    if (!isVerified && !isOwner) return
+    val badgeBlue = Color(0xFF1D9BF0)
+    val ringColor = if (isOwner) RoyalGold else Color.White.copy(alpha = 0.85f)
+    Box(
+        modifier = modifier
+            .size(size)
+            .clip(CircleShape)
+            .background(badgeBlue)
+            .border(if (isOwner) 1.5.dp else 1.dp, ringColor, CircleShape),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = "✓",
+            color = Color.White,
+            fontSize = (size.value * 0.62f).sp,
+            fontWeight = FontWeight.Black,
+            lineHeight = (size.value * 0.7f).sp
+        )
+    }
+}
+
+/**
+ * Persistent App-Wide Translucent Mini-Player Bar (Section 2):
+ * Stays docked smoothly above the floating navigation bar while playing full-length audio across ANY screen!
+ */
+@Composable
+fun PersistentAudioMiniPlayer(
+    audioState: com.tahaddi.aloqool.service.GlobalAudioUiState,
+    onTogglePlay: () -> Unit,
+    onNext: () -> Unit,
+    onPrev: () -> Unit,
+    onClose: () -> Unit,
+    onOpenFullPlayer: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val track = audioState.currentTrack ?: return
+    val progress = if (audioState.durationMs > 0L) {
+        (audioState.positionMs.toFloat() / audioState.durationMs.toFloat()).coerceIn(0f, 1f)
+    } else 0f
+
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(horizontal = 12.dp, vertical = 4.dp)
+            .clip(RoundedCornerShape(18.dp))
+            .background(Color(0xE810182E))
+            .border(1.dp, Color(0xFF38BDF8).copy(alpha = 0.35f), RoundedCornerShape(18.dp))
+            .clickable { onOpenFullPlayer() }
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 10.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(40.dp)
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(Color(0xFF1E293B)),
+                contentAlignment = Alignment.Center
+            ) {
+                if (track.artworkUrl.isNotBlank()) {
+                    SmartImage(
+                        source = track.artworkUrl,
+                        contentDescription = track.title,
+                        modifier = Modifier.fillMaxSize()
+                    )
+                } else {
+                    Text("♪", color = Color(0xFF38BDF8), fontWeight = FontWeight.Black, fontSize = 18.sp)
+                }
+            }
+            Spacer(Modifier.width(10.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = track.title,
+                    color = Color.White,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 13.sp,
+                    maxLines = 1
+                )
+                Text(
+                    text = "${track.artist} • ${if (audioState.isBuffering) "جاري التحميل..." else if (!track.isPreview) "مقطع كامل" else "معاينة 0:30"}",
+                    color = Color(0xFF94A3B8),
+                    fontSize = 11.sp,
+                    maxLines = 1
+                )
+            }
+            androidx.compose.material3.IconButton(onClick = onPrev, modifier = Modifier.size(34.dp)) {
+                Text("⏮", color = Color.White, fontSize = 14.sp)
+            }
+            Box(
+                modifier = Modifier
+                    .size(36.dp)
+                    .clip(CircleShape)
+                    .background(Color(0xFF38BDF8))
+                    .clickable { onTogglePlay() },
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = if (audioState.isPlaying) "❚❚" else "▶",
+                    color = Color(0xFF04101D),
+                    fontWeight = FontWeight.Black,
+                    fontSize = 13.sp
+                )
+            }
+            androidx.compose.material3.IconButton(onClick = onNext, modifier = Modifier.size(34.dp)) {
+                Text("⏭", color = Color.White, fontSize = 14.sp)
+            }
+            androidx.compose.material3.IconButton(onClick = onClose, modifier = Modifier.size(32.dp)) {
+                Text("✕", color = Color(0xFFCBD5E1), fontSize = 13.sp)
+            }
+        }
+        androidx.compose.material3.LinearProgressIndicator(
+            progress = { progress },
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(2.5.dp),
+            color = Color(0xFF38BDF8),
+            trackColor = Color.White.copy(alpha = 0.12f)
+        )
+    }
+}
+
+/**
+ * Full-Screen 1-on-1 Incoming & Active Private Voice Call Overlay (Section 6):
+ * - Plays real system Android Ringtone (`RingtoneManager`) while ringing and auto-stops on answer/decline/dispose!
+ * - Shows live call timer (`MM:SS`), real WebRTC status (`جاري الاتصال` / `متصل مباشر`), Mute Mic, Speakerphone, and End Call!
+ */
+@Composable
+fun IncomingAndActiveDirectCallOverlay(
+    incomingCall: com.tahaddi.aloqool.data.model.DirectCallDto?,
+    activeCall: com.tahaddi.aloqool.data.model.DirectCallDto?,
+    myUserId: String,
+    micMuted: Boolean,
+    speakerOn: Boolean,
+    voiceStatus: String,
+    onAccept: () -> Unit,
+    onReject: () -> Unit,
+    onEnd: () -> Unit,
+    onToggleMute: () -> Unit,
+    onToggleSpeaker: () -> Unit
+) {
+    val call = activeCall ?: incomingCall ?: return
+    val isIncomingRinging = activeCall == null && incomingCall != null
+    val context = LocalContext.current
+
+    // Play genuine Android ringtone while incoming call is ringing
+    DisposableEffect(isIncomingRinging, call.id) {
+        val ringtone = if (isIncomingRinging) {
+            runCatching {
+                val uri = android.media.RingtoneManager.getDefaultUri(android.media.RingtoneManager.TYPE_RINGTONE)
+                android.media.RingtoneManager.getRingtone(context, uri)?.also { it.play() }
+            }.getOrNull()
+        } else null
+        onDispose {
+            runCatching { ringtone?.stop() }
+        }
+    }
+
+    var elapsedSec by remember(call.id, call.status) { mutableIntStateOf(0) }
+    LaunchedEffect(call.id, call.status) {
+        if (call.status == "ACCEPTED") {
+            val base = if (call.acceptedAtMs > 0L) ((System.currentTimeMillis() - call.acceptedAtMs) / 1000L).toInt().coerceAtLeast(0) else 0
+            elapsedSec = base
+            while (true) {
+                kotlinx.coroutines.delay(1000L)
+                elapsedSec += 1
+            }
+        } else {
+            elapsedSec = 0
+        }
+    }
+
+    val peerName = if (call.callerId == myUserId) call.calleeName else call.callerName
+    val peerPhoto = if (call.callerId == myUserId) call.calleePhotoUrl else call.callerPhotoUrl
+    val statusText = when {
+        isIncomingRinging -> "مكالمة صوتية واردة..."
+        call.status == "RINGING" -> "جاري الرنين عند $peerName..."
+        call.status == "ACCEPTED" -> {
+            val mm = elapsedSec / 60
+            val ss = elapsedSec % 60
+            val timeStr = "%02d:%02d".format(mm, ss)
+            val linkStr = when (voiceStatus) {
+                "CONNECTED" -> "متصل بصوت واضح"
+                "RECONNECTING" -> "جاري إعادة الاتصال..."
+                "FAILED" -> "مشكلة شبكة — يحاول إعادة الربط"
+                else -> "جاري ربط الصوت..."
+            }
+            "$timeStr • $linkStr"
+        }
+        else -> "جاري إنهاء المكالمة..."
+    }
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(
+                Brush.verticalGradient(
+                    listOf(Color(0xFF060B1E), Color(0xFF102046), Color(0xFF060B1E))
+                )
+            )
+            .statusBarsPadding()
+            .navigationBarsPadding()
+            .padding(24.dp)
+    ) {
+        Column(
+            modifier = Modifier.fillMaxSize(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.SpaceBetween
+        ) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Spacer(Modifier.height(28.dp))
+                Text(
+                    text = if (isIncomingRinging) "مكالمة واردة • تحدّي العقول" else "مكالمة صوتية خاصة مشفّرة",
+                    color = Color(0xFF38BDF8),
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 13.sp
+                )
+                Spacer(Modifier.height(26.dp))
+                Box(
+                    modifier = Modifier
+                        .size(126.dp)
+                        .clip(CircleShape)
+                        .background(Color(0xFF1E293B))
+                        .border(3.dp, if (call.status == "ACCEPTED") RoyalEmerald else RoyalGold, CircleShape),
+                    contentAlignment = Alignment.Center
+                ) {
+                    if (!peerPhoto.isNullOrBlank()) {
+                        SmartImage(
+                            source = peerPhoto,
+                            contentDescription = peerName,
+                            modifier = Modifier.fillMaxSize()
+                        )
+                    } else {
+                        Text(
+                            text = peerName.take(1).uppercase(),
+                            color = Color.White,
+                            fontSize = 44.sp,
+                            fontWeight = FontWeight.Black
+                        )
+                    }
+                }
+                Spacer(Modifier.height(18.dp))
+                Text(
+                    text = peerName,
+                    color = Color.White,
+                    fontSize = 26.sp,
+                    fontWeight = FontWeight.Black,
+                    textAlign = TextAlign.Center
+                )
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    text = statusText,
+                    color = if (call.status == "ACCEPTED") RoyalEmerald else RoyalGoldLight,
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    textAlign = TextAlign.Center
+                )
+            }
+
+            if (isIncomingRinging) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = 36.dp),
+                    horizontalArrangement = Arrangement.SpaceEvenly
+                ) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Box(
+                            modifier = Modifier
+                                .size(72.dp)
+                                .clip(CircleShape)
+                                .background(RoyalCrimson)
+                                .clickable { onReject() },
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text("✕", color = Color.White, fontSize = 28.sp, fontWeight = FontWeight.Black)
+                        }
+                        Spacer(Modifier.height(8.dp))
+                        Text("رفض", color = Color.White, fontWeight = FontWeight.Bold)
+                    }
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Box(
+                            modifier = Modifier
+                                .size(72.dp)
+                                .clip(CircleShape)
+                                .background(RoyalEmerald)
+                                .clickable { onAccept() },
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text("✓", color = Color.White, fontSize = 30.sp, fontWeight = FontWeight.Black)
+                        }
+                        Spacer(Modifier.height(8.dp))
+                        Text("قبول", color = Color.White, fontWeight = FontWeight.Bold)
+                    }
+                }
+            } else {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = 36.dp),
+                    horizontalArrangement = Arrangement.SpaceEvenly,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Box(
+                            modifier = Modifier
+                                .size(60.dp)
+                                .clip(CircleShape)
+                                .background(if (micMuted) RoyalGold else Color.White.copy(alpha = 0.14f))
+                                .clickable { onToggleMute() },
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(if (micMuted) "كتم" else "مايك", color = if (micMuted) Color.Black else Color.White, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                        }
+                        Spacer(Modifier.height(6.dp))
+                        Text(if (micMuted) "المايك مكتوم" else "المايك يعمل", color = Color(0xFFCBD5E1), fontSize = 11.sp)
+                    }
+
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Box(
+                            modifier = Modifier
+                                .size(72.dp)
+                                .clip(CircleShape)
+                                .background(RoyalCrimson)
+                                .clickable { onEnd() },
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text("إنهاء", color = Color.White, fontWeight = FontWeight.Black, fontSize = 14.sp)
+                        }
+                        Spacer(Modifier.height(6.dp))
+                        Text("إغلاق المكالمة", color = Color(0xFFFCA5A5), fontSize = 11.sp)
+                    }
+
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Box(
+                            modifier = Modifier
+                                .size(60.dp)
+                                .clip(CircleShape)
+                                .background(if (speakerOn) Color(0xFF38BDF8) else Color.White.copy(alpha = 0.14f))
+                                .clickable { onToggleSpeaker() },
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(if (speakerOn) "خارجي" else "سماعة", color = if (speakerOn) Color.Black else Color.White, fontWeight = FontWeight.Bold, fontSize = 11.sp)
+                        }
+                        Spacer(Modifier.height(6.dp))
+                        Text(if (speakerOn) "مكبر الصوت" else "سماعة الأذن", color = Color(0xFFCBD5E1), fontSize = 11.sp)
+                    }
+                }
+            }
+        }
+    }
+}
+

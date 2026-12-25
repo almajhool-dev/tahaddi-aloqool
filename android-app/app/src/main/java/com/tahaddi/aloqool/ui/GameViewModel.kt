@@ -127,7 +127,17 @@ data class UiState(
     val leaderboardTopLimit: Int = 100,
     val tournaments: List<TournamentDto> = emptyList(),
     val activeGameRoom: GameRoomDto? = null,
-    val miniGameMessages: List<RoomChatMessage> = emptyList()
+    val miniGameMessages: List<RoomChatMessage> = emptyList(),
+
+    // v11.0.0 Global AAA Platform State
+    val peerIsTyping: Boolean = false,
+    val pinnedDirectMessageId: String? = null,
+    val directChatWallpaperRevision: Int = 0,
+    val voiceStudioRevision: Int = 0,
+    val sfxLibraryRevision: Int = 0,
+    val preferredServerRegion: String = "AUTO",
+    val activeDirectCall: DirectCallDto? = null,
+    val incomingDirectCall: DirectCallDto? = null
 ) {
     /**
      * Strictly requires BOTH the authorized owner identity AND server-verified Firestore admin check.
@@ -184,6 +194,10 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     val firebase = FirebaseGameService(application, session)
     val sounds = SoundEffectsManager(application, session)
     val gameAudio = com.tahaddi.aloqool.service.ProceduralGameAudio(session)
+    val voiceStudio = com.tahaddi.aloqool.service.VoiceStudioManager(application)
+    val sfx150 = com.tahaddi.aloqool.service.Sfx150Engine(application)
+    val chatWallpapers = com.tahaddi.aloqool.data.local.ChatWallpaperStore(application)
+    val globalAudio = com.tahaddi.aloqool.service.GlobalAudioPlayerController(application, session)
     val dialectVoice = com.tahaddi.aloqool.service.DialectVoiceManager(application).apply {
         activeDialectCode = session.dialectCode
         enabled = session.soundEnabled
@@ -194,6 +208,12 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     val turnTimerFlow: StateFlow<Int> = _turnTimerFlow.asStateFlow()
     private var incomingGameInviteListener: ListenerRegistration? = null
     private var directMsgListener: ListenerRegistration? = null
+    private var directMetaListener: ListenerRegistration? = null
+    private var incomingDirectCallListener: ListenerRegistration? = null
+    private var activeDirectCallListener: ListenerRegistration? = null
+    private var directCallSignalListener: ListenerRegistration? = null
+    private var directCallTimeoutJob: Job? = null
+    private var lastSeenHeartbeatJob: Job? = null
 
     private val voiceTransport = object : VoiceSignalTransport {
         override fun onJoinVoice(roomId: String, onPeersReady: (List<String>) -> Unit) {
@@ -249,13 +269,47 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
 
     val voice: VoiceChatManager = VoiceChatManager(application, voiceTransport)
 
+    /**
+     * Dedicated isolated WebRTC engine for 1-on-1 Private Voice Calls (`direct_calls/{callId}`).
+     * Completely separated from group room voice so calls NEVER clash with rooms!
+     */
+    private val directCallTransport = object : VoiceSignalTransport {
+        override fun onJoinVoice(roomId: String, onPeersReady: (List<String>) -> Unit) {
+            val myUid = firebase.currentUid() ?: return
+            val call = _state.value.activeDirectCall ?: return
+            val peerUid = if (call.callerId == myUid) call.calleeId else call.callerId
+            directCallVoice.setLocalUserId(myUid)
+            if (peerUid.isNotBlank()) onPeersReady(listOf(peerUid))
+        }
+
+        override fun onLeaveVoice(roomId: String) {}
+        override fun onMuteChanged(roomId: String, isMuted: Boolean) {}
+
+        override fun sendOffer(roomId: String, targetUserId: String, sdp: JSONObject) {
+            firebase.sendDirectCallSignal(roomId, targetUserId, "offer", sdp)
+        }
+
+        override fun sendAnswer(roomId: String, targetUserId: String, sdp: JSONObject) {
+            firebase.sendDirectCallSignal(roomId, targetUserId, "answer", sdp)
+        }
+
+        override fun sendIce(roomId: String, targetUserId: String, candidate: JSONObject) {
+            firebase.sendDirectCallSignal(roomId, targetUserId, "ice", candidate)
+        }
+    }
+
+    val directCallVoice: VoiceChatManager = VoiceChatManager(application, directCallTransport)
+
     private val _state = MutableStateFlow(
         UiState(
             language = session.language,
             isDarkTheme = session.isDarkTheme,
             soundEnabled = session.soundEnabled,
             categories = firebase.questionEngine.categories,
-            user = session.getCachedUser()
+            user = session.getCachedUser(),
+            countryIso = session.countryIso,
+            dialectCode = session.dialectCode,
+            preferredServerRegion = session.getCachedUser()?.preferredServerRegion ?: "AUTO"
         )
     )
     val state: StateFlow<UiState> = _state.asStateFlow()
@@ -268,6 +322,11 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     val locallyMutedPeers: StateFlow<Set<String>> = voice.locallyMutedPeers
     val activeSpeakerIds: StateFlow<Set<String>> = voice.activeSpeakerIds
     val remoteVolumeGain: StateFlow<Float> = voice.remoteVolumeGain
+
+    val directCallInVoice: StateFlow<Boolean> = directCallVoice.inVoice
+    val directCallMicMuted: StateFlow<Boolean> = directCallVoice.micMuted
+    val directCallSpeakerOn: StateFlow<Boolean> = directCallVoice.speakerOn
+    val directCallVoiceStatus: StateFlow<String> = directCallVoice.voiceStatus
 
     private var configListener: ListenerRegistration? = null
     private var themeListener: ListenerRegistration? = null
@@ -288,13 +347,21 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             var wasOnline = true
             com.tahaddi.aloqool.service.PerformanceMonitor.snapshot.collect { snap ->
-                if (!wasOnline && snap.isNetworkOnline && voice.inVoice.value) {
-                    val myUid = firebase.currentUid().orEmpty()
-                    val activePeers = _state.value.activeRoom?.members
-                        ?.filter { it.inVoice && it.userId != myUid }
-                        ?.map { it.userId }
-                        .orEmpty()
-                    voice.reconnectAfterNetworkRestore(activePeers)
+                if (!wasOnline && snap.isNetworkOnline) {
+                    if (voice.inVoice.value) {
+                        val myUid = firebase.currentUid().orEmpty()
+                        val activePeers = _state.value.activeRoom?.members
+                            ?.filter { it.inVoice && it.userId != myUid }
+                            ?.map { it.userId }
+                            .orEmpty()
+                        voice.reconnectAfterNetworkRestore(activePeers)
+                    }
+                    val call = _state.value.activeDirectCall
+                    if (call != null && call.status == "ACCEPTED" && directCallVoice.inVoice.value) {
+                        val myUid = firebase.currentUid().orEmpty()
+                        val peerUid = if (call.callerId == myUid) call.calleeId else call.callerId
+                        if (peerUid.isNotBlank()) directCallVoice.reconnectAfterNetworkRestore(listOf(peerUid))
+                    }
                 }
                 wasOnline = snap.isNetworkOnline
             }
@@ -305,6 +372,12 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             if (!iconKey.isNullOrBlank()) {
                 com.tahaddi.aloqool.service.LauncherIconManager.applyIfChanged(getApplication(), iconKey)
             }
+            // Dynamically apply Owner-configured TURN relay credentials to BOTH room & 1-on-1 WebRTC engines!
+            val turnUrls = cfg["turnUrls"].orEmpty()
+            val turnUser = cfg["turnUsername"].orEmpty()
+            val turnCred = cfg["turnCredential"].orEmpty()
+            voice.configureTurnServers(turnUrls, turnUser, turnCred)
+            directCallVoice.configureTurnServers(turnUrls, turnUser, turnCred)
         }
         _state.update { it.copy(favoriteTemplateIds = session.getFavoriteTemplateIds()) }
         themeListener = firebase.observeThemeMedia { logo, prevLogo, bg, idVer ->
@@ -384,6 +457,13 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    fun playGameEventAudio(eventId: String, gameScope: String = "ALL", fallbackAction: () -> Unit = {}) {
+        if (!_state.value.soundEnabled) return
+        val uid = firebase.currentUid().orEmpty()
+        if (voiceStudio.playForEvent(uid, eventId, gameScope)) return
+        fallbackAction()
+    }
+
     private fun attachUserListeners() {
         notifListener?.remove()
         notifListener = firebase.observeNotifications { list ->
@@ -391,11 +471,28 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             val newest = list.firstOrNull { !it.isRead && !prevIds.contains(it.id) }
             if (newest != null && prevIds.isNotEmpty()) {
                 val isEn = _state.value.language == "en"
-                NotificationHelper.showNotification(
-                    getApplication(),
-                    if (isEn) newest.titleEn else newest.titleAr,
-                    if (isEn) newest.bodyEn else newest.bodyAr
-                )
+                val destRoute = when (newest.type.uppercase()) {
+                    "DIRECT_MESSAGE" -> "friends"
+                    "CHALLENGE", "CHALLENGE_ACCEPTED", "MINI_GAME_INVITE" -> "challenges"
+                    "FRIEND_REQUEST", "FRIEND_ACCEPTED" -> "friends"
+                    "INCOMING_CALL" -> "incoming_call"
+                    else -> "notifications"
+                }
+                if (newest.type.uppercase() != "INCOMING_CALL") {
+                    NotificationHelper.showTypedNotification(
+                        context = getApplication(),
+                        type = newest.type,
+                        title = if (isEn) newest.titleEn else newest.titleAr,
+                        body = if (isEn) newest.bodyEn else newest.bodyAr,
+                        route = destRoute,
+                        dedupeKey = newest.id
+                    )
+                }
+                if (newest.type.uppercase() in setOf("CHALLENGE", "ROOM_INVITE", "MINI_GAME_INVITE")) {
+                    playGameEventAudio("invite_received", "ALL") { sfx150.playAction("msg_receive") }
+                } else if (newest.type.uppercase() == "DIRECT_MESSAGE") {
+                    sfx150.playAction("msg_receive")
+                }
             }
             _state.update { it.copy(notifications = list) }
         }
@@ -412,6 +509,39 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         incomingGameInviteListener?.remove()
         incomingGameInviteListener = firebase.observeIncomingMiniGameInvites { gInv ->
             _incomingGameInvite.value = gInv
+        }
+
+        // Dedicated 1-on-1 Incoming Private Voice Call Listener (Ringtone + Full-Screen Overlay + Notification)
+        incomingDirectCallListener?.remove()
+        incomingDirectCallListener = firebase.observeIncomingDirectCalls { call ->
+            val currentActive = _state.value.activeDirectCall
+            if (currentActive != null && call != null && currentActive.id == call.id) return@observeIncomingDirectCalls
+            val prevIncoming = _state.value.incomingDirectCall
+            _state.update { it.copy(incomingDirectCall = call) }
+            if (call != null && call.id != prevIncoming?.id) {
+                NotificationHelper.showIncomingCallNotification(getApplication(), call.id, call.callerName)
+            } else if (call == null && prevIncoming != null) {
+                NotificationHelper.cancelIncomingCallNotification(getApplication())
+            }
+        }
+
+        // Real FCM Token Registration directly to Firestore users/{uid}
+        runCatching {
+            com.google.firebase.messaging.FirebaseMessaging.getInstance().token
+                .addOnSuccessListener { token ->
+                    if (!token.isNullOrBlank()) {
+                        viewModelScope.launch { firebase.syncFcmTokenToFirestore(token) }
+                    }
+                }
+        }
+
+        // Periodic Last Seen heartbeat (respects user's privacy setting when shown to peers)
+        lastSeenHeartbeatJob?.cancel()
+        lastSeenHeartbeatJob = viewModelScope.launch {
+            while (firebase.currentUid() != null) {
+                firebase.pingMyLastSeen()
+                delay(45_000L)
+            }
         }
 
         viewModelScope.launch {
@@ -1011,7 +1141,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         matchListener?.remove()
         lastObservedTurnKey = ""
         _state.update { it.copy(matchEnded = null, lastTurnResult = null, navigationTrigger = "match") }
-        speakDialectFeedback("match_start")
+        playGameEventAudio("match_start", "QUIZ") { speakDialectFeedback("match_start") }
 
         matchListener = firebase.observeMatch(matchId) { snapshot, lastRes, ended ->
             if (ended != null) {
@@ -1021,15 +1151,22 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                 if (!_state.value.isSpectating) {
                     val winnerStanding = ended.standings.firstOrNull { it.userId == ended.winnerId }
                     if (ended.winnerId == myId) {
-                        sounds.playWin()
                         if (ended.winnerAward?.leveledUp == true) {
-                            speakDialectFeedback("level_up")
+                            playGameEventAudio("level_up", "QUIZ") {
+                                sounds.playWin()
+                                speakDialectFeedback("level_up")
+                            }
                         } else {
-                            speakWinnerName(winnerStanding?.displayName ?: _state.value.user?.displayName.orEmpty())
+                            playGameEventAudio("match_win", "QUIZ") {
+                                sounds.playWin()
+                                speakWinnerName(winnerStanding?.displayName ?: _state.value.user?.displayName.orEmpty())
+                            }
                         }
                     } else {
-                        sounds.playLose()
-                        speakDialectFeedback("loss")
+                        playGameEventAudio("match_lose", "QUIZ") {
+                            sounds.playLose()
+                            speakDialectFeedback("loss")
+                        }
                     }
                     viewModelScope.launch {
                         runCatching { firebase.syncMyCompletedMatchStats(matchId, ended) }
@@ -1071,7 +1208,11 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                 if (turnKey != lastObservedTurnKey && turn?.phase == "ANSWERING") {
                     lastObservedTurnKey = turnKey
                     if (lastRes != null) {
-                        if (lastRes.isCorrect) sounds.playCorrect() else sounds.playWrong()
+                        if (lastRes.isCorrect) {
+                            playGameEventAudio("correct_answer", "QUIZ") { sounds.playCorrect() }
+                        } else {
+                            playGameEventAudio("wrong_answer", "QUIZ") { sounds.playWrong() }
+                        }
                     }
                     val isMyTurn = !_state.value.isSpectating && turn.playerId == firebase.currentUid()
                     startCountdown(snapshot.matchId, snapshot.timeLimitSeconds, isMyTurn)
@@ -1919,26 +2060,56 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
 
     fun openDirectChat(peer: PlayerSummary) {
         directMsgListener?.remove()
+        directMetaListener?.remove()
         _state.update {
             it.copy(
                 activeDirectPeer = peer,
                 directMessages = emptyList(),
+                peerIsTyping = false,
+                pinnedDirectMessageId = null,
                 navigationTrigger = "private_chat"
             )
         }
-        directMsgListener = firebase.observeDirectMessages(peer.id) { msgs ->
+        val sendReceipts = _state.value.user?.readReceiptsEnabled ?: true
+        directMsgListener = firebase.observeDirectMessages(peer.id, sendReadReceipts = sendReceipts) { msgs ->
             _state.update { it.copy(directMessages = msgs) }
+        }
+        directMetaListener = firebase.observeDirectChatMeta(peer.id) { typing, pinnedId ->
+            _state.update { it.copy(peerIsTyping = typing, pinnedDirectMessageId = pinnedId) }
+        }
+        viewModelScope.launch {
+            runCatching { firebase.getPublicPlayerProfile(peer.id) }.getOrNull()?.let { freshPeer ->
+                _state.update { st ->
+                    if (st.activeDirectPeer?.id == freshPeer.id) st.copy(activeDirectPeer = freshPeer) else st
+                }
+            }
         }
     }
 
     fun closeDirectChat() {
+        val peerId = _state.value.activeDirectPeer?.id
+        if (!peerId.isNullOrBlank()) {
+            viewModelScope.launch { firebase.setDirectChatTyping(peerId, false) }
+        }
         directMsgListener?.remove()
         directMsgListener = null
+        directMetaListener?.remove()
+        directMetaListener = null
+    }
+
+    fun setDirectChatTyping(isTyping: Boolean) {
+        val peerId = _state.value.activeDirectPeer?.id ?: return
+        viewModelScope.launch { firebase.setDirectChatTyping(peerId, isTyping) }
     }
 
     fun sendDirectTextMessage(text: String, replyPreview: String?) {
         val peer = _state.value.activeDirectPeer ?: return
         val me = _state.value.user ?: return
+        if (!com.tahaddi.aloqool.data.local.ClientRateLimiter.allow("dm_${me.id}", maxRequests = 15, windowMs = 10_000L)) {
+            _state.update { it.copy(error = "إرسال سريع جداً — انتظر لحظة قليلة") }
+            return
+        }
+        sfx150.playAction("msg_send")
         launchSafe {
             firebase.sendDirectMessage(peer.id, me, "TEXT", text, null, replyPreview)
         }
@@ -1947,16 +2118,48 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     fun sendDirectSticker(stickerId: String, caption: String) {
         val peer = _state.value.activeDirectPeer ?: return
         val me = _state.value.user ?: return
+        sfx150.playAction("msg_send")
         launchSafe {
             firebase.sendDirectMessage(peer.id, me, "STICKER", caption, stickerId, null)
         }
     }
 
-    fun sendDirectVoiceNote(base64Audio: String, replyPreview: String?) {
+    fun sendDirectVoiceNote(base64Audio: String, replyPreview: String?, durationSec: Int = 0) {
         val peer = _state.value.activeDirectPeer ?: return
         val me = _state.value.user ?: return
+        sfx150.playAction("msg_send")
         launchSafe {
-            firebase.sendDirectMessage(peer.id, me, "AUDIO", "رسالة صوتية", base64Audio, replyPreview)
+            firebase.sendDirectMessage(peer.id, me, "AUDIO", "رسالة صوتية", base64Audio, replyPreview, audioDurationSec = durationSec)
+        }
+    }
+
+    fun sendDirectFileFromUri(uri: Uri) {
+        val peer = _state.value.activeDirectPeer ?: return
+        val me = _state.value.user ?: return
+        viewModelScope.launch {
+            _state.update { it.copy(loading = true) }
+            runCatching {
+                val (fileName, b64) = withContext(Dispatchers.IO) {
+                    val cr = getApplication<Application>().contentResolver
+                    var name = "ملف مرفق"
+                    cr.query(uri, null, null, null, null)?.use { c ->
+                        val idx = c.getColumnIndex(android.provider.OpenableColumns.DISPLAY_NAME)
+                        if (idx >= 0 && c.moveToFirst()) name = c.getString(idx) ?: name
+                    }
+                    val bytes = cr.openInputStream(uri)?.use { it.readBytes() }
+                        ?: throw IllegalStateException("تعذّر قراءة الملف")
+                    if (bytes.size > 600_000) {
+                        throw IllegalStateException("حجم الملف أكبر من 600 كيلوبايت (حد التخزين المجاني)")
+                    }
+                    name to Base64.encodeToString(bytes, Base64.NO_WRAP)
+                }
+                firebase.sendDirectMessage(peer.id, me, "FILE", "ملف: $fileName", b64, null, fileName = fileName)
+                sfx150.playAction("msg_send")
+            }.onSuccess {
+                _state.update { it.copy(loading = false) }
+            }.onFailure { err ->
+                _state.update { it.copy(loading = false, error = err.message) }
+            }
         }
     }
 
@@ -1981,6 +2184,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                     "data:image/jpeg;base64," + Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP)
                 }
                 firebase.sendDirectMessage(peer.id, me, "IMAGE", "", encoded, null)
+                sfx150.playAction("msg_send")
             }.onSuccess {
                 _state.update { it.copy(loading = false) }
             }.onFailure { err ->
@@ -1989,25 +2193,237 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    fun toggleDirectMessageReaction(messageId: String, field: String, currentlyActive: Boolean) {
+        val peer = _state.value.activeDirectPeer ?: return
+        launchSafe { firebase.toggleDirectMessageReaction(peer.id, messageId, field, !currentlyActive) }
+    }
+
+    fun togglePinDirectMessage(messageId: String, currentlyPinned: Boolean) {
+        val peer = _state.value.activeDirectPeer ?: return
+        launchSafe {
+            firebase.togglePinDirectMessage(peer.id, messageId, !currentlyPinned)
+            _state.update { it.copy(info = if (!currentlyPinned) "تم تثبيت الرسالة في أعلى المحادثة" else "تم إلغاء تثبيت الرسالة") }
+        }
+    }
+
     fun deleteDirectMessage(messageId: String) {
         val peer = _state.value.activeDirectPeer ?: return
         launchSafe { firebase.deleteDirectMessage(peer.id, messageId) }
     }
 
-    fun startPrivateVoiceCall() {
-        val peer = _state.value.activeDirectPeer ?: return
-        val me = _state.value.user ?: return
-        val pairId = firebase.directChatPairId(me.id, peer.id)
-        // Dedicated 1-on-1 private call channel (completely isolated from group room voice!)
-        val callRoomId = "direct_call_$pairId"
-        voice.joinVoiceChannel(callRoomId)
-        launchSafe {
-            firebase.sendDirectMessage(peer.id, me, "TEXT", "بدأ مكالمة صوتية خاصة — اضغط زر الاتصال للانضمام", null, null)
+    fun notifyWallpaperChanged() {
+        _state.update { it.copy(directChatWallpaperRevision = it.directChatWallpaperRevision + 1) }
+    }
+
+    fun applyCustomChatWallpaperFromUri(uri: Uri, targetPairId: String?) {
+        viewModelScope.launch {
+            _state.update { it.copy(loading = true) }
+            runCatching {
+                val dataUri = withContext(Dispatchers.IO) {
+                    val bmp = com.tahaddi.aloqool.ui.theme.IconCropMath.decodeBoundedBitmap(
+                        getApplication(),
+                        uri,
+                        960
+                    ) ?: throw IllegalStateException("تعذّر قراءة الصورة")
+                    val ratio = minOf(720f / bmp.width, 1280f / bmp.height, 1f)
+                    val scaled = Bitmap.createScaledBitmap(
+                        bmp,
+                        (bmp.width * ratio).toInt().coerceAtLeast(160),
+                        (bmp.height * ratio).toInt().coerceAtLeast(240),
+                        true
+                    )
+                    val out = ByteArrayOutputStream()
+                    scaled.compress(Bitmap.CompressFormat.JPEG, 74, out)
+                    "data:image/jpeg;base64," + Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP)
+                }
+                if (targetPairId.isNullOrBlank()) {
+                    chatWallpapers.setGlobalCustomImage(dataUri)
+                } else {
+                    chatWallpapers.setChatCustomImage(targetPairId, dataUri)
+                }
+            }.onSuccess {
+                _state.update {
+                    it.copy(
+                        loading = false,
+                        directChatWallpaperRevision = it.directChatWallpaperRevision + 1,
+                        info = "تم تعيين الخلفية المخصّصة بنجاح!"
+                    )
+                }
+            }.onFailure { err ->
+                _state.update { it.copy(loading = false, error = err.message) }
+            }
         }
     }
 
+    fun notifyVoiceStudioChanged() {
+        _state.update { it.copy(voiceStudioRevision = it.voiceStudioRevision + 1) }
+    }
+
+    fun notifySfxChanged() {
+        _state.update { it.copy(sfxLibraryRevision = it.sfxLibraryRevision + 1) }
+    }
+
+    fun adminSetUserVerified(uid: String, verified: Boolean) = launchSafe {
+        if (!_state.value.isAdmin) return@launchSafe
+        firebase.adminSetUserVerified(uid, verified)
+        loadAdminDashboardData(force = true)
+        _state.update {
+            it.copy(info = if (verified) "تم منح شارة التوثيق الزرقاء للحساب بنجاح!" else "تمت إزالة شارة التوثيق عن الحساب")
+        }
+    }
+
+    fun updatePrivacyAndServerPrefs(
+        preferredServerRegion: String? = null,
+        readReceiptsEnabled: Boolean? = null,
+        showLastSeen: Boolean? = null
+    ) = launchSafe {
+        val updated = firebase.updatePrivacyAndServerPrefs(
+            preferredServerRegion = preferredServerRegion,
+            readReceiptsEnabled = readReceiptsEnabled,
+            showLastSeen = showLastSeen
+        )
+        _state.update {
+            it.copy(
+                user = updated,
+                preferredServerRegion = updated.preferredServerRegion,
+                info = "تم حفظ تفضيلات السيرفر والخصوصية بنجاح!"
+            )
+        }
+    }
+
+    // --- Real End-to-End 1-on-1 Private Voice Calls (DirectCallDto + Isolated WebRTC Engine!) ---
+    fun startPrivateVoiceCall(targetPeer: PlayerSummary? = _state.value.activeDirectPeer) {
+        val peer = targetPeer ?: return
+        val me = _state.value.user ?: return
+        if (_state.value.activeDirectCall != null) return
+        if (!com.tahaddi.aloqool.data.local.ClientRateLimiter.allow("call_${me.id}", maxRequests = 5, windowMs = 30_000L)) {
+            _state.update { it.copy(error = "يرجى الانتظار قليلاً قبل إجراء مكالمة جديدة") }
+            return
+        }
+        // Pause group room voice cleanly to prevent Android AudioRecord mic contention!
+        if (voice.inVoice.value) voice.leaveVoiceChannel()
+        if (globalAudio.state.value.isPlaying) globalAudio.pause()
+
+        viewModelScope.launch {
+            runCatching {
+                val call = firebase.startDirectCall(peer, me)
+                _state.update { it.copy(activeDirectCall = call) }
+                attachActiveDirectCallListeners(call, isCaller = true)
+                firebase.sendDirectMessage(peer.id, me, "TEXT", "مكالمة صوتية صادرة...", null, null)
+            }.onFailure { err ->
+                _state.update { it.copy(error = "تعذّر بدء المكالمة: ${err.message}") }
+            }
+        }
+    }
+
+    fun acceptIncomingDirectCall(targetCall: DirectCallDto? = _state.value.incomingDirectCall) {
+        val call = targetCall ?: return
+        NotificationHelper.cancelIncomingCallNotification(getApplication())
+        if (voice.inVoice.value) voice.leaveVoiceChannel()
+        if (globalAudio.state.value.isPlaying) globalAudio.pause()
+
+        viewModelScope.launch {
+            firebase.updateDirectCallStatus(call.id, "ACCEPTED")
+            val accepted = call.copy(status = "ACCEPTED", acceptedAtMs = System.currentTimeMillis())
+            _state.update { it.copy(incomingDirectCall = null, activeDirectCall = accepted) }
+            attachActiveDirectCallListeners(accepted, isCaller = false)
+            val myUid = firebase.currentUid().orEmpty()
+            directCallVoice.joinVoiceChannel(accepted.id, myUid)
+        }
+    }
+
+    fun rejectIncomingDirectCall(targetCall: DirectCallDto? = _state.value.incomingDirectCall) {
+        val call = targetCall ?: return
+        NotificationHelper.cancelIncomingCallNotification(getApplication())
+        _state.update { it.copy(incomingDirectCall = null) }
+        viewModelScope.launch { firebase.updateDirectCallStatus(call.id, "REJECTED") }
+    }
+
     fun endPrivateVoiceCall() {
-        voice.leaveVoiceChannel()
+        val call = _state.value.activeDirectCall
+        directCallTimeoutJob?.cancel()
+        directCallTimeoutJob = null
+        activeDirectCallListener?.remove()
+        activeDirectCallListener = null
+        directCallSignalListener?.remove()
+        directCallSignalListener = null
+        directCallVoice.leaveVoiceChannel()
+        NotificationHelper.cancelIncomingCallNotification(getApplication())
+        _state.update { it.copy(activeDirectCall = null) }
+        if (call != null && call.status !in setOf("ENDED", "REJECTED", "MISSED")) {
+            viewModelScope.launch { firebase.updateDirectCallStatus(call.id, "ENDED") }
+        }
+    }
+
+    fun toggleDirectCallMicMute() = directCallVoice.toggleMicMute()
+    fun toggleDirectCallSpeaker() = directCallVoice.toggleSpeakerphone()
+
+    private fun attachActiveDirectCallListeners(call: DirectCallDto, isCaller: Boolean) {
+        activeDirectCallListener?.remove()
+        directCallSignalListener?.remove()
+        directCallTimeoutJob?.cancel()
+
+        val myUid = firebase.currentUid().orEmpty()
+        var joinedMedia = !isCaller // Callee joins immediately in acceptIncomingDirectCall
+
+        directCallSignalListener = firebase.observeDirectCallSignals(call.id) { fromUid, type, payload ->
+            when (type) {
+                "offer" -> directCallVoice.handleIncomingOffer(call.id, fromUid, payload)
+                "answer" -> directCallVoice.handleIncomingAnswer(call.id, fromUid, payload)
+                "ice" -> directCallVoice.handleIncomingIce(call.id, fromUid, payload)
+            }
+        }
+
+        activeDirectCallListener = firebase.observeDirectCallById(call.id) { fresh ->
+            if (fresh == null || fresh.status in setOf("ENDED", "REJECTED", "MISSED")) {
+                val msg = when (fresh?.status) {
+                    "REJECTED" -> "رفض ${call.calleeName} المكالمة"
+                    "MISSED" -> "لم يتم الرد على المكالمة (مكالمة فائتة)"
+                    else -> "انتهت المكالمة الصوتية"
+                }
+                directCallTimeoutJob?.cancel()
+                activeDirectCallListener?.remove()
+                directCallSignalListener?.remove()
+                directCallVoice.leaveVoiceChannel()
+                _state.update { it.copy(activeDirectCall = null, info = msg) }
+                return@observeDirectCallById
+            }
+            _state.update { it.copy(activeDirectCall = fresh) }
+            if (fresh.status == "ACCEPTED" && !joinedMedia) {
+                joinedMedia = true
+                directCallTimeoutJob?.cancel()
+                directCallVoice.joinVoiceChannel(fresh.id, myUid)
+            }
+        }
+
+        if (isCaller) {
+            directCallTimeoutJob = viewModelScope.launch {
+                delay(45_000L)
+                val cur = _state.value.activeDirectCall
+                if (cur != null && cur.id == call.id && cur.status == "RINGING") {
+                    firebase.updateDirectCallStatus(call.id, "MISSED")
+                    endPrivateVoiceCall()
+                    _state.update { it.copy(info = "لم يتم الرد — تم تسجيل مكالمة فائتة") }
+                }
+            }
+        }
+    }
+
+    fun handleNotificationDeepLink(route: String?, targetId: String?, callId: String?, callAction: String?) {
+        if (!callId.isNullOrBlank()) {
+            val incoming = _state.value.incomingDirectCall
+            if (incoming != null && incoming.id == callId) {
+                when (callAction?.uppercase()) {
+                    "ACCEPT" -> acceptIncomingDirectCall(incoming)
+                    "REJECT" -> rejectIncomingDirectCall(incoming)
+                }
+                return
+            }
+        }
+        val cleanRoute = route?.trim().orEmpty()
+        if (cleanRoute.isNotBlank() && cleanRoute != "incoming_call") {
+            _state.update { it.copy(navigationTrigger = cleanRoute) }
+        }
     }
 
     fun setPlayLearnLessonLanguage(langCode: String) {
@@ -2139,7 +2555,14 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
 
     fun logout() {
         voice.leaveVoiceChannel()
+        endPrivateVoiceCall()
+        globalAudio.stopAndClear()
+        lastSeenHeartbeatJob?.cancel()
         directMsgListener?.remove()
+        directMetaListener?.remove()
+        incomingDirectCallListener?.remove()
+        activeDirectCallListener?.remove()
+        directCallSignalListener?.remove()
         roomListener?.remove()
         roomMsgListener?.remove()
         voiceSignalListener?.remove()
@@ -2158,6 +2581,10 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                 activeRoom = null,
                 activeDirectPeer = null,
                 directMessages = emptyList(),
+                peerIsTyping = false,
+                pinnedDirectMessageId = null,
+                activeDirectCall = null,
+                incomingDirectCall = null,
                 activeListenSession = null,
                 incomingListenInvite = null,
                 isSpectating = false,
@@ -2315,12 +2742,24 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             runCatching {
                 val (xp, oldLv, newLv) = firebase.recordMiniGameOutcome(gameType, won, opponentLevel)
+                val scopeKey = gameType.uppercase()
                 if (won) {
-                    sounds.playWin()
-                    if (newLv > oldLv) speakDialectFeedback("level_up") else speakDialectFeedback("win")
+                    if (newLv > oldLv) {
+                        playGameEventAudio("level_up", scopeKey) {
+                            sounds.playWin()
+                            speakDialectFeedback("level_up")
+                        }
+                    } else {
+                        playGameEventAudio("match_win", scopeKey) {
+                            sounds.playWin()
+                            speakDialectFeedback("win")
+                        }
+                    }
                 } else {
-                    sounds.playLose()
-                    speakDialectFeedback("loss")
+                    playGameEventAudio("match_lose", scopeKey) {
+                        sounds.playLose()
+                        speakDialectFeedback("loss")
+                    }
                 }
                 refreshProfile()
                 if (xp > 0L) {
@@ -2339,12 +2778,18 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     override fun onCleared() {
         super.onCleared()
         timerJob?.cancel()
+        directCallTimeoutJob?.cancel()
+        lastSeenHeartbeatJob?.cancel()
         configListener?.remove()
         themeListener?.remove()
         notifListener?.remove()
         challengeListener?.remove()
         pendingChallengeListener?.remove()
         directMsgListener?.remove()
+        directMetaListener?.remove()
+        incomingDirectCallListener?.remove()
+        activeDirectCallListener?.remove()
+        directCallSignalListener?.remove()
         roomListener?.remove()
         roomMsgListener?.remove()
         voiceSignalListener?.remove()
@@ -2355,6 +2800,10 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         gameRoomListener?.remove()
         gameChatListener?.remove()
         voice.leaveVoiceChannel()
+        directCallVoice.leaveVoiceChannel()
+        voiceStudio.release()
+        sfx150.release()
+        globalAudio.release()
         sounds.release()
         gameAudio.release()
         dialectVoice.release()
