@@ -242,6 +242,12 @@ object QuestionEngineLogic {
         }
     }
 
+    fun normalizeThreeTier(raw: String?): String = when (raw?.trim()?.lowercase()) {
+        "very_easy", "easy" -> "easy"
+        "hard", "very_hard", "genius" -> "hard"
+        else -> "medium"
+    }
+
     fun difficultyFallbackOrder(requested: String, isTieBreaker: Boolean): List<String> =
         allowedTiersForSelection(requested, isTieBreaker)
 
@@ -263,7 +269,7 @@ object QuestionEngineLogic {
      * - Blocks by Question ID (across match + all sessions + all devices).
      * - Blocks by normalized Arabic SHA-256 fingerprint (across ALL categories).
      * - Blocks by Semantic Similarity token overlap >= 0.48 (across ALL categories).
-     * - Strictly respects 6-tier difficulty boundaries (NEVER gives easy to genius!).
+     * - Strictly respects calibrated difficulty boundaries (NEVER gives easy to medium/hard/genius!).
      * - Gently prioritizes country-matching questions when available without limiting global variety.
      * - Returns NULL when exhausted (caller notifies user honestly instead of silently repeating!).
      */
@@ -281,11 +287,13 @@ object QuestionEngineLogic {
     ): LocalQuestion? {
         val resolvedLock = lockedCategoryId?.takeIf { it.isNotBlank() && it != "open_ended" && it != "free_mix" }
             ?.let { resolveCategoryAlias(it) }
-        val tiers = allowedTiersForSelection(requestedDifficulty, isTieBreaker)
+        val reqLower = requestedDifficulty.lowercase()
+        val tiers = allowedTiersForSelection(reqLower, isTieBreaker)
         for (tier in tiers) {
             val candidates = pool.filter { q ->
                 if (resolvedLock != null && resolveCategoryAlias(q.categoryId) != resolvedLock) return@filter false
-                if (q.difficulty != tier) return@filter false
+                val tierMatch = q.difficulty == tier || (reqLower == "easy" && tier == "easy" && q.difficulty == "very_easy")
+                if (!tierMatch) return@filter false
                 if (usedInMatchIds.contains(q.id) || seenIds.contains(q.id)) return@filter false
                 if (isTieBreaker && q.questionType != "objective") return@filter false
                 val fp = normalizeFingerprint(q.textAr)
@@ -378,8 +386,17 @@ class LocalUnlimitedQuestionEngine(
     private val context: Context,
     private val session: SessionStore
 ) {
-    private val gson = Gson()
-    private val loadedPools = mutableMapOf<String, List<LocalQuestion>>()
+    private val batchSource = HybridAndroidQuestionBatchSource(context)
+    private val prefetchExecutor = java.util.concurrent.Executors.newSingleThreadExecutor { r ->
+        Thread(r, "tahaddi-q-prefetch").apply { isDaemon = true }
+    }
+    private val sessionHistoryAdapter = object : QuestionHistoryStore {
+        override fun getSeenIds(): Set<String> = session.getSeenLocalQuestionIds()
+        override fun getSeenFingerprints(): Set<String> = session.getSeenQuestionFingerprints()
+        override fun getSeenSemanticTokenSets(): List<Set<String>> = session.getSeenSemanticTokenSets()
+        override fun recordSeen(record: QuestionHistoryRecord) = session.recordQuestionSeen(record)
+    }
+    val paginatedEngine = PaginatedQuestionEngine(batchSource, sessionHistoryAdapter)
 
     val categories: List<CategoryItem> = listOf(
         CategoryItem("football", "كرة القدم", "Football", "التكتيك، البطولات، كأس العالم، والكرة العراقية والعربية", "Tactics, World Cup, UCL, Arab & Iraqi football", "sports_soccer", "#16A34A", false),
@@ -404,17 +421,20 @@ class LocalUnlimitedQuestionEngine(
         CategoryItem("critical_thinking", "التفكير والتحليل", "Critical Thinking", "المغالطات المنطقية، تحليل الحجج والمنهج العلمي", "Logical fallacies, reasoning & systems thinking", "analytics", "#6D28D9", false)
     )
 
-    fun loadCategoryAsset(rawCategoryId: String): List<LocalQuestion> {
-        val categoryId = QuestionEngineLogic.resolveCategoryAlias(rawCategoryId)
-        loadedPools[categoryId]?.let { return it }
-        val loaded = runCatching {
-            val raw = context.assets.open("questions/$categoryId.json").bufferedReader().use { it.readText() }
-            val parsed = gson.fromJson<List<LocalQuestion>>(raw, object : TypeToken<List<LocalQuestion>>() {}.type) ?: emptyList()
-            // STRICT ISOLATION: Reject any record whose categoryId does not match this dedicated engine!
-            parsed.filter { QuestionEngineLogic.resolveCategoryAlias(it.categoryId) == categoryId }
-        }.getOrDefault(emptyList())
-        loadedPools[categoryId] = loaded
-        return loaded
+    fun loadCategoryAsset(rawCategoryId: String): List<LocalQuestion> =
+        paginatedEngine.loadedPoolFor(rawCategoryId)
+
+    /**
+     * Asynchronously prefetches the next static CDN batch (`batch_1`, `batch_2`, ...) off Main Thread
+     * into disk cache so long matches smoothly pass 100+ questions with zero UI stalls.
+     */
+    fun prefetchNextBatchAsync(rawCategoryId: String) {
+        val cat = QuestionEngineLogic.resolveCategoryAlias(rawCategoryId)
+        runCatching {
+            prefetchExecutor.execute {
+                runCatching { paginatedEngine.loadNextBatch(cat) }
+            }
+        }
     }
 
     fun categoryStats(rawCategoryId: String): CategoryCounts {
@@ -422,8 +442,8 @@ class LocalUnlimitedQuestionEngine(
         return CategoryCounts(
             total = all.size,
             easy = all.count { it.difficulty in setOf("very_easy", "easy") },
-            medium = all.count { it.difficulty in setOf("medium", "hard") },
-            veryHard = all.count { it.difficulty in setOf("very_hard", "genius") }
+            medium = all.count { it.difficulty == "medium" },
+            veryHard = all.count { it.difficulty in setOf("hard", "very_hard", "genius") }
         )
     }
 
@@ -458,6 +478,7 @@ class LocalUnlimitedQuestionEngine(
 
     /**
      * Strict Category-Locked draw API returning [QuestionDrawResult.Exhausted] instead of repeating or leaking categories!
+     * Automatically triggers background pagination for upcoming cloud batches.
      */
     fun drawStrictUniqueQuestion(
         categoryId: String,
@@ -466,28 +487,18 @@ class LocalUnlimitedQuestionEngine(
         usedInMatchIds: MutableSet<String>
     ): QuestionDrawResult {
         val resolvedCat = QuestionEngineLogic.resolveCategoryAlias(categoryId)
-        val allInCategory = loadCategoryAsset(resolvedCat)
-        val seenIds = session.getSeenLocalQuestionIds()
-        val seenFps = session.getSeenQuestionFingerprints()
-        val seenSemantic = session.getSeenSemanticTokenSets()
-
-        val candidate = QuestionEngineLogic.selectFreshCandidate(
-            pool = allInCategory,
+        prefetchNextBatchAsync(resolvedCat)
+        val result = paginatedEngine.drawStrictFreshQuestion(
+            lockedCategoryId = resolvedCat,
             requestedDifficulty = difficulty,
             isTieBreaker = isTieBreaker,
             usedInMatchIds = usedInMatchIds,
-            seenIds = seenIds,
-            seenFingerprints = seenFps,
-            seenSemanticSets = seenSemantic,
             preferredCountryIso = session.countryIso,
-            lockedCategoryId = resolvedCat
+            userId = session.activeUserId,
+            language = session.language
         )
+        if (result is QuestionDrawResult.Found) return result
 
-        if (candidate != null) {
-            return QuestionDrawResult.Found(finalizePick(candidate, usedInMatchIds))
-        }
-
-        // Strict no-silent-repeat & ZERO category-leak policy: inform the user clearly!
         val catName = categories.firstOrNull { it.id == resolvedCat }?.nameAr ?: resolvedCat
         return QuestionDrawResult.Exhausted(
             categoryId = resolvedCat,
@@ -510,6 +521,7 @@ class LocalUnlimitedQuestionEngine(
         usedInMatchIds: MutableSet<String>
     ): LocalQuestion {
         val resolvedCat = QuestionEngineLogic.resolveCategoryAlias(categoryId)
+        prefetchNextBatchAsync(resolvedCat)
         val pool = loadCategoryAsset(resolvedCat)
         val seenIds = session.getSeenLocalQuestionIds()
         val seenFps = session.getSeenQuestionFingerprints()

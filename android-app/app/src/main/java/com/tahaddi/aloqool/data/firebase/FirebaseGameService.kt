@@ -3075,6 +3075,7 @@ class FirebaseGameService(
     @Suppress("UNCHECKED_CAST")
     private fun mapGameRoom(id: String, d: Map<String, Any?>): GameRoomDto {
         val rawNames = (d["playerNames"] as? Map<String, Any?>).orEmpty()
+        val rawHb = (d["lastHeartbeats"] as? Map<String, Any?>).orEmpty()
         return GameRoomDto(
             id = id,
             code = d["code"] as? String ?: "",
@@ -3086,9 +3087,93 @@ class FirebaseGameService(
             maxPlayers = (d["maxPlayers"] as? Number)?.toInt() ?: 2,
             playerIds = (d["playerIds"] as? List<String>).orEmpty(),
             playerNames = rawNames.mapValues { it.value?.toString().orEmpty() },
+            lastHeartbeats = rawHb.mapValues { (it.value as? Number)?.toLong() ?: 0L },
             stateJson = d["stateJson"] as? String ?: "",
             winnerId = d["winnerId"] as? String,
             updatedAtMs = (d["updatedAtMs"] as? Number)?.toLong() ?: 0L
         )
+    }
+
+    suspend fun getMiniGameRoomById(roomId: String): GameRoomDto? = runCatching {
+        com.tahaddi.aloqool.service.PerformanceMonitor.recordFirestoreRead()
+        val snap = db.collection("game_rooms").document(roomId).get().await()
+        if (snap.exists()) mapGameRoom(snap.id, snap.data ?: emptyMap()) else null
+    }.getOrNull()
+
+    suspend fun pingMiniGameRoomHeartbeat(roomId: String) {
+        val uid = currentUid() ?: return
+        runCatching {
+            db.collection("game_rooms").document(roomId)
+                .update("lastHeartbeats.$uid", System.currentTimeMillis())
+                .await()
+        }
+    }
+
+    suspend fun sendMiniGameInvite(room: GameRoomDto, friendUserId: String, me: UserProfile) {
+        val gameAr = when (room.gameType.uppercase()) {
+            "DOMINO" -> "الدومنة"
+            "LUDO" -> "اللودو"
+            "BILLIARDS" -> "البليارد 8-Ball"
+            else -> room.gameType
+        }
+        val nowMs = System.currentTimeMillis()
+        db.collection("challenges").add(
+            mapOf(
+                "senderId" to me.id,
+                "senderName" to me.displayName,
+                "receiverId" to friendUserId,
+                "status" to "PENDING",
+                "categoryId" to "mini_game_${room.gameType.lowercase()}",
+                "difficulty" to room.code,
+                "roomId" to room.id,
+                "roundsPerPlayer" to room.maxPlayers,
+                "timeLimitSeconds" to 30,
+                "createdAt" to nowIso(),
+                "createdAtMs" to nowMs
+            )
+        ).await()
+        pushNotification(
+            friendUserId,
+            "MINI_GAME_INVITE",
+            "دعوة للعب $gameAr مع صديق!",
+            "$gameAr Invite!",
+            "يدعوك ${me.displayName} للعب $gameAr الآن (كود الغرفة: ${room.code})",
+            "${me.displayName} invited you to play ${room.gameType} (Code: ${room.code})"
+        )
+    }
+
+    suspend fun respondMiniGameInvite(inviteId: String, accept: Boolean) {
+        db.collection("challenges").document(inviteId).update(
+            "status", if (accept) "ACCEPTED" else "REJECTED"
+        ).await()
+    }
+
+    fun observeIncomingMiniGameInvites(onInvite: (GameInviteDto?) -> Unit): ListenerRegistration? {
+        val uid = currentUid() ?: return null
+        return db.collection("challenges")
+            .whereEqualTo("receiverId", uid)
+            .whereEqualTo("status", "PENDING")
+            .limit(10)
+            .addSnapshotListener { snap, _ ->
+                com.tahaddi.aloqool.service.PerformanceMonitor.recordFirestoreRead((snap?.size() ?: 1).toLong())
+                val latest = snap?.documents
+                    ?.filter { (it.getString("categoryId") ?: "").startsWith("mini_game_") }
+                    ?.map { d ->
+                        val gt = (d.getString("categoryId") ?: "").removePrefix("mini_game_").uppercase()
+                        GameInviteDto(
+                            id = d.id,
+                            gameType = gt,
+                            roomId = d.getString("roomId").orEmpty(),
+                            roomCode = d.getString("difficulty").orEmpty(),
+                            senderId = d.getString("senderId").orEmpty(),
+                            senderName = d.getString("senderName").orEmpty(),
+                            receiverId = uid,
+                            status = "PENDING",
+                            createdAtMs = (d.get("createdAtMs") as? Number)?.toLong() ?: 0L
+                        )
+                    }
+                    ?.maxByOrNull { it.createdAtMs }
+                onInvite(latest)
+            }
     }
 }

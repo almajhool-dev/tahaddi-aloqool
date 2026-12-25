@@ -3,8 +3,7 @@ package com.tahaddi.aloqool.ui.screens
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.*
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -13,8 +12,9 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.*
@@ -29,15 +29,15 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.tahaddi.aloqool.data.local.LudoDiceStyle
 import com.tahaddi.aloqool.data.local.LudoEngine
 import com.tahaddi.aloqool.data.local.LudoState
 import com.tahaddi.aloqool.data.model.RoomChatMessage
@@ -45,16 +45,22 @@ import com.tahaddi.aloqool.ui.GameViewModel
 import com.tahaddi.aloqool.ui.UiState
 import com.tahaddi.aloqool.ui.theme.*
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlin.math.PI
 import kotlin.math.hypot
+import kotlin.math.sin
+import kotlin.random.Random
 
 /**
- * Original Branded «تحدّي العقول — LUDO» (Phase 7 — ZERO copied Ludo King assets!).
- * Features:
- * - High-FPS 15x15 Compose Canvas Royal Ludo Board with 8 star safe squares, 4 colored yards & home columns,
- *   glowing selectable token rings (tap directly on the board OR tap quick buttons!)
- * - 100% Fair SecureRandom Dice + 5 selectable Cosmetic Dice Styles & 6-roll visual halo burst
- * - 2, 3, or 4 Players Solo vs AI + Online Private Friend Rooms by Code + Random Online Matchmaking
- * - XP/Ludo Leaderboard integration + Non-blocking Floating In-Match Live Chat Overlay!
+ * Original Branded «تحدّي العقول — LUDO PRO» v2 (v10.0.0 — Parabolic Hopping + 3D Dice + Persistence).
+ *
+ * Key upgrades over v9:
+ * - Cell-by-cell parabolic pawn hopping animation along `LudoEngine.computeHopPath` (65ms per square,
+ *   vertical arc + shrinking ground shadow + wooden hop SFX) — zero instant teleporting!
+ * - Dramatic radial Capture Starburst explosion + capture SFX when knocking an opponent back to Yard!
+ * - 3D Multi-Face Tumbling Dice (rapid random face cycling + squash-stretch tilt + dice rattle SFX).
+ * - Anti-cheat `LudoEngine.verifyTransition` check on sequential online moves + persistent session recovery
+ *   (navigating away NEVER kills the room!) + live opponent presence dot & Friend Invite Dialog.
  */
 @Composable
 fun LudoScreen(
@@ -63,18 +69,52 @@ fun LudoScreen(
     onBack: () -> Unit
 ) {
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     val lang = state.language
     val myUid = state.user?.id.orEmpty()
     val myName = state.user?.displayName ?: "أنت"
     val onlineRoom = state.activeGameRoom?.takeIf { it.gameType == "LUDO" }
 
-    var mode by remember { mutableStateOf("MENU") } // MENU | AI | ONLINE
+    val initialSavedMode = remember { vm.gameSessions.loadEngineMode("LUDO") }
+    val initialSavedState = remember {
+        vm.gameSessions.loadEngineStateJson("LUDO")?.let { LudoEngine.fromJson(it) }
+    }
+
+    var mode by remember {
+        mutableStateOf(
+            when {
+                onlineRoom != null -> "ONLINE"
+                initialSavedMode == "AI" && initialSavedState != null -> "AI"
+                initialSavedMode == "ONLINE" && initialSavedState != null -> "ONLINE"
+                else -> "MENU"
+            }
+        )
+    }
     var selectedPlayerCount by remember { mutableIntStateOf(2) }
     var selectedDiceStyle by remember { mutableStateOf(LudoEngine.diceStyles.first()) }
-    var ludoState by remember { mutableStateOf(LudoEngine.newGame(2)) }
+    var ludoState by remember { mutableStateOf(initialSavedState ?: LudoEngine.newGame(2)) }
+
+    // 3D Tumbling Dice animation states
+    var isRollingVisual by remember { mutableStateOf(false) }
+    var tumblingDiceFace by remember { mutableIntStateOf(6) }
     var diceSpinCounter by remember { mutableIntStateOf(0) }
+
+    // Parabolic step-by-step pawn hopping state
+    var animTokenSeat by remember { mutableIntStateOf(-1) }
+    var animTokenIdx by remember { mutableIntStateOf(-1) }
+    var animTokenX by remember { mutableFloatStateOf(0f) }
+    var animTokenY by remember { mutableFloatStateOf(0f) }
+    var animHopArc by remember { mutableFloatStateOf(0f) }
+
+    // Capture starburst explosion state
+    var burstX by remember { mutableFloatStateOf(-1f) }
+    var burstY by remember { mutableFloatStateOf(-1f) }
+    val burstAnim = remember { Animatable(0f) }
+
     var joinCodeInput by remember { mutableStateOf("") }
     var showJoinDialog by remember { mutableStateOf(false) }
+    var showInviteDialog by remember { mutableStateOf(false) }
+    var showExitConfirm by remember { mutableStateOf(false) }
     var recordedMatchEnd by remember { mutableStateOf(false) }
     val localChatMessages = remember { mutableStateListOf<RoomChatMessage>() }
 
@@ -85,6 +125,14 @@ fun LudoScreen(
         Color(0xFF3B82F6)  // 3: Sapphire
     )
 
+    val pulseTransition = rememberInfiniteTransition(label = "ludoPulse")
+    val tokenPulse by pulseTransition.animateFloat(
+        initialValue = 0.72f,
+        targetValue = 1.15f,
+        animationSpec = infiniteRepeatable(tween(650), RepeatMode.Reverse),
+        label = "tokenPulse"
+    )
+
     val myOnlineSeat = remember(onlineRoom, myUid, ludoState.activeSeats) {
         if (onlineRoom == null) 0
         else {
@@ -93,11 +141,88 @@ fun LudoScreen(
         }
     }
 
+    // Attempt automatic recovery of saved online room on open
+    LaunchedEffect(Unit) {
+        if (onlineRoom == null && vm.gameSessions.loadEngineMode("LUDO") == "ONLINE") {
+            vm.recoverOnlineMiniGameRoom("LUDO")
+        }
+    }
+
+    // Live online heartbeat every 15s
+    LaunchedEffect(mode, onlineRoom?.id) {
+        while (mode == "ONLINE" && onlineRoom != null) {
+            vm.pingMiniGameRoomHeartbeat(onlineRoom.id)
+            delay(15_000L)
+        }
+    }
+
+    // Trigger step-by-step parabolic hop animation whenever a token moves (local OR online!)
+    LaunchedEffect(ludoState.turnSeq) {
+        val mSeat = ludoState.lastMoveSeat
+        val mIdx = ludoState.lastMoveTokenIdx
+        val fromPos = ludoState.lastMoveFromPos
+        val toPos = ludoState.lastMoveToPos
+        if (mSeat in 0..3 && mIdx in 0..3 && fromPos != toPos && toPos >= 0) {
+            val path = LudoEngine.computeHopPath(mSeat, mIdx, fromPos, toPos)
+            if (path.size >= 2) {
+                animTokenSeat = mSeat
+                animTokenIdx = mIdx
+                for (step in 0 until path.size - 1) {
+                    val (sx, sy) = path[step]
+                    val (ex, ey) = path[step + 1]
+                    vm.gameAudio.playLudoHop()
+                    val subFrames = 4
+                    for (f in 1..subFrames) {
+                        val t = f.toFloat() / subFrames
+                        animTokenX = sx + (ex - sx) * t
+                        animTokenY = sy + (ey - sy) * t
+                        animHopArc = sin(t * PI).toFloat()
+                        delay(16L)
+                    }
+                }
+                animHopArc = 0f
+                animTokenSeat = -1
+                animTokenIdx = -1
+
+                // Play dramatic Capture Starburst if an opponent pawn was captured on this landing!
+                if (ludoState.lastCapturedSeat >= 0) {
+                    val (cx, cy) = path.last()
+                    burstX = cx
+                    burstY = cy
+                    vm.gameAudio.playLudoCapture()
+                    burstAnim.snapTo(0.05f)
+                    burstAnim.animateTo(1f, tween(380, easing = FastOutSlowInEasing))
+                    burstX = -1f
+                }
+            }
+        }
+    }
+
+    // Sync online Firestore room state with sequential transition check
     LaunchedEffect(onlineRoom?.id, onlineRoom?.stateJson, onlineRoom?.status) {
         if (onlineRoom != null) {
             mode = "ONLINE"
             val parsed = LudoEngine.fromJson(onlineRoom.stateJson)
-            if (parsed != null) ludoState = parsed
+            if (parsed != null && parsed != ludoState) {
+                // Reject clearly forged single-step transitions when we already hold the previous sequence
+                val accept = when {
+                    ludoState.turnSeq == 0 || parsed.turnSeq == 0 -> true
+                    parsed.turnSeq == ludoState.turnSeq + 1 ->
+                        if (ludoState.turnHash.isNotBlank() && parsed.turnHash.isNotBlank())
+                            LudoEngine.verifyTransition(ludoState, parsed)
+                        else true
+                    parsed.turnSeq > ludoState.turnSeq + 1 -> true // Reconnect catch-up snapshot
+                    else -> false
+                }
+                if (accept) {
+                    if (parsed.lastRolledDice in 1..6 && parsed.diceValue != null) {
+                        tumblingDiceFace = parsed.lastRolledDice
+                        diceSpinCounter++
+                        vm.gameAudio.playDiceShake()
+                    }
+                    ludoState = parsed
+                }
+            }
         }
     }
 
@@ -106,41 +231,15 @@ fun LudoScreen(
         if (w != null && !recordedMatchEnd) {
             recordedMatchEnd = true
             val mySeat = if (mode == "ONLINE") myOnlineSeat else ludoState.activeSeats.first()
-            vm.recordMiniGameResult("LUDO", won = w == mySeat)
-        }
-    }
-
-    // Strategic AI Turn Loop for non-human seats in AI mode
-    LaunchedEffect(mode, ludoState.currentTurnPos, ludoState.diceValue, ludoState.winnerSeat) {
-        if (mode == "AI" && ludoState.winnerSeat == null && ludoState.currentSeat != ludoState.activeSeats.first()) {
-            delay(520)
-            if (ludoState.diceValue == null) {
-                diceSpinCounter++
-                vm.sounds.playTick()
-                ludoState = LudoEngine.applyDiceRoll(ludoState, LudoEngine.rollFairDice())
-            } else {
-                val pick = LudoEngine.chooseBestAiToken(ludoState)
-                if (pick != null) {
-                    val next = LudoEngine.moveToken(ludoState, pick)
-                    if (next != null) {
-                        vm.sounds.playCorrect()
-                        ludoState = next
-                    }
-                }
-            }
-        }
-    }
-
-    DisposableEffect(Unit) {
-        onDispose {
-            if (state.activeGameRoom?.gameType == "LUDO") {
-                vm.leaveOnlineMiniGameRoom()
-            }
+            val won = w == mySeat
+            vm.recordMiniGameResult("LUDO", won = won)
+            if (won) vm.sounds.playWin() else vm.sounds.playLose()
         }
     }
 
     fun pushLudoState(next: LudoState) {
         ludoState = next
+        val json = LudoEngine.toJson(next)
         if (mode == "ONLINE" && onlineRoom != null) {
             val winUid = next.winnerSeat?.let { wSeat ->
                 val seatPos = next.activeSeats.indexOf(wSeat)
@@ -148,17 +247,65 @@ fun LudoScreen(
             }
             vm.pushOnlineMiniGameState(
                 roomId = onlineRoom.id,
-                stateJson = LudoEngine.toJson(next),
+                stateJson = json,
                 status = if (next.winnerSeat != null) "FINISHED" else "PLAYING",
                 winnerId = winUid
             )
+        } else {
+            vm.gameSessions.saveEngineState("LUDO", "AI", json)
+        }
+    }
+
+    fun performAnimatedDiceRoll(onFinish: (Int) -> Unit) {
+        if (isRollingVisual) return
+        scope.launch {
+            isRollingVisual = true
+            diceSpinCounter++
+            vm.gameAudio.playDiceShake()
+            val realVal = LudoEngine.rollFairDice()
+            repeat(6) {
+                tumblingDiceFace = Random.nextInt(1, 7)
+                delay(48L)
+            }
+            tumblingDiceFace = realVal
+            isRollingVisual = false
+            onFinish(realVal)
+        }
+    }
+
+    // Strategic AI Turn Loop for non-human seats in AI mode
+    LaunchedEffect(mode, ludoState.currentTurnPos, ludoState.diceValue, ludoState.winnerSeat, animTokenSeat, isRollingVisual) {
+        if (mode == "AI" &&
+            ludoState.winnerSeat == null &&
+            ludoState.currentSeat != ludoState.activeSeats.first() &&
+            animTokenSeat == -1 &&
+            !isRollingVisual
+        ) {
+            delay(460)
+            if (ludoState.diceValue == null) {
+                performAnimatedDiceRoll { rolled ->
+                    pushLudoState(LudoEngine.applyDiceRoll(ludoState, rolled))
+                }
+            } else {
+                val pick = LudoEngine.chooseBestAiToken(ludoState)
+                if (pick != null) {
+                    LudoEngine.moveToken(ludoState, pick)?.let { next ->
+                        pushLudoState(next)
+                    }
+                }
+            }
         }
     }
 
     val diceRotation by animateFloatAsState(
         targetValue = diceSpinCounter * 360f,
-        animationSpec = tween(durationMillis = 280),
+        animationSpec = tween(durationMillis = 320, easing = FastOutSlowInEasing),
         label = "ludoDiceSpin"
+    )
+    val diceScale by animateFloatAsState(
+        targetValue = if (isRollingVisual) 1.18f else 1f,
+        animationSpec = spring(dampingRatio = 0.45f, stiffness = 420f),
+        label = "ludoDiceScale"
     )
 
     Box(
@@ -170,14 +317,40 @@ fun LudoScreen(
     ) {
         if (mode == "MENU") {
             Column(
-                modifier = Modifier.fillMaxSize().padding(16.dp),
+                modifier = Modifier
+                    .fillMaxSize()
+                    .verticalScroll(rememberScrollState())
+                    .padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null, tint = Color.White) }
                     Column(Modifier.weight(1f)) {
-                        Text("لعبة اللودو الملكية — LUDO", fontWeight = FontWeight.ExtraBold, fontSize = 20.sp, color = RoyalGold)
-                        Text("تصميم أصلي حصري لتحدّي العقول • نرد عادل 100% (SecureRandom)", fontSize = 11.sp, color = Color(0xFF94A3B8))
+                        Text("اللودو الملكية — LUDO PRO", fontWeight = FontWeight.ExtraBold, fontSize = 20.sp, color = RoyalGold)
+                        Text("قفز خطوة بخطوة • نرد 3D عادل (SecureRandom) • مضاد للتلاعب", fontSize = 11.sp, color = Color(0xFF94A3B8))
+                    }
+                }
+
+                // Resume saved Ludo match banner
+                if (vm.gameSessions.hasActiveSavedMatch("LUDO")) {
+                    GameCard3D(accent = RoyalGold, modifier = Modifier.fillMaxWidth()) {
+                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                            Icon(Icons.Default.PlayCircle, contentDescription = null, tint = RoyalGold, modifier = Modifier.size(30.dp))
+                            Spacer(Modifier.width(10.dp))
+                            Column(Modifier.weight(1f)) {
+                                Text("لديك مباراة لودو جارية!", fontWeight = FontWeight.ExtraBold, color = RoyalGold, fontSize = 14.sp)
+                                Text("أكمل السباق من نفس المربع دون خسارة تقدمك", fontSize = 11.sp, color = Color(0xFFCBD5E1))
+                            }
+                            Button(
+                                onClick = {
+                                    val m = vm.gameSessions.loadEngineMode("LUDO")
+                                    vm.gameSessions.loadEngineStateJson("LUDO")?.let { LudoEngine.fromJson(it) }?.let { ludoState = it }
+                                    if (m == "ONLINE") vm.recoverOnlineMiniGameRoom("LUDO")
+                                    mode = if (m == "ONLINE") "ONLINE" else "AI"
+                                },
+                                colors = ButtonDefaults.buttonColors(containerColor = RoyalGold, contentColor = Color.Black)
+                            ) { Text("استئناف", fontWeight = FontWeight.ExtraBold) }
+                        }
                     }
                 }
 
@@ -214,7 +387,9 @@ fun LudoScreen(
                         icon = Icons.Default.SmartToy,
                         onClick = {
                             recordedMatchEnd = false
-                            ludoState = LudoEngine.newGame(selectedPlayerCount)
+                            val init = LudoEngine.newGame(selectedPlayerCount)
+                            ludoState = init
+                            vm.gameSessions.saveEngineState("LUDO", "AI", LudoEngine.toJson(init))
                             mode = "AI"
                             vm.sounds.playJoin()
                         },
@@ -232,6 +407,7 @@ fun LudoScreen(
                         onClick = {
                             recordedMatchEnd = false
                             val init = LudoEngine.newGame(selectedPlayerCount)
+                            ludoState = init
                             vm.createOnlineMiniGameRoom("LUDO", "PRIVATE", selectedPlayerCount, LudoEngine.toJson(init))
                         },
                         modifier = Modifier.fillMaxWidth(),
@@ -248,6 +424,7 @@ fun LudoScreen(
                             onClick = {
                                 recordedMatchEnd = false
                                 val init = LudoEngine.newGame(2)
+                                ludoState = init
                                 vm.findRandomOnlineMiniGameRoom("LUDO", 2, LudoEngine.toJson(init))
                             },
                             shape = RoundedCornerShape(14.dp),
@@ -259,7 +436,7 @@ fun LudoScreen(
         } else {
             val mySeat = if (mode == "ONLINE") myOnlineSeat else ludoState.activeSeats.first()
             val waitingOnline = mode == "ONLINE" && (onlineRoom?.playerIds?.size ?: 0) < 2
-            val isMyTurn = !waitingOnline && ludoState.winnerSeat == null && ludoState.currentSeat == mySeat
+            val isMyTurn = !waitingOnline && ludoState.winnerSeat == null && ludoState.currentSeat == mySeat && animTokenSeat == -1 && !isRollingVisual
             val movableTokens = remember(ludoState, isMyTurn) {
                 if (isMyTurn && ludoState.diceValue != null) {
                     LudoEngine.movableTokenIndices(ludoState, mySeat, ludoState.diceValue!!)
@@ -268,28 +445,29 @@ fun LudoScreen(
 
             Column(
                 modifier = Modifier.fillMaxSize().padding(horizontal = 10.dp, vertical = 6.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+                verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                // Header + Online Room Code
+                // Header: Back (preserves match!), Status, Invite Friend, Room Code, End Match
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    IconButton(onClick = {
-                        if (mode == "ONLINE") vm.leaveOnlineMiniGameRoom()
-                        mode = "MENU"
-                    }, modifier = Modifier.size(34.dp)) {
+                    IconButton(onClick = onBack, modifier = Modifier.size(34.dp)) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null, tint = Color.White)
                     }
                     Column(Modifier.weight(1f)) {
                         Text(
-                            "LUDO • دور ${LudoEngine.seatNameAr(ludoState.currentSeat)}",
+                            "LUDO PRO • دور ${LudoEngine.seatNameAr(ludoState.currentSeat)}",
                             color = seatColors[ludoState.currentSeat],
                             fontWeight = FontWeight.ExtraBold,
-                            fontSize = 15.sp
+                            fontSize = 14.sp,
+                            maxLines = 1
                         )
-                        Text(ludoState.lastEventAr, color = Color(0xFFCBD5E1), fontSize = 11.sp, maxLines = 1)
+                        Text(ludoState.lastEventAr, color = Color(0xFFCBD5E1), fontSize = 10.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                     if (onlineRoom != null) {
+                        IconButton(onClick = { showInviteDialog = true }, modifier = Modifier.size(34.dp)) {
+                            Icon(Icons.Default.PersonAdd, contentDescription = "دعوة صديق", tint = RoyalEmerald, modifier = Modifier.size(20.dp))
+                        }
                         Surface(
-                            shape = RoundedCornerShape(10.dp),
+                            shape = RoundedCornerShape(9.dp),
                             color = RoyalGold.copy(alpha = 0.2f),
                             border = BorderStroke(1.dp, RoyalGold),
                             modifier = Modifier.clickable {
@@ -297,18 +475,23 @@ fun LudoScreen(
                                 cb.setPrimaryClip(ClipData.newPlainText("Ludo Code", onlineRoom.code))
                             }
                         ) {
-                            Text("كود: ${onlineRoom.code}", color = RoyalGold, fontWeight = FontWeight.ExtraBold, fontSize = 11.sp, modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp))
+                            Text(onlineRoom.code, color = RoyalGold, fontWeight = FontWeight.ExtraBold, fontSize = 10.sp, modifier = Modifier.padding(horizontal = 7.dp, vertical = 4.dp))
                         }
+                        Spacer(Modifier.width(4.dp))
+                    }
+                    IconButton(onClick = { showExitConfirm = true }, modifier = Modifier.size(32.dp)) {
+                        Icon(Icons.Default.Close, contentDescription = "إنهاء", tint = Color(0xFFF87171), modifier = Modifier.size(19.dp))
                     }
                 }
 
-                // Active Players Progress Chips
+                // Active Players Progress Chips with Live Online Presence Dot
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     ludoState.activeSeats.forEachIndexed { seatPos, seatId ->
                         val finished = ludoState.tokens[seatId].count { it == LudoEngine.FINISH_POS }
                         val active = ludoState.currentSeat == seatId
+                        val uid = onlineRoom?.playerIds?.getOrNull(seatPos)
+                        val hb = uid?.let { onlineRoom.lastHeartbeats[it] ?: 0L } ?: 0L
                         val label = if (mode == "ONLINE" && onlineRoom != null) {
-                            val uid = onlineRoom.playerIds.getOrNull(seatPos)
                             onlineRoom.playerNames[uid] ?: LudoEngine.seatNameAr(seatId)
                         } else if (seatId == mySeat) myName else "AI ${LudoEngine.seatNameAr(seatId)}"
                         Surface(
@@ -317,15 +500,18 @@ fun LudoScreen(
                             border = BorderStroke(if (active) 2.dp else 1.dp, seatColors[seatId]),
                             modifier = Modifier.weight(1f)
                         ) {
-                            Column(Modifier.padding(6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                                Text(label, color = Color.White, fontSize = 10.sp, fontWeight = FontWeight.ExtraBold, maxLines = 1)
-                                Text("$finished/4 ♛", color = RoyalGold, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                            Column(Modifier.padding(horizontal = 5.dp, vertical = 5.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+                                    if (mode == "ONLINE" && uid != null) OnlinePresenceDot(hb)
+                                    Text(label, color = Color.White, fontSize = 10.sp, fontWeight = FontWeight.ExtraBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                }
+                                Text("$finished/4", color = RoyalGold, fontSize = 10.sp, fontWeight = FontWeight.Bold)
                             }
                         }
                     }
                 }
 
-                // Original 15x15 Interactive Canvas Ludo Board (tap directly on glowing tokens!)
+                // Original 15x15 Interactive Canvas Ludo Board (Step-by-step parabolic hopping + Capture starburst!)
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -337,12 +523,10 @@ fun LudoScreen(
                                 if (!isMyTurn || movableTokens.isEmpty()) return@detectTapGestures
                                 val cell = size.width / 15f
                                 var bestIdx: Int? = null
-                                var bestDist = cell * 1.35f
+                                var bestDist = cell * 1.45f
                                 for (tIdx in movableTokens) {
                                     val (gx, gy) = LudoEngine.tokenBoardCoords(mySeat, tIdx, ludoState.tokens[mySeat][tIdx])
-                                    val px = gx * cell
-                                    val py = gy * cell
-                                    val d = hypot(tapOffset.x - px, tapOffset.y - py)
+                                    val d = hypot(tapOffset.x - gx * cell, tapOffset.y - gy * cell)
                                     if (d < bestDist) {
                                         bestDist = d
                                         bestIdx = tIdx
@@ -350,7 +534,6 @@ fun LudoScreen(
                                 }
                                 if (bestIdx != null) {
                                     LudoEngine.moveToken(ludoState, bestIdx)?.let { next ->
-                                        vm.sounds.playCorrect()
                                         pushLudoState(next)
                                     }
                                 }
@@ -359,10 +542,9 @@ fun LudoScreen(
                 ) {
                     Canvas(modifier = Modifier.fillMaxSize()) {
                         val cell = size.width / 15f
-                        val bgGrid = Color(0xFF131D36)
-                        drawRect(bgGrid)
+                        drawRect(Color(0xFF131D36))
 
-                        // Draw 4 corner yards
+                        // 4 corner yards
                         val yardSpecs = listOf(
                             Triple(0, 0, seatColors[0]),
                             Triple(9, 0, seatColors[1]),
@@ -371,7 +553,7 @@ fun LudoScreen(
                         )
                         yardSpecs.forEach { (cx, cy, col) ->
                             drawRoundRect(
-                                color = col.copy(alpha = 0.85f),
+                                color = col.copy(alpha = 0.88f),
                                 topLeft = Offset(cx * cell + 2f, cy * cell + 2f),
                                 size = Size(6 * cell - 4f, 6 * cell - 4f),
                                 cornerRadius = CornerRadius(14f, 14f)
@@ -384,7 +566,7 @@ fun LudoScreen(
                             )
                         }
 
-                        // Draw 52 main path squares + 8 Safe Star highlights
+                        // 52 main path squares + 8 Safe Star highlights
                         LudoEngine.MAIN_PATH_COORDS.forEachIndexed { idx, (c, r) ->
                             val startSeatColor = when (idx) {
                                 0 -> seatColors[0]
@@ -401,13 +583,13 @@ fun LudoScreen(
                             drawRect(fill, Offset(c * cell + 1f, r * cell + 1f), Size(cell - 2f, cell - 2f))
                             drawRect(Color(0xFF334155), Offset(c * cell + 1f, r * cell + 1f), Size(cell - 2f, cell - 2f), style = Stroke(1f))
                             if (idx in LudoEngine.SAFE_TRACK_INDICES) {
-                                // Draw geometric star safe marker
-                                drawCircle(RoyalGold, radius = cell * 0.22f, center = Offset((c + 0.5f) * cell, (r + 0.5f) * cell), style = Stroke(2f))
-                                drawCircle(RoyalGold, radius = cell * 0.09f, center = Offset((c + 0.5f) * cell, (r + 0.5f) * cell))
+                                val sc = Offset((c + 0.5f) * cell, (r + 0.5f) * cell)
+                                drawCircle(RoyalGold, radius = cell * 0.23f, center = sc, style = Stroke(2f))
+                                drawCircle(RoyalGold, radius = cell * 0.09f, center = sc)
                             }
                         }
 
-                        // Draw 4 colored 6-step home columns
+                        // 4 colored 6-step home columns
                         LudoEngine.HOME_COLUMN_COORDS.forEachIndexed { seat, coords ->
                             coords.forEach { (c, r) ->
                                 drawRect(seatColors[seat].copy(alpha = 0.65f), Offset(c * cell + 1f, r * cell + 1f), Size(cell - 2f, cell - 2f))
@@ -415,19 +597,18 @@ fun LudoScreen(
                             }
                         }
 
-                        // Draw original 4-triangle Center Crown Finish Zone (6..9, 6..9)
+                        // 4-triangle Center Crown Finish Zone
                         val center = Offset(7.5f * cell, 7.5f * cell)
                         val tl = Offset(6f * cell, 6f * cell)
                         val tr = Offset(9f * cell, 6f * cell)
                         val br = Offset(9f * cell, 9f * cell)
                         val bl = Offset(6f * cell, 9f * cell)
-                        val tris = listOf(
+                        listOf(
                             Triple(tl, bl, seatColors[0]),
                             Triple(tl, tr, seatColors[1]),
                             Triple(tr, br, seatColors[2]),
                             Triple(bl, br, seatColors[3])
-                        )
-                        tris.forEach { (p1, p2, col) ->
+                        ).forEach { (p1, p2, col) ->
                             val path = Path().apply {
                                 moveTo(center.x, center.y)
                                 lineTo(p1.x, p1.y)
@@ -439,37 +620,51 @@ fun LudoScreen(
                         drawCircle(RoyalGold, radius = cell * 0.55f, center = center)
                         drawCircle(Color(0xFF0F172A), radius = cell * 0.34f, center = center)
 
-                        // Draw Yard token sockets
+                        // Yard token sockets
                         LudoEngine.YARD_TOKEN_COORDS.forEachIndexed { seat, list ->
                             list.forEach { (gx, gy) ->
                                 drawCircle(seatColors[seat].copy(alpha = 0.32f), radius = cell * 0.44f, center = Offset(gx * cell, gy * cell))
                             }
                         }
 
-                        // Draw all active tokens with glossy crown ring + glowing halo if movable!
+                        // Capture Starburst Explosion Ring
+                        if (burstX >= 0f && burstY >= 0f) {
+                            val bp = burstAnim.value
+                            val bCenter = Offset(burstX * cell, burstY * cell)
+                            drawCircle(
+                                color = RoyalGold.copy(alpha = (1f - bp).coerceIn(0f, 1f)),
+                                radius = cell * (0.35f + bp * 1.4f),
+                                center = bCenter,
+                                style = Stroke(width = 5f * (1f - bp * 0.6f))
+                            )
+                            drawCircle(
+                                color = Color(0xFFF43F5E).copy(alpha = (1f - bp) * 0.7f),
+                                radius = cell * (0.2f + bp * 0.9f),
+                                center = bCenter
+                            )
+                        }
+
+                        // Draw all active pawns (non-animating first, then animating pawn on top with parabolic jump arc!)
                         ludoState.activeSeats.forEach { seat ->
                             for (tIdx in 0..3) {
+                                if (seat == animTokenSeat && tIdx == animTokenIdx) continue
                                 val pos = ludoState.tokens[seat][tIdx]
                                 val (gx, gy) = LudoEngine.tokenBoardCoords(seat, tIdx, pos)
-                                // Slight offset if stacked with another token
                                 val jitterX = ((tIdx % 2) - 0.5f) * (if (pos == LudoEngine.HOME_YARD) 0f else cell * 0.14f)
                                 val jitterY = ((tIdx / 2) - 0.5f) * (if (pos == LudoEngine.HOME_YARD) 0f else cell * 0.14f)
                                 val pt = Offset(gx * cell + jitterX, gy * cell + jitterY)
                                 val isSelectable = isMyTurn && seat == mySeat && tIdx in movableTokens
-                                if (isSelectable) {
-                                    drawCircle(RoyalGold.copy(alpha = 0.42f), radius = cell * 0.52f, center = pt)
-                                    drawCircle(RoyalGold, radius = cell * 0.46f, center = pt, style = Stroke(3f))
-                                }
-                                drawCircle(Color.Black.copy(alpha = 0.45f), radius = cell * 0.34f, center = pt + Offset(2f, 3f))
-                                drawCircle(seatColors[seat], radius = cell * 0.34f, center = pt)
-                                drawCircle(Color.White, radius = cell * 0.34f, center = pt, style = Stroke(2.2f))
-                                drawCircle(Color.White.copy(alpha = 0.85f), radius = cell * 0.12f, center = pt)
+                                drawLudoPawn(pt, cell, seatColors[seat], isSelectable, tokenPulse, hopLift = 0f)
                             }
+                        }
+                        if (animTokenSeat in 0..3 && animTokenIdx in 0..3) {
+                            val pt = Offset(animTokenX * cell, animTokenY * cell)
+                            drawLudoPawn(pt, cell, seatColors[animTokenSeat], false, 1f, hopLift = animHopArc * cell * 0.48f)
                         }
                     }
                 }
 
-                // Bottom Dice & Quick Token Controls (Leaves clean space for Floating In-Match Chat)
+                // Bottom Dice & Quick Token Controls
                 if (ludoState.winnerSeat != null) {
                     GameCard3D(accent = RoyalGold, modifier = Modifier.fillMaxWidth().padding(bottom = 52.dp)) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
@@ -478,9 +673,9 @@ fun LudoScreen(
                                 else "فاز ${LudoEngine.seatNameAr(ludoState.winnerSeat!!)} بالمباراة!",
                                 color = RoyalGold,
                                 fontWeight = FontWeight.ExtraBold,
-                                fontSize = 17.sp
+                                fontSize = 16.sp
                             )
-                            Spacer(Modifier.height(8.dp))
+                            Spacer(Modifier.height(6.dp))
                             GameButton3D(
                                 text = "مباراة جديدة",
                                 onClick = {
@@ -488,37 +683,38 @@ fun LudoScreen(
                                     pushLudoState(LudoEngine.newGame(ludoState.activeSeats.size))
                                 },
                                 modifier = Modifier.fillMaxWidth(),
-                                height = 46.dp
+                                height = 44.dp
                             )
                         }
                     }
                 } else {
                     Surface(
-                        shape = RoundedCornerShape(18.dp),
+                        shape = RoundedCornerShape(16.dp),
                         color = Color(0xFF101B34),
-                        border = BorderStroke(1.2.dp, if (isMyTurn) RoyalGold else Color.Gray.copy(alpha = 0.35f)),
-                        modifier = Modifier.fillMaxWidth().padding(bottom = 54.dp)
+                        border = BorderStroke(1.3.dp, if (isMyTurn) RoyalGold else Color.Gray.copy(alpha = 0.35f)),
+                        modifier = Modifier.fillMaxWidth().padding(bottom = 52.dp)
                     ) {
                         Row(
-                            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp),
+                            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 9.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(12.dp)
                         ) {
-                            // Animated Fair Dice Visual with 6-Roll Golden Glow Burst!
-                            val shownVal = ludoState.diceValue ?: 6
-                            val isSixRoll = ludoState.diceValue == 6
+                            val shownVal = if (isRollingVisual) tumblingDiceFace else (ludoState.diceValue ?: tumblingDiceFace)
+                            val isSixRoll = !isRollingVisual && ludoState.diceValue == 6
                             Box(
                                 modifier = Modifier
                                     .size(58.dp)
-                                    .graphicsLayer { rotationZ = diceRotation }
+                                    .graphicsLayer {
+                                        rotationZ = diceRotation
+                                        scaleX = diceScale
+                                        scaleY = diceScale
+                                    }
                                     .clip(RoundedCornerShape(14.dp))
                                     .background(Color(selectedDiceStyle.bgHex))
                                     .clickable(enabled = isMyTurn && ludoState.diceValue == null) {
-                                        diceSpinCounter++
-                                        vm.sounds.playTick()
-                                        val next = LudoEngine.applyDiceRoll(ludoState, LudoEngine.rollFairDice())
-                                        // If only 1 legal token exists, still allow immediate tap or auto-show button
-                                        pushLudoState(next)
+                                        performAnimatedDiceRoll { rolled ->
+                                            pushLudoState(LudoEngine.applyDiceRoll(ludoState, rolled))
+                                        }
                                     },
                                 contentAlignment = Alignment.Center
                             ) {
@@ -538,9 +734,9 @@ fun LudoScreen(
                                         text = "ارمِ النرد الآن",
                                         icon = Icons.Default.Casino,
                                         onClick = {
-                                            diceSpinCounter++
-                                            vm.sounds.playTick()
-                                            pushLudoState(LudoEngine.applyDiceRoll(ludoState, LudoEngine.rollFairDice()))
+                                            performAnimatedDiceRoll { rolled ->
+                                                pushLudoState(LudoEngine.applyDiceRoll(ludoState, rolled))
+                                            }
                                         },
                                         modifier = Modifier.fillMaxWidth(),
                                         height = 46.dp
@@ -552,7 +748,6 @@ fun LudoScreen(
                                             Button(
                                                 onClick = {
                                                     LudoEngine.moveToken(ludoState, tIdx)?.let { next ->
-                                                        vm.sounds.playCorrect()
                                                         pushLudoState(next)
                                                     }
                                                 },
@@ -577,7 +772,7 @@ fun LudoScreen(
                 }
             }
 
-            // Phase 9: Non-Blocking Floating In-Match Live Chat Overlay
+            // Floating Non-Blocking In-Match Live Chat Overlay
             val chatMessages = if (mode == "ONLINE") state.miniGameMessages else localChatMessages
             InMatchChatOverlay(
                 messages = chatMessages,
@@ -606,7 +801,7 @@ fun LudoScreen(
                         vm.toggleOnlineMiniGameChatReaction(onlineRoom.id, msgId, field, active)
                     }
                 },
-                bottomPaddingDp = 8
+                bottomPaddingDp = 6
             )
         }
     }
@@ -634,9 +829,74 @@ fun LudoScreen(
             dismissButton = { TextButton(onClick = { showJoinDialog = false }) { Text("إلغاء") } }
         )
     }
+
+    if (showInviteDialog && onlineRoom != null) {
+        MiniGameFriendInviteDialog(
+            room = onlineRoom,
+            state = state,
+            vm = vm,
+            onDismiss = { showInviteDialog = false }
+        )
+    }
+
+    if (showExitConfirm) {
+        AlertDialog(
+            onDismissRequest = { showExitConfirm = false },
+            title = { Text("إنهاء مباراة اللودو؟", fontWeight = FontWeight.ExtraBold) },
+            text = { Text("للعودة لاحقاً بدون خسارة المباراة اضغط زر الرجوع فقط. هل تريد إنهاء هذه المباراة نهائياً؟") },
+            confirmButton = {
+                Button(
+                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFDC2626)),
+                    onClick = {
+                        showExitConfirm = false
+                        if (mode == "ONLINE") vm.leaveOnlineMiniGameRoom("LUDO")
+                        else vm.gameSessions.clearEngineState("LUDO")
+                        mode = "MENU"
+                    }
+                ) { Text("إنهاء نهائياً", color = Color.White, fontWeight = FontWeight.Bold) }
+            },
+            dismissButton = { TextButton(onClick = { showExitConfirm = false }) { Text("البقاء في اللعب") } }
+        )
+    }
 }
 
-private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawDieFace(value: Int, pipColor: Color) {
+private fun DrawScope.drawLudoPawn(
+    groundPt: Offset,
+    cell: Float,
+    color: Color,
+    isSelectable: Boolean,
+    pulseScale: Float,
+    hopLift: Float
+) {
+    val liftedPt = Offset(groundPt.x, groundPt.y - hopLift)
+    val shadowScale = (1f - (hopLift / (cell * 1.4f))).coerceIn(0.55f, 1f)
+
+    if (isSelectable) {
+        drawCircle(RoyalGold.copy(alpha = 0.36f), radius = cell * 0.50f * pulseScale, center = groundPt)
+        drawCircle(RoyalGold, radius = cell * 0.44f * pulseScale, center = groundPt, style = Stroke(3f))
+    }
+    // Ground contact shadow (shrinks subtly while pawn hops in the air!)
+    drawCircle(
+        color = Color.Black.copy(alpha = 0.42f * shadowScale),
+        radius = cell * 0.34f * shadowScale,
+        center = groundPt + Offset(2f, 3f)
+    )
+    // Glossy 3D Pawn Body
+    val radius = cell * 0.34f * (1f + (hopLift / (cell * 4f)))
+    drawCircle(
+        brush = Brush.radialGradient(
+            colors = listOf(Color.White.copy(alpha = 0.65f), color, color.copy(alpha = 0.78f)),
+            center = liftedPt - Offset(radius * 0.3f, radius * 0.3f),
+            radius = radius * 1.45f
+        ),
+        radius = radius,
+        center = liftedPt
+    )
+    drawCircle(Color.White, radius = radius, center = liftedPt, style = Stroke(2.2f))
+    drawCircle(Color.White.copy(alpha = 0.88f), radius = radius * 0.34f, center = liftedPt)
+}
+
+private fun DrawScope.drawDieFace(value: Int, pipColor: Color) {
     val cx = size.width * 0.5f
     val cy = size.height * 0.5f
     val dx = size.width * 0.24f

@@ -180,13 +180,11 @@ fun DifficultySetupScreen(
     val draft = state.setupDraft
 
     val difficulties = listOf(
-        Triple("very_easy", tr(lang, "سهل جداً", "Very Easy"), tr(lang, "معلومات أساسية واضحة (+8 / خطأ −2)", "Clear basics (+8 / wrong -2)")),
-        Triple("easy", tr(lang, "سهل", "Easy"), tr(lang, "معرفة عامة متزنة (+12 / خطأ −3)", "Balanced fundamentals (+12 / wrong -3)")),
-        Triple("medium", tr(lang, "متوسط", "Medium"), tr(lang, "يحتاج معرفة وفهماً دقيقاً (+20 / خطأ −4)", "Requires solid comprehension (+20 / wrong -4)")),
-        Triple("hard", tr(lang, "صعب", "Hard"), tr(lang, "ربط معلومات وتحليل عميق (+30 / خطأ −5)", "Analytical synthesis (+30 / wrong -5)")),
-        Triple("very_hard", tr(lang, "صعب جداً", "Very Hard"), tr(lang, "معلومات متخصصة ونادرة (+42 / خطأ −6)", "Rare specialist knowledge (+42 / wrong -6)")),
-        Triple("genius", tr(lang, "مستوى العباقرة", "Genius Level"), tr(lang, "استنتاج ومنطق ومعرفة نادرة فقط (+60 / خطأ −8)", "Pure deduction & deep mastery (+60 / wrong -8)"))
+        Triple("easy", tr(lang, "سهل — معلومات واضحة", "Easy — Clear Fundamentals"), tr(lang, "معرفة عامة أساسية وممتعة بدون تعقيد (+12 / خطأ −3)", "Accessible fundamentals & warm-up (+12 / wrong -3)")),
+        Triple("medium", tr(lang, "متوسط — معرفة وتحليل", "Medium — Knowledge & Reasoning"), tr(lang, "يحتاج تركيزاً وفهماً دقيقاً بلا أسئلة سطحية (+20 / خطأ −4)", "Solid knowledge & precision, zero trivial fillers (+20 / wrong -4)")),
+        Triple("hard", tr(lang, "صعب — النخبة والعباقرة", "Hard — Specialist & Genius"), tr(lang, "أسئلة متخصصة عميقة واستنتاج نادر فقط — لا ينزل للسهل أبداً (+35 / خطأ −6)", "Deep specialist, analytical & genius questions only (+35 / wrong -6)"))
     )
+    val normalizedCurrent = com.tahaddi.aloqool.data.local.QuestionEngineLogic.normalizeThreeTier(draft.difficulty)
 
     LazyColumn(
         modifier = Modifier
@@ -202,7 +200,7 @@ fun DifficultySetupScreen(
         }
 
         items(difficulties) { (key, title, desc) ->
-            val selected = draft.difficulty == key
+            val selected = normalizedCurrent == key
             Card(
                 shape = RoundedCornerShape(18.dp),
                 border = BorderStroke(if (selected) 2.5.dp else 1.dp, if (selected) RoyalGold else Color.Gray.copy(alpha = 0.3f)),
@@ -1174,11 +1172,12 @@ fun MatchScreen(state: UiState, vm: GameViewModel, onRequestMicPermission: () ->
                 }
             }
 
-            // Countdown Timer Bar + Round & Category Lock Badge
-            val progress = (state.turnRemainingSeconds.toFloat() / match.timeLimitSeconds.coerceAtLeast(1)).coerceIn(0f, 1f)
+            // Countdown Timer Bar + Round & Category Lock Badge (Granular Flow -> Zero Full-Screen Recompositions!)
+            val turnRemainingSeconds by vm.turnTimerFlow.collectAsState()
+            val progress = (turnRemainingSeconds.toFloat() / match.timeLimitSeconds.coerceAtLeast(1)).coerceIn(0f, 1f)
             val timerColor = when {
-                state.turnRemainingSeconds <= 5 -> RoyalCrimson
-                state.turnRemainingSeconds <= 10 -> RoyalGold
+                turnRemainingSeconds <= 5 -> RoyalCrimson
+                turnRemainingSeconds <= 10 -> RoyalGold
                 else -> RoyalEmerald
             }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
@@ -1212,7 +1211,7 @@ fun MatchScreen(state: UiState, vm: GameViewModel, onRequestMicPermission: () ->
                         horizontalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
                         Icon(Icons.Default.Timer, contentDescription = null, tint = timerColor, modifier = Modifier.size(14.dp))
-                        Text("${state.turnRemainingSeconds}s", fontWeight = FontWeight.ExtraBold, color = timerColor, fontSize = 13.sp)
+                        Text("${turnRemainingSeconds}s", fontWeight = FontWeight.ExtraBold, color = timerColor, fontSize = 13.sp)
                     }
                 }
             }

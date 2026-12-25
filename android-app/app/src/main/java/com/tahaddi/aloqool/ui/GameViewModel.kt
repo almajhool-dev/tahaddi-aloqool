@@ -180,12 +180,19 @@ data class UiState(
 
 class GameViewModel(application: Application) : AndroidViewModel(application) {
     val session = SessionStore(application)
+    val gameSessions = com.tahaddi.aloqool.data.local.ActiveGameSessionStore(application)
     val firebase = FirebaseGameService(application, session)
     val sounds = SoundEffectsManager(application, session)
+    val gameAudio = com.tahaddi.aloqool.service.ProceduralGameAudio(session)
     val dialectVoice = com.tahaddi.aloqool.service.DialectVoiceManager(application).apply {
         activeDialectCode = session.dialectCode
         enabled = session.soundEnabled
     }
+    private val _incomingGameInvite = MutableStateFlow<GameInviteDto?>(null)
+    val incomingGameInvite: StateFlow<GameInviteDto?> = _incomingGameInvite.asStateFlow()
+    private val _turnTimerFlow = MutableStateFlow(0)
+    val turnTimerFlow: StateFlow<Int> = _turnTimerFlow.asStateFlow()
+    private var incomingGameInviteListener: ListenerRegistration? = null
     private var directMsgListener: ListenerRegistration? = null
 
     private val voiceTransport = object : VoiceSignalTransport {
@@ -401,6 +408,10 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         incomingListenListener?.remove()
         incomingListenListener = firebase.observeIncomingListenInvites { invite ->
             _state.update { it.copy(incomingListenInvite = invite) }
+        }
+        incomingGameInviteListener?.remove()
+        incomingGameInviteListener = firebase.observeIncomingMiniGameInvites { gInv ->
+            _incomingGameInvite.value = gInv
         }
 
         viewModelScope.launch {
@@ -1071,13 +1082,14 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
 
     private fun startCountdown(matchId: String, seconds: Int, isMyTurn: Boolean) {
         timerJob?.cancel()
-        _state.update { it.copy(turnRemainingSeconds = seconds.coerceAtLeast(1)) }
+        val initial = seconds.coerceAtLeast(1)
+        _turnTimerFlow.value = initial
         timerJob = viewModelScope.launch {
-            var remaining = seconds.coerceAtLeast(1)
+            var remaining = initial
             while (remaining > 0) {
                 delay(1000)
                 remaining -= 1
-                _state.update { it.copy(turnRemainingSeconds = remaining) }
+                _turnTimerFlow.value = remaining
                 if (remaining in 1..5) sounds.playTick()
             }
             if (isMyTurn) {
@@ -1159,8 +1171,9 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         if (_state.value.isSpectating) return
         val match = _state.value.activeMatch ?: return
         timerJob?.cancel()
+        val rem = _turnTimerFlow.value
         launchSafe {
-            firebase.submitLiveObjectiveAnswer(match.matchId, optionIndex, _state.value.turnRemainingSeconds)
+            firebase.submitLiveObjectiveAnswer(match.matchId, optionIndex, rem)
         }
     }
 
@@ -2171,6 +2184,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         val me = _state.value.user ?: return
         launchSafe {
             val room = firebase.createMiniGameRoom(gameType, visibility, maxPlayers, initialStateJson, me)
+            gameSessions.saveEngineState(gameType, "ONLINE", initialStateJson, room.id)
             attachMiniGameRoomListeners(room)
             _state.update { it.copy(info = "تم إنشاء غرفة ${gameType} — الكود: ${room.code}") }
         }
@@ -2180,6 +2194,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         val me = _state.value.user ?: return
         launchSafe {
             val room = firebase.joinMiniGameRoomByCode(code, expectedGameType, me)
+            gameSessions.saveEngineState(expectedGameType, "ONLINE", room.stateJson, room.id)
             attachMiniGameRoomListeners(room)
         }
     }
@@ -2188,6 +2203,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         val me = _state.value.user ?: return
         launchSafe {
             val room = firebase.findOrCreateRandomMiniGameRoom(gameType, maxPlayers, initialStateJson, me)
+            gameSessions.saveEngineState(gameType, "ONLINE", room.stateJson, room.id)
             attachMiniGameRoomListeners(room)
             _state.update {
                 it.copy(
@@ -2198,19 +2214,75 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    fun recoverOnlineMiniGameRoom(gameType: String) {
+        val existing = _state.value.activeGameRoom
+        if (existing != null && existing.gameType.equals(gameType, ignoreCase = true)) return
+        val savedRoomId = gameSessions.loadEngineRoomId(gameType) ?: return
+        if (gameSessions.loadEngineMode(gameType) != "ONLINE") return
+        viewModelScope.launch {
+            val room = firebase.getMiniGameRoomById(savedRoomId)
+            if (room != null && room.status != "FINISHED") {
+                attachMiniGameRoomListeners(room)
+            } else {
+                gameSessions.clearEngineState(gameType)
+            }
+        }
+    }
+
+    fun inviteFriendToMiniGameRoom(friendUserId: String) {
+        val room = _state.value.activeGameRoom ?: return
+        val me = _state.value.user ?: return
+        launchSafe {
+            firebase.sendMiniGameInvite(room, friendUserId, me)
+            _state.update { it.copy(info = "تم إرسال دعوة اللعب إلى صديقك بنجاح!") }
+        }
+    }
+
+    fun respondMiniGameInvite(invite: GameInviteDto, accept: Boolean) {
+        val me = _state.value.user ?: return
+        launchSafe {
+            firebase.respondMiniGameInvite(invite.id, accept)
+            _incomingGameInvite.value = null
+            if (accept && invite.roomCode.isNotBlank()) {
+                val room = firebase.joinMiniGameRoomByCode(invite.roomCode, invite.gameType, me)
+                gameSessions.saveEngineState(invite.gameType, "ONLINE", room.stateJson, room.id)
+                attachMiniGameRoomListeners(room)
+                val route = when (invite.gameType.uppercase()) {
+                    "DOMINO" -> "domino"
+                    "LUDO" -> "ludo"
+                    "BILLIARDS" -> "billiards"
+                    else -> "home"
+                }
+                _state.update { it.copy(navigationTrigger = route) }
+            }
+        }
+    }
+
+    fun pingMiniGameRoomHeartbeat(roomId: String) {
+        viewModelScope.launch { firebase.pingMiniGameRoomHeartbeat(roomId) }
+    }
+
     private fun attachMiniGameRoomListeners(room: GameRoomDto) {
         gameRoomListener?.remove()
         gameChatListener?.remove()
         _state.update { it.copy(activeGameRoom = room, miniGameMessages = emptyList()) }
         gameRoomListener = firebase.observeMiniGameRoom(room.id) { fresh ->
+            if (fresh != null) {
+                gameSessions.saveEngineState(fresh.gameType, "ONLINE", fresh.stateJson, fresh.id)
+            }
             _state.update { it.copy(activeGameRoom = fresh) }
         }
         gameChatListener = firebase.observeMiniGameChat(room.id) { msgs ->
             _state.update { it.copy(miniGameMessages = msgs) }
         }
+        pingMiniGameRoomHeartbeat(room.id)
     }
 
     fun pushOnlineMiniGameState(roomId: String, stateJson: String, status: String? = null, winnerId: String? = null) {
+        val curType = _state.value.activeGameRoom?.gameType
+        if (curType != null) {
+            gameSessions.saveEngineState(curType, "ONLINE", stateJson, roomId)
+        }
         viewModelScope.launch {
             runCatching { firebase.updateMiniGameRoomState(roomId, stateJson, status, winnerId) }
         }
@@ -2229,7 +2301,9 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    fun leaveOnlineMiniGameRoom() {
+    fun leaveOnlineMiniGameRoom(clearSavedGameType: String? = null) {
+        val gt = clearSavedGameType ?: _state.value.activeGameRoom?.gameType
+        if (gt != null) gameSessions.clearEngineState(gt)
         gameRoomListener?.remove()
         gameRoomListener = null
         gameChatListener?.remove()
@@ -2277,10 +2351,12 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         matchListener?.remove()
         listenSessionListener?.remove()
         incomingListenListener?.remove()
+        incomingGameInviteListener?.remove()
         gameRoomListener?.remove()
         gameChatListener?.remove()
         voice.leaveVoiceChannel()
         sounds.release()
+        gameAudio.release()
         dialectVoice.release()
     }
 }

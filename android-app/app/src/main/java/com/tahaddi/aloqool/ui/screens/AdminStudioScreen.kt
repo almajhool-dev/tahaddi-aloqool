@@ -768,7 +768,7 @@ fun AdminStudioScreen(
                             Text("مراقبة الأداء والجودة (الذاكرة والسرعة)", fontWeight = FontWeight.Bold, fontSize = 13.sp, color = RoyalBlue)
                             Spacer(Modifier.height(4.dp))
                             Text(
-                                "الإقلاع: ${perf.startupMs}ms • استجابة الأزرار: ${perf.avgActionLatencyMs}ms • الذاكرة: ${perf.usedHeapMb}/${perf.maxHeapMb} MB • الشبكة: ${perf.networkType} • أخطاء: ${perf.errorCount}",
+                                "الإقلاع: ${perf.startupMs}ms • استجابة الأزرار: ${perf.avgActionLatencyMs}ms • الذاكرة: ${perf.usedHeapMb}/${perf.maxHeapMb} MB • الشبكة: ${perf.networkType} • قراءات السحابة: ${perf.firestoreReadCount} • الكاش: ${perf.cacheHitCount} • أخطاء: ${perf.errorCount}",
                                 fontSize = 11.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )

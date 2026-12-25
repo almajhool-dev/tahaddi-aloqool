@@ -39,8 +39,8 @@ android {
         applicationId = "com.tahaddi.aloqool"
         minSdk = 23
         targetSdk = 35
-        versionCode = 19
-        versionName = "9.0.0"
+        versionCode = 20
+        versionName = "10.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -102,6 +102,12 @@ android {
     packaging {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
+            excludes += "/META-INF/DEPENDENCIES"
+            excludes += "/META-INF/NOTICE*"
+            excludes += "/META-INF/LICENSE*"
+            excludes += "/META-INF/INDEX.LIST"
+            // Strip unused BouncyCastle Post-Quantum Cryptography tables pulled transitively by pdfbox (~4.3 MB!)
+            excludes += "org/bouncycastle/pqc/**"
         }
     }
 }
@@ -132,12 +138,9 @@ dependencies {
     implementation("com.google.firebase:firebase-firestore")
     implementation("com.google.firebase:firebase-messaging")
 
-    // Networking & JSON
+    // Networking & JSON (unused legacy socket.io-client removed in v10.0.0)
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
     implementation("com.google.code.gson:gson:2.11.0")
-    implementation("io.socket:socket.io-client:2.1.2") {
-        exclude(group = "org.json", module = "json")
-    }
 
     // Real-time Voice Chat (Native WebRTC)
     implementation("io.getstream:stream-webrtc-android:1.3.8")

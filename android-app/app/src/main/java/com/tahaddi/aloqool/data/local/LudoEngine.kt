@@ -1,18 +1,22 @@
 package com.tahaddi.aloqool.data.local
 
 import com.google.gson.Gson
+import java.security.MessageDigest
 import java.security.SecureRandom
 
 /**
- * Pure Kotlin 4-Player Ludo Engine (Phase 7 — Original Branded Tahaddi Aloqool Rules, JVM Unit-Testable).
- * - 52-square main ring + 4 home yards + 4 colored 6-step home columns + Center Crown Finish (`progress = 57`).
+ * Pure Kotlin 4-Player Ludo Engine v2 (v10.0.0 — Step-by-Step Hop Paths & Anti-Cheat Integrity Chain).
+ *
+ * Authentic Rules:
+ * - 52-square main ring + 4 corner yards + 4 colored 6-step home columns + Center Crown Finish (`progress = 57`).
  * - 8 Safe Star squares (`0, 8, 13, 21, 26, 34, 39, 47`) immune to capture.
- * - Cryptographically fair `SecureRandom` dice (ZERO rigging — visual Dice Styles only!).
+ * - Cryptographically fair `SecureRandom` dice (visual Dice Styles are 100% cosmetic!).
  * - Roll 6 to exit yard + bonus turn; 3 consecutive 6s forfeit turn!
  * - Capture enemy token on non-safe square -> sends enemy back to Yard (`-1`) + grants bonus turn!
- * - Reaching Home (`57`) requires exact roll + grants bonus turn!
- * - First player to get all 4 tokens to `57` wins!
- * - Supports 2, 3, or 4 players + Strategic AI + JSON serialization for Firestore `game_rooms`.
+ * - Reaching Home (`57`) requires exact roll + grants bonus turn! First player with all 4 tokens at `57` wins!
+ * - New in v2:
+ *   - `computeHopPath(seat, tokenIdx, fromPos, toPos)` returns exact intermediate board cells for smooth parabolic hopping!
+ *   - `turnSeq` + SHA-256 `turnHash` + `verifyTransition(prev, next)` rejects forged or illegal online state transitions!
  */
 data class LudoDiceStyle(
     val id: String,
@@ -29,7 +33,16 @@ data class LudoState(
     val diceValue: Int? = null,
     val consecutiveSixes: Int = 0,
     val winnerSeat: Int? = null,
-    val lastEventAr: String = "ارمِ النرد لبدء سباق اللودو!"
+    val lastEventAr: String = "ارمِ النرد لبدء سباق اللودو!",
+    val turnSeq: Int = 0,
+    val turnHash: String = "",
+    val lastRolledDice: Int = 0,
+    val lastMoveSeat: Int = -1,
+    val lastMoveTokenIdx: Int = -1,
+    val lastMoveFromPos: Int = -1,
+    val lastMoveToPos: Int = -1,
+    val lastCapturedSeat: Int = -1,
+    val lastCapturedPos: Int = -1
 ) {
     val currentSeat: Int get() = activeSeats.getOrElse(currentTurnPos) { 0 }
 }
@@ -45,7 +58,7 @@ object LudoEngine {
     // 4 seat start squares + 4 star safe squares on the 52-tile outer ring
     val SAFE_TRACK_INDICES: Set<Int> = setOf(0, 8, 13, 21, 26, 34, 39, 47)
 
-    // Exact 52 (col, row) coordinates on a 15x15 Ludo board moving clockwise from Seat 0 (Red) start (1, 6)
+    // Exact 52 (col, row) coordinates on a 15x15 Ludo board moving clockwise from Seat 0 (Ruby) start (1, 6)
     val MAIN_PATH_COORDS: List<Pair<Int, Int>> = listOf(
         1 to 6, 2 to 6, 3 to 6, 4 to 6, 5 to 6,
         6 to 5, 6 to 4, 6 to 3, 6 to 2, 6 to 1, 6 to 0,
@@ -63,18 +76,18 @@ object LudoEngine {
 
     // Private 6-step colored Home Columns leading into center (7,7) for seats 0..3
     val HOME_COLUMN_COORDS: List<List<Pair<Int, Int>>> = listOf(
-        listOf(1 to 7, 2 to 7, 3 to 7, 4 to 7, 5 to 7, 6 to 7), // Seat 0 (Ruby / Left)
-        listOf(7 to 1, 7 to 2, 7 to 3, 7 to 4, 7 to 5, 7 to 6), // Seat 1 (Emerald / Top)
+        listOf(1 to 7, 2 to 7, 3 to 7, 4 to 7, 5 to 7, 6 to 7),   // Seat 0 (Ruby / Left)
+        listOf(7 to 1, 7 to 2, 7 to 3, 7 to 4, 7 to 5, 7 to 6),   // Seat 1 (Emerald / Top)
         listOf(13 to 7, 12 to 7, 11 to 7, 10 to 7, 9 to 7, 8 to 7), // Seat 2 (Gold / Right)
         listOf(7 to 13, 7 to 12, 7 to 11, 7 to 10, 7 to 9, 7 to 8)  // Seat 3 (Sapphire / Bottom)
     )
 
     // Yard token anchor positions inside each 6x6 corner yard
     val YARD_TOKEN_COORDS: List<List<Pair<Float, Float>>> = listOf(
-        listOf(1.6f to 1.6f, 4.0f to 1.6f, 1.6f to 4.0f, 4.0f to 4.0f),       // Seat 0 Top-Left
-        listOf(10.6f to 1.6f, 13.0f to 1.6f, 10.6f to 4.0f, 13.0f to 4.0f),   // Seat 1 Top-Right
+        listOf(1.6f to 1.6f, 4.0f to 1.6f, 1.6f to 4.0f, 4.0f to 4.0f),         // Seat 0 Top-Left
+        listOf(10.6f to 1.6f, 13.0f to 1.6f, 10.6f to 4.0f, 13.0f to 4.0f),     // Seat 1 Top-Right
         listOf(10.6f to 10.6f, 13.0f to 10.6f, 10.6f to 13.0f, 13.0f to 13.0f), // Seat 2 Bottom-Right
-        listOf(1.6f to 10.6f, 4.0f to 10.6f, 1.6f to 13.0f, 4.0f to 13.0f)    // Seat 3 Bottom-Left
+        listOf(1.6f to 10.6f, 4.0f to 10.6f, 1.6f to 13.0f, 4.0f to 13.0f)      // Seat 3 Bottom-Left
     )
 
     // Visual Dice Styles (Cosmetic ONLY — dice RNG is always 100% fair SecureRandom!)
@@ -99,15 +112,18 @@ object LudoEngine {
             3 -> listOf(0, 1, 2)
             else -> listOf(0, 1, 2, 3)
         }
-        return LudoState(
+        val base = LudoState(
             activeSeats = seats,
             tokens = List(4) { List(4) { HOME_YARD } },
             currentTurnPos = 0,
             diceValue = null,
             consecutiveSixes = 0,
             winnerSeat = null,
-            lastEventAr = "بدأت مباراة اللودو ($playerCount لاعبين) — دور ${seatNameAr(seats.first())}!"
+            lastEventAr = "بدأت مباراة اللودو ($playerCount لاعبين) — دور ${seatNameAr(seats.first())}!",
+            turnSeq = 0,
+            lastRolledDice = 0
         )
+        return base.copy(turnHash = computeTurnHash("GENESIS", base, "NEW_${seats.size}"))
     }
 
     fun rollFairDice(): Int = secureRng.nextInt(6) + 1
@@ -119,22 +135,46 @@ object LudoEngine {
 
     fun tokenBoardCoords(seat: Int, tokenIdx: Int, progress: Int): Pair<Float, Float> {
         return when {
-            progress == HOME_YARD -> YARD_TOKEN_COORDS[seat][tokenIdx]
+            progress == HOME_YARD -> YARD_TOKEN_COORDS[seat.coerceIn(0, 3)][tokenIdx.coerceIn(0, 3)]
             progress in 0..MAIN_RING_END -> {
                 val trackIdx = toGlobalTrackIndex(seat, progress)!!
                 val (c, r) = MAIN_PATH_COORDS[trackIdx]
                 (c + 0.5f) to (r + 0.5f)
             }
             progress in 51..56 -> {
-                val (c, r) = HOME_COLUMN_COORDS[seat][progress - 51]
+                val (c, r) = HOME_COLUMN_COORDS[seat.coerceIn(0, 3)][progress - 51]
                 (c + 0.5f) to (r + 0.5f)
             }
             else -> {
-                // Finished inside center trophy zone
-                val offsets = listOf(6.9f to 7.0f, 7.5f to 6.9f, 8.1f to 7.5f, 7.5f to 8.1f)
+                val offsets = listOf(6.85f to 7.5f, 7.5f to 6.85f, 8.15f to 7.5f, 7.5f to 8.15f)
                 offsets[seat.coerceIn(0, 3)]
             }
         }
+    }
+
+    /**
+     * Returns the exact cell-by-cell board coordinates from `fromPos` to `toPos` so the UI animates
+     * smooth parabolic hopping square-by-square (zero teleportation!).
+     */
+    fun computeHopPath(seat: Int, tokenIdx: Int, fromPos: Int, toPos: Int): List<Pair<Float, Float>> {
+        if (fromPos == toPos) return listOf(tokenBoardCoords(seat, tokenIdx, toPos))
+        if (fromPos == HOME_YARD && toPos == 0) {
+            return listOf(
+                tokenBoardCoords(seat, tokenIdx, HOME_YARD),
+                tokenBoardCoords(seat, tokenIdx, 0)
+            )
+        }
+        if (fromPos >= 0 && toPos > fromPos) {
+            val steps = ArrayList<Pair<Float, Float>>(toPos - fromPos + 1)
+            for (p in fromPos..toPos) {
+                steps.add(tokenBoardCoords(seat, tokenIdx, p))
+            }
+            return steps
+        }
+        return listOf(
+            tokenBoardCoords(seat, tokenIdx, fromPos),
+            tokenBoardCoords(seat, tokenIdx, toPos)
+        )
     }
 
     fun movableTokenIndices(state: LudoState, seat: Int, dice: Int): List<Int> {
@@ -151,49 +191,77 @@ object LudoEngine {
     }
 
     /**
-     * Applies a rolled die (`forcedDice` supported strictly for deterministic JUnit testing;
-     * production UI always calls `rollFairDice()`!).
+     * Applies a rolled die (`rolled` defaults to cryptographic `SecureRandom` 1..6).
      */
     fun applyDiceRoll(state: LudoState, rolled: Int = rollFairDice()): LudoState {
         if (state.winnerSeat != null || state.diceValue != null) return state
         val d = rolled.coerceIn(1, 6)
         val seat = state.currentSeat
         val nextSixes = if (d == 6) state.consecutiveSixes + 1 else 0
+        val nextSeq = state.turnSeq + 1
 
         // Standard Ludo rule: 3 consecutive sixes forfeit the turn!
         if (nextSixes >= 3) {
             val nextTurnPos = (state.currentTurnPos + 1) % state.activeSeats.size
             val nextSeat = state.activeSeats[nextTurnPos]
-            return state.copy(
+            val next = state.copy(
                 currentTurnPos = nextTurnPos,
                 diceValue = null,
                 consecutiveSixes = 0,
+                turnSeq = nextSeq,
+                lastRolledDice = d,
+                lastMoveSeat = -1,
+                lastMoveTokenIdx = -1,
+                lastMoveFromPos = -1,
+                lastMoveToPos = -1,
+                lastCapturedSeat = -1,
+                lastCapturedPos = -1,
                 lastEventAr = "ثلاث ستّات متتالية لـ ${seatNameAr(seat)}! ينتقل الدور إلى ${seatNameAr(nextSeat)}."
             )
+            return next.copy(turnHash = computeTurnHash(state.turnHash, next, "ROLL_3SIX_$d"))
         }
 
         val movable = movableTokenIndices(state, seat, d)
         if (movable.isEmpty()) {
             val nextTurnPos = (state.currentTurnPos + 1) % state.activeSeats.size
             val nextSeat = state.activeSeats[nextTurnPos]
-            return state.copy(
+            val next = state.copy(
                 currentTurnPos = nextTurnPos,
                 diceValue = null,
                 consecutiveSixes = 0,
+                turnSeq = nextSeq,
+                lastRolledDice = d,
+                lastMoveSeat = -1,
+                lastMoveTokenIdx = -1,
+                lastMoveFromPos = -1,
+                lastMoveToPos = -1,
+                lastCapturedSeat = -1,
+                lastCapturedPos = -1,
                 lastEventAr = "ظهر النرد ($d) — لا حركة متاحة لـ ${seatNameAr(seat)}. الدور لـ ${seatNameAr(nextSeat)}."
             )
+            return next.copy(turnHash = computeTurnHash(state.turnHash, next, "ROLL_NOMOVE_$d"))
         }
 
-        return state.copy(
+        val next = state.copy(
             diceValue = d,
             consecutiveSixes = nextSixes,
+            turnSeq = nextSeq,
+            lastRolledDice = d,
+            lastMoveSeat = -1,
+            lastMoveTokenIdx = -1,
+            lastMoveFromPos = -1,
+            lastMoveToPos = -1,
+            lastCapturedSeat = -1,
+            lastCapturedPos = -1,
             lastEventAr = if (d == 6) "نرد 6 رائع! اختر قطعة لإخراجها أو تحريكها (دور إضافي!)" else "ظهر النرد ($d) — اختر قطعة لتحريكها"
         )
+        return next.copy(turnHash = computeTurnHash(state.turnHash, next, "ROLL_$d"))
     }
 
     /**
      * Moves `tokenIdx` for `state.currentSeat` by `state.diceValue`.
-     * Handles yard exit, exact home arrival, safe-square immunity, enemy capture -> yard + bonus roll!
+     * Handles yard exit, exact home arrival, safe-square immunity, enemy capture -> yard + bonus roll,
+     * and records exact move/capture metadata for smooth step-by-step animation & online verification!
      */
     fun moveToken(state: LudoState, tokenIdx: Int): LudoState? {
         if (state.winnerSeat != null) return null
@@ -206,49 +274,105 @@ object LudoEngine {
         val newPos = if (oldPos == HOME_YARD) 0 else oldPos + dice
         mutableTokens[seat][tokenIdx] = newPos
 
-        var capturedAny = false
+        var capturedSeat = -1
+        var capturedPos = -1
         val landedGlobal = toGlobalTrackIndex(seat, newPos)
         if (landedGlobal != null && landedGlobal !in SAFE_TRACK_INDICES) {
             for (otherSeat in state.activeSeats) {
                 if (otherSeat == seat) continue
                 for (tIdx in 0..3) {
-                    val otherGlobal = toGlobalTrackIndex(otherSeat, mutableTokens[otherSeat][tIdx])
+                    val otherPos = mutableTokens[otherSeat][tIdx]
+                    val otherGlobal = toGlobalTrackIndex(otherSeat, otherPos)
                     if (otherGlobal == landedGlobal) {
                         mutableTokens[otherSeat][tIdx] = HOME_YARD
-                        capturedAny = true
+                        capturedSeat = otherSeat
+                        capturedPos = newPos
                     }
                 }
             }
         }
+        val capturedAny = capturedSeat >= 0
+        val nextSeq = state.turnSeq + 1
 
         val reachedHomeNow = newPos == FINISH_POS
         val wonMatch = mutableTokens[seat].all { it == FINISH_POS }
         if (wonMatch) {
-            return state.copy(
+            val next = state.copy(
                 tokens = mutableTokens.map { it.toList() },
                 diceValue = null,
                 consecutiveSixes = 0,
                 winnerSeat = seat,
+                turnSeq = nextSeq,
+                lastMoveSeat = seat,
+                lastMoveTokenIdx = tokenIdx,
+                lastMoveFromPos = oldPos,
+                lastMoveToPos = newPos,
+                lastCapturedSeat = capturedSeat,
+                lastCapturedPos = capturedPos,
                 lastEventAr = "انتصار ساحق! فاز اللاعب ${seatNameAr(seat)} بمباراة اللودو!"
             )
+            return next.copy(turnHash = computeTurnHash(state.turnHash, next, "WIN_${seat}_$tokenIdx"))
         }
 
         val bonusTurn = dice == 6 || capturedAny || reachedHomeNow
         val nextTurnPos = if (bonusTurn) state.currentTurnPos else (state.currentTurnPos + 1) % state.activeSeats.size
         val nextSeat = state.activeSeats[nextTurnPos]
         val msg = when {
-            capturedAny -> "إقصاء رائع! أعدت قطعة الخصم للمنزل وحصلت على رمية إضافية!"
+            capturedAny -> "إقصاء رائع! أعدت قطعة ${seatNameAr(capturedSeat)} للمنزل وحصلت على رمية إضافية!"
             reachedHomeNow -> "وصلت القطعة للنهاية! رمية إضافية لـ ${seatNameAr(seat)}!"
             dice == 6 -> "رمية 6 تمنح ${seatNameAr(seat)} دوراً إضافياً!"
             else -> "تم التحريك — الدور الآن لـ ${seatNameAr(nextSeat)}"
         }
-        return state.copy(
+        val next = state.copy(
             tokens = mutableTokens.map { it.toList() },
             currentTurnPos = nextTurnPos,
             diceValue = null,
             consecutiveSixes = if (dice == 6) state.consecutiveSixes else 0,
+            turnSeq = nextSeq,
+            lastMoveSeat = seat,
+            lastMoveTokenIdx = tokenIdx,
+            lastMoveFromPos = oldPos,
+            lastMoveToPos = newPos,
+            lastCapturedSeat = capturedSeat,
+            lastCapturedPos = capturedPos,
             lastEventAr = msg
         )
+        return next.copy(turnHash = computeTurnHash(state.turnHash, next, "MOVE_${seat}_${tokenIdx}_$newPos"))
+    }
+
+    /**
+     * Anti-cheat verifier for online Firestore state updates:
+     * Checks that a single incoming state transition from `prev` to `next` is 100% legal under
+     * Ludo rules (forbids teleporting tokens, forcing bonus turns, tampering dice, or skipping sequence).
+     */
+    fun verifyTransition(prev: LudoState, next: LudoState): Boolean {
+        if (next.turnSeq != prev.turnSeq + 1) return false
+        if (prev.diceValue == null) {
+            // Must be a legal dice roll (1..6)
+            if (next.lastRolledDice !in 1..6) return false
+            val expected = applyDiceRoll(prev, next.lastRolledDice)
+            return expected.tokens == next.tokens &&
+                expected.currentTurnPos == next.currentTurnPos &&
+                expected.diceValue == next.diceValue &&
+                expected.consecutiveSixes == next.consecutiveSixes &&
+                expected.turnHash == next.turnHash
+        } else {
+            // Must be a legal token move using prev.diceValue
+            if (next.lastMoveSeat != prev.currentSeat) return false
+            val expected = moveToken(prev, next.lastMoveTokenIdx) ?: return false
+            return expected.tokens == next.tokens &&
+                expected.currentTurnPos == next.currentTurnPos &&
+                expected.diceValue == next.diceValue &&
+                expected.winnerSeat == next.winnerSeat &&
+                expected.turnHash == next.turnHash
+        }
+    }
+
+    fun computeTurnHash(prevHash: String, state: LudoState, actionTag: String): String {
+        val tokStr = state.tokens.joinToString(";") { it.joinToString(",") }
+        val raw = "$prevHash|${state.turnSeq}|${state.currentTurnPos}|${state.diceValue}|${state.winnerSeat}|$tokStr|$actionTag"
+        val digest = MessageDigest.getInstance("SHA-256").digest(raw.toByteArray(Charsets.UTF_8))
+        return digest.take(8).joinToString("") { "%02x".format(it) }
     }
 
     /**

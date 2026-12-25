@@ -943,4 +943,341 @@ class CorePlatformUnitTests {
         assertTrue(sup.buildWhatsAppUrl("FEATURE").startsWith("https://wa.me/966598052773?text="))
         assertTrue(sup.buildWhatsAppUrl("NOTE").startsWith("https://wa.me/966598052773?text="))
     }
+
+    // =========================================================================
+    // v10.0.0 MANDATORY ENGINE & STRESS VERIFICATION SUITE
+    // =========================================================================
+
+    @Test
+    fun dominoV2DynamicSerpentineLayout28TilesAllScreenSizesTest() {
+        // Build a valid full 28-tile chain containing doubles and singles
+        val all28 = com.tahaddi.aloqool.data.local.DominoEngine.fullDoubleSixSet()
+        val viewports = listOf(
+            "Small Phone Portrait" to (320f to 568f),
+            "Standard Phone Portrait" to (412f to 915f),
+            "Landscape Phone" to (800f to 360f),
+            "Tablet" to (1024f to 768f)
+        )
+
+        for ((label, dims) in viewports) {
+            val (vpW, vpH) = dims
+            val result = com.tahaddi.aloqool.data.local.DynamicDominoBoardLayout.layout(
+                board = all28,
+                leftEnd = all28.first().left,
+                rightEnd = all28.last().right,
+                viewportWidth = vpW,
+                viewportHeight = vpH,
+                padding = 16f,
+                includeDropTargets = true
+            )
+            assertEquals("$label must place all 28 tiles", 28, result.placements.size)
+            assertFalse(
+                "$label had overlapping domino tiles in 28-tile serpentine layout!",
+                com.tahaddi.aloqool.data.local.DynamicDominoBoardLayout.hasAnyOverlap(result.placements)
+            )
+            val cam = result.camera
+            // Verify EVERY single placed tile projects cleanly inside [0..vpW] x [0..vpH] with zero clipping!
+            for (p in result.placements) {
+                val (sx1, sy1) = com.tahaddi.aloqool.data.local.DynamicDominoBoardLayout.worldToScreen(p.left, p.top, cam, vpW, vpH)
+                val (sx2, sy2) = com.tahaddi.aloqool.data.local.DynamicDominoBoardLayout.worldToScreen(p.right, p.bottom, cam, vpW, vpH)
+                assertTrue("$label tile #${p.boardIndex} left ($sx1) clipped < 0", sx1 >= -1f)
+                assertTrue("$label tile #${p.boardIndex} right ($sx2) clipped > $vpW", sx2 <= vpW + 1f)
+                assertTrue("$label tile #${p.boardIndex} top ($sy1) clipped < 0", sy1 >= -1f)
+                assertTrue("$label tile #${p.boardIndex} bottom ($sy2) clipped > $vpH", sy2 <= vpH + 1f)
+            }
+            // Verify worldToScreen <-> screenToWorld exact roundtrip
+            val (sx, sy) = com.tahaddi.aloqool.data.local.DynamicDominoBoardLayout.worldToScreen(123.5f, 88.25f, cam, vpW, vpH, 1.3f, 12f, -8f)
+            val (wx, wy) = com.tahaddi.aloqool.data.local.DynamicDominoBoardLayout.screenToWorld(sx, sy, cam, vpW, vpH, 1.3f, 12f, -8f)
+            assertEquals(123.5f, wx, 0.05f)
+            assertEquals(88.25f, wy, 0.05f)
+        }
+    }
+
+    @Test
+    fun dominoV2FourPlayerPartnersAndBlockRuleFullMatchTest() {
+        val eng = com.tahaddi.aloqool.data.local.DominoEngine
+        // 4P Block mode deals all 28 tiles (7 each, 0 boneyard)
+        val block4 = eng.newMatch(targetScore = 60, seed = 77L, playerCount = 4, partnersMode = true, gameRule = "BLOCK")
+        assertEquals(4, block4.hands.size)
+        assertTrue(block4.hands.all { it.size == 7 })
+        assertTrue("4P Block must have 0 boneyard tiles", block4.boneyard.isEmpty())
+        assertTrue(block4.partnersMode)
+        assertTrue(block4.turnHash.isNotBlank())
+
+        // 4P Draw mode deals 6 tiles each + 4 boneyard
+        val draw4 = eng.newMatch(targetScore = 60, seed = 88L, playerCount = 4, partnersMode = false, gameRule = "DRAW")
+        assertTrue(draw4.hands.all { it.size == 6 })
+        assertEquals(4, draw4.boneyard.size)
+
+        // Simulate complete 4P 2v2 Partners Block match to 60 points
+        var st = block4
+        var steps = 0
+        while (st.matchWinner == null && steps < 600) {
+            if (st.roundWinner != null) {
+                // Verify partners share identical team scores!
+                assertEquals("Partners 0 & 2 must share team score", st.scores[0], st.scores[2])
+                assertEquals("Partners 1 & 3 must share team score", st.scores[1], st.scores[3])
+                st = eng.dealRound(
+                    scores = st.scores,
+                    roundNumber = st.roundNumber + 1,
+                    targetScore = st.targetScore,
+                    rng = kotlin.random.Random(200L + steps),
+                    playerCount = 4,
+                    partnersMode = true,
+                    gameRule = "BLOCK"
+                )
+            } else {
+                val prevSeq = st.turnSeq
+                st = eng.takeAiStep(st, st.currentPlayer)
+                assertTrue("turnSeq must increase on every Domino step", st.turnSeq > prevSeq)
+            }
+            steps++
+        }
+        assertNotNull("4P Partners Domino match must crown a winning team", st.matchWinner)
+        assertEquals(st.scores[0], st.scores[2])
+        assertEquals(st.scores[1], st.scores[3])
+
+        // JSON serialization round-trip preserves all v10 fields
+        val rt = eng.fromJson(eng.toJson(st))!!
+        assertEquals(4, rt.playerCount)
+        assertTrue(rt.partnersMode)
+        assertEquals("BLOCK", rt.gameRule)
+        assertEquals(st.turnHash, rt.turnHash)
+    }
+
+    @Test
+    fun ludoV2HopPathContinuityAndAntiCheatVerificationTest() {
+        val eng = com.tahaddi.aloqool.data.local.LudoEngine
+        // 1. Hop path continuity from Yard (-1 -> 0) and on ring (5 -> 11)
+        val exitPath = eng.computeHopPath(seat = 0, tokenIdx = 0, fromPos = -1, toPos = 0)
+        assertEquals(2, exitPath.size)
+        val ringPath = eng.computeHopPath(seat = 0, tokenIdx = 0, fromPos = 5, toPos = 11)
+        assertEquals("Moving 6 cells (5..11) must produce 7 step coordinates", 7, ringPath.size)
+
+        // 2. Legitimate sequence passes verifyTransition()
+        val s0 = eng.newGame(2)
+        val s1 = eng.applyDiceRoll(s0, 6)
+        assertTrue("Legitimate dice roll 6 must verify", eng.verifyTransition(s0, s1))
+        val s2 = eng.moveToken(s1, 0)!!
+        assertTrue("Legitimate yard exit move must verify", eng.verifyTransition(s1, s2))
+        assertEquals(0, s2.lastMoveSeat)
+        assertEquals(0, s2.lastMoveTokenIdx)
+        assertEquals(-1, s2.lastMoveFromPos)
+        assertEquals(0, s2.lastMoveToPos)
+
+        // 3. Tampered / forged transitions MUST be rejected by verifyTransition()!
+        val forgedTeleport = s2.copy(tokens = listOf(listOf(40, -1, -1, -1), s2.tokens[1], s2.tokens[2], s2.tokens[3]))
+        assertFalse("Teleporting a token must fail anti-cheat verification!", eng.verifyTransition(s1, forgedTeleport))
+
+        val forgedHash = s2.copy(turnHash = "deadbeef00000000")
+        assertFalse("Tampered SHA-256 turnHash must fail anti-cheat verification!", eng.verifyTransition(s1, forgedHash))
+
+        val forgedSeq = s2.copy(turnSeq = s2.turnSeq + 5)
+        assertFalse("Skipped turnSeq must fail anti-cheat verification!", eng.verifyTransition(s1, forgedSeq))
+
+        val forgedDice = s1.copy(lastRolledDice = 7, diceValue = 7)
+        assertFalse("Out-of-range dice value 7 must fail anti-cheat verification!", eng.verifyTransition(s0, forgedDice))
+    }
+
+    @Test
+    fun billiardsV2SpinEnglishBallInHandAndLiveShotReplayDeterminismTest() {
+        val eng = com.tahaddi.aloqool.data.local.BilliardsPhysicsEngine
+
+        // 1. Topspin (Follow) vs Backspin (Draw) produces distinct real physics cue-ball travel!
+        val setup = com.tahaddi.aloqool.data.local.BilliardsState(
+            balls = listOf(
+                com.tahaddi.aloqool.data.local.PoolBall(0, 0.5f, 1.25f),
+                com.tahaddi.aloqool.data.local.PoolBall(1, 0.5f, 0.90f)
+            )
+        )
+        var followSim = eng.shootCueBall(setup, (-kotlin.math.PI / 2.0).toFloat(), 0.72f, spinX = 0f, spinY = +0.95f)
+        var drawSim = eng.shootCueBall(setup, (-kotlin.math.PI / 2.0).toFloat(), 0.72f, spinX = 0f, spinY = -0.95f)
+        repeat(90) {
+            if (followSim.isMoving) followSim = eng.stepFrame(followSim).state
+            if (drawSim.isMoving) drawSim = eng.stepFrame(drawSim).state
+        }
+        val followCueY = followSim.balls.first { it.isCue }.y
+        val drawCueY = drawSim.balls.first { it.isCue }.y
+        assertTrue(
+            "Topspin cue ball ($followCueY) must follow significantly further up table than Backspin draw ($drawCueY)!",
+            followCueY < drawCueY - 0.12f
+        )
+
+        // 2. Side English bends rail cushion bounce in opposite horizontal directions!
+        val railSetup = com.tahaddi.aloqool.data.local.BilliardsState(
+            balls = listOf(com.tahaddi.aloqool.data.local.PoolBall(0, 0.5f, 0.35f))
+        )
+        var rightEng = eng.shootCueBall(railSetup, (-kotlin.math.PI / 2.0).toFloat(), 0.55f, spinX = +0.9f, spinY = 0f)
+        var leftEng = eng.shootCueBall(railSetup, (-kotlin.math.PI / 2.0).toFloat(), 0.55f, spinX = -0.9f, spinY = 0f)
+        repeat(60) {
+            if (rightEng.isMoving) rightEng = eng.stepFrame(rightEng).state
+            if (leftEng.isMoving) leftEng = eng.stepFrame(leftEng).state
+        }
+        assertTrue(
+            "Right vs Left Side English must diverge horizontally after cushion rebound!",
+            rightEng.balls.first().x > leftEng.balls.first().x + 0.08f
+        )
+
+        // 3. Ball-in-Hand after scratch validates overlaps & boundaries strictly!
+        val scratched = eng.resolveShotEnd(
+            com.tahaddi.aloqool.data.local.BilliardsState(
+                balls = listOf(
+                    com.tahaddi.aloqool.data.local.PoolBall(0, 0.02f, 0.02f, pocketed = true),
+                    com.tahaddi.aloqool.data.local.PoolBall(8, 0.5f, 0.5f)
+                ),
+                currentPlayer = 0,
+                pocketedThisShot = listOf(0)
+            )
+        )
+        assertTrue("Scratch must grant Ball-in-Hand to opponent", scratched.ballInHand)
+        assertNull("Placing cue ball directly on top of 8-ball must be rejected!", eng.placeCueBall(scratched, 0.5f, 0.5f))
+        val placed = eng.placeCueBall(scratched, 0.35f, 1.35f)
+        assertNotNull("Placing cue ball in legal open felt spot must succeed", placed)
+        assertEquals(0.35f, placed!!.balls.first { it.isCue }.x, 0.001f)
+
+        // 4. Deterministic Live 60FPS Online Shot Replay: Device A & Device B compute identical final state!
+        val rack = eng.newRack()
+        var deviceA = eng.shootCueBall(rack, (-kotlin.math.PI / 2.0).toFloat() + 0.03f, 0.85f, spinX = 0.2f, spinY = 0.4f)
+        val wireJson = eng.toJson(deviceA)
+        var deviceB = eng.fromJson(wireJson)!!
+        assertNotNull(deviceB.lastShot)
+        repeat(360) {
+            if (deviceA.isMoving) deviceA = eng.stepFrame(deviceA).state
+            if (deviceB.isMoving) deviceB = eng.stepFrame(deviceB).state
+        }
+        assertEquals(deviceA.currentPlayer, deviceB.currentPlayer)
+        assertEquals(deviceA.winner, deviceB.winner)
+        for (i in deviceA.balls.indices) {
+            assertEquals(deviceA.balls[i].x, deviceB.balls[i].x, 0.0001f)
+            assertEquals(deviceA.balls[i].y, deviceB.balls[i].y, 0.0001f)
+            assertEquals(deviceA.balls[i].pocketed, deviceB.balls[i].pocketed)
+        }
+    }
+
+    @Test
+    fun quizV2Paginated1000QuestionsPerCategoryStressTestWithRestartPersistence() {
+        val targetCategories = listOf(
+            "football",
+            "religious_islamic",
+            "philosophy_deep",
+            "psychology",
+            "science",
+            "history",
+            "general_culture"
+        )
+        val batchSize = 50
+        val totalBatchesPerCategory = 22 // 1,100 unique questions per category (>> 100 cap!)
+
+        // Build a synthetic paginated batch source that ALSO injects deliberate foreign-category poison records
+        // into every single batch to prove Strict Category Isolation rejects 100% of leaks!
+        val multiBatchSource = object : com.tahaddi.aloqool.data.local.QuestionBatchSource {
+            override fun loadBatch(categoryId: String, batchIndex: Int): List<com.tahaddi.aloqool.data.local.LocalQuestion> {
+                if (batchIndex >= totalBatchesPerCategory) return emptyList()
+                val tiers = listOf("easy", "medium", "hard")
+                val list = mutableListOf<com.tahaddi.aloqool.data.local.LocalQuestion>()
+                for (i in 0 until batchSize) {
+                    val globalNum = batchIndex * batchSize + i
+                    val diff = tiers[i % tiers.size]
+                    // Highly distinct Arabic + unique alpha-numeric topic tags so semantic similarity never collides
+                    val uniqueToken = "مرجع_${categoryId}_دفعة${batchIndex}_بند${globalNum}_رمز${(globalNum * 7919) % 99991}"
+                    list.add(
+                        com.tahaddi.aloqool.data.local.LocalQuestion(
+                            id = "${categoryId}_b${batchIndex}_q$globalNum",
+                            categoryId = categoryId,
+                            difficulty = diff,
+                            questionType = "objective",
+                            textAr = "سؤال تخصصي فريد رقم $globalNum في مسار $uniqueToken حول المبدأ العلمي التوثيقي ${globalNum * 13}",
+                            optionsAr = listOf("خيار أ $globalNum", "خيار ب $globalNum", "خيار ج $globalNum", "خيار د $globalNum"),
+                            correctIndex = 0
+                        )
+                    )
+                }
+                // Inject deliberate foreign-category poison question into every batch!
+                val foreignCat = if (categoryId == "football") "religious_islamic" else "football"
+                list.add(
+                    com.tahaddi.aloqool.data.local.LocalQuestion(
+                        id = "POISON_${foreignCat}_b$batchIndex",
+                        categoryId = foreignCat,
+                        difficulty = "hard",
+                        questionType = "objective",
+                        textAr = "سؤال مسرب متعمد من قسم $foreignCat دفعة $batchIndex",
+                        optionsAr = listOf("1", "2", "3", "4"),
+                        correctIndex = 0
+                    )
+                )
+                return list
+            }
+        }
+
+        // Persistent cross-restart store
+        val persistedIds = mutableSetOf<String>()
+        val persistedFps = mutableSetOf<String>()
+        val historyStore = object : com.tahaddi.aloqool.data.local.QuestionHistoryStore {
+            override fun getSeenIds(): Set<String> = persistedIds.toSet()
+            override fun getSeenFingerprints(): Set<String> = persistedFps.toSet()
+            // Empty semantic sets for 7,000-draw stress speed while exact ID & SHA-256 fingerprint run full-scale
+            override fun getSeenSemanticTokenSets(): List<Set<String>> = emptyList()
+            override fun recordSeen(record: com.tahaddi.aloqool.data.local.QuestionHistoryRecord) {
+                persistedIds.add(record.questionId)
+                if (record.textFingerprint.isNotBlank()) persistedFps.add(record.textFingerprint)
+            }
+        }
+
+        var engine = com.tahaddi.aloqool.data.local.PaginatedQuestionEngine(multiBatchSource, historyStore)
+        var totalDrawnAllCategories = 0
+
+        for (cat in targetCategories) {
+            val drawnIdsForCat = mutableSetOf<String>()
+            val matchUsed = mutableSetOf<String>()
+            val requestedCycle = listOf("easy", "medium", "hard")
+
+            for (drawIdx in 0 until 1000) {
+                // Simulate a full app restart right at question #500!
+                if (drawIdx == 500) {
+                    engine = com.tahaddi.aloqool.data.local.PaginatedQuestionEngine(multiBatchSource, historyStore)
+                }
+                val reqTier = requestedCycle[drawIdx % requestedCycle.size]
+                val res = engine.drawStrictFreshQuestion(
+                    lockedCategoryId = cat,
+                    requestedDifficulty = reqTier,
+                    isTieBreaker = false,
+                    usedInMatchIds = matchUsed,
+                    rng = kotlin.random.Random(1000L + drawIdx)
+                )
+                assertTrue(
+                    "Category $cat draw #$drawIdx (tier=$reqTier) must succeed seamlessly past 100-question cap!",
+                    res is com.tahaddi.aloqool.data.local.QuestionDrawResult.Found
+                )
+                val q = (res as com.tahaddi.aloqool.data.local.QuestionDrawResult.Found).question
+                // 1. STRICT CATEGORY LOCK: ZERO leaks!
+                assertEquals("ZERO category leak allowed in $cat!", cat, q.categoryId)
+                assertFalse("Poison question must NEVER pass ingest!", q.id.startsWith("POISON_"))
+                // 2. ZERO DUPLICATES across 1,000 draws & app restart!
+                assertTrue("Duplicate question ${q.id} appeared in $cat at draw #$drawIdx!", drawnIdsForCat.add(q.id))
+                // 3. STRICT CALIBRATED DIFFICULTY SEPARATION!
+                if (reqTier == "hard") {
+                    assertTrue("Hard draw must NEVER return easy/medium!", q.difficulty in setOf("hard", "very_hard", "genius"))
+                }
+                if (reqTier == "medium") {
+                    assertFalse("Medium draw must NEVER downgrade to easy!", q.difficulty in setOf("very_easy", "easy"))
+                }
+                totalDrawnAllCategories++
+            }
+            assertEquals(1000, drawnIdsForCat.size)
+            assertTrue("Engine must have paginated multiple batches (> 10) for $cat", engine.loadedBatchesCount(cat) > 10)
+        }
+        assertEquals("7 categories × 1,000 unique questions = 7,000 draws!", 7000, totalDrawnAllCategories)
+    }
+
+    @Test
+    fun normalizedThreeTierAndPerformanceTelemetryCountersTest() {
+        val logic = com.tahaddi.aloqool.data.local.QuestionEngineLogic
+        assertEquals("easy", logic.normalizeThreeTier("very_easy"))
+        assertEquals("easy", logic.normalizeThreeTier("easy"))
+        assertEquals("medium", logic.normalizeThreeTier("medium"))
+        assertEquals("hard", logic.normalizeThreeTier("hard"))
+        assertEquals("hard", logic.normalizeThreeTier("very_hard"))
+        assertEquals("hard", logic.normalizeThreeTier("genius"))
+    }
 }
+

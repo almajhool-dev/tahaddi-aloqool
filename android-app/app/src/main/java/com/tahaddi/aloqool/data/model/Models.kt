@@ -502,7 +502,20 @@ data class GameRoomDto(
     val maxPlayers: Int = 2,
     val playerIds: List<String> = emptyList(),
     val playerNames: Map<String, String> = emptyMap(),
+    val lastHeartbeats: Map<String, Long> = emptyMap(),
     val stateJson: String = "",
     val winnerId: String? = null,
     val updatedAtMs: Long = 0L
+)
+
+data class GameInviteDto(
+    val id: String = "",
+    val gameType: String = "DOMINO", // DOMINO | LUDO | BILLIARDS
+    val roomId: String = "",
+    val roomCode: String = "",
+    val senderId: String = "",
+    val senderName: String = "",
+    val receiverId: String = "",
+    val status: String = "PENDING", // PENDING | ACCEPTED | REJECTED
+    val createdAtMs: Long = 0L
 )

@@ -23,6 +23,9 @@ data class PerformanceSnapshot(
     val isNetworkOnline: Boolean = true,
     val networkType: String = "WIFI",
     val errorCount: Int = 0,
+    val firestoreReadCount: Long = 0L,
+    val cacheHitCount: Long = 0L,
+    val cacheMissCount: Long = 0L,
     val recentScreenTimings: Map<String, Long> = emptyMap()
 )
 
@@ -37,6 +40,9 @@ object PerformanceMonitor {
     private val errorCounter = AtomicInteger(0)
     private val actionCount = AtomicLong(0L)
     private val actionTotalMs = AtomicLong(0L)
+    private val firestoreReads = AtomicLong(0L)
+    private val cacheHits = AtomicLong(0L)
+    private val cacheMisses = AtomicLong(0L)
     private val lastRouteRef = java.util.concurrent.atomic.AtomicReference("splash")
     private val lastLoadMs = AtomicLong(0L)
     private val startupMsAtom = AtomicLong(0L)
@@ -97,6 +103,18 @@ object PerformanceMonitor {
         actionTotalMs.addAndGet(durationMs.coerceIn(0L, 10_000L))
     }
 
+    fun recordFirestoreRead(count: Long = 1L) {
+        firestoreReads.addAndGet(count.coerceAtLeast(1L))
+    }
+
+    fun recordCacheHit() {
+        cacheHits.incrementAndGet()
+    }
+
+    fun recordCacheMiss() {
+        cacheMisses.incrementAndGet()
+    }
+
     fun recordError() {
         errorCounter.incrementAndGet()
     }
@@ -117,6 +135,9 @@ object PerformanceMonitor {
                 usedHeapMb = usedMb,
                 maxHeapMb = maxMb,
                 errorCount = errorCounter.get(),
+                firestoreReadCount = firestoreReads.get(),
+                cacheHitCount = cacheHits.get(),
+                cacheMissCount = cacheMisses.get(),
                 recentScreenTimings = screenTimings.toMap()
             )
         }

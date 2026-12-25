@@ -313,25 +313,23 @@ fun LocalDuelScreen(
             }
 
             item {
-                Text(tr(language, "مستوى الصعوبة (6 مستويات ذكية):", "Difficulty (6 Smart Tiers):"), fontWeight = FontWeight.Bold)
-                androidx.compose.foundation.lazy.LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                Text(tr(language, "مستوى الصعوبة (3 مستويات معايرة):", "Difficulty (3 Calibrated Tiers):"), fontWeight = FontWeight.Bold)
+                val normDiff = com.tahaddi.aloqool.data.local.QuestionEngineLogic.normalizeThreeTier(difficulty)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                     val tiers = listOf(
-                        "very_easy" to tr(language, "سهل جداً", "Very Easy"),
                         "easy" to tr(language, "سهل", "Easy"),
                         "medium" to tr(language, "متوسط", "Medium"),
-                        "hard" to tr(language, "صعب", "Hard"),
-                        "very_hard" to tr(language, "صعب جداً", "Very Hard"),
-                        "genius" to tr(language, "العباقرة", "Genius")
+                        "hard" to tr(language, "صعب", "Hard")
                     )
-                    items(tiers.size) { i ->
-                        val (k, label) = tiers[i]
+                    tiers.forEach { (k, label) ->
                         FilterChip(
-                            selected = difficulty == k,
+                            selected = normDiff == k,
                             onClick = {
                                 difficulty = k
                                 vm.session.preferredDifficulty = k
                             },
-                            label = { Text(label, fontSize = 12.sp) }
+                            label = { Text(label, fontSize = 13.sp, fontWeight = FontWeight.Bold) },
+                            modifier = Modifier.weight(1f)
                         )
                     }
                 }

@@ -5,15 +5,20 @@ import kotlin.math.*
 import kotlin.random.Random
 
 /**
- * Real 2D Rigid-Body Physics Engine for 8-Ball Pool Billiards (Phase 8 — JVM Unit-Testable).
+ * Real 2D Rigid-Body Physics Engine for 8-Ball Pool Billiards v2 (v10.0.0 — Pro Spin, Ball-in-Hand & Live Replay).
+ *
+ * Authentic physics & 8-Ball rules:
  * - Portrait mobile table space: WIDTH = 1.0f, HEIGHT = 1.92f, 6 corner/side pockets.
- * - Cue ball (0) + 15 numbered balls (1..7 Solids, 8 Black Eight-Ball, 9..15 Stripes) in standard triangle rack.
+ * - Cue ball (0) + 15 numbered balls (1..7 Solids, 8 Black Eight-Ball, 9..15 Stripes) in legal triangle rack.
  * - Fixed-timestep 60Hz integration with 4 sub-steps per frame (zero tunneling even on max break shots!).
- * - Elastic circle-circle impulse collisions (`COR_BALL = 0.94f`), rail restitution (`COR_RAIL = 0.84f`),
- *   realistic rolling & cloth friction damping.
- * - Authentic 8-Ball rules: Solids/Stripes assignment, continuation on legal pot, cue-ball scratch foul & respawn,
- *   8-ball win when cleared vs early 8-ball / scratch-on-8 instant loss.
- * - Ghost-ball raycast aim preview + Smart AI pocket-line shot solver + Firestore JSON serialization.
+ * - Elastic circle-circle collisions (`COR_BALL = 0.94f`), rail restitution (`COR_RAIL = 0.84f`),
+ *   cloth friction, AND real **Spin / English (`spinX`, `spinY`)**:
+ *     - Topspin (`spinY > 0`) delivers realistic forward follow after first object-ball contact.
+ *     - Backspin (`spinY < 0`) pulls the cue ball backward (draw shot) after impact.
+ *     - Side English (`spinX != 0`) bends rail cushion rebounds tangentially!
+ * - **Ball-in-Hand** after opponent scratch with strict bounds + zero-overlap `placeCueBall(state, x, y)`.
+ * - **Deterministic Live Online Shot Replay**: `PoolShotCommand` (`shotSeq`, `shooterSeat`, `angleRad`, `power`,
+ *   `spinX`, `spinY`) lets the remote opponent watch every shot roll live at 60FPS!
  */
 data class PoolBall(
     val id: Int, // 0 = cue, 1..7 = solids, 8 = eight-ball, 9..15 = stripes
@@ -29,6 +34,15 @@ data class PoolBall(
     val isStripe: Boolean get() = id in 9..15
     val speed: Float get() = hypot(vx, vy)
 }
+
+data class PoolShotCommand(
+    val shotSeq: Int = 0,
+    val shooterSeat: Int = 0,
+    val angleRad: Float = 0f,
+    val power: Float = 0.65f,
+    val spinX: Float = 0f,
+    val spinY: Float = 0f
+)
 
 data class BilliardsTableTheme(
     val id: String,
@@ -50,7 +64,9 @@ data class AimGuide(
 data class BilliardsStepResult(
     val state: BilliardsState,
     val ballCollisionCount: Int,
-    val newlyPocketedIds: List<Int>
+    val newlyPocketedIds: List<Int>,
+    val railBounceCount: Int = 0,
+    val maxImpactSpeed: Float = 0f
 )
 
 data class BilliardsState(
@@ -60,7 +76,12 @@ data class BilliardsState(
     val isMoving: Boolean = false,
     val pocketedThisShot: List<Int> = emptyList(),
     val winner: Int? = null, // 0 or 1
-    val statusAr: String = "وجّه العصا واسحب القوة لكسر المثلث!"
+    val statusAr: String = "وجّه العصا واسحب القوة لكسر المثلث!",
+    val ballInHand: Boolean = false,
+    val cueSpinX: Float = 0f,
+    val cueSpinY: Float = 0f,
+    val shotSeq: Int = 0,
+    val lastShot: PoolShotCommand? = null
 )
 
 object BilliardsPhysicsEngine {
@@ -78,12 +99,12 @@ object BilliardsPhysicsEngine {
     const val STOP_SPEED = 0.014f
 
     val POCKETS: List<Pair<Float, Float>> = listOf(
-        0.025f to 0.025f,          // Top-Left
-        (TABLE_W - 0.025f) to 0.025f, // Top-Right
-        0.010f to (TABLE_H * 0.5f),   // Mid-Left
+        0.025f to 0.025f,                       // Top-Left
+        (TABLE_W - 0.025f) to 0.025f,           // Top-Right
+        0.010f to (TABLE_H * 0.5f),             // Mid-Left
         (TABLE_W - 0.010f) to (TABLE_H * 0.5f), // Mid-Right
-        0.025f to (TABLE_H - 0.025f), // Bottom-Left
-        (TABLE_W - 0.025f) to (TABLE_H - 0.025f) // Bottom-Right
+        0.025f to (TABLE_H - 0.025f),           // Bottom-Left
+        (TABLE_W - 0.025f) to (TABLE_H - 0.025f)// Bottom-Right
     )
 
     val tableThemes: List<BilliardsTableTheme> = listOf(
@@ -139,35 +160,91 @@ object BilliardsPhysicsEngine {
             isMoving = false,
             pocketedThisShot = emptyList(),
             winner = null,
-            statusAr = "دورك! وجّه العصا واضرب الكرة البيضاء لكسر المثلث"
+            ballInHand = false,
+            cueSpinX = 0f,
+            cueSpinY = 0f,
+            shotSeq = 0,
+            lastShot = null,
+            statusAr = "دورك! وجّه العصا واسحب للأسفل لكسر المثلث"
         )
     }
 
     /**
-     * Strikes the cue ball along `angleRad` with normalized `power` in [0.12f, 1.0f].
+     * Checks if `(x, y)` is a legal Ball-in-Hand placement (strictly inside table cushions and
+     * not overlapping any active object ball or pocket opening).
      */
-    fun shootCueBall(state: BilliardsState, angleRad: Float, power: Float): BilliardsState {
+    fun canPlaceCueBall(state: BilliardsState, x: Float, y: Float): Boolean {
+        val margin = BALL_RADIUS + 0.008f
+        if (x < margin || x > TABLE_W - margin || y < margin || y > TABLE_H - margin) return false
+        for ((px, py) in POCKETS) {
+            if (hypot(x - px, y - py) <= POCKET_RADIUS + BALL_RADIUS * 0.5f) return false
+        }
+        val minSep = BALL_RADIUS * 2.06f
+        return state.balls.none { !it.isCue && !it.pocketed && hypot(it.x - x, it.y - y) < minSep }
+    }
+
+    /**
+     * Moves the cue ball during Ball-in-Hand mode. Returns null if the target spot is blocked or out of bounds.
+     */
+    fun placeCueBall(state: BilliardsState, x: Float, y: Float): BilliardsState? {
+        if (!state.ballInHand || state.isMoving || state.winner != null) return null
+        val clampedX = x.coerceIn(BALL_RADIUS + 0.01f, TABLE_W - BALL_RADIUS - 0.01f)
+        val clampedY = y.coerceIn(BALL_RADIUS + 0.01f, TABLE_H - BALL_RADIUS - 0.01f)
+        if (!canPlaceCueBall(state, clampedX, clampedY)) return null
+        val nextBalls = state.balls.map { b ->
+            if (b.isCue) b.copy(x = clampedX, y = clampedY, vx = 0f, vy = 0f, pocketed = false) else b
+        }
+        return state.copy(balls = nextBalls)
+    }
+
+    /**
+     * Strikes the cue ball along `angleRad` with normalized `power` in [0.12f, 1.0f]
+     * and optional Spin/English (`spinX`, `spinY` in [-1f, +1f]).
+     */
+    fun shootCueBall(
+        state: BilliardsState,
+        angleRad: Float,
+        power: Float,
+        spinX: Float = 0f,
+        spinY: Float = 0f
+    ): BilliardsState {
         if (state.winner != null || state.isMoving) return state
         val p = power.coerceIn(0.12f, 1.0f)
+        val sx = spinX.coerceIn(-1f, 1f)
+        val sy = spinY.coerceIn(-1f, 1f)
         val speed = p * MAX_SHOT_SPEED
         val vx = cos(angleRad) * speed
         val vy = sin(angleRad) * speed
+        val nextSeq = state.shotSeq + 1
         val nextBalls = state.balls.map { b ->
             if (b.isCue) b.copy(vx = vx, vy = vy, pocketed = false) else b
         }
         return state.copy(
             balls = nextBalls,
             isMoving = true,
+            ballInHand = false,
+            cueSpinX = sx,
+            cueSpinY = sy,
+            shotSeq = nextSeq,
+            lastShot = PoolShotCommand(
+                shotSeq = nextSeq,
+                shooterSeat = state.currentPlayer,
+                angleRad = angleRad,
+                power = p,
+                spinX = sx,
+                spinY = sy
+            ),
             pocketedThisShot = emptyList(),
-            statusAr = if (state.currentPlayer == 0) "ضربة قوية جارية..." else "الخصم نفّذ ضربته..."
+            statusAr = if (state.currentPlayer == 0) "ضربة جارية..." else "الخصم نفّذ ضربته..."
         )
     }
 
     /**
-     * Advances the 2D physics simulation by `dt` seconds (typically 1/60f) with 4 sub-steps for precision.
+     * Advances the 2D physics simulation by `dt` seconds (1/60f) with 4 sub-steps for tunneling-free accuracy,
+     * including Follow/Draw spin transfer on cue-to-object impact & Side English deflection on cushion rails!
      */
     fun stepFrame(state: BilliardsState, dt: Float = 1f / 60f): BilliardsStepResult {
-        if (!state.isMoving) return BilliardsStepResult(state, 0, emptyList())
+        if (!state.isMoving) return BilliardsStepResult(state, 0, emptyList(), 0, 0f)
         val subSteps = 4
         val subDt = dt / subSteps
 
@@ -178,18 +255,21 @@ object BilliardsPhysicsEngine {
         val pocketed = BooleanArray(state.balls.size) { state.balls[it].pocketed }
         val ids = IntArray(state.balls.size) { state.balls[it].id }
 
+        var spinX = state.cueSpinX
+        var spinY = state.cueSpinY
         var collisionCount = 0
+        var railBounces = 0
+        var maxImpact = 0f
         val newlyPocketed = mutableListOf<Int>()
         val minDist = BALL_RADIUS * 2f
 
         repeat(subSteps) {
-            // 1. Integrate positions + rail bounce + pocket capture
+            // 1. Integrate positions + pocket capture + rail bounce (with Side English for cue ball!)
             for (i in xs.indices) {
                 if (pocketed[i]) continue
                 xs[i] += vxs[i] * subDt
                 ys[i] += vys[i] * subDt
 
-                // Check 6 pockets FIRST so balls smoothly drop into corner/side openings
                 var inPocket = false
                 for ((px, py) in POCKETS) {
                     if (hypot(xs[i] - px, ys[i] - py) <= POCKET_RADIUS) {
@@ -203,24 +283,52 @@ object BilliardsPhysicsEngine {
                 }
                 if (inPocket) continue
 
-                // Elastic table rail bounce
+                val isCueBall = ids[i] == 0
                 if (xs[i] < BALL_RADIUS) {
                     xs[i] = BALL_RADIUS
-                    vxs[i] = abs(vxs[i]) * COR_RAIL
+                    val imp = abs(vxs[i])
+                    vxs[i] = imp * COR_RAIL
+                    if (isCueBall && abs(spinX) > 0.02f) {
+                        vys[i] -= spinX * imp * 0.28f
+                        spinX *= 0.45f
+                    }
+                    railBounces++
+                    if (imp > maxImpact) maxImpact = imp
                 } else if (xs[i] > TABLE_W - BALL_RADIUS) {
                     xs[i] = TABLE_W - BALL_RADIUS
-                    vxs[i] = -abs(vxs[i]) * COR_RAIL
+                    val imp = abs(vxs[i])
+                    vxs[i] = -imp * COR_RAIL
+                    if (isCueBall && abs(spinX) > 0.02f) {
+                        vys[i] += spinX * imp * 0.28f
+                        spinX *= 0.45f
+                    }
+                    railBounces++
+                    if (imp > maxImpact) maxImpact = imp
                 }
                 if (ys[i] < BALL_RADIUS) {
                     ys[i] = BALL_RADIUS
-                    vys[i] = abs(vys[i]) * COR_RAIL
+                    val imp = abs(vys[i])
+                    vys[i] = imp * COR_RAIL
+                    if (isCueBall && abs(spinX) > 0.02f) {
+                        vxs[i] += spinX * imp * 0.28f
+                        spinX *= 0.45f
+                    }
+                    railBounces++
+                    if (imp > maxImpact) maxImpact = imp
                 } else if (ys[i] > TABLE_H - BALL_RADIUS) {
                     ys[i] = TABLE_H - BALL_RADIUS
-                    vys[i] = -abs(vys[i]) * COR_RAIL
+                    val imp = abs(vys[i])
+                    vys[i] = -imp * COR_RAIL
+                    if (isCueBall && abs(spinX) > 0.02f) {
+                        vxs[i] -= spinX * imp * 0.28f
+                        spinX *= 0.45f
+                    }
+                    railBounces++
+                    if (imp > maxImpact) maxImpact = imp
                 }
             }
 
-            // 2. Pairwise elastic circle-circle collision impulse + overlap separation
+            // 2. Pairwise elastic circle-circle collision impulse + Topspin/Backspin cue transfer
             for (i in xs.indices) {
                 if (pocketed[i]) continue
                 for (j in i + 1 until xs.size) {
@@ -232,31 +340,46 @@ object BilliardsPhysicsEngine {
                         val dist = sqrt(distSq)
                         val nx = dx / dist
                         val ny = dy / dist
-                        // Separate overlap equally
                         val overlap = (minDist - dist) * 0.505f
                         xs[i] -= nx * overlap
                         ys[i] -= ny * overlap
                         xs[j] += nx * overlap
                         ys[j] += ny * overlap
 
-                        // Normal relative velocity impulse (equal mass balls)
                         val rvx = vxs[j] - vxs[i]
                         val rvy = vys[j] - vys[i]
                         val velAlongNormal = rvx * nx + rvy * ny
                         if (velAlongNormal < 0f) {
+                            val preCueSp = if (ids[i] == 0) hypot(vxs[i], vys[i]) else if (ids[j] == 0) hypot(vxs[j], vys[j]) else 0f
+                            val preCueDirX = if (ids[i] == 0 && preCueSp > 0.01f) vxs[i] / preCueSp else if (ids[j] == 0 && preCueSp > 0.01f) vxs[j] / preCueSp else 0f
+                            val preCueDirY = if (ids[i] == 0 && preCueSp > 0.01f) vys[i] / preCueSp else if (ids[j] == 0 && preCueSp > 0.01f) vys[j] / preCueSp else 0f
+
                             val impulse = -(1f + COR_BALL) * velAlongNormal * 0.5f
                             vxs[i] -= impulse * nx
                             vys[i] -= impulse * ny
                             vxs[j] += impulse * nx
                             vys[j] += impulse * ny
                             collisionCount++
+                            val impactMag = abs(velAlongNormal)
+                            if (impactMag > maxImpact) maxImpact = impactMag
+
+                            // Apply Topspin (Follow) or Backspin (Draw) to cue ball upon object-ball impact!
+                            if ((ids[i] == 0 || ids[j] == 0) && abs(spinY) > 0.04f && preCueSp > 0.05f) {
+                                val cueIdx = if (ids[i] == 0) i else j
+                                val factor = if (spinY > 0f) 0.44f else 0.52f
+                                vxs[cueIdx] += preCueDirX * spinY * preCueSp * factor
+                                vys[cueIdx] += preCueDirY * spinY * preCueSp * factor
+                                spinY *= 0.25f
+                            }
                         }
                     }
                 }
             }
         }
 
-        // 3. Apply realistic cloth friction once per frame
+        // 3. Apply realistic cloth friction & gradual spin decay once per frame
+        spinX *= 0.96f
+        spinY *= 0.96f
         var anyMoving = false
         for (i in xs.indices) {
             if (pocketed[i]) continue
@@ -287,14 +410,16 @@ object BilliardsPhysicsEngine {
         val interim = state.copy(
             balls = updatedBalls,
             isMoving = anyMoving,
+            cueSpinX = if (anyMoving) spinX else 0f,
+            cueSpinY = if (anyMoving) spinY else 0f,
             pocketedThisShot = allPocketedThisShot
         )
         val finalState = if (!anyMoving) resolveShotEnd(interim) else interim
-        return BilliardsStepResult(finalState, collisionCount, newlyPocketed)
+        return BilliardsStepResult(finalState, collisionCount, newlyPocketed, railBounces, maxImpact)
     }
 
     /**
-     * Enforces official 8-Ball Pool rules once all balls stop rolling.
+     * Enforces official 8-Ball Pool rules once all balls stop rolling (including Ball-in-Hand on Scratch!).
      */
     fun resolveShotEnd(state: BilliardsState): BilliardsState {
         val p = state.currentPlayer
@@ -308,14 +433,14 @@ object BilliardsPhysicsEngine {
         if (cueScratched) {
             var spawnX = TABLE_W * 0.5f
             val spawnY = TABLE_H * 0.77f
-            // Shift slightly horizontally if another ball occupies exact spot
-            while (finalBalls.any { !it.isCue && !it.pocketed && hypot(it.x - spawnX, it.y - spawnY) < BALL_RADIUS * 2.2f }) {
+            var tries = 0
+            while (tries < 20 && finalBalls.any { !it.isCue && !it.pocketed && hypot(it.x - spawnX, it.y - spawnY) < BALL_RADIUS * 2.2f }) {
                 spawnX = (spawnX + BALL_RADIUS * 2.3f).let { if (it > TABLE_W - 0.12f) 0.16f else it }
+                tries++
             }
             finalBalls = finalBalls.map { if (it.isCue) it.copy(x = spawnX, y = spawnY, vx = 0f, vy = 0f, pocketed = false) else it }
         }
 
-        // Assign Solids / Stripes if table is still OPEN and a legal non-8 ball was pocketed without scratching
         var groups = state.playerGroups
         if (groups[p] == "OPEN" && !cueScratched) {
             val firstObj = potted.firstOrNull { it in 1..7 || it in 9..15 }
@@ -326,7 +451,6 @@ object BilliardsPhysicsEngine {
             }
         }
 
-        // Check remaining balls for active player's group
         val myGroup = groups[p]
         val remainingMyGroupBeforeEight = when (myGroup) {
             "SOLIDS" -> finalBalls.count { it.isSolid && !it.pocketed }
@@ -334,7 +458,6 @@ object BilliardsPhysicsEngine {
             else -> finalBalls.count { (it.isSolid || it.isStripe) && !it.pocketed }
         }
 
-        // 8-Ball pocketed -> Immediate Match Resolution!
         if (eightPotted) {
             val legalEightWin = !cueScratched && myGroup != "OPEN" && remainingMyGroupBeforeEight == 0
             val matchWinner = if (legalEightWin) p else other
@@ -348,6 +471,9 @@ object BilliardsPhysicsEngine {
                 balls = finalBalls,
                 playerGroups = groups,
                 isMoving = false,
+                ballInHand = false,
+                cueSpinX = 0f,
+                cueSpinY = 0f,
                 pocketedThisShot = emptyList(),
                 winner = matchWinner,
                 statusAr = msg
@@ -360,8 +486,11 @@ object BilliardsPhysicsEngine {
                 playerGroups = groups,
                 currentPlayer = other,
                 isMoving = false,
+                ballInHand = true, // Opponent gets real Ball-in-Hand!
+                cueSpinX = 0f,
+                cueSpinY = 0f,
                 pocketedThisShot = emptyList(),
-                statusAr = "خطأ! سقطت الكرة البيضاء (Scratch) — ينتقل الدور للخصم"
+                statusAr = "خطأ Scratch! الكرة البيضاء في اليد (Ball-in-Hand) للاعب الآخر!"
             )
         }
 
@@ -379,6 +508,9 @@ object BilliardsPhysicsEngine {
                 playerGroups = groups,
                 currentPlayer = p,
                 isMoving = false,
+                ballInHand = false,
+                cueSpinX = 0f,
+                cueSpinY = 0f,
                 pocketedThisShot = emptyList(),
                 statusAr = if (p == 0) "إسقاط ممتاز! دور إضافي لك!" else "أسقط الخصم كرة ويكمل دوره!"
             )
@@ -388,6 +520,9 @@ object BilliardsPhysicsEngine {
                 playerGroups = groups,
                 currentPlayer = other,
                 isMoving = false,
+                ballInHand = false,
+                cueSpinX = 0f,
+                cueSpinY = 0f,
                 pocketedThisShot = emptyList(),
                 statusAr = if (other == 0) "دورك الآن — وجّه العصا بدقة!" else "انتقل الدور إلى الخصم"
             )
@@ -405,13 +540,11 @@ object BilliardsPhysicsEngine {
         var bestT = 2.5f
         var hitBall: PoolBall? = null
 
-        // Check rail intersection bounds
         if (dx < -1e-5f) bestT = minOf(bestT, (BALL_RADIUS - cue.x) / dx)
         if (dx > 1e-5f) bestT = minOf(bestT, (TABLE_W - BALL_RADIUS - cue.x) / dx)
         if (dy < -1e-5f) bestT = minOf(bestT, (BALL_RADIUS - cue.y) / dy)
         if (dy > 1e-5f) bestT = minOf(bestT, (TABLE_H - BALL_RADIUS - cue.y) / dy)
 
-        // Check ray vs circle (radius = 2 * BALL_RADIUS) for every active object ball
         val hitRad = BALL_RADIUS * 2f
         for (b in state.balls) {
             if (b.isCue || b.pocketed) continue
@@ -439,8 +572,8 @@ object BilliardsPhysicsEngine {
                 hitX = hitX,
                 hitY = hitY,
                 targetBallId = hitBall.id,
-                deflectX = hitBall.x + (nx / len) * 0.24f,
-                deflectY = hitBall.y + (ny / len) * 0.24f
+                deflectX = hitBall.x + (nx / len) * 0.26f,
+                deflectY = hitBall.y + (ny / len) * 0.26f
             )
         } else {
             AimGuide(hitX, hitY, null, hitX, hitY)
@@ -478,7 +611,7 @@ object BilliardsPhysicsEngine {
                 val toGhostY = ghostY - cue.y
                 val distToGhost = hypot(toGhostX, toGhostY).coerceAtLeast(0.01f)
                 val dot = ((toGhostX / distToGhost) * (toPktX / distToPkt)) + ((toGhostY / distToGhost) * (toPktY / distToPkt))
-                if (dot <= 0.18f) continue // acute cut impossible
+                if (dot <= 0.18f) continue
                 val score = dot * 3.0f - distToPkt - distToGhost * 0.6f
                 if (score > bestScore) {
                     bestScore = score

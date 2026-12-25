@@ -420,6 +420,74 @@ fun HomeScreen(
                 }
             }
 
+            // 1b. Incoming Live Friend Game Invite (Domino / Ludo / Billiards)
+            item(key = "sec_incoming_minigame_invite") {
+                val incomingInvite by vm.incomingGameInvite.collectAsState()
+                val inv = incomingInvite
+                if (inv != null) {
+                    val gameLabel = when (inv.gameType.uppercase()) {
+                        "DOMINO" -> tr(lang, "الدومنة الملكية", "Domino Pro")
+                        "LUDO" -> tr(lang, "اللودو الملكية", "Ludo Pro")
+                        "BILLIARDS" -> tr(lang, "البليارد 8-Ball", "8-Ball Billiards")
+                        else -> inv.gameType
+                    }
+                    GameCard3D(accent = RoyalGold, modifier = Modifier.fillMaxWidth()) {
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Icon(Icons.Default.SportsEsports, contentDescription = null, tint = RoyalGold)
+                                Column(Modifier.weight(1f)) {
+                                    Text(
+                                        tr(lang, "دعوة لعب مباشرة من ${inv.senderName}", "Live Game Invite from ${inv.senderName}"),
+                                        fontWeight = FontWeight.ExtraBold,
+                                        fontSize = 14.sp,
+                                        color = RoyalGold
+                                    )
+                                    Text(
+                                        tr(lang, "يدعوك للعب «$gameLabel» • كود: ${inv.roomCode}", "Invites you to '$gameLabel' • Code: ${inv.roomCode}"),
+                                        fontSize = 12.sp
+                                    )
+                                }
+                            }
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                                Button(
+                                    onClick = { vm.respondMiniGameInvite(inv, accept = true) },
+                                    colors = ButtonDefaults.buttonColors(containerColor = RoyalEmerald, contentColor = Color.White),
+                                    modifier = Modifier.weight(1f)
+                                ) { Text(tr(lang, "قبول واللعب الآن", "Accept & Play"), fontWeight = FontWeight.ExtraBold, fontSize = 12.sp) }
+                                OutlinedButton(
+                                    onClick = { vm.respondMiniGameInvite(inv, accept = false) },
+                                    modifier = Modifier.weight(0.6f)
+                                ) { Text(tr(lang, "رفض", "Decline"), fontWeight = FontWeight.Bold, fontSize = 12.sp) }
+                            }
+                        }
+                    }
+                }
+            }
+
+            // 1c. Active Mini-Game Session Recovery Banner (Domino / Ludo / Billiards)
+            val activeMiniType = state.activeGameRoom?.gameType
+                ?: listOf("DOMINO", "LUDO", "BILLIARDS").firstOrNull { vm.gameSessions.hasActiveSavedMatch(it) }
+            if (activeMiniType != null) {
+                item(key = "sec_active_minigame_recovery") {
+                    val (label, route) = when (activeMiniType.uppercase()) {
+                        "DOMINO" -> tr(lang, "استكمال مباراة الدومنة الجارية", "Resume Active Domino Match") to "domino"
+                        "LUDO" -> tr(lang, "استكمال مباراة اللودو الجارية", "Resume Active Ludo Match") to "ludo"
+                        else -> tr(lang, "استكمال مباراة البليارد الجارية", "Resume Active Billiards Match") to "billiards"
+                    }
+                    GameButton3D(
+                        text = label,
+                        icon = Icons.Default.Replay,
+                        topColor = Color(0xFF60A5FA),
+                        bottomColor = Color(0xFF2563EB),
+                        lipColor = Color(0xFF1E3A8A),
+                        textColor = Color.White,
+                        onClick = { onNavigate(route) },
+                        modifier = Modifier.fillMaxWidth(),
+                        height = 48.dp
+                    )
+                }
+            }
+
             // 2. Player Hero HUD Card — 100% solid opaque, level, symmetrically balanced (zero bleed-through!)
             item(key = "hero_player_hud") {
                 Box(
