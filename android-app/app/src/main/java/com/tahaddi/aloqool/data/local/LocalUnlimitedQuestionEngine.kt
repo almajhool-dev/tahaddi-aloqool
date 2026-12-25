@@ -12,8 +12,10 @@ import kotlin.random.Random
 data class LocalQuestion(
     val id: String = "",
     val categoryId: String = "",
+    val subCategory: String = "",
     val difficulty: String = "medium",
     val questionType: String = "objective",
+    val language: String = "ar",
     val textAr: String = "",
     val textEn: String = "",
     val optionsAr: List<String>? = null,
@@ -26,6 +28,11 @@ data class LocalQuestion(
     val countryScope: String = "GLOBAL",
     val addedDate: String = "2026-12-23"
 )
+
+class CategoryExhaustedException(
+    val categoryId: String,
+    message: String
+) : IllegalStateException(message)
 
 /**
  * Full persistent question history record — mirrored locally per UID AND synced to Firestore
@@ -269,11 +276,15 @@ object QuestionEngineLogic {
         seenFingerprints: Set<String>,
         seenSemanticSets: Collection<Set<String>> = emptyList(),
         preferredCountryIso: String = "GLOBAL",
+        lockedCategoryId: String? = null,
         rng: Random = Random
     ): LocalQuestion? {
+        val resolvedLock = lockedCategoryId?.takeIf { it.isNotBlank() && it != "open_ended" && it != "free_mix" }
+            ?.let { resolveCategoryAlias(it) }
         val tiers = allowedTiersForSelection(requestedDifficulty, isTieBreaker)
         for (tier in tiers) {
             val candidates = pool.filter { q ->
+                if (resolvedLock != null && resolveCategoryAlias(q.categoryId) != resolvedLock) return@filter false
                 if (q.difficulty != tier) return@filter false
                 if (usedInMatchIds.contains(q.id) || seenIds.contains(q.id)) return@filter false
                 if (isTieBreaker && q.questionType != "objective") return@filter false
@@ -295,14 +306,73 @@ object QuestionEngineLogic {
         }
         return null
     }
+
+    /**
+     * Strict Category-Locked draw across an entire category pool (used when a live match needs another
+     * question strictly inside the SAME locked category — NEVER leaks to another category!).
+     */
+    fun selectLockedCategoryQuestion(
+        pool: List<LocalQuestion>,
+        lockedCategoryId: String,
+        requestedDifficulty: String,
+        isTieBreaker: Boolean,
+        usedInMatchIds: Set<String>,
+        seenIds: Set<String>,
+        seenFingerprints: Set<String>,
+        seenSemanticSets: Collection<Set<String>> = emptyList(),
+        preferredCountryIso: String = "GLOBAL",
+        allowSameCategoryHistoricalFallback: Boolean = false,
+        rng: Random = Random
+    ): LocalQuestion? {
+        val resolvedLock = resolveCategoryAlias(lockedCategoryId)
+        val strictlyLockedPool = pool.filter { resolveCategoryAlias(it.categoryId) == resolvedLock }
+        if (strictlyLockedPool.isEmpty()) return null
+
+        // Pass 1: Unseen question in lockedCategoryId at strict requested difficulty tier(s)
+        selectFreshCandidate(
+            pool = strictlyLockedPool,
+            requestedDifficulty = requestedDifficulty,
+            isTieBreaker = isTieBreaker,
+            usedInMatchIds = usedInMatchIds,
+            seenIds = seenIds,
+            seenFingerprints = seenFingerprints,
+            seenSemanticSets = seenSemanticSets,
+            preferredCountryIso = preferredCountryIso,
+            lockedCategoryId = resolvedLock,
+            rng = rng
+        )?.let { return it }
+
+        if (!allowSameCategoryHistoricalFallback) return null
+
+        // Pass 2: Unseen question strictly inside the SAME lockedCategoryId (any remaining tier, never another category!)
+        val sameCatUnseen = strictlyLockedPool.filter { q ->
+            !usedInMatchIds.contains(q.id) &&
+                !seenIds.contains(q.id) &&
+                (!isTieBreaker || q.questionType == "objective")
+        }
+        if (sameCatUnseen.isNotEmpty()) {
+            return sameCatUnseen[rng.nextInt(sameCatUnseen.size)]
+        }
+
+        // Pass 3 (live match continuity ONLY): unused-in-THIS-match question strictly inside the SAME lockedCategoryId!
+        val sameCatUnusedInMatch = strictlyLockedPool.filter { q ->
+            !usedInMatchIds.contains(q.id) &&
+                (!isTieBreaker || q.questionType == "objective")
+        }
+        if (sameCatUnusedInMatch.isNotEmpty()) {
+            return sameCatUnusedInMatch[rng.nextInt(sameCatUnusedInMatch.size)]
+        }
+        return null
+    }
 }
 
 /**
- * AI SMART QUESTION ENGINE (20 Specialized Categories × 6 Calibrated Difficulty Tiers = 1,109+ Verified Questions):
+ * AI SMART QUESTION ENGINE (20 Isolated Category Engines × 6 Calibrated Difficulty Tiers = 1,161+ Verified Questions):
+ * - STRICT CATEGORY LOCK: Once a match locks a category (e.g. football), 100% of questions belong strictly to that category.
+ *   Cross-category fallback is COMPLETELY REMOVED (only `open_ended` permits open multi-topic discussion).
  * - Full Persistent Question History tied to the signed-in user's account (local UID vault + Firestore cloud sync).
- * - Semantic Similarity + Arabic SHA-256 fingerprint blocking across ALL 20 categories.
+ * - Semantic Similarity + Arabic SHA-256 fingerprint blocking.
  * - Strict 6-tier difficulty enforcement (never downgrades Genius/Very Hard/Hard into Easy!).
- * - Honest Exhaustion reporting (never silently recycles old questions!).
  */
 class LocalUnlimitedQuestionEngine(
     private val context: Context,
@@ -339,7 +409,9 @@ class LocalUnlimitedQuestionEngine(
         loadedPools[categoryId]?.let { return it }
         val loaded = runCatching {
             val raw = context.assets.open("questions/$categoryId.json").bufferedReader().use { it.readText() }
-            gson.fromJson<List<LocalQuestion>>(raw, object : TypeToken<List<LocalQuestion>>() {}.type) ?: emptyList()
+            val parsed = gson.fromJson<List<LocalQuestion>>(raw, object : TypeToken<List<LocalQuestion>>() {}.type) ?: emptyList()
+            // STRICT ISOLATION: Reject any record whose categoryId does not match this dedicated engine!
+            parsed.filter { QuestionEngineLogic.resolveCategoryAlias(it.categoryId) == categoryId }
         }.getOrDefault(emptyList())
         loadedPools[categoryId] = loaded
         return loaded
@@ -385,7 +457,7 @@ class LocalUnlimitedQuestionEngine(
     }
 
     /**
-     * Strict draw API returning [QuestionDrawResult.Exhausted] instead of silently repeating old questions!
+     * Strict Category-Locked draw API returning [QuestionDrawResult.Exhausted] instead of repeating or leaking categories!
      */
     fun drawStrictUniqueQuestion(
         categoryId: String,
@@ -407,28 +479,29 @@ class LocalUnlimitedQuestionEngine(
             seenIds = seenIds,
             seenFingerprints = seenFps,
             seenSemanticSets = seenSemantic,
-            preferredCountryIso = session.countryIso
+            preferredCountryIso = session.countryIso,
+            lockedCategoryId = resolvedCat
         )
 
         if (candidate != null) {
             return QuestionDrawResult.Found(finalizePick(candidate, usedInMatchIds))
         }
 
-        // Strict no-silent-repeat policy: inform the user clearly!
+        // Strict no-silent-repeat & ZERO category-leak policy: inform the user clearly!
         val catName = categories.firstOrNull { it.id == resolvedCat }?.nameAr ?: resolvedCat
         return QuestionDrawResult.Exhausted(
             categoryId = resolvedCat,
             difficulty = difficulty,
-            messageAr = "أكملتَ جميع الأسئلة الجديدة غير المكررة في قسم «$catName» لهذا المستوى! اختر قسماً آخر أو مستوى صعوبة مختلفاً دون تكرار الأسئلة القديمة.",
-            messageEn = "You completed every unseen question in '$resolvedCat' at this difficulty! Choose another category or difficulty—we will never silently repeat old questions."
+            messageAr = "أكملتَ جميع الأسئلة الجديدة غير المكررة في قسم «$catName» لهذا المستوى! لن ننتقل إلى تصنيف آخر دون موافقتك — اختر قسماً أو مستوى صعوبة آخر بنفسك.",
+            messageEn = "You completed every unseen question in '$resolvedCat' at this difficulty! We will NEVER leak another category without your consent."
         )
     }
 
     /**
-     * Compatibility wrapper for live multiplayer turns where a match MUST receive a question:
-     * First uses strict draw across the chosen category; if the user genuinely completed every question
-     * in that specialty+tier, surfaces an explicit notice tag and draws from an unseen question in
-     * `critical_thinking`/`logic_puzzles`/`general_culture` at the SAME strict tier (never repeating old questions!).
+     * Category-Locked question draw for live multiplayer matches:
+     * - STRICTLY locks to `categoryId` for EVERY specialized category (Football stays 100% Football, Religion stays 100% Religion, etc.).
+     * - ONLY `open_ended` (الأسئلة الحرة) may browse open questions across allowed categories when its own pool is exhausted.
+     * - NEVER injects Religion/Philosophy/Psychology/General Culture into a locked category match!
      */
     fun nextUniqueQuestion(
         categoryId: String,
@@ -436,66 +509,56 @@ class LocalUnlimitedQuestionEngine(
         isTieBreaker: Boolean,
         usedInMatchIds: MutableSet<String>
     ): LocalQuestion {
-        when (val res = drawStrictUniqueQuestion(categoryId, difficulty, isTieBreaker, usedInMatchIds)) {
-            is QuestionDrawResult.Found -> return res.question
-            is QuestionDrawResult.Exhausted -> {
-                val seenIds = session.getSeenLocalQuestionIds()
-                val seenFps = session.getSeenQuestionFingerprints()
-                val seenSemantic = session.getSeenSemanticTokenSets()
-                // Try unseen questions at the EXACT requested tier from related specialties before ever reusing anything
-                for (altCat in categories.map { it.id }.shuffled()) {
-                    val altPool = loadCategoryAsset(altCat)
-                    val alt = QuestionEngineLogic.selectFreshCandidate(
-                        pool = altPool,
-                        requestedDifficulty = difficulty,
-                        isTieBreaker = isTieBreaker,
-                        usedInMatchIds = usedInMatchIds,
-                        seenIds = seenIds,
-                        seenFingerprints = seenFps,
-                        seenSemanticSets = seenSemantic,
-                        preferredCountryIso = session.countryIso
-                    )
-                    if (alt != null) {
-                        return finalizePick(alt, usedInMatchIds)
-                    }
-                }
-                // Only if the player has literally answered ALL 1,109 unique questions across all 20 categories
-                return generateDeepLogicPuzzle(difficulty).also { usedInMatchIds.add(it.id) }
+        val resolvedCat = QuestionEngineLogic.resolveCategoryAlias(categoryId)
+        val pool = loadCategoryAsset(resolvedCat)
+        val seenIds = session.getSeenLocalQuestionIds()
+        val seenFps = session.getSeenQuestionFingerprints()
+        val seenSemantic = session.getSeenSemanticTokenSets()
+
+        val lockedPick = QuestionEngineLogic.selectLockedCategoryQuestion(
+            pool = pool,
+            lockedCategoryId = resolvedCat,
+            requestedDifficulty = difficulty,
+            isTieBreaker = isTieBreaker,
+            usedInMatchIds = usedInMatchIds,
+            seenIds = seenIds,
+            seenFingerprints = seenFps,
+            seenSemanticSets = seenSemantic,
+            preferredCountryIso = session.countryIso,
+            allowSameCategoryHistoricalFallback = true
+        )
+        if (lockedPick != null) {
+            return finalizePick(lockedPick, usedInMatchIds)
+        }
+
+        // ONLY open_ended (الأسئلة الحرة) is explicitly permitted to draw across other open categories!
+        if (resolvedCat == "open_ended") {
+            for (altCat in listOf("general_culture", "critical_thinking", "logic_puzzles", "science", "history")) {
+                val altPool = loadCategoryAsset(altCat)
+                val alt = QuestionEngineLogic.selectFreshCandidate(
+                    pool = altPool,
+                    requestedDifficulty = difficulty,
+                    isTieBreaker = isTieBreaker,
+                    usedInMatchIds = usedInMatchIds,
+                    seenIds = seenIds,
+                    seenFingerprints = seenFps,
+                    seenSemanticSets = seenSemantic,
+                    preferredCountryIso = session.countryIso
+                )
+                if (alt != null) return finalizePick(alt, usedInMatchIds)
             }
         }
+
+        val catName = categories.firstOrNull { it.id == resolvedCat }?.nameAr ?: resolvedCat
+        throw CategoryExhaustedException(
+            categoryId = resolvedCat,
+            message = "نفدت جميع الأسئلة المتاحة حالياً في قسم «$catName» داخل هذه المباراة، ولن يتم خلط تصنيف آخر دون موافقتك."
+        )
     }
 
     private fun finalizePick(chosen: LocalQuestion, usedInMatchIds: MutableSet<String>): LocalQuestion {
         usedInMatchIds.add(chosen.id)
         markExternallySeen(chosen.id, chosen.textAr, chosen.categoryId, chosen.difficulty, null)
         return QuestionEngineLogic.shuffleOptions(chosen)
-    }
-
-    private fun generateDeepLogicPuzzle(difficulty: String): LocalQuestion {
-        val a = Random.nextInt(2, 6)
-        val b = Random.nextInt(1, 9)
-        val c = Random.nextInt(2, 11)
-        val seq = (1..5).map { n -> a * n * n + b * n + c }
-        val ans = a * 36 + b * 6 + c
-        val opts = linkedSetOf(
-            ans.toString(),
-            (ans + a).toString(),
-            (ans - b.coerceAtLeast(2)).toString(),
-            (ans + 2 * a + 1).toString()
-        ).toList().shuffled()
-        return LocalQuestion(
-            id = "logic_quad_${System.nanoTime()}",
-            categoryId = "logic_puzzles",
-            difficulty = difficulty,
-            questionType = "objective",
-            textAr = "تتبع المتتالية التالية علاقة تربيعية ثابتة من الدرجة الثانية: (${seq.joinToString(" ، ")} ، ...). ما الحد السادس؟",
-            textEn = "The sequence follows a fixed quadratic rule: (${seq.joinToString(", ")}, ...). What is the 6th term?",
-            optionsAr = opts,
-            optionsEn = opts,
-            correctIndex = opts.indexOf(ans.toString()),
-            explanationAr = "الفرق الثاني ثابت ويساوي ${2 * a}، وعند تطبيقه على الحد الخامس (${seq.last()}) نحصل على $ans.",
-            explanationEn = "The constant second difference is ${2 * a}, giving $ans for the 6th term.",
-            source = "محرك التوليد الرياضي الذكي"
-        )
     }
 }

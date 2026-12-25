@@ -581,9 +581,24 @@ fun ProfileScreen(state: UiState, vm: GameViewModel, onPickAvatar: () -> Unit) {
                         if (user.bio.isNotBlank()) {
                             Text(user.bio, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 8.dp), fontSize = 14.sp)
                         }
-                        Spacer(Modifier.height(14.dp))
+                        val tierColor = DesignStudioCatalog.parseHexColor(user.levelTierColorHex, RoyalGold)
+                        Surface(
+                            shape = RoundedCornerShape(10.dp),
+                            color = tierColor.copy(alpha = 0.2f),
+                            border = BorderStroke(1.dp, tierColor.copy(alpha = 0.7f)),
+                            modifier = Modifier.padding(top = 8.dp)
+                        ) {
+                            Text(
+                                "${user.levelTitleAr} • Lv.${user.level}",
+                                color = tierColor,
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.ExtraBold,
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
+                            )
+                        }
+                        Spacer(Modifier.height(12.dp))
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-                            StatBadge(tr(lang, "المستوى", "Level"), "\u200E${user.level}/100", RoyalGold)
+                            StatBadge(tr(lang, "المستوى", "Level"), "\u200ELv.${user.level} ∞", tierColor)
                             StatBadge(tr(lang, "فوز", "Wins"), "${user.wins}", RoyalEmerald)
                             StatBadge(tr(lang, "خسارة", "Losses"), "${user.losses}", RoyalCrimson)
                             StatBadge(tr(lang, "التصنيف", "Rank"), "\u200E#${user.globalRank}", RoyalBlue)
@@ -591,14 +606,14 @@ fun ProfileScreen(state: UiState, vm: GameViewModel, onPickAvatar: () -> Unit) {
                         Spacer(Modifier.height(12.dp))
                         LinearProgressIndicator(
                             progress = { user.levelProgressPercent / 100f },
-                            color = RoyalGold,
+                            color = tierColor,
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(8.dp)
                                 .clip(RoundedCornerShape(8.dp))
                         )
                         Text(
-                            "\u200E${user.currentLevelXp} / ${user.nextLevelXp} XP",
+                            "\u200E${user.currentLevelXp} / ${user.nextLevelXp} XP (المستوى التالي: ${user.level + 1})",
                             fontSize = 11.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.padding(top = 4.dp)
@@ -872,11 +887,14 @@ fun LeaderboardScreen(state: UiState, vm: GameViewModel) {
             }
         }
 
-        // Category sub-filter when "category" scope is active
+        // Category & Multi-Game sub-filter when "category" scope is active
         if (state.leaderboardScope == "category") {
             item {
+                val rankingCats = remember {
+                    listOf("domino", "ludo", "billiards") + vm.firebase.questionEngine.categories.map { it.id }
+                }
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    items(vm.firebase.questionEngine.categories.map { it.id }) { catId ->
+                    items(rankingCats) { catId ->
                         FilterChip(
                             selected = state.leaderboardCategory == catId,
                             onClick = { vm.refreshLeaderboard("category", categoryId = catId, force = true) },
@@ -1187,6 +1205,11 @@ fun SettingsScreen(
                     Text("المبرمج المجهول (محمد حمزه هاشم) • المطورون والخصوصية", fontWeight = FontWeight.Bold)
                 }
             }
+        }
+
+        // Direct Official WhatsApp Owner Support («تواصل مع مالك اللعبة» — +966598052773)
+        item {
+            OwnerWhatsAppSupportCard(language = lang)
         }
 
         // Account Security Center: Password, Email Change, Real TOTP 2FA

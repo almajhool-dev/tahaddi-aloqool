@@ -948,9 +948,27 @@ class FirebaseGameService(
                 "targetUserId" to targetUserId,
                 "type" to type,
                 "payload" to payloadJson.toString(),
-                "createdAt" to nowIso()
+                "createdAt" to nowIso(),
+                "createdAtMs" to System.currentTimeMillis()
             )
         )
+    }
+
+    suspend fun clearMyStaleVoiceSignals(roomId: String) {
+        val uid = currentUid() ?: return
+        runCatching {
+            val snap = db.collection("rooms").document(roomId).collection("signals")
+                .whereEqualTo("targetUserId", uid)
+                .get()
+                .await()
+            val cutoff = System.currentTimeMillis() - 25_000L
+            for (doc in snap.documents) {
+                val ts = (doc.get("createdAtMs") as? Number)?.toLong() ?: 0L
+                if (ts == 0L || ts < cutoff) {
+                    doc.reference.delete()
+                }
+            }
+        }
     }
 
     fun observeVoiceSignals(
@@ -963,8 +981,15 @@ class FirebaseGameService(
             .whereEqualTo("targetUserId", uid)
             .addSnapshotListener { snap, _ ->
                 if (snap == null) return@addSnapshotListener
+                val now = System.currentTimeMillis()
                 for (doc in snap.documents) {
                     if (!handledIds.add(doc.id)) continue
+                    val createdMs = (doc.get("createdAtMs") as? Number)?.toLong() ?: 0L
+                    if (createdMs > 0L && now - createdMs > 25_000L) {
+                        // Discard stale signal from an earlier call/session
+                        doc.reference.delete()
+                        continue
+                    }
                     val from = doc.getString("fromUserId") ?: continue
                     val type = doc.getString("type") ?: continue
                     val raw = doc.getString("payload") ?: continue
@@ -1039,10 +1064,10 @@ class FirebaseGameService(
         isTieBreaker: Boolean,
         usedIds: MutableSet<String>
     ): LocalQuestion {
-        // Merge any Admin-added dynamic Firestore questions with our 630-question specialized bank!
+        val lockedCat = com.tahaddi.aloqool.data.local.QuestionEngineLogic.resolveCategoryAlias(categoryId)
         val remoteQs = runCatching {
             val snap = db.collection("questions")
-                .whereEqualTo("categoryId", categoryId)
+                .whereEqualTo("categoryId", lockedCat)
                 .whereEqualTo("isActive", true)
                 .limit(30)
                 .get()
@@ -1051,7 +1076,8 @@ class FirebaseGameService(
                 @Suppress("UNCHECKED_CAST")
                 LocalQuestion(
                     id = "fs_${d.id}",
-                    categoryId = categoryId,
+                    categoryId = com.tahaddi.aloqool.data.local.QuestionEngineLogic.resolveCategoryAlias(d.getString("categoryId") ?: lockedCat),
+                    subCategory = d.getString("subCategory").orEmpty(),
                     difficulty = d.getString("difficulty") ?: difficulty,
                     questionType = d.getString("questionType") ?: "objective",
                     textAr = d.getString("textAr").orEmpty(),
@@ -1064,7 +1090,8 @@ class FirebaseGameService(
                 )
             }.filter { q ->
                 val fp = com.tahaddi.aloqool.data.local.QuestionEngineLogic.normalizeFingerprint(q.textAr)
-                !usedIds.contains(q.id) &&
+                q.categoryId == lockedCat &&
+                    !usedIds.contains(q.id) &&
                     !session.getSeenLocalQuestionIds().contains(q.id) &&
                     (fp.isEmpty() || !session.getSeenQuestionFingerprints().contains(fp)) &&
                     q.textAr.isNotBlank() &&
@@ -1075,10 +1102,10 @@ class FirebaseGameService(
         if (remoteQs.isNotEmpty() && Random.nextInt(100) < 35) {
             val picked = com.tahaddi.aloqool.data.local.QuestionEngineLogic.shuffleOptions(remoteQs.random())
             usedIds.add(picked.id)
-            questionEngine.markExternallySeen(picked.id, picked.textAr)
+            questionEngine.markExternallySeen(picked.id, picked.textAr, lockedCat, picked.difficulty)
             return picked
         }
-        return questionEngine.nextUniqueQuestion(categoryId, difficulty, isTieBreaker, usedIds)
+        return questionEngine.nextUniqueQuestion(lockedCat, difficulty, isTieBreaker, usedIds)
     }
 
     fun observeMatch(
@@ -1343,7 +1370,7 @@ class FirebaseGameService(
     ): Triple<Int, Int, Int> {
         val ref = db.collection("users").document(winnerId)
         val snap = ref.get().await()
-        val oldXp = (snap.getLong("xp") ?: 0L).toInt()
+        val oldXp = snap.getLong("xp") ?: 0L
         val oldLevel = (snap.getLong("level") ?: 1L).toInt()
         val oldWins = (snap.getLong("wins") ?: 0L).toInt()
         val oldTotal = (snap.getLong("totalMatches") ?: 0L).toInt()
@@ -1351,13 +1378,15 @@ class FirebaseGameService(
         val bestStreak = maxOf((snap.getLong("bestStreak") ?: 0L).toInt(), newStreak)
         val oldRank = (snap.getLong("rankScore") ?: 1000L).toInt()
 
-        val xpEarned = com.tahaddi.aloqool.data.local.ScoringEngine.winnerXpReward(
+        val xpEarned = com.tahaddi.aloqool.data.local.LevelProgressionEngine.computeMatchXp(
             difficulty = difficulty,
             correctAnswers = correctAnswers,
+            myLevel = oldLevel,
             wonTieBreaker = wonTieBreaker
         )
         val newXp = oldXp + xpEarned
-        val (newLevel, _, _, _) = computeLevelProgress(newXp)
+        val prog = com.tahaddi.aloqool.data.local.LevelProgressionEngine.computeProgress(newXp)
+        val newLevel = prog.level
         val rankDelta = com.tahaddi.aloqool.data.local.ScoringEngine.winnerRankDelta(difficulty)
         val oldWeekly = (snap.getLong("weeklyScore") ?: 0L).toInt()
         val oldMonthly = (snap.getLong("monthlyScore") ?: 0L).toInt()
@@ -1368,8 +1397,7 @@ class FirebaseGameService(
         if (newStreak >= 3) badges.add("STREAK_3")
         if (wonTieBreaker) badges.add("CLUTCH_TIEBREAKER")
         if (difficulty == "very_hard" || difficulty == "genius") badges.add("GENIUS_SLAYER")
-        if (newLevel >= 10) badges.add("LEVEL_10")
-        if (newLevel >= 100) badges.add("LEGEND_100")
+        badges.addAll(com.tahaddi.aloqool.data.local.LevelProgressionEngine.unlockedLevelBadgeCodes(newLevel))
 
         // Only owner can update own doc in strict Firestore rules; loser updates their own when match ends
         if (currentUid() == winnerId) {
@@ -1389,7 +1417,71 @@ class FirebaseGameService(
                 )
             ).await()
         }
-        return Triple(xpEarned, oldLevel, newLevel)
+        return Triple(xpEarned.toInt(), oldLevel, newLevel)
+    }
+
+    /**
+     * Records a completed Domino / Ludo / Billiards match outcome with unlimited XP progression & per-game rankings!
+     */
+    suspend fun recordMiniGameOutcome(
+        gameType: String, // DOMINO | LUDO | BILLIARDS
+        won: Boolean,
+        opponentLevel: Int = 1
+    ): Triple<Long, Int, Int> {
+        val uid = currentUid() ?: return Triple(0L, 1, 1)
+        val ref = db.collection("users").document(uid)
+        val snap = ref.get().await()
+        val oldXp = snap.getLong("xp") ?: 0L
+        val oldLevel = (snap.getLong("level") ?: 1L).toInt()
+        val oldWins = (snap.getLong("wins") ?: 0L).toInt()
+        val oldLosses = (snap.getLong("losses") ?: 0L).toInt()
+        val oldTotal = (snap.getLong("totalMatches") ?: 0L).toInt()
+        val oldRank = (snap.getLong("rankScore") ?: 1000L).toInt()
+        val oldWeekly = (snap.getLong("weeklyScore") ?: 0L).toInt()
+        val oldMonthly = (snap.getLong("monthlyScore") ?: 0L).toInt()
+        val newStreak = if (won) (snap.getLong("winStreak") ?: 0L).toInt() + 1 else 0
+        val bestStreak = maxOf((snap.getLong("bestStreak") ?: 0L).toInt(), newStreak)
+        val xpEarned = if (won) {
+            com.tahaddi.aloqool.data.local.LevelProgressionEngine.computeMatchXp(
+                difficulty = "hard",
+                correctAnswers = 5,
+                matchType = gameType,
+                opponentLevel = opponentLevel,
+                myLevel = oldLevel
+            )
+        } else 25L
+        val newXp = oldXp + xpEarned
+        val prog = com.tahaddi.aloqool.data.local.LevelProgressionEngine.computeProgress(newXp)
+        val rankDelta = if (won) 28 else 0
+        @Suppress("UNCHECKED_CAST")
+        val badges = ((snap.get("badges") as? List<String>) ?: emptyList()).toMutableSet()
+        if (won) badges.add("WIN_${gameType.uppercase()}")
+        badges.addAll(com.tahaddi.aloqool.data.local.LevelProgressionEngine.unlockedLevelBadgeCodes(prog.level))
+
+        val key = gameType.lowercase()
+        @Suppress("UNCHECKED_CAST")
+        val catScores = ((snap.get("categoryScores") as? Map<String, Any?>) ?: emptyMap()).toMutableMap()
+        val prevGameScore = (catScores[key] as? Number)?.toInt() ?: 1000
+        catScores[key] = prevGameScore + rankDelta
+
+        ref.update(
+            mapOf(
+                "xp" to newXp,
+                "level" to prog.level,
+                "wins" to if (won) oldWins + 1 else oldWins,
+                "losses" to if (won) oldLosses else oldLosses + 1,
+                "totalMatches" to oldTotal + 1,
+                "winStreak" to newStreak,
+                "bestStreak" to bestStreak,
+                "rankScore" to oldRank + rankDelta,
+                "weeklyScore" to oldWeekly + rankDelta,
+                "monthlyScore" to oldMonthly + rankDelta,
+                "categoryScores" to catScores,
+                "badges" to badges.toList(),
+                "updatedAt" to nowIso()
+            )
+        ).await()
+        return Triple(xpEarned, oldLevel, prog.level)
     }
 
     private suspend fun applyLoserOutcomeToFirestore(loserId: String) {
@@ -1922,7 +2014,7 @@ class FirebaseGameService(
                     photoUrl = d.getString("photoUrl"),
                     countryIso = d.getString("countryIso") ?: "IQ",
                     level = (d.getLong("level") ?: 1L).toInt(),
-                    xp = (d.getLong("xp") ?: 0L).toInt(),
+                    xp = (d.getLong("xp") ?: 0L),
                     wins = wins,
                     losses = losses,
                     winRate = if (wins + losses > 0) (wins * 100) / total else 0,
@@ -1938,13 +2030,22 @@ class FirebaseGameService(
 
     suspend fun getBadges(user: UserProfile): List<BadgeDto> {
         val unlocked = user.badges.map { it.code }.toSet()
+        val lv = user.level
         return listOf(
             BadgeDto("1", "FIRST_WIN", "الانتصار الأول", "First Victory", "فز بأول مباراة", "Win your first match", "emoji_events", "BRONZE", unlocked.contains("FIRST_WIN")),
             BadgeDto("2", "STREAK_3", "سلسلة مشتعلة", "Hot Streak", "3 انتصارات متتالية", "3 wins in a row", "whatshot", "BRONZE", unlocked.contains("STREAK_3")),
             BadgeDto("3", "CLUTCH_TIEBREAKER", "بطل كسر التعادل", "Tie-Breaker Hero", "فز بجولة كسر التعادل", "Win a tie-breaker", "military_tech", "SILVER", unlocked.contains("CLUTCH_TIEBREAKER")),
             BadgeDto("4", "GENIUS_SLAYER", "قاهر الصعب جداً", "Very Hard Master", "فز بالمستوى الصعب جداً", "Win on Very Hard", "auto_awesome", "GOLD", unlocked.contains("GENIUS_SLAYER")),
-            BadgeDto("5", "LEVEL_10", "المفكر الصاعد", "Rising Mind", "وصل للمستوى 10", "Reach Level 10", "stars", "SILVER", unlocked.contains("LEVEL_10")),
-            BadgeDto("6", "LEGEND_100", "أسطورة العقول", "Mind Legend", "وصل للمستوى 100", "Reach Level 100", "crown", "LEGEND", unlocked.contains("LEGEND_100"))
+            BadgeDto("5", "LEVEL_10", "المفكر الصاعد", "Rising Mind", "وصل للمستوى 10", "Reach Level 10", "stars", "SILVER", lv >= 10 || unlocked.contains("LEVEL_10")),
+            BadgeDto("6", "LEVEL_50", "خبير التحديات", "Arena Master", "وصل للمستوى 50", "Reach Level 50", "workspace_premium", "GOLD", lv >= 50 || unlocked.contains("LEVEL_50")),
+            BadgeDto("7", "LEGEND_100", "أسطورة المئوية", "Centurion Legend", "وصل للمستوى 100", "Reach Level 100", "crown", "LEGEND", lv >= 100 || unlocked.contains("LEGEND_100")),
+            BadgeDto("8", "LEVEL_250", "سيد العقول", "Grand Sovereign", "وصل للمستوى 250", "Reach Level 250", "diamond", "MYTHIC", lv >= 250 || unlocked.contains("LEVEL_250")),
+            BadgeDto("9", "LEVEL_500", "إمبراطور المعرفة", "Knowledge Emperor", "وصل للمستوى 500", "Reach Level 500", "military_tech", "MYTHIC", lv >= 500 || unlocked.contains("LEVEL_500")),
+            BadgeDto("10", "LEVEL_1000", "خالد الألفية", "Millennium Immortal", "وصل للمستوى 1000", "Reach Level 1000", "auto_awesome", "COSMIC", lv >= 1000 || unlocked.contains("LEVEL_1000")),
+            BadgeDto("11", "LEVEL_5000", "أيقونة العباقرة الخالدة", "Eternal Genius Icon", "وصل للمستوى 5000+", "Reach Level 5000+", "verified", "ETERNAL", lv >= 5000 || unlocked.contains("LEVEL_5000")),
+            BadgeDto("12", "WIN_DOMINO", "أستاذ الدومنة", "Domino Master", "فز بمباراة دومنة", "Win a Domino match", "casino", "GOLD", unlocked.contains("WIN_DOMINO")),
+            BadgeDto("13", "WIN_LUDO", "بطل اللودو", "Ludo Champion", "فز بمباراة لودو", "Win a Ludo match", "sports_esports", "GOLD", unlocked.contains("WIN_LUDO")),
+            BadgeDto("14", "WIN_BILLIARDS", "قنّاص البليارد", "8-Ball Shark", "فز بمباراة بليارد 8-Ball", "Win a Billiards match", "sports", "GOLD", unlocked.contains("WIN_BILLIARDS"))
         )
     }
 
@@ -2046,27 +2147,10 @@ class FirebaseGameService(
         }
     }
 
-    // --- Helpers & Mappers ---
-    private fun computeLevelProgress(totalXp: Int): Quad<Int, Int, Int, Int> {
-        var remaining = totalXp.coerceAtLeast(0)
-        var level = 1
-        while (level < 100) {
-            val needed = (100 + 25 * level.toDouble().pow(1.45)).roundToInt()
-            if (remaining >= needed) {
-                remaining -= needed
-                level++
-            } else {
-                return Quad(level, remaining, needed, ((remaining * 100) / needed).coerceIn(0, 100))
-            }
-        }
-        return Quad(100, 0, 0, 100)
-    }
-
-    private data class Quad<A, B, C, D>(val a: A, val b: B, val c: C, val d: D)
-
+    // --- Helpers & Mappers (Unlimited Scalable Levels — ZERO Level-100 Ceiling!) ---
     private fun mapUserDoc(uid: String, data: Map<String, Any>): UserProfile {
-        val xp = (data["xp"] as? Number)?.toInt() ?: 0
-        val (lv, curXp, nextXp, pct) = computeLevelProgress(xp)
+        val xp = (data["xp"] as? Number)?.toLong() ?: 0L
+        val prog = com.tahaddi.aloqool.data.local.LevelProgressionEngine.computeProgress(xp)
         val wins = (data["wins"] as? Number)?.toInt() ?: 0
         val losses = (data["losses"] as? Number)?.toInt() ?: 0
         val total = (data["totalMatches"] as? Number)?.toInt() ?: (wins + losses)
@@ -2080,11 +2164,13 @@ class FirebaseGameService(
             username = data["username"] as? String,
             photoUrl = data["photoUrl"] as? String,
             bio = data["bio"] as? String ?: "",
-            level = lv,
+            level = prog.level,
             xp = xp,
-            currentLevelXp = curXp,
-            nextLevelXp = nextXp,
-            levelProgressPercent = pct,
+            currentLevelXp = prog.currentLevelXp,
+            nextLevelXp = prog.nextLevelXp,
+            levelProgressPercent = prog.progressPercent,
+            levelTitleAr = prog.tier.titleAr,
+            levelTierColorHex = prog.tier.tierColorHex,
             wins = wins,
             losses = losses,
             totalMatches = total,
@@ -2565,6 +2651,8 @@ class FirebaseGameService(
             "trackTitle" to track.title,
             "trackArtist" to track.artist,
             "trackUrl" to track.streamUrl,
+            "artworkUrl" to track.artworkUrl,
+            "pickerName" to me.displayName,
             "licenseName" to track.licenseName,
             "isPlaying" to false,
             "positionMs" to 0L,
@@ -2574,10 +2662,10 @@ class FirebaseGameService(
         pushNotification(
             friend.id,
             "LISTEN_INVITE",
-            "دعوة استماع مع صديق",
+            "صديقك يريد الاستماع معك",
             "Listen Together Invite",
-            "هل تريد الاستماع مع صديقك ${me.displayName} إلى «${track.title}»؟",
-            "${me.displayName} invited you to listen together to ${track.title}"
+            "صديقك ${me.displayName} يريد الاستماع معك إلى «${track.title}»",
+            "${me.displayName} wants to listen together to ${track.title}"
         )
         return com.tahaddi.aloqool.data.local.ListenSessionDto(
             id = ref.id,
@@ -2590,6 +2678,8 @@ class FirebaseGameService(
             trackTitle = track.title,
             trackArtist = track.artist,
             trackUrl = track.streamUrl,
+            artworkUrl = track.artworkUrl,
+            pickerName = me.displayName,
             licenseName = track.licenseName,
             isPlaying = false,
             positionMs = 0L,
@@ -2613,20 +2703,22 @@ class FirebaseGameService(
         sessionId: String,
         track: com.tahaddi.aloqool.data.local.LicensedAudioTrack,
         isPlaying: Boolean,
-        positionMs: Long
+        positionMs: Long,
+        pickerName: String = ""
     ) {
-        db.collection("listen_sessions").document(sessionId).update(
-            mapOf(
-                "trackId" to track.id,
-                "trackTitle" to track.title,
-                "trackArtist" to track.artist,
-                "trackUrl" to track.streamUrl,
-                "licenseName" to track.licenseName,
-                "isPlaying" to isPlaying,
-                "positionMs" to positionMs.coerceAtLeast(0L),
-                "updatedAtMs" to System.currentTimeMillis()
-            )
-        ).await()
+        val updates = mutableMapOf<String, Any>(
+            "trackId" to track.id,
+            "trackTitle" to track.title,
+            "trackArtist" to track.artist,
+            "trackUrl" to track.streamUrl,
+            "artworkUrl" to track.artworkUrl,
+            "licenseName" to track.licenseName,
+            "isPlaying" to isPlaying,
+            "positionMs" to positionMs.coerceAtLeast(0L),
+            "updatedAtMs" to System.currentTimeMillis()
+        )
+        if (pickerName.isNotBlank()) updates["pickerName"] = pickerName
+        db.collection("listen_sessions").document(sessionId).update(updates).await()
     }
 
     suspend fun endListenSession(sessionId: String) {
@@ -2649,6 +2741,8 @@ class FirebaseGameService(
             trackTitle = d["trackTitle"] as? String ?: "",
             trackArtist = d["trackArtist"] as? String ?: "",
             trackUrl = d["trackUrl"] as? String ?: "",
+            artworkUrl = d["artworkUrl"] as? String ?: "",
+            pickerName = d["pickerName"] as? String ?: (d["hostName"] as? String ?: ""),
             licenseName = d["licenseName"] as? String ?: "",
             isPlaying = d["isPlaying"] as? Boolean ?: false,
             positionMs = (d["positionMs"] as? Number)?.toLong() ?: 0L,
@@ -2793,5 +2887,208 @@ class FirebaseGameService(
                 "updatedAt", nowIso()
             ).await()
         }
+    }
+
+    // --- Global Multi-Game Platform: Real-Time Online Game Rooms (DOMINO | LUDO | BILLIARDS) ---
+    suspend fun createMiniGameRoom(
+        gameType: String,
+        visibility: String,
+        maxPlayers: Int,
+        initialStateJson: String,
+        me: UserProfile
+    ): GameRoomDto {
+        val code = generateRoomCode()
+        val ref = db.collection("game_rooms").document()
+        val nowMs = System.currentTimeMillis()
+        val playerNames = mapOf(me.id to me.displayName)
+        val data = hashMapOf<String, Any?>(
+            "code" to code,
+            "gameType" to gameType.uppercase(),
+            "visibility" to visibility.uppercase(),
+            "status" to "WAITING",
+            "hostId" to me.id,
+            "hostName" to me.displayName,
+            "maxPlayers" to maxPlayers.coerceIn(2, 4),
+            "playerIds" to listOf(me.id),
+            "playerNames" to playerNames,
+            "stateJson" to initialStateJson,
+            "winnerId" to null,
+            "updatedAtMs" to nowMs
+        )
+        ref.set(data).await()
+        return GameRoomDto(
+            id = ref.id,
+            code = code,
+            gameType = gameType.uppercase(),
+            visibility = visibility.uppercase(),
+            status = "WAITING",
+            hostId = me.id,
+            hostName = me.displayName,
+            maxPlayers = maxPlayers.coerceIn(2, 4),
+            playerIds = listOf(me.id),
+            playerNames = playerNames,
+            stateJson = initialStateJson,
+            updatedAtMs = nowMs
+        )
+    }
+
+    suspend fun joinMiniGameRoomByCode(code: String, expectedGameType: String, me: UserProfile): GameRoomDto {
+        val clean = code.trim().uppercase()
+        val snap = db.collection("game_rooms")
+            .whereEqualTo("code", clean)
+            .limit(1)
+            .get()
+            .await()
+        val doc = snap.documents.firstOrNull() ?: throw IllegalStateException("لم يتم العثور على غرفة بهذا الكود")
+        val room = mapGameRoom(doc.id, doc.data ?: emptyMap())
+        if (!room.gameType.equals(expectedGameType, ignoreCase = true)) {
+            throw IllegalStateException("هذا الكود مخصص للعبة أخرى (${room.gameType})")
+        }
+        if (me.id in room.playerIds) return room
+        if (room.playerIds.size >= room.maxPlayers) throw IllegalStateException("الغرفة ممتلئة حالياً")
+        val nextIds = room.playerIds + me.id
+        val nextNames = room.playerNames.toMutableMap().apply { put(me.id, me.displayName) }
+        val nextStatus = if (nextIds.size >= 2) "PLAYING" else room.status
+        doc.reference.update(
+            mapOf(
+                "playerIds" to nextIds,
+                "playerNames" to nextNames,
+                "status" to nextStatus,
+                "updatedAtMs" to System.currentTimeMillis()
+            )
+        ).await()
+        return room.copy(playerIds = nextIds, playerNames = nextNames, status = nextStatus)
+    }
+
+    suspend fun findOrCreateRandomMiniGameRoom(
+        gameType: String,
+        maxPlayers: Int,
+        initialStateJson: String,
+        me: UserProfile
+    ): GameRoomDto {
+        val snap = db.collection("game_rooms")
+            .whereEqualTo("gameType", gameType.uppercase())
+            .whereEqualTo("visibility", "PUBLIC")
+            .whereEqualTo("status", "WAITING")
+            .limit(10)
+            .get()
+            .await()
+        val openDoc = snap.documents.firstOrNull { d ->
+            val r = mapGameRoom(d.id, d.data ?: emptyMap())
+            r.playerIds.size < r.maxPlayers && me.id !in r.playerIds
+        }
+        if (openDoc != null) {
+            val room = mapGameRoom(openDoc.id, openDoc.data ?: emptyMap())
+            val nextIds = room.playerIds + me.id
+            val nextNames = room.playerNames.toMutableMap().apply { put(me.id, me.displayName) }
+            val nextStatus = if (nextIds.size >= 2) "PLAYING" else "WAITING"
+            openDoc.reference.update(
+                mapOf(
+                    "playerIds" to nextIds,
+                    "playerNames" to nextNames,
+                    "status" to nextStatus,
+                    "updatedAtMs" to System.currentTimeMillis()
+                )
+            ).await()
+            return room.copy(playerIds = nextIds, playerNames = nextNames, status = nextStatus)
+        }
+        return createMiniGameRoom(gameType, "PUBLIC", maxPlayers, initialStateJson, me)
+    }
+
+    suspend fun updateMiniGameRoomState(roomId: String, stateJson: String, status: String? = null, winnerId: String? = null) {
+        val updates = mutableMapOf<String, Any?>(
+            "stateJson" to stateJson,
+            "updatedAtMs" to System.currentTimeMillis()
+        )
+        if (status != null) updates["status"] = status
+        if (winnerId != null) updates["winnerId"] = winnerId
+        db.collection("game_rooms").document(roomId).update(updates).await()
+    }
+
+    fun observeMiniGameRoom(roomId: String, onUpdate: (GameRoomDto?) -> Unit): ListenerRegistration {
+        return db.collection("game_rooms").document(roomId).addSnapshotListener { snap, _ ->
+            if (snap == null || !snap.exists()) onUpdate(null)
+            else onUpdate(mapGameRoom(snap.id, snap.data ?: emptyMap()))
+        }
+    }
+
+    suspend fun sendMiniGameChat(
+        roomId: String,
+        me: UserProfile,
+        text: String,
+        replyTo: RoomChatMessage? = null,
+        stickerId: String? = null
+    ) {
+        val clean = text.trim()
+        if (clean.isEmpty() && stickerId.isNullOrBlank()) return
+        db.collection("game_rooms").document(roomId).collection("messages").add(
+            mapOf(
+                "userId" to me.id,
+                "displayName" to me.displayName,
+                "message" to clean.ifBlank { "[ملصق]" }.take(350),
+                "replyToId" to replyTo?.id,
+                "replyToName" to replyTo?.displayName,
+                "replyToText" to replyTo?.message?.take(80),
+                "stickerId" to stickerId,
+                "likedBy" to emptyList<String>(),
+                "heartedBy" to emptyList<String>(),
+                "createdAt" to nowIso()
+            )
+        ).await()
+    }
+
+    suspend fun toggleMiniGameChatReaction(roomId: String, messageId: String, field: String, add: Boolean) {
+        val uid = currentUid() ?: return
+        val op = if (add) com.google.firebase.firestore.FieldValue.arrayUnion(uid)
+        else com.google.firebase.firestore.FieldValue.arrayRemove(uid)
+        db.collection("game_rooms").document(roomId).collection("messages").document(messageId)
+            .update(field, op)
+            .await()
+    }
+
+    fun observeMiniGameChat(roomId: String, onUpdate: (List<RoomChatMessage>) -> Unit): ListenerRegistration {
+        return db.collection("game_rooms").document(roomId).collection("messages")
+            .orderBy("createdAt")
+            .limitToLast(60)
+            .addSnapshotListener { snap, _ ->
+                if (snap == null) return@addSnapshotListener
+                @Suppress("UNCHECKED_CAST")
+                val list = snap.documents.map { d ->
+                    RoomChatMessage(
+                        id = d.id,
+                        userId = d.getString("userId").orEmpty(),
+                        displayName = d.getString("displayName").orEmpty(),
+                        message = d.getString("message").orEmpty(),
+                        createdAt = d.getString("createdAt").orEmpty(),
+                        replyToId = d.getString("replyToId"),
+                        replyToName = d.getString("replyToName"),
+                        replyToText = d.getString("replyToText"),
+                        stickerId = d.getString("stickerId"),
+                        likedBy = (d.get("likedBy") as? List<String>).orEmpty(),
+                        heartedBy = (d.get("heartedBy") as? List<String>).orEmpty()
+                    )
+                }
+                onUpdate(list)
+            }
+    }
+
+    @Suppress("UNCHECKED_CAST")
+    private fun mapGameRoom(id: String, d: Map<String, Any?>): GameRoomDto {
+        val rawNames = (d["playerNames"] as? Map<String, Any?>).orEmpty()
+        return GameRoomDto(
+            id = id,
+            code = d["code"] as? String ?: "",
+            gameType = d["gameType"] as? String ?: "DOMINO",
+            visibility = d["visibility"] as? String ?: "PRIVATE",
+            status = d["status"] as? String ?: "WAITING",
+            hostId = d["hostId"] as? String ?: "",
+            hostName = d["hostName"] as? String ?: "",
+            maxPlayers = (d["maxPlayers"] as? Number)?.toInt() ?: 2,
+            playerIds = (d["playerIds"] as? List<String>).orEmpty(),
+            playerNames = rawNames.mapValues { it.value?.toString().orEmpty() },
+            stateJson = d["stateJson"] as? String ?: "",
+            winnerId = d["winnerId"] as? String,
+            updatedAtMs = (d["updatedAtMs"] as? Number)?.toLong() ?: 0L
+        )
     }
 }

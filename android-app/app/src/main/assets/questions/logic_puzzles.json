@@ -23,7 +23,9 @@
     "explanationEn": "Each Fibonacci number is the sum of the two preceding ones, so 8 + 13 = 21.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_very_easy_002",
@@ -49,7 +51,9 @@
     "explanationEn": "After 7 full days and nights it is at 7 meters; during Day 8 it climbs 3 meters to reach 10 meters and escapes.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_very_easy_003",
@@ -75,7 +79,9 @@
     "explanationEn": "The lit bulb is Switch 2, the unlit warm bulb is Switch 1, and the unlit cold bulb is Switch 3.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_very_easy_004",
@@ -101,7 +107,9 @@
     "explanationEn": "One machine makes 1 widget every 6 minutes, or 2 widgets in 12 minutes; 12 machines therefore make 12 × 2 = 24 widgets.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_very_easy_005",
@@ -127,7 +135,9 @@
     "explanationEn": "Since the patch doubles each day, it must have covered half the pond just one day earlier, on Day 29.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_easy_001",
@@ -153,7 +163,9 @@
     "explanationEn": "The number of unique pairs among n people is n(n - 1)/2 = (5 × 4)/2 = 10 handshakes.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_easy_002",
@@ -179,7 +191,9 @@
     "explanationEn": "With 4 boys and 3 girls: each boy has 3 brothers and 3 sisters, while each girl has 4 brothers and 2 sisters.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_easy_003",
@@ -205,7 +219,9 @@
     "explanationEn": "Ordering from tallest to shortest yields D > A > B > C, making A the second tallest.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_easy_004",
@@ -231,7 +247,9 @@
     "explanationEn": "At 3:30, the minute hand is at 180° and the hour hand is halfway between 3 and 4 at 105°; 180° - 105° = 75°.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_easy_005",
@@ -257,7 +275,9 @@
     "explanationEn": "The 3L jug already held 2L, so topping it off uses exactly 1L from the full 5L jug, leaving 4 liters.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_easy_006",
@@ -283,7 +303,9 @@
     "explanationEn": "By the pigeonhole principle, with only 2 colors, the 3rd sock drawn must match one of the first two.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_easy_007",
@@ -309,7 +331,9 @@
     "explanationEn": "Total work is 4 × 6 = 24 painter-hours; divided among 3 painters, that takes 24 ÷ 3 = 8 hours.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_easy_008",
@@ -335,7 +359,9 @@
     "explanationEn": "To clear the bridge completely, the train must travel 200 m + 100 m = 300 m; at 50 m/s, that takes 6 seconds.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_easy_009",
@@ -361,7 +387,9 @@
     "explanationEn": "Your initial pick had a 2/3 chance of being wrong; the host's informed reveal concentrates that entire 2/3 onto the other door.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_easy_010",
@@ -387,7 +415,9 @@
     "explanationEn": "Every match eliminates exactly 1 player; eliminating 99 of 100 players requires exactly 99 matches regardless of byes.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_easy_011",
@@ -413,7 +443,9 @@
     "explanationEn": "The minute hand completes 24 laps while the hour hand completes 2, yielding 24 − 2 = 22 overlaps.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_easy_012",
@@ -439,7 +471,9 @@
     "explanationEn": "A Knight could never call himself a Knave, so A is a Knave; thus 'both are Knaves' is false, forcing B to be a Knight.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_easy_013",
@@ -465,7 +499,9 @@
     "explanationEn": "Split into 3-3-3: weighing 1 isolates the heavy trio; weighing 2 compares two balls from it to pinpoint the heavy one.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_easy_014",
@@ -491,7 +527,9 @@
     "explanationEn": "The number of unique pairs is C(10, 2) = 10 × 9 / 2 = 45.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_easy_015",
@@ -517,7 +555,9 @@
     "explanationEn": "Burning from both ends always halves burn time (30 min) regardless of density; lighting Rope 2's second end halves its remaining 30 min to 15 min.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_easy_016",
@@ -543,7 +583,9 @@
     "explanationEn": "Since 'Apples & Oranges' is mislabeled, it must be pure; drawing one fruit fixes it, forcing the other two by elimination.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_easy_017",
@@ -569,7 +611,9 @@
     "explanationEn": "The contrapositive (¬Q → ¬P) is always logically equivalent to P → Q, whereas the converse and inverse are fallacies.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_easy_018",
@@ -595,7 +639,9 @@
     "explanationEn": "By Legendre's formula, factors of 5 in 100! equal ⌊100/5⌋ + ⌊100/25⌋ = 20 + 4 = 24.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_easy_019",
@@ -621,7 +667,9 @@
     "explanationEn": "Because more time is spent at the slower speed, average speed is the harmonic mean: 2(60)(40)/(60+40) = 48 km/h.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_easy_020",
@@ -647,7 +695,9 @@
     "explanationEn": "Using heat as a second physical channel alongside light distinguishes all three states in a single observation.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_easy_021",
@@ -673,7 +723,9 @@
     "explanationEn": "Working backward from full coverage on Day 30: Day 29 was 1/2, and Day 28 was 1/4.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_medium_001",
@@ -699,7 +751,9 @@
     "explanationEn": "Weigh 3 vs. 3: if balanced, weigh the remaining 2 (1 vs. 1); if tilted, take the heavier 3 and weigh 1 vs. 1. Thus 2 weighings always suffice.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_medium_002",
@@ -725,7 +779,9 @@
     "explanationEn": "Your initial pick had a 1/3 chance; the other two doors shared 2/3. Removing a losing door concentrates the entire 2/3 probability onto the remaining unopened door.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_medium_003",
@@ -751,7 +807,9 @@
     "explanationEn": "Closing speed is 60 + 60 = 120 km/h, so the trains meet in exactly 1 hour. In 1 hour at 90 km/h, the bee flies 90 km.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_medium_004",
@@ -777,7 +835,9 @@
     "explanationEn": "Each match eliminates 1 player; to leave 1 champion out of 64 players, exactly 63 players must be eliminated, requiring 63 matches.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_medium_005",
@@ -803,7 +863,9 @@
     "explanationEn": "Reading 111221 aloud by runs gives: three 1s (31), two 2s (22), one 1 (11) -> 312211.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_medium_006",
@@ -829,7 +891,9 @@
     "explanationEn": "Draw 1 fruit from the 'Mixed' box. Because its label is wrong, it contains only that fruit type; the remaining two boxes are then uniquely forced.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_medium_007",
@@ -855,7 +919,9 @@
     "explanationEn": "(1,2) cross [2m], (1) returns [1m], (5,10) cross together [10m], (2) returns [2m], (1,2) cross [2m]. Total = 17 minutes.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_medium_008",
@@ -881,7 +947,9 @@
     "explanationEn": "If A were a Knave, his statement would be true—a contradiction. Thus A must be a Knight, making the statement true and forcing B to be a Knave.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_medium_009",
@@ -907,7 +975,9 @@
     "explanationEn": "The hands align 11 times every 12 hours (once every 12/11 hours), giving 22 overlaps in 24 hours.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_medium_010",
@@ -933,7 +1003,9 @@
     "explanationEn": "The digit 9 appears 10 times in the units place (9, 19, ..., 99) and 10 times in the tens place (90–99), totaling 20 times.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_medium_011",
@@ -959,7 +1031,9 @@
     "explanationEn": "Run 5 group races, a 6th race of the 5 winners (identifying #1), and a 7th race among the 5 remaining contenders for #2 and #3.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_medium_012",
@@ -985,7 +1059,9 @@
     "explanationEn": "Fuse 1 burns from both ends in 30 minutes, leaving 30 minutes on Fuse 2; lighting Fuse 2's other end burns the remainder in 15 minutes (30 + 15 = 45).",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_medium_013",
@@ -1011,7 +1087,9 @@
     "explanationEn": "The last digits of powers of 7 cycle every 4 terms: 7, 9, 3, 1. Since 100 is a multiple of 4, the units digit is 1.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_hard_001",
@@ -1037,7 +1115,9 @@
     "explanationEn": "Only the center cube on each of a cube's 12 edges has paint on exactly two faces, giving 12 unit cubes.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_hard_002",
@@ -1063,7 +1143,9 @@
     "explanationEn": "Bertrand Russell used the Barber Paradox to illustrate the self-referential contradiction in naive set theory known as Russell's Paradox.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_hard_003",
@@ -1089,7 +1171,9 @@
     "explanationEn": "23 people form 253 distinct pairs, making the shared-birthday probability 50.73% (and 99.9% with 70 people).",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_hard_004",
@@ -1115,7 +1199,9 @@
     "explanationEn": "Optimal: (1,2) cross [2] -> 1 returns [1] -> (7,10) cross together [10] -> 2 returns [2] -> (1,2) cross [2]. Total = 17 min!",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_hard_005",
@@ -1141,7 +1227,9 @@
     "explanationEn": "A classic parity invariant proof: opposite corners share the same color, leaving unequal black (32) and white (30) squares.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_hard_006",
@@ -1167,7 +1255,9 @@
     "explanationEn": "Königsberg had four odd-degree landmasses (3, 3, 3, 5), proving no Eulerian walk could exist.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_hard_007",
@@ -1193,7 +1283,9 @@
     "explanationEn": "55 genuine coins weigh 550g; each missing gram uniquely identifies the bag number k (since bag k contributed k coins).",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_hard_008",
@@ -1219,7 +1311,9 @@
     "explanationEn": "Out of 1,000 people, 1 is truly sick and ~50 healthy people test false-positive, so true probability = 1/51 ≈ 1.96%!",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_hard_009",
@@ -1245,7 +1339,9 @@
     "explanationEn": "The Prisoner's Dilemma illustrates how individual rationality can lock players into a Pareto-inferior Nash Equilibrium.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_hard_010",
@@ -1271,7 +1367,9 @@
     "explanationEn": "Dividing by 99^99 compares 99 against (1 + 1/99)^99 < e ≈ 2.718, so 99^100 is ~36 times larger!",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_hard_011",
@@ -1297,7 +1395,9 @@
     "explanationEn": "Because colliding identical ants swapping directions is indistinguishable from passing right through, max exit time is simply 100 cm / 1 cm/s = 100 s.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_hard_012",
@@ -1323,7 +1423,9 @@
     "explanationEn": "LCM(1..10) = 2^3 × 3^2 × 5 × 7 = 8 × 9 × 5 × 7 = 2,520.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_hard_013",
@@ -1349,7 +1451,9 @@
     "explanationEn": "Since gcd(5, 3) = 1, 4L is reachable in 6 moves via 5 - 3 = 2, then 5 - (3 - 2) = 4.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_hard_014",
@@ -1375,7 +1479,9 @@
     "explanationEn": "Because both barrels end at 10L, whatever volume of water is missing from A must be in B—and replaced in A by an identical volume of juice!",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_hard_015",
@@ -1401,7 +1507,9 @@
     "explanationEn": "The middle integer equals the mean 105/5 = 21, so the five odd integers are 17, 19, 21, 23, 25.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_hard_016",
@@ -1427,7 +1535,9 @@
     "explanationEn": "Leaving a multiple of 4 (20) lets Player 1 mirror every move k with (4 − k), hitting 16, 12, 8, 4, and winning on 0.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_hard_017",
@@ -1453,7 +1563,9 @@
     "explanationEn": "A 12-gon has n(n − 3)/2 = 12 × 9 / 2 = 54 diagonals.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_very_hard_001",
@@ -1479,7 +1591,9 @@
     "explanationEn": "By backward induction: #2 would propose (99,0,1,0), giving #3 and #5 zero; thus #1 buys #3 and #5 with 1 coin each and keeps 98!",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_very_hard_002",
@@ -1505,7 +1619,9 @@
     "explanationEn": "There are 24 outcomes (12 balls × heavy/light); 3 ternary weighings yield 27 outcomes, solved by starting 4 vs. 4.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_very_hard_003",
@@ -1531,7 +1647,9 @@
     "explanationEn": "The public announcement creates Common Knowledge: by induction on k = 1, 2, ..., 100, all 100 leave together on Night 100.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_very_hard_004",
@@ -1557,7 +1675,9 @@
     "explanationEn": "Treatment A can outperform B in both mild and severe cases individually, yet appear worse overall if A is mostly given to severe patients.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_very_hard_005",
@@ -1583,7 +1703,9 @@
     "explanationEn": "Following permutation cycles succeeds whenever no cycle exceeds length 50, which happens with probability ≈ 1 − ln(2) ≈ 31.18%!",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_very_hard_006",
@@ -1609,7 +1731,9 @@
     "explanationEn": "Minimize n such that n(n+1)/2 ≥ 100: since 14×15/2 = 105 ≥ 100 (while 13×14/2 = 91 < 100), exactly 14 drops suffice.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_very_hard_007",
@@ -1635,7 +1759,9 @@
     "explanationEn": "Because May 19 and June 18 have unique day numbers, Albert's certainty eliminates both May and June immediately.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_very_hard_008",
@@ -1661,7 +1787,9 @@
     "explanationEn": "Adding a shortcut shifts the Nash Equilibrium toward worse bottlenecks—confirmed when closing roads in Seoul and NYC sped up traffic!",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_genius_001",
@@ -1687,7 +1815,9 @@
     "explanationEn": "By central symmetry, once the center is claimed, every legal opponent spot guarantees a mirror-opposite legal spot.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_genius_002",
@@ -1713,7 +1843,9 @@
     "explanationEn": "The kth line intersects all k−1 previous lines, adding k regions: 1 + 5(6)/2 = 16.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_genius_003",
@@ -1739,7 +1871,9 @@
     "explanationEn": "Introduced by Robert Nozick in 1969, Newcomb's Paradox divides decision theorists into one-boxers and two-boxers to this day.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_genius_004",
@@ -1765,7 +1899,9 @@
     "explanationEn": "Label bottles 1–1000 in 10-bit binary and drip bottle k onto strip i iff bit i of k is 1; the reacting strips directly spell the poisoned bottle's binary ID!",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_genius_005",
@@ -1791,7 +1927,9 @@
     "explanationEn": "Each break increases the piece count by exactly 1; going from 1 piece to 48 always requires 48 − 1 = 47 breaks.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_genius_006",
@@ -1817,7 +1955,9 @@
     "explanationEn": "Eliminating (G,G) leaves 3 equally likely pairs: (B,B), (B,G), (G,B)—so only 1 of 3 is both boys!",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_genius_007",
@@ -1843,7 +1983,9 @@
     "explanationEn": "This one-line non-constructive proof uses the Law of Excluded Middle to guarantee existence without even needing Gelfond–Schneider.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_genius_008",
@@ -1869,7 +2011,9 @@
     "explanationEn": "Three equally likely 'Heads' faces could be facing up; two belong to the double-headed coin, so P(other side = H) = 2/3!",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_genius_009",
@@ -1895,7 +2039,9 @@
     "explanationEn": "No proper probability distribution is uniform on (0, ∞); with any realistic prior distribution, switching is only favored below a threshold.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_genius_010",
@@ -1921,7 +2067,9 @@
     "explanationEn": "Using n(n+1)(2n+1)/6 for n = 8 gives 8 × 9 × 17 / 6 = 204 total squares.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   },
   {
     "id": "logic_puzzles_genius_011",
@@ -1947,6 +2095,8 @@
     "explanationEn": "Chaining both guards applies one truth and one lie in either case, always pointing to Doom—so the opposite door is guaranteed Freedom.",
     "source": "مراجع المنطق الرياضي ونظرية الألعاب والاحتمالات",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "المنطق والاستنتاج والألغاز",
+    "language": "ar"
   }
 ]

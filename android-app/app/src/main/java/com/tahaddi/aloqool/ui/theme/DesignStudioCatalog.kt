@@ -350,6 +350,9 @@ object DesignStudioCatalog {
         "countries_peoples" -> "الدول والشعوب"
         "social_questions", "embarrassing_debate" -> "الأسئلة الاجتماعية"
         "critical_thinking" -> "التفكير والتحليل"
+        "domino" -> "الدومنة"
+        "ludo" -> "اللودو"
+        "billiards" -> "البليارد"
         else -> "الثقافة العامة"
     }
 

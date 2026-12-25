@@ -23,7 +23,9 @@
     "explanationEn": "In Euclidean space triangle angles sum to 180° (more on a sphere, less on a hyperbolic surface).",
     "source": "مراجع الرياضيات البحتة ونظرية الأعداد والتحليل الرياضي",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "الجبر والأعداد والهندسة",
+    "language": "ar"
   },
   {
     "id": "mathematics_very_easy_002",
@@ -49,7 +51,9 @@
     "explanationEn": "Every even integer > 2 is divisible by 2, leaving 2 as the unique even prime.",
     "source": "مراجع الرياضيات البحتة ونظرية الأعداد والتحليل الرياضي",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "الجبر والأعداد والهندسة",
+    "language": "ar"
   },
   {
     "id": "mathematics_very_easy_003",
@@ -75,7 +79,9 @@
     "explanationEn": "There is exactly 1 way to permute zero objects, keeping n! = n·(n−1)! consistent.",
     "source": "مراجع الرياضيات البحتة ونظرية الأعداد والتحليل الرياضي",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "الجبر والأعداد والهندسة",
+    "language": "ar"
   },
   {
     "id": "mathematics_very_easy_004",
@@ -101,7 +107,9 @@
     "explanationEn": "√(36 + 64) = √100 = 10 cm.",
     "source": "مراجع الرياضيات البحتة ونظرية الأعداد والتحليل الرياضي",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "الجبر والأعداد والهندسة",
+    "language": "ar"
   },
   {
     "id": "mathematics_easy_001",
@@ -127,7 +135,9 @@
     "explanationEn": "φ satisfies φ² = φ + 1 ≈ 1.6180339.",
     "source": "مراجع الرياضيات البحتة ونظرية الأعداد والتحليل الرياضي",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "الجبر والأعداد والهندسة",
+    "language": "ar"
   },
   {
     "id": "mathematics_easy_002",
@@ -153,7 +163,9 @@
     "explanationEn": "100 × 101 / 2 = 5,050 (50 pairs summing to 101).",
     "source": "مراجع الرياضيات البحتة ونظرية الأعداد والتحليل الرياضي",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "الجبر والأعداد والهندسة",
+    "language": "ar"
   },
   {
     "id": "mathematics_easy_003",
@@ -179,7 +191,9 @@
     "explanationEn": "The first perfect numbers are 6, 28, 496, and 8128.",
     "source": "مراجع الرياضيات البحتة ونظرية الأعداد والتحليل الرياضي",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "الجبر والأعداد والهندسة",
+    "language": "ar"
   },
   {
     "id": "mathematics_easy_004",
@@ -205,7 +219,9 @@
     "explanationEn": "The Pythagorean trigonometric identity equals 1 for all real θ.",
     "source": "مراجع الرياضيات البحتة ونظرية الأعداد والتحليل الرياضي",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "الجبر والأعداد والهندسة",
+    "language": "ar"
   },
   {
     "id": "mathematics_medium_001",
@@ -231,7 +247,9 @@
     "explanationEn": "Using a / (1 − r) with a = r = 1/2 gives exactly 1.",
     "source": "مراجع الرياضيات البحتة ونظرية الأعداد والتحليل الرياضي",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "الجبر والأعداد والهندسة",
+    "language": "ar"
   },
   {
     "id": "mathematics_medium_002",
@@ -257,7 +275,9 @@
     "explanationEn": "Since 2^10 = 1024, log₂(1024) = 10.",
     "source": "مراجع الرياضيات البحتة ونظرية الأعداد والتحليل الرياضي",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "الجبر والأعداد والهندسة",
+    "language": "ar"
   },
   {
     "id": "mathematics_medium_003",
@@ -283,7 +303,9 @@
     "explanationEn": "The natural exponential e^x is uniquely its own derivative.",
     "source": "مراجع الرياضيات البحتة ونظرية الأعداد والتحليل الرياضي",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "الجبر والأعداد والهندسة",
+    "language": "ar"
   },
   {
     "id": "mathematics_medium_004",
@@ -309,7 +331,9 @@
     "explanationEn": "3! = 6 for distinct letters, and 3!/2! = 3 with one pair repeated.",
     "source": "مراجع الرياضيات البحتة ونظرية الأعداد والتحليل الرياضي",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "الجبر والأعداد والهندسة",
+    "language": "ar"
   },
   {
     "id": "mathematics_hard_001",
@@ -335,7 +359,9 @@
     "explanationEn": "Euclid's constructive proof remains a timeless jewel of number theory.",
     "source": "مراجع الرياضيات البحتة ونظرية الأعداد والتحليل الرياضي",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "الجبر والأعداد والهندسة",
+    "language": "ar"
   },
   {
     "id": "mathematics_hard_002",
@@ -361,7 +387,9 @@
     "explanationEn": "From e^(iθ) = cos θ + i sin θ at θ = π: e^(iπ) = −1, so e^(iπ) + 1 = 0.",
     "source": "مراجع الرياضيات البحتة ونظرية الأعداد والتحليل الرياضي",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "الجبر والأعداد والهندسة",
+    "language": "ar"
   },
   {
     "id": "mathematics_hard_003",
@@ -387,7 +415,9 @@
     "explanationEn": "Grouping blocks of 2^k terms shows each block exceeds 1/2, forcing divergence.",
     "source": "مراجع الرياضيات البحتة ونظرية الأعداد والتحليل الرياضي",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "الجبر والأعداد والهندسة",
+    "language": "ar"
   },
   {
     "id": "mathematics_hard_004",
@@ -413,7 +443,9 @@
     "explanationEn": "A zero determinant collapses space into a lower dimension, making the transformation non-invertible.",
     "source": "مراجع الرياضيات البحتة ونظرية الأعداد والتحليل الرياضي",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "الجبر والأعداد والهندسة",
+    "language": "ar"
   },
   {
     "id": "mathematics_very_hard_001",
@@ -439,7 +471,9 @@
     "explanationEn": "Euler linked Σ(1/n²) to π²/6 = ζ(2) ≈ 1.64493, astonishing European mathematicians.",
     "source": "مراجع الرياضيات البحتة ونظرية الأعداد والتحليل الرياضي",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "الجبر والأعداد والهندسة",
+    "language": "ar"
   },
   {
     "id": "mathematics_very_hard_002",
@@ -465,7 +499,9 @@
     "explanationEn": "Cantor showed ℚ is countable like ℕ, whereas ℝ forms a strictly larger uncountable infinity.",
     "source": "مراجع الرياضيات البحتة ونظرية الأعداد والتحليل الرياضي",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "الجبر والأعداد والهندسة",
+    "language": "ar"
   },
   {
     "id": "mathematics_very_hard_003",
@@ -491,7 +527,9 @@
     "explanationEn": "Galois invented group theory to classify polynomial solvability before dying in a duel at age 20.",
     "source": "مراجع الرياضيات البحتة ونظرية الأعداد والتحليل الرياضي",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "الجبر والأعداد والهندسة",
+    "language": "ar"
   },
   {
     "id": "mathematics_very_hard_004",
@@ -517,7 +555,9 @@
     "explanationEn": "While a torus can require up to 7 colors, every planar or spherical map is 4-colorable.",
     "source": "مراجع الرياضيات البحتة ونظرية الأعداد والتحليل الرياضي",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "الجبر والأعداد والهندسة",
+    "language": "ar"
   },
   {
     "id": "mathematics_genius_001",
@@ -543,7 +583,9 @@
     "explanationEn": "Over 10 trillion zeros have been verified on Re(s) = 1/2, yet a general proof remains elusive.",
     "source": "مراجع الرياضيات البحتة ونظرية الأعداد والتحليل الرياضي",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "الجبر والأعداد والهندسة",
+    "language": "ar"
   },
   {
     "id": "mathematics_genius_002",
@@ -569,7 +611,9 @@
     "explanationEn": "Perelman completed Hamilton's Ricci-flow program to prove Thurston's Geometrization and Poincaré Conjectures.",
     "source": "مراجع الرياضيات البحتة ونظرية الأعداد والتحليل الرياضي",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "الجبر والأعداد والهندسة",
+    "language": "ar"
   },
   {
     "id": "mathematics_genius_003",
@@ -595,7 +639,9 @@
     "explanationEn": "It does not violate physics because the 5 pieces are infinitely jagged non-measurable sets impossible to construct from atoms.",
     "source": "مراجع الرياضيات البحتة ونظرية الأعداد والتحليل الرياضي",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "الجبر والأعداد والهندسة",
+    "language": "ar"
   },
   {
     "id": "mathematics_genius_004",
@@ -621,6 +667,8 @@
     "explanationEn": "Wiles and Taylor proved the semistable case of Taniyama–Shimura, closing Fermat's 1637 margin note.",
     "source": "مراجع الرياضيات البحتة ونظرية الأعداد والتحليل الرياضي",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "الجبر والأعداد والهندسة",
+    "language": "ar"
   }
 ]

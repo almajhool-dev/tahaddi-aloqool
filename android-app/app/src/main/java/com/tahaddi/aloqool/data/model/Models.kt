@@ -21,10 +21,12 @@ data class UserProfile(
     val photoUrl: String? = null,
     val bio: String = "",
     val level: Int = 1,
-    val xp: Int = 0,
-    val currentLevelXp: Int = 0,
-    val nextLevelXp: Int = 125,
+    val xp: Long = 0L,
+    val currentLevelXp: Long = 0L,
+    val nextLevelXp: Long = 130L,
     val levelProgressPercent: Int = 0,
+    val levelTitleAr: String = "مبتدئ واعد",
+    val levelTierColorHex: String = "#94A3B8",
     val wins: Int = 0,
     val losses: Int = 0,
     val totalMatches: Int = 0,
@@ -411,7 +413,7 @@ data class LeaderboardEntry(
     val photoUrl: String? = null,
     val countryIso: String = "IQ",
     val level: Int = 1,
-    val xp: Int = 0,
+    val xp: Long = 0L,
     val wins: Int = 0,
     val losses: Int = 0,
     val winRate: Int = 0,
@@ -487,4 +489,20 @@ data class IceServerConfig(
     val urls: Any? = null,
     val username: String? = null,
     val credential: String? = null
+)
+
+data class GameRoomDto(
+    val id: String = "",
+    val code: String = "",
+    val gameType: String = "DOMINO", // DOMINO | LUDO | BILLIARDS
+    val visibility: String = "PRIVATE", // PRIVATE | PUBLIC
+    val status: String = "WAITING", // WAITING | PLAYING | FINISHED
+    val hostId: String = "",
+    val hostName: String = "",
+    val maxPlayers: Int = 2,
+    val playerIds: List<String> = emptyList(),
+    val playerNames: Map<String, String> = emptyMap(),
+    val stateJson: String = "",
+    val winnerId: String? = null,
+    val updatedAtMs: Long = 0L
 )

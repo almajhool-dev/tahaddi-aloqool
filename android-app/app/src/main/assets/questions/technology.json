@@ -23,7 +23,9 @@
     "explanationEn": "HTTPS authenticates servers via X.509 certificates and encrypts traffic end-to-end.",
     "source": "معايير IETF",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "الحوسبة والذكاء الاصطناعي والتشفير",
+    "language": "ar"
   },
   {
     "id": "technology_very_easy_002",
@@ -49,7 +51,9 @@
     "explanationEn": "git merge integrates changes from another branch into HEAD.",
     "source": "توثيق Git الرسمي",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "الحوسبة والذكاء الاصطناعي والتشفير",
+    "language": "ar"
   },
   {
     "id": "technology_very_easy_003",
@@ -75,7 +79,9 @@
     "explanationEn": "Transistors switch between two voltage states representing binary 0 and 1.",
     "source": "أساسيات هندسة الحاسوب",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "الحوسبة والذكاء الاصطناعي والتشفير",
+    "language": "ar"
   },
   {
     "id": "technology_very_easy_004",
@@ -101,7 +107,9 @@
     "explanationEn": "Sir Tim Berners-Lee invented the World Wide Web while working at CERN in 1989.",
     "source": "مراجع علوم الحاسوب وIEEE وACM وNIST",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "الحوسبة والذكاء الاصطناعي والتشفير",
+    "language": "ar"
   },
   {
     "id": "technology_very_easy_005",
@@ -127,7 +135,9 @@
     "explanationEn": "Hexadecimal is a base-16 positional numeral system using digits 0–9 and letters A–F.",
     "source": "مراجع علوم الحاسوب وIEEE وACM وNIST",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "الحوسبة والذكاء الاصطناعي والتشفير",
+    "language": "ar"
   },
   {
     "id": "technology_easy_001",
@@ -153,7 +163,9 @@
     "explanationEn": "A stack adds and removes elements from the same top end (push/pop), underpinning program call stacks, expression parsing, and undo mechanisms.",
     "source": "مراجع علوم الحاسوب وIEEE وACM وNIST",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "الحوسبة والذكاء الاصطناعي والتشفير",
+    "language": "ar"
   },
   {
     "id": "technology_easy_002",
@@ -179,7 +191,9 @@
     "explanationEn": "TLS/HTTPS uses asymmetric crypto for key exchange and authentication, then fast symmetric AES for bulk traffic.",
     "source": "مراجع علوم الحاسوب وIEEE وACM وNIST",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "الحوسبة والذكاء الاصطناعي والتشفير",
+    "language": "ar"
   },
   {
     "id": "technology_easy_003",
@@ -205,7 +219,9 @@
     "explanationEn": "Deadlock requires all four Coffman conditions: mutual exclusion, hold-and-wait, no preemption, and circular wait.",
     "source": "مراجع علوم الحاسوب وIEEE وACM وNIST",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "الحوسبة والذكاء الاصطناعي والتشفير",
+    "language": "ar"
   },
   {
     "id": "technology_easy_004",
@@ -231,7 +247,9 @@
     "explanationEn": "Discovered by Baltimore and Temin, reverse transcriptase also powers modern RT-PCR diagnostic testing.",
     "source": "مراجع علوم الحاسوب وIEEE وACM وNIST",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "الحوسبة والذكاء الاصطناعي والتشفير",
+    "language": "ar"
   },
   {
     "id": "technology_easy_005",
@@ -257,7 +275,9 @@
     "explanationEn": "Because network partitions are unavoidable in real distributed systems, architects trade off Consistency (CP) vs. Availability (AP).",
     "source": "مراجع علوم الحاسوب وIEEE وACM وNIST",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "الحوسبة والذكاء الاصطناعي والتشفير",
+    "language": "ar"
   },
   {
     "id": "technology_easy_006",
@@ -283,7 +303,9 @@
     "explanationEn": "Dijkstra's greedy relaxation requires non-negative weights; graphs with negative edges require Bellman–Ford.",
     "source": "مراجع علوم الحاسوب وIEEE وACM وNIST",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "الحوسبة والذكاء الاصطناعي والتشفير",
+    "language": "ar"
   },
   {
     "id": "technology_medium_001",
@@ -309,7 +331,9 @@
     "explanationEn": "Binary search halves the remaining search space at every step, yielding O(log n) worst-case time complexity.",
     "source": "مراجع علوم الحاسوب وIEEE وACM وNIST",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "الحوسبة والذكاء الاصطناعي والتشفير",
+    "language": "ar"
   },
   {
     "id": "technology_medium_002",
@@ -335,7 +359,9 @@
     "explanationEn": "IP operates at Layer 3 (Network Layer), handling logical addressing and routing packets across interconnected networks.",
     "source": "مراجع علوم الحاسوب وIEEE وACM وNIST",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "الحوسبة والذكاء الاصطناعي والتشفير",
+    "language": "ar"
   },
   {
     "id": "technology_medium_003",
@@ -361,7 +387,9 @@
     "explanationEn": "Turing proved via diagonalization that no general program can determine whether any arbitrary program and input will eventually halt or run forever.",
     "source": "مراجع علوم الحاسوب وIEEE وACM وNIST",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "الحوسبة والذكاء الاصطناعي والتشفير",
+    "language": "ar"
   },
   {
     "id": "technology_medium_004",
@@ -387,7 +415,9 @@
     "explanationEn": "Multiplying two large prime numbers is computationally easy, whereas factoring their product back into primes is extraordinarily hard on classical computers.",
     "source": "مراجع علوم الحاسوب وIEEE وACM وNIST",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "الحوسبة والذكاء الاصطناعي والتشفير",
+    "language": "ar"
   },
   {
     "id": "technology_hard_001",
@@ -413,7 +443,9 @@
     "explanationEn": "Edsger W. Dijkstra devised his shortest-path algorithm in roughly twenty minutes and won the 1972 Turing Award for foundational contributions to structured programming and algorithms.",
     "source": "مراجع علوم الحاسوب وIEEE وACM وNIST",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "الحوسبة والذكاء الاصطناعي والتشفير",
+    "language": "ar"
   },
   {
     "id": "technology_hard_002",
@@ -439,7 +471,9 @@
     "explanationEn": "Spectre and Meltdown showed speculative execution leaves measurable cache-timing side channels leaking protected memory.",
     "source": "مراجع علوم الحاسوب وIEEE وACM وNIST",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "الحوسبة والذكاء الاصطناعي والتشفير",
+    "language": "ar"
   },
   {
     "id": "technology_hard_003",
@@ -465,7 +499,9 @@
     "explanationEn": "Hans Krebs discovered the TCA cycle in 1937 (winning the 1953 Nobel Prize after Nature famously rejected his initial submission).",
     "source": "مراجع علوم الحاسوب وIEEE وACM وNIST",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "الحوسبة والذكاء الاصطناعي والتشفير",
+    "language": "ar"
   },
   {
     "id": "technology_hard_004",
@@ -491,7 +527,9 @@
     "explanationEn": "Finding a polynomial-time algorithm for even one NP-Complete problem (like SAT) would prove P = NP.",
     "source": "مراجع علوم الحاسوب وIEEE وACM وNIST",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "الحوسبة والذكاء الاصطناعي والتشفير",
+    "language": "ar"
   },
   {
     "id": "technology_hard_005",
@@ -517,7 +555,9 @@
     "explanationEn": "Shor's exponential speedup breaks RSA and ECC, motivating NIST's post-quantum lattice cryptography standards.",
     "source": "مراجع علوم الحاسوب وIEEE وACM وNIST",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "الحوسبة والذكاء الاصطناعي والتشفير",
+    "language": "ar"
   },
   {
     "id": "technology_hard_006",
@@ -543,7 +583,9 @@
     "explanationEn": "Real-time WebRTC voice and competitive games rely on UDP because waiting for TCP retransmissions causes fatal jitter.",
     "source": "مراجع علوم الحاسوب وIEEE وACM وNIST",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "الحوسبة والذكاء الاصطناعي والتشفير",
+    "language": "ar"
   },
   {
     "id": "technology_hard_007",
@@ -569,7 +611,9 @@
     "explanationEn": "Parameterized queries (prepared statements) strictly separate SQL code from user data, neutralizing SQL Injection.",
     "source": "مراجع علوم الحاسوب وIEEE وACM وNIST",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "الحوسبة والذكاء الاصطناعي والتشفير",
+    "language": "ar"
   },
   {
     "id": "technology_very_hard_001",
@@ -595,7 +639,9 @@
     "explanationEn": "Introduced by Goldwasser, Micali, and Rackoff (1985), ZKPs satisfy completeness, soundness, and zero-knowledge.",
     "source": "مراجع علوم الحاسوب وIEEE وACM وNIST",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "الحوسبة والذكاء الاصطناعي والتشفير",
+    "language": "ar"
   },
   {
     "id": "technology_very_hard_002",
@@ -621,7 +667,9 @@
     "explanationEn": "Turing's diagonalization proof established an absolute mathematical ceiling on automated static program analysis.",
     "source": "مراجع علوم الحاسوب وIEEE وACM وNIST",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "الحوسبة والذكاء الاصطناعي والتشفير",
+    "language": "ar"
   },
   {
     "id": "technology_very_hard_003",
@@ -647,7 +695,9 @@
     "explanationEn": "Real-world protocols like Raft and Paxos circumvent FLP using randomized timeouts and partial synchrony assumptions.",
     "source": "مراجع علوم الحاسوب وIEEE وACM وNIST",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "الحوسبة والذكاء الاصطناعي والتشفير",
+    "language": "ar"
   },
   {
     "id": "technology_very_hard_004",
@@ -673,7 +723,9 @@
     "explanationEn": "ResNet's skip connections created unimpeded gradient highways, enabling ultra-deep neural networks.",
     "source": "مراجع علوم الحاسوب وIEEE وACM وNIST",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "الحوسبة والذكاء الاصطناعي والتشفير",
+    "language": "ar"
   },
   {
     "id": "technology_genius_001",
@@ -699,7 +751,9 @@
     "explanationEn": "Raft underpins etcd (Kubernetes), Consul, and TiKV via clean leader-based log replication.",
     "source": "USENIX ATC 2014",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "الحوسبة والذكاء الاصطناعي والتشفير",
+    "language": "ar"
   },
   {
     "id": "technology_genius_002",
@@ -725,7 +779,9 @@
     "explanationEn": "JPL engineers remotely flipped the Priority Inheritance flag in VxWorks on Mars, instantly halting the watchdog resets.",
     "source": "مراجع علوم الحاسوب وIEEE وACM وNIST",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "الحوسبة والذكاء الاصطناعي والتشفير",
+    "language": "ar"
   },
   {
     "id": "technology_genius_003",
@@ -751,7 +807,9 @@
     "explanationEn": "Unlike RSA/ECC/DSA which Shor's algorithm breaks, high-dimensional Module-LWE lattice problems resist known quantum attacks.",
     "source": "مراجع علوم الحاسوب وIEEE وACM وNIST",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "الحوسبة والذكاء الاصطناعي والتشفير",
+    "language": "ar"
   },
   {
     "id": "technology_genius_004",
@@ -777,7 +835,9 @@
     "explanationEn": "Bloom filters use bit arrays and k hash functions to immediately reject absent keys before touching disk.",
     "source": "مراجع علوم الحاسوب وIEEE وACM وNIST",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "الحوسبة والذكاء الاصطناعي والتشفير",
+    "language": "ar"
   },
   {
     "id": "technology_genius_005",
@@ -803,7 +863,9 @@
     "explanationEn": "SSA uses Φ (phi) functions at control-flow merge points so def-use chains become explicit and O(1) to traverse.",
     "source": "مراجع علوم الحاسوب وIEEE وACM وNIST",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "الحوسبة والذكاء الاصطناعي والتشفير",
+    "language": "ar"
   },
   {
     "id": "technology_genius_006",
@@ -829,7 +891,9 @@
     "explanationEn": "BGP historically trusted peer prefix announcements; RPKI adds cryptographic Route Origin Authorizations to reject hijacked routes.",
     "source": "مراجع علوم الحاسوب وIEEE وACM وNIST",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "الحوسبة والذكاء الاصطناعي والتشفير",
+    "language": "ar"
   },
   {
     "id": "technology_genius_007",
@@ -855,6 +919,8 @@
     "explanationEn": "LSM-Trees buffer writes in RAM (MemTable + WAL) and flush immutable sorted SSTables merged via background compaction.",
     "source": "مراجع علوم الحاسوب وIEEE وACM وNIST",
     "countryScope": "GLOBAL",
-    "addedDate": "2026-12-23"
+    "addedDate": "2026-12-23",
+    "subCategory": "الحوسبة والذكاء الاصطناعي والتشفير",
+    "language": "ar"
   }
 ]

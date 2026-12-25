@@ -497,11 +497,11 @@ fun HomeScreen(
                                     )
                                     Surface(
                                         shape = RoundedCornerShape(8.dp),
-                                        color = earnedTitle.badgeColor.copy(alpha = 0.22f)
+                                        color = DesignStudioCatalog.parseHexColor(user?.levelTierColorHex, earnedTitle.badgeColor).copy(alpha = 0.22f)
                                     ) {
                                         Text(
-                                            if (lang == "en") earnedTitle.labelEn else earnedTitle.labelAr,
-                                            color = earnedTitle.badgeColor,
+                                            if (lang == "en") earnedTitle.labelEn else (user?.levelTitleAr?.takeIf { it.isNotBlank() } ?: earnedTitle.labelAr),
+                                            color = DesignStudioCatalog.parseHexColor(user?.levelTierColorHex, earnedTitle.badgeColor),
                                             fontSize = 10.sp,
                                             fontWeight = FontWeight.ExtraBold,
                                             modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp)
@@ -513,15 +513,15 @@ fun HomeScreen(
                                 shape = RoundedCornerShape(16.dp),
                                 color = RoyalGold.copy(alpha = 0.16f),
                                 border = BorderStroke(1.2.dp, RoyalGold),
-                                modifier = Modifier.size(width = 66.dp, height = 56.dp)
+                                modifier = Modifier.size(width = 72.dp, height = 56.dp)
                             ) {
                                 Column(
                                     modifier = Modifier.fillMaxSize(),
                                     horizontalAlignment = Alignment.CenterHorizontally,
                                     verticalArrangement = Arrangement.Center
                                 ) {
-                                    Text("\u200ELv.$playerLevel", color = RoyalGold, fontWeight = FontWeight.ExtraBold, fontSize = 15.sp)
-                                    Text("\u200E${user?.xp ?: 0} XP", fontSize = 9.sp, color = Color(0xFFCBD5E1))
+                                    Text("\u200ELv.$playerLevel", color = RoyalGold, fontWeight = FontWeight.ExtraBold, fontSize = 15.sp, maxLines = 1)
+                                    Text("\u200E${user?.xp ?: 0} XP", fontSize = 9.sp, color = Color(0xFFCBD5E1), maxLines = 1)
                                 }
                             }
                         }
@@ -596,7 +596,74 @@ fun HomeScreen(
                 }
             }
 
-            // 5. Primary 2x2 Illustrated Arena Grid (Bespoke AAA Game Artwork — Zero Emojis!)
+            // 4b. GLOBAL MULTI-GAME ARENA (Domino • Ludo • 8-Ball Billiards — Bespoke AAA Original Art!)
+            item(key = "global_games_header") {
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(top = 2.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Text(
+                        tr(lang, "منصة الألعاب العالمية", "Global Games Arena"),
+                        fontWeight = FontWeight.ExtraBold,
+                        fontSize = 16.sp,
+                        color = RoyalGold
+                    )
+                    Text(
+                        tr(lang, "أونلاين + ذكاء اصطناعي", "Online + Smart AI"),
+                        fontSize = 11.sp,
+                        color = RoyalEmerald,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            }
+
+            item(key = "global_games_row_1") {
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
+                    IllustratedGameCard(
+                        title = tr(lang, "الدومنة — DOMINO", "DOMINO"),
+                        subtitle = tr(lang, "Double-Six أونلاين وAI", "Double-Six Online & AI"),
+                        artworkRes = R.drawable.art_game_domino,
+                        accent = RoyalEmerald,
+                        badgeText = "NEW",
+                        modifier = Modifier.weight(1f),
+                        onClick = { onNavigate("domino") }
+                    )
+                    IllustratedGameCard(
+                        title = tr(lang, "اللودو — LUDO", "LUDO"),
+                        subtitle = tr(lang, "2–4 لاعبين • نرد عادل", "2–4 Players • Fair Dice"),
+                        artworkRes = R.drawable.art_game_ludo,
+                        accent = RoyalGold,
+                        badgeText = "NEW",
+                        modifier = Modifier.weight(1f),
+                        onClick = { onNavigate("ludo") }
+                    )
+                }
+            }
+
+            item(key = "global_games_row_2") {
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
+                    IllustratedGameCard(
+                        title = tr(lang, "البليارد — 8-BALL", "8-BALL BILLIARDS"),
+                        subtitle = tr(lang, "فيزياء 2D حقيقية 60FPS", "Real 2D Pool Physics"),
+                        artworkRes = R.drawable.art_game_billiards,
+                        accent = Color(0xFF38BDF8),
+                        badgeText = "NEW",
+                        modifier = Modifier.weight(1f),
+                        onClick = { onNavigate("billiards") }
+                    )
+                    IllustratedGameCard(
+                        title = tr(lang, "تحدّي الأسئلة ∞", "Trivia Duel ∞"),
+                        subtitle = tr(lang, "20 قسماً • بلا تكرار", "20 Locked Specialties"),
+                        artworkRes = R.drawable.art_challenge_duel,
+                        accent = RoyalCrimson,
+                        modifier = Modifier.weight(1f),
+                        onClick = { onNavigate("local_duel") }
+                    )
+                }
+            }
+
+            // 5. Primary 2x2 Illustrated Rooms & Social Arena Grid (Bespoke AAA Game Artwork — Zero Emojis!)
             item(key = "arena_grid_row_1") {
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
                     IllustratedGameCard(
@@ -630,8 +697,8 @@ fun HomeScreen(
                         onClick = { onNavigate("friends") }
                     )
                     IllustratedGameCard(
-                        title = tr(lang, "الغرف العامة", "Public Rooms"),
-                        subtitle = tr(lang, "صوت مباشر ومشاهدة حية", "Live Voice & Spectate"),
+                        title = tr(lang, "الغرف الصوتية", "Voice Rooms"),
+                        subtitle = tr(lang, "صوت HD مباشر ومشاهدة", "HD Voice & Spectate"),
                         artworkRes = R.drawable.art_public_rooms,
                         accent = RoyalEmerald,
                         modifier = Modifier.weight(1f),
@@ -656,7 +723,7 @@ fun HomeScreen(
                     )
                     IllustratedBannerTile(
                         title = tr(lang, "ترتيب اللاعبين", "Leaderboard"),
-                        subtitle = tr(lang, "TOP 1 • TOP 3 • TOP 100", "TOP 1 • TOP 3 • TOP 100"),
+                        subtitle = tr(lang, "عالمي • دومنة • لودو • بليارد", "Global • Domino • Ludo • Pool"),
                         artworkRes = R.drawable.art_leaderboard_trophy,
                         accent = RoyalGold,
                         modifier = Modifier.weight(1f),
@@ -665,7 +732,7 @@ fun HomeScreen(
                 }
             }
 
-            // 6b. «استمع مع صديقك» (Legal Licensed Audio-Only Listening Card + Incoming Consent Banner)
+            // 6b. «MUSIC & AUDIO CENTER — استمع مع صديق» (Multi-Provider Global Audio + Consent-Gated Sync)
             item(key = "listen_together_home_card") {
                 val incListen = state.incomingListenInvite
                 GameCard3D(
@@ -684,14 +751,14 @@ fun HomeScreen(
                         }
                         Column(Modifier.weight(1f)) {
                             Text(
-                                tr(lang, "استمع مع صديقك (صوت مرخّص)", "Listen Together (Licensed Audio)"),
+                                tr(lang, "MUSIC & AUDIO CENTER — استمع مع صديق", "MUSIC & AUDIO CENTER"),
                                 fontWeight = FontWeight.ExtraBold,
                                 fontSize = 14.sp,
                                 color = RoyalGold
                             )
                             Text(
-                                if (incListen != null) "دعوة من ${incListen.hostName}: هل تريد الاستماع مع صديقك؟"
-                                else tr(lang, "أناشيد وموسيقى هادئة مرخّصة ومزامنة بموافقة صديقك", "Legal CC/PD audio player synced with friend consent"),
+                                if (incListen != null) "صديقك ${incListen.hostName} يريد الاستماع معك الآن!"
+                                else tr(lang, "بحث صوتي عالمي (لطميات، أغاني، أناشيد، موسيقى) + استماع متزامن", "Global legal audio search & friend-synced player"),
                                 fontSize = 11.sp,
                                 color = if (incListen != null) RoyalEmerald else MaterialTheme.colorScheme.onSurfaceVariant,
                                 maxLines = 1,

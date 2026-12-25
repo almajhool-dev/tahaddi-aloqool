@@ -397,6 +397,27 @@ class MainActivity : ComponentActivity() {
                                         onBack = { safeBack() }
                                     )
                                 }
+                                composable("domino") {
+                                    DominoScreen(
+                                        state = state,
+                                        vm = vm,
+                                        onBack = { safeBack() }
+                                    )
+                                }
+                                composable("ludo") {
+                                    LudoScreen(
+                                        state = state,
+                                        vm = vm,
+                                        onBack = { safeBack() }
+                                    )
+                                }
+                                composable("billiards") {
+                                    BilliardsScreen(
+                                        state = state,
+                                        vm = vm,
+                                        onBack = { safeBack() }
+                                    )
+                                }
                                 composable("profile") {
                                     ProfileScreen(state, vm) {
                                         photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
@@ -480,12 +501,16 @@ class MainActivity : ComponentActivity() {
                                     MatchResultScreen(
                                         state = state,
                                         onBackToRoom = {
+                                            vm.onReturnedToRoomFromMatch()
                                             navController.navigate("room_lobby") {
                                                 popUpTo("home")
                                                 launchSingleTop = true
                                             }
                                         },
-                                        onBackHome = { navigateTopLevel("home") }
+                                        onBackHome = {
+                                            vm.leaveActiveRoom()
+                                            navigateTopLevel("home")
+                                        }
                                     )
                                 }
                             }

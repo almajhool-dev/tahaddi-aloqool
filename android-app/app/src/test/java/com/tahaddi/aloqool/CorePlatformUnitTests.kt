@@ -535,10 +535,15 @@ class CorePlatformUnitTests {
         assertFalse(p.isAllowedLicense("https://creativecommons.org/licenses/by/4.0/", "https://www.youtube.com/watch?v=123"))
         assertFalse(p.isAllowedLicense("https://creativecommons.org/licenses/by/4.0/", "https://open.spotify.com/track/abc"))
         assertFalse(p.isAllowedLicense("https://example.com/unknown", "https://archive.org/download/a/b.mp3"))
-        // Allow verified HTTPS Creative Commons / Public Domain / Owner-licensed audio
+        // Allow verified HTTPS Creative Commons / Public Domain / Owner-licensed / Official iTunes & Deezer Previews
         assertTrue(p.isAllowedLicense("https://creativecommons.org/licenses/by-nc-nd/3.0/", "https://archive.org/download/jamendo-592055/track.mp3"))
         assertTrue(p.isAllowedLicense("owner_licensed", "https://example.com/owner/nasheed.mp3"))
-        // All curated tracks must pass license verification!
+        assertTrue(p.isAllowedLicense("itunes_official_preview", "https://audio-ssl.itunes.apple.com/sample.m4a"))
+        assertTrue(p.isAllowedLicense("deezer_official_preview", "https://cdnt-preview.dzcdn.net/stream/sample.mp3"))
+        assertEquals("معاينة 0:30", p.formatDurationLabel(30_000L, true))
+        assertEquals("3:45", p.formatDurationLabel(225_000L, false))
+        // All curated tracks must pass license verification and exclude the old broken 401 IA link!
+        assertTrue(com.tahaddi.aloqool.data.local.LicensedAudioCatalog.curatedTracks.none { it.id == "ia_MuhammadNabeena_201508" })
         for (t in com.tahaddi.aloqool.data.local.LicensedAudioCatalog.curatedTracks) {
             assertTrue("Curated track ${t.id} failed legal license check!", p.isAllowedLicense(t.licenseUrl, t.streamUrl))
         }
@@ -580,5 +585,362 @@ class CorePlatformUnitTests {
         val deltas = listOf("very_easy", "easy", "medium", "hard", "very_hard", "genius").map { s.winnerRankDelta(it) }
         assertEquals(deltas.sorted(), deltas)
         assertTrue(deltas.last() > deltas.first() * 4)
+    }
+
+    @Test
+    fun footballCategory100QuestionsZeroLeakageTest() {
+        val dir = File("src/main/assets/questions").takeIf { it.exists() }
+            ?: File("app/src/main/assets/questions")
+        assertTrue("Questions assets directory missing", dir.isDirectory)
+        val gson = com.google.gson.Gson()
+        val listType = object : com.google.gson.reflect.TypeToken<List<com.tahaddi.aloqool.data.local.LocalQuestion>>() {}.type
+        // Load ALL 20 categories into ONE mixed pool to prove strict Category Lock never leaks!
+        val allMixedPool = dir.listFiles { f -> f.extension == "json" }
+            ?.flatMap { f -> gson.fromJson<List<com.tahaddi.aloqool.data.local.LocalQuestion>>(f.readText(Charsets.UTF_8), listType) }
+            ?: emptyList()
+        val footballCount = allMixedPool.count { it.categoryId == "football" }
+        assertTrue("Expected >= 120 football questions, got $footballCount", footballCount >= 120)
+
+        val usedInMatch = mutableSetOf<String>()
+        val seenIds = mutableSetOf<String>()
+        val seenFps = mutableSetOf<String>()
+        val seenSemantic = mutableListOf<Set<String>>()
+        val rng = kotlin.random.Random(2026)
+
+        // Draw 100 consecutive questions locked strictly to "football"
+        for (i in 1..100) {
+            val q = com.tahaddi.aloqool.data.local.QuestionEngineLogic.selectLockedCategoryQuestion(
+                pool = allMixedPool,
+                lockedCategoryId = "football",
+                requestedDifficulty = "medium",
+                isTieBreaker = false,
+                usedInMatchIds = usedInMatch,
+                seenIds = seenIds,
+                seenFingerprints = seenFps,
+                seenSemanticSets = seenSemantic,
+                allowSameCategoryHistoricalFallback = true,
+                rng = rng
+            )
+            assertNotNull("Expected football question #$i, got null", q)
+            assertEquals("LEAK DETECTED at draw #$i: expected football but got ${q!!.categoryId}", "football", q.categoryId)
+            assertTrue("Duplicate ID in 100-question football run: ${q.id}", usedInMatch.add(q.id))
+            assertTrue("Missing subCategory on ${q.id}", q.subCategory.isNotBlank())
+            seenIds.add(q.id)
+            seenFps.add(com.tahaddi.aloqool.data.local.QuestionEngineLogic.normalizeFingerprint(q.textAr))
+            seenSemantic.add(com.tahaddi.aloqool.data.local.QuestionEngineLogic.extractSemanticTokens(q.textAr))
+        }
+        assertEquals(100, usedInMatch.size)
+
+        // Exhaust every remaining football question and prove the engine returns NULL (NEVER leaks Religion/Philosophy/etc.)!
+        var extra = 0
+        while (true) {
+            val next = com.tahaddi.aloqool.data.local.QuestionEngineLogic.selectLockedCategoryQuestion(
+                pool = allMixedPool,
+                lockedCategoryId = "football",
+                requestedDifficulty = "medium",
+                isTieBreaker = false,
+                usedInMatchIds = usedInMatch,
+                seenIds = seenIds,
+                seenFingerprints = seenFps,
+                seenSemanticSets = seenSemantic,
+                allowSameCategoryHistoricalFallback = true,
+                rng = rng
+            ) ?: break
+            assertEquals("football", next.categoryId)
+            usedInMatch.add(next.id)
+            extra++
+            assertTrue("Infinite loop guard", extra <= footballCount)
+        }
+        assertEquals("Should exhaust all $footballCount football questions cleanly then return null", footballCount, usedInMatch.size)
+    }
+
+    @Test
+    fun all20CategoriesStrictIsolationZeroLeakageTest() {
+        val dir = File("src/main/assets/questions").takeIf { it.exists() }
+            ?: File("app/src/main/assets/questions")
+        val gson = com.google.gson.Gson()
+        val listType = object : com.google.gson.reflect.TypeToken<List<com.tahaddi.aloqool.data.local.LocalQuestion>>() {}.type
+        val files = dir.listFiles { f -> f.extension == "json" }?.sortedBy { it.name } ?: emptyList()
+        assertEquals(20, files.size)
+        val allMixedPool = mutableListOf<com.tahaddi.aloqool.data.local.LocalQuestion>()
+        for (file in files) {
+            val expectedCat = file.nameWithoutExtension
+            val qs: List<com.tahaddi.aloqool.data.local.LocalQuestion> = gson.fromJson(file.readText(Charsets.UTF_8), listType)
+            for (q in qs) {
+                assertEquals("Wrong categoryId inside ${file.name}: ${q.id}", expectedCat, q.categoryId)
+                assertTrue("Empty subCategory in ${q.id}", q.subCategory.isNotBlank())
+                assertTrue("Empty language in ${q.id}", q.language.isNotBlank())
+            }
+            allMixedPool.addAll(qs)
+        }
+
+        val rng = kotlin.random.Random(99)
+        for (file in files) {
+            val catId = file.nameWithoutExtension
+            val used = mutableSetOf<String>()
+            val seen = mutableSetOf<String>()
+            for (round in 1..20) {
+                val picked = com.tahaddi.aloqool.data.local.QuestionEngineLogic.selectLockedCategoryQuestion(
+                    pool = allMixedPool,
+                    lockedCategoryId = catId,
+                    requestedDifficulty = "hard",
+                    isTieBreaker = false,
+                    usedInMatchIds = used,
+                    seenIds = seen,
+                    seenFingerprints = emptySet(),
+                    seenSemanticSets = emptyList(),
+                    allowSameCategoryHistoricalFallback = true,
+                    rng = rng
+                )
+                assertNotNull("Category $catId returned null at round $round", picked)
+                assertEquals("Category leak in $catId at round $round!", catId, picked!!.categoryId)
+                assertTrue("Duplicate inside $catId", used.add(picked.id))
+                seen.add(picked.id)
+            }
+        }
+    }
+
+    @Test
+    fun voicePerfectNegotiationEliminatesGlareAndDetectsBrokenConnections() {
+        val p = com.tahaddi.aloqool.data.voice.VoiceNegotiationPolicy
+        // Exactly one peer initiates when two distinct UIDs meet — eliminates simultaneous offer glare!
+        val uidA = "user_alpha_01"
+        val uidB = "user_zebra_99"
+        assertTrue(p.isPolitePeer(uidA, uidB))
+        assertFalse(p.isPolitePeer(uidB, uidA))
+        assertFalse(p.shouldInitiateOffer(uidA, uidB))
+        assertTrue(p.shouldInitiateOffer(uidB, uidA))
+        // On offer glare (HAVE_LOCAL_OFFER): polite peer accepts & resets, impolite peer ignores!
+        assertTrue(p.shouldAcceptGlareOffer(uidA, uidB, "HAVE_LOCAL_OFFER"))
+        assertFalse(p.shouldAcceptGlareOffer(uidB, uidA, "HAVE_LOCAL_OFFER"))
+        // In STABLE state, both accept incoming offers
+        assertTrue(p.shouldAcceptGlareOffer(uidB, uidA, "STABLE"))
+        // Broken PeerConnections MUST be torn down, never reused
+        assertTrue(p.isConnectionBroken("FAILED", "STABLE"))
+        assertTrue(p.isConnectionBroken("CLOSED", "STABLE"))
+        assertTrue(p.isConnectionBroken("CHECKING", "CLOSED"))
+        assertFalse(p.isConnectionBroken("CONNECTED", "STABLE"))
+        // Clear Arabic status labels for every state
+        assertEquals("جاري الاتصال", p.arabicPeerVoiceLabel("CONNECTING", false))
+        assertEquals("جاري إعادة الاتصال", p.arabicPeerVoiceLabel("RECONNECTING", false))
+        assertEquals("انقطع الاتصال", p.arabicPeerVoiceLabel("DISCONNECTED", false))
+        assertTrue(p.arabicPeerVoiceLabel("CONNECTED", false).contains("المايك يعمل"))
+        assertTrue(p.arabicPeerVoiceLabel("CONNECTED", true).contains("المايك مكتوم"))
+    }
+
+    @Test
+    fun unlimitedLevelsScalesPast100To5000WithoutOverflow() {
+        val eng = com.tahaddi.aloqool.data.local.LevelProgressionEngine
+        // Verify exact level transition across every milestone: 1, 10, 50, 100, 101, 250, 500, 1000, 5000!
+        val milestones = listOf(1, 10, 50, 100, 101, 250, 500, 1000, 2500, 5000)
+        var prevTotal = -1L
+        for (lv in milestones) {
+            val exactXp = eng.cumulativeXpToReachLevel(lv)
+            assertTrue("XP must grow strictly monotonically at Lv.$lv", exactXp > prevTotal)
+            prevTotal = exactXp
+            val prog = eng.computeProgress(exactXp)
+            assertEquals("Expected exact Level $lv for XP=$exactXp", lv, prog.level)
+            assertEquals(0L, prog.currentLevelXp)
+            assertTrue("XP needed for Lv.${lv + 1} must be positive", prog.nextLevelXp > 0L)
+
+            // Just 1 XP below the next level must remain at `lv`!
+            val justBeforeNext = eng.computeProgress(exactXp + prog.nextLevelXp - 1L)
+            assertEquals(lv, justBeforeNext.level)
+            // Exact XP for `lv + 1` must smoothly cross into `lv + 1` (especially 100 -> 101!)
+            val crossed = eng.computeProgress(exactXp + prog.nextLevelXp)
+            assertEquals(lv + 1, crossed.level)
+        }
+        // Verify distinct high-level titles & milestone badge unlocks
+        assertEquals("أسطورة المئوية", eng.tierForLevel(100).titleAr)
+        assertEquals("إمبراطور المعرفة", eng.tierForLevel(500).titleAr)
+        assertEquals("خالد الألفية", eng.tierForLevel(1000).titleAr)
+        assertEquals("أيقونة العباقرة الخالدة", eng.tierForLevel(5000).titleAr)
+        val badges5000 = eng.unlockedLevelBadgeCodes(5000)
+        assertTrue(badges5000.containsAll(listOf("LEVEL_10", "LEVEL_50", "LEGEND_100", "LEVEL_250", "LEVEL_500", "LEVEL_1000", "LEVEL_5000")))
+    }
+
+    @Test
+    fun dominoEngineFullDoubleSixGameAndIllegalMoveRejectionTest() {
+        val deck = com.tahaddi.aloqool.data.local.DominoEngine.fullDoubleSixSet()
+        assertEquals(28, deck.size)
+        assertEquals(28, deck.map { it.key() }.distinct().size)
+
+        var st = com.tahaddi.aloqool.data.local.DominoEngine.newMatch(targetScore = 25, seed = 42L)
+        assertEquals(7, st.hands[0].size)
+        assertEquals(7, st.hands[1].size)
+        assertEquals(14, st.boneyard.size)
+
+        // Play first opening tile, then prove an illegal non-matching tile is rejected!
+        val opener = st.currentPlayer
+        val openingMove = com.tahaddi.aloqool.data.local.DominoEngine.legalMoves(st, opener).first()
+        st = com.tahaddi.aloqool.data.local.DominoEngine.playTile(st, opener, openingMove.tileIndex, openingMove.end)!!
+        assertEquals(1, st.board.size)
+        val nonMatchIdx = st.hands[st.currentPlayer].indexOfFirst { !it.matches(st.leftEnd) && !it.matches(st.rightEnd) }
+        if (nonMatchIdx >= 0) {
+            assertNull("Illegal non-matching domino tile must be rejected!", com.tahaddi.aloqool.data.local.DominoEngine.playTile(st, st.currentPlayer, nonMatchIdx, com.tahaddi.aloqool.data.local.DominoEnd.LEFT))
+        }
+
+        // Simulate complete match with AI vs AI until a legitimate winner is crowned!
+        var steps = 0
+        while (st.matchWinner == null && steps < 400) {
+            if (st.roundWinner != null) {
+                st = com.tahaddi.aloqool.data.local.DominoEngine.dealRound(st.scores, st.roundNumber + 1, st.targetScore, kotlin.random.Random(100L + steps))
+            } else {
+                val before = st
+                st = com.tahaddi.aloqool.data.local.DominoEngine.takeAiStep(st, st.currentPlayer)
+                assertNotEquals("Domino AI must always make progress (play, draw, or pass)", before, st)
+            }
+            steps++
+        }
+        assertNotNull("Domino simulation must reach a clear match winner", st.matchWinner)
+        assertTrue(st.scores[st.matchWinner!!] >= 25)
+    }
+
+    @Test
+    fun ludoEngineRulesSafeSquaresCaptureAndVictoryTest() {
+        val eng = com.tahaddi.aloqool.data.local.LudoEngine
+        // 1. Fair SecureRandom dice distribution sanity check (1..6 all appear across 300 rolls)
+        val counts = IntArray(7)
+        repeat(300) { counts[eng.rollFairDice()]++ }
+        for (face in 1..6) assertTrue("Fair die face $face should appear in 300 rolls", counts[face] > 15)
+
+        // 2. Roll 6 exits yard to progress 0 & grants bonus turn
+        var st = eng.newGame(2)
+        st = eng.applyDiceRoll(st, rolled = 6)
+        assertEquals(listOf(0, 1, 2, 3), eng.movableTokenIndices(st, 0, 6))
+        st = eng.moveToken(st, 0)!!
+        assertEquals(0, st.tokens[0][0])
+        assertEquals("Rolling 6 must grant a bonus turn!", 0, st.currentSeat)
+
+        // 3. Triple-6 forfeits turn cleanly!
+        var t6 = eng.newGame(2)
+        t6 = eng.applyDiceRoll(t6, 6)
+        t6 = eng.moveToken(t6, 0)!! // 1st six
+        t6 = eng.applyDiceRoll(t6, 6)
+        t6 = eng.moveToken(t6, 1)!! // 2nd six
+        t6 = eng.applyDiceRoll(t6, 6) // 3rd six -> forfeit to seat 2!
+        assertEquals(2, t6.currentSeat)
+        assertNull(t6.diceValue)
+
+        // 4. Safe Star immunity vs non-safe Capture!
+        // Seat 0 at progress 26 lands on global track index 26 (Seat 2's start = SAFE!) -> NO capture!
+        val safeSetup = com.tahaddi.aloqool.data.local.LudoState(
+            activeSeats = listOf(0, 2),
+            tokens = listOf(listOf(24, -1, -1, -1), listOf(-1, -1, -1, -1), listOf(0, -1, -1, -1), listOf(-1, -1, -1, -1)),
+            currentTurnPos = 0,
+            diceValue = 2
+        )
+        val afterSafe = eng.moveToken(safeSetup, 0)!!
+        assertEquals("Token on safe star square 26 must NEVER be captured!", 0, afterSafe.tokens[2][0])
+
+        // Non-safe square (global 27): Seat 0 moves 24+3=27 where Seat 2 is at progress 1 (global 27) -> CAPTURE + bonus turn!
+        val captureSetup = com.tahaddi.aloqool.data.local.LudoState(
+            activeSeats = listOf(0, 2),
+            tokens = listOf(listOf(24, -1, -1, -1), listOf(-1, -1, -1, -1), listOf(1, -1, -1, -1), listOf(-1, -1, -1, -1)),
+            currentTurnPos = 0,
+            diceValue = 3
+        )
+        val afterCap = eng.moveToken(captureSetup, 0)!!
+        assertEquals("Captured enemy token must return to Yard (-1)!", -1, afterCap.tokens[2][0])
+        assertEquals("Capture must grant a bonus turn!", 0, afterCap.currentSeat)
+
+        // 5. Exact finish to 57 wins when all 4 tokens arrive home
+        val winSetup = com.tahaddi.aloqool.data.local.LudoState(
+            activeSeats = listOf(0, 2),
+            tokens = listOf(listOf(57, 57, 57, 54), listOf(-1, -1, -1, -1), listOf(10, -1, -1, -1), listOf(-1, -1, -1, -1)),
+            currentTurnPos = 0,
+            diceValue = 3
+        )
+        val won = eng.moveToken(winSetup, 3)!!
+        assertEquals(0, won.winnerSeat)
+    }
+
+    @Test
+    fun billiards2DPhysicsCollisionPocketScratchAnd8BallRulesTest() {
+        val eng = com.tahaddi.aloqool.data.local.BilliardsPhysicsEngine
+        val rack = eng.newRack()
+        assertEquals(16, rack.balls.size)
+        assertEquals(1, rack.balls.count { it.isCue })
+        assertEquals(1, rack.balls.count { it.isEight })
+        assertEquals(7, rack.balls.count { it.isSolid })
+        assertEquals(7, rack.balls.count { it.isStripe })
+
+        // 1. Head-on elastic collision transfers momentum from cue ball to object ball!
+        val colSetup = com.tahaddi.aloqool.data.local.BilliardsState(
+            balls = listOf(
+                com.tahaddi.aloqool.data.local.PoolBall(0, 0.5f, 1.0f),
+                com.tahaddi.aloqool.data.local.PoolBall(1, 0.5f, 0.7f)
+            )
+        )
+        var sim = eng.shootCueBall(colSetup, (-kotlin.math.PI / 2.0).toFloat(), 0.7f)
+        var totalCollisions = 0
+        repeat(60) {
+            val res = eng.stepFrame(sim)
+            totalCollisions += res.ballCollisionCount
+            sim = res.state
+        }
+        assertTrue("Expected real elastic ball-to-ball collision!", totalCollisions >= 1)
+        assertTrue("Object ball #1 must move upward after elastic impact!", sim.balls.first { it.id == 1 }.y < 0.65f)
+
+        // 2. Cue-ball scratch respawns cue ball and passes turn to opponent
+        val scratchResolved = eng.resolveShotEnd(
+            com.tahaddi.aloqool.data.local.BilliardsState(
+                balls = listOf(
+                    com.tahaddi.aloqool.data.local.PoolBall(0, 0.02f, 0.02f, pocketed = true),
+                    com.tahaddi.aloqool.data.local.PoolBall(8, 0.5f, 0.5f)
+                ),
+                currentPlayer = 0,
+                pocketedThisShot = listOf(0)
+            )
+        )
+        assertFalse("Scratched cue ball must respawn on table!", scratchResolved.balls.first { it.isCue }.pocketed)
+        assertEquals("Scratch must pass turn to opponent!", 1, scratchResolved.currentPlayer)
+
+        // 3. Legal 8-ball win when player cleared SOLIDS vs early 8-ball instant loss!
+        val legal8Win = eng.resolveShotEnd(
+            com.tahaddi.aloqool.data.local.BilliardsState(
+                balls = listOf(
+                    com.tahaddi.aloqool.data.local.PoolBall(0, 0.5f, 1.2f),
+                    com.tahaddi.aloqool.data.local.PoolBall(8, 0.02f, 0.02f, pocketed = true),
+                    com.tahaddi.aloqool.data.local.PoolBall(9, 0.4f, 0.4f, pocketed = false)
+                ),
+                currentPlayer = 0,
+                playerGroups = listOf("SOLIDS", "STRIPES"),
+                pocketedThisShot = listOf(8)
+            )
+        )
+        assertEquals("Potting 8-ball after clearing SOLIDS must win!", 0, legal8Win.winner)
+
+        val early8Loss = eng.resolveShotEnd(
+            com.tahaddi.aloqool.data.local.BilliardsState(
+                balls = listOf(
+                    com.tahaddi.aloqool.data.local.PoolBall(0, 0.5f, 1.2f),
+                    com.tahaddi.aloqool.data.local.PoolBall(1, 0.3f, 0.6f, pocketed = false),
+                    com.tahaddi.aloqool.data.local.PoolBall(8, 0.02f, 0.02f, pocketed = true)
+                ),
+                currentPlayer = 0,
+                playerGroups = listOf("SOLIDS", "STRIPES"),
+                pocketedThisShot = listOf(8)
+            )
+        )
+        assertEquals("Potting 8-ball early while SOLIDS remain must award win to opponent!", 1, early8Loss.winner)
+    }
+
+    @Test
+    fun ownerWhatsAppSupportLinkMatchesExactNumberAndArabicPrefillTest() {
+        val sup = com.tahaddi.aloqool.ui.screens.OwnerSupportLinks
+        assertEquals("+966598052773", sup.OWNER_WHATSAPP_DISPLAY)
+        assertEquals("966598052773", sup.OWNER_WHATSAPP_DIGITS)
+        assertEquals(
+            "السلام عليكم، أستخدم تطبيق تحدي العقول وأحتاج إلى مساعدة بخصوص التطبيق",
+            sup.DEFAULT_SUPPORT_MESSAGE_AR
+        )
+        val url = sup.buildWhatsAppUrl("GENERAL")
+        assertTrue(url.startsWith("https://wa.me/966598052773?text="))
+        val decoded = java.net.URLDecoder.decode(url.substringAfter("?text="), "UTF-8")
+        assertEquals(sup.DEFAULT_SUPPORT_MESSAGE_AR, decoded)
+        assertTrue(sup.buildWhatsAppUrl("BUG").startsWith("https://wa.me/966598052773?text="))
+        assertTrue(sup.buildWhatsAppUrl("FEATURE").startsWith("https://wa.me/966598052773?text="))
+        assertTrue(sup.buildWhatsAppUrl("NOTE").startsWith("https://wa.me/966598052773?text="))
     }
 }

@@ -125,7 +125,9 @@ data class UiState(
     val incomingListenInvite: com.tahaddi.aloqool.data.local.ListenSessionDto? = null,
     val leaderboardCategory: String = "football",
     val leaderboardTopLimit: Int = 100,
-    val tournaments: List<TournamentDto> = emptyList()
+    val tournaments: List<TournamentDto> = emptyList(),
+    val activeGameRoom: GameRoomDto? = null,
+    val miniGameMessages: List<RoomChatMessage> = emptyList()
 ) {
     /**
      * Strictly requires BOTH the authorized owner identity AND server-verified Firestore admin check.
@@ -190,11 +192,14 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         override fun onJoinVoice(roomId: String, onPeersReady: (List<String>) -> Unit) {
             if (_state.value.isSpectating) return
             val myUid = firebase.currentUid() ?: return
+            voice.setLocalUserId(myUid)
             viewModelScope.launch {
+                runCatching { firebase.clearMyStaleVoiceSignals(roomId) }
                 runCatching {
                     firebase.updateRoomMemberFlag(roomId, myUid) { it.copy(inVoice = true, isMicMuted = false) }
                 }
-                val peers = _state.value.activeRoom?.members
+                val freshRoom = runCatching { firebase.getRoomById(roomId) }.getOrNull() ?: _state.value.activeRoom
+                val peers = freshRoom?.members
                     ?.filter { it.inVoice && it.userId != myUid }
                     ?.map { it.userId }
                     ?: emptyList()
@@ -235,7 +240,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    val voice = VoiceChatManager(application, voiceTransport)
+    val voice: VoiceChatManager = VoiceChatManager(application, voiceTransport)
 
     private val _state = MutableStateFlow(
         UiState(
@@ -252,6 +257,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     val micMuted: StateFlow<Boolean> = voice.micMuted
     val speakerOn: StateFlow<Boolean> = voice.speakerOn
     val voiceStatus: StateFlow<String> = voice.voiceStatus
+    val peerVoiceStates: StateFlow<Map<String, String>> = voice.peerVoiceStates
     val locallyMutedPeers: StateFlow<Set<String>> = voice.locallyMutedPeers
     val activeSpeakerIds: StateFlow<Set<String>> = voice.activeSpeakerIds
     val remoteVolumeGain: StateFlow<Float> = voice.remoteVolumeGain
@@ -272,6 +278,20 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
 
     init {
         com.tahaddi.aloqool.service.PerformanceMonitor.initNetworkObserver(application)
+        viewModelScope.launch {
+            var wasOnline = true
+            com.tahaddi.aloqool.service.PerformanceMonitor.snapshot.collect { snap ->
+                if (!wasOnline && snap.isNetworkOnline && voice.inVoice.value) {
+                    val myUid = firebase.currentUid().orEmpty()
+                    val activePeers = _state.value.activeRoom?.members
+                        ?.filter { it.inVoice && it.userId != myUid }
+                        ?.map { it.userId }
+                        .orEmpty()
+                    voice.reconnectAfterNetworkRestore(activePeers)
+                }
+                wasOnline = snap.isNetworkOnline
+            }
+        }
         configListener = firebase.observeRemoteConfig { cfg ->
             _state.update { it.copy(remoteConfig = cfg) }
             val iconKey = cfg["launcherIcon"]
@@ -918,6 +938,8 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
 
     private fun enterRoom(room: RoomDto, asSpectator: Boolean = false) {
         sounds.playJoin()
+        val myUid = firebase.currentUid().orEmpty()
+        voice.setLocalUserId(myUid)
         if (asSpectator) {
             voice.leaveVoiceChannel()
         }
@@ -940,6 +962,13 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             }
             val prevMatchId = _state.value.activeRoom?.activeMatchId
             _state.update { it.copy(activeRoom = fresh) }
+            // Keep WebRTC mesh live-synced with joining/leaving voice players (zero duplicate or orphan PCs!)
+            if (!_state.value.isSpectating && voice.inVoice.value) {
+                val activeVoicePeerIds = fresh.members
+                    .filter { it.inVoice && it.userId != myUid }
+                    .map { it.userId }
+                voice.syncRoomPeers(fresh.id, activeVoicePeerIds)
+            }
             if (!fresh.activeMatchId.isNullOrBlank() && fresh.activeMatchId != prevMatchId) {
                 attachMatchListener(fresh.activeMatchId)
             }
@@ -1154,7 +1183,34 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     fun joinRoomVoice() {
         if (_state.value.isSpectating) return
         val roomId = _state.value.activeRoom?.id ?: return
-        voice.joinVoiceChannel(roomId)
+        val myUid = firebase.currentUid().orEmpty()
+        voice.joinVoiceChannel(roomId, myUid)
+    }
+
+    fun onReturnedToRoomFromMatch() {
+        if (_state.value.isSpectating) return
+        val room = _state.value.activeRoom ?: return
+        val myUid = firebase.currentUid().orEmpty()
+        if (voice.inVoice.value) {
+            val activePeers = room.members
+                .filter { it.inVoice && it.userId != myUid }
+                .map { it.userId }
+            voice.ensureHealthyAfterRoomReturn(room.id, activePeers)
+        }
+    }
+
+    fun reconnectVoiceManually() {
+        if (_state.value.isSpectating) return
+        val room = _state.value.activeRoom ?: return
+        val myUid = firebase.currentUid().orEmpty()
+        val activePeers = room.members
+            .filter { it.inVoice && it.userId != myUid }
+            .map { it.userId }
+        if (voice.inVoice.value) {
+            voice.reconnectAfterNetworkRestore(activePeers)
+        } else {
+            voice.joinVoiceChannel(room.id, myUid)
+        }
     }
 
     fun leaveRoomVoice() = voice.leaveVoiceChannel()
@@ -1255,8 +1311,9 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         isPlaying: Boolean,
         positionMs: Long
     ) {
+        val picker = _state.value.user?.displayName.orEmpty()
         viewModelScope.launch {
-            runCatching { firebase.updateListenSessionState(sessionId, track, isPlaying, positionMs) }
+            runCatching { firebase.updateListenSessionState(sessionId, track, isPlaying, positionMs, picker) }
         }
     }
 
@@ -2107,6 +2164,104 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    private var gameRoomListener: ListenerRegistration? = null
+    private var gameChatListener: ListenerRegistration? = null
+
+    fun createOnlineMiniGameRoom(gameType: String, visibility: String, maxPlayers: Int, initialStateJson: String) {
+        val me = _state.value.user ?: return
+        launchSafe {
+            val room = firebase.createMiniGameRoom(gameType, visibility, maxPlayers, initialStateJson, me)
+            attachMiniGameRoomListeners(room)
+            _state.update { it.copy(info = "تم إنشاء غرفة ${gameType} — الكود: ${room.code}") }
+        }
+    }
+
+    fun joinOnlineMiniGameRoomByCode(code: String, expectedGameType: String) {
+        val me = _state.value.user ?: return
+        launchSafe {
+            val room = firebase.joinMiniGameRoomByCode(code, expectedGameType, me)
+            attachMiniGameRoomListeners(room)
+        }
+    }
+
+    fun findRandomOnlineMiniGameRoom(gameType: String, maxPlayers: Int, initialStateJson: String) {
+        val me = _state.value.user ?: return
+        launchSafe {
+            val room = firebase.findOrCreateRandomMiniGameRoom(gameType, maxPlayers, initialStateJson, me)
+            attachMiniGameRoomListeners(room)
+            _state.update {
+                it.copy(
+                    info = if (room.playerIds.size >= 2) "تم العثور على منافس — ابدأ اللعب الآن!"
+                    else "بانتظار منافس عشوائي (كود الغرفة: ${room.code})..."
+                )
+            }
+        }
+    }
+
+    private fun attachMiniGameRoomListeners(room: GameRoomDto) {
+        gameRoomListener?.remove()
+        gameChatListener?.remove()
+        _state.update { it.copy(activeGameRoom = room, miniGameMessages = emptyList()) }
+        gameRoomListener = firebase.observeMiniGameRoom(room.id) { fresh ->
+            _state.update { it.copy(activeGameRoom = fresh) }
+        }
+        gameChatListener = firebase.observeMiniGameChat(room.id) { msgs ->
+            _state.update { it.copy(miniGameMessages = msgs) }
+        }
+    }
+
+    fun pushOnlineMiniGameState(roomId: String, stateJson: String, status: String? = null, winnerId: String? = null) {
+        viewModelScope.launch {
+            runCatching { firebase.updateMiniGameRoomState(roomId, stateJson, status, winnerId) }
+        }
+    }
+
+    fun sendOnlineMiniGameChat(roomId: String, text: String, replyTo: RoomChatMessage? = null, stickerId: String? = null) {
+        val me = _state.value.user ?: return
+        viewModelScope.launch {
+            runCatching { firebase.sendMiniGameChat(roomId, me, text, replyTo, stickerId) }
+        }
+    }
+
+    fun toggleOnlineMiniGameChatReaction(roomId: String, msgId: String, field: String, currentlyActive: Boolean) {
+        viewModelScope.launch {
+            runCatching { firebase.toggleMiniGameChatReaction(roomId, msgId, field, !currentlyActive) }
+        }
+    }
+
+    fun leaveOnlineMiniGameRoom() {
+        gameRoomListener?.remove()
+        gameRoomListener = null
+        gameChatListener?.remove()
+        gameChatListener = null
+        _state.update { it.copy(activeGameRoom = null, miniGameMessages = emptyList()) }
+    }
+
+    fun recordMiniGameResult(gameType: String, won: Boolean, opponentLevel: Int = 1) {
+        viewModelScope.launch {
+            runCatching {
+                val (xp, oldLv, newLv) = firebase.recordMiniGameOutcome(gameType, won, opponentLevel)
+                if (won) {
+                    sounds.playWin()
+                    if (newLv > oldLv) speakDialectFeedback("level_up") else speakDialectFeedback("win")
+                } else {
+                    sounds.playLose()
+                    speakDialectFeedback("loss")
+                }
+                refreshProfile()
+                if (xp > 0L) {
+                    _state.update {
+                        it.copy(
+                            info = if (newLv > oldLv) "مبارك! حصلت على +$xp XP وترقيت إلى المستوى $newLv!"
+                            else if (won) "انتصار رائع! حصلت على +$xp XP!"
+                            else "حصلت على +$xp XP خبرة مشاركة!"
+                        )
+                    }
+                }
+            }
+        }
+    }
+
     override fun onCleared() {
         super.onCleared()
         timerJob?.cancel()
@@ -2122,6 +2277,8 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         matchListener?.remove()
         listenSessionListener?.remove()
         incomingListenListener?.remove()
+        gameRoomListener?.remove()
+        gameChatListener?.remove()
         voice.leaveVoiceChannel()
         sounds.release()
         dialectVoice.release()

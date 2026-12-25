@@ -428,10 +428,19 @@ fun LocalDuelScreen(
     else if (currentPlayerIndex == 0) player1Name else player2Name
     var isFavQ by remember(q.id) { mutableStateOf(vm.session.getFavoriteQuestionIds().contains(q.id)) }
 
-    LazyColumn(
-        modifier = Modifier.fillMaxSize().padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
+    val duelChatMessages = remember { mutableStateListOf<com.tahaddi.aloqool.data.model.RoomChatMessage>() }
+
+    Box(modifier = Modifier.fillMaxSize()) {
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxSize()
+                .statusBarsPadding()
+                .navigationBarsPadding()
+                .imePadding()
+                .padding(horizontal = 14.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+            contentPadding = PaddingValues(top = 10.dp, bottom = 72.dp)
+        ) {
         item {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                 TextButton(onClick = { stage = "SETUP" }) { Text(tr(language, "إنهاء", "Exit")) }
@@ -575,5 +584,27 @@ fun LocalDuelScreen(
                 }
             }
         }
+        }
+
+        InMatchChatOverlay(
+            messages = duelChatMessages,
+            myUserId = "local_p1",
+            language = language,
+            onSendMessage = { txt, rep, stId ->
+                duelChatMessages.add(
+                    com.tahaddi.aloqool.data.model.RoomChatMessage(
+                        id = "duel_${System.currentTimeMillis()}",
+                        userId = "local_p1",
+                        displayName = activePlayerName,
+                        message = txt,
+                        replyToId = rep?.id,
+                        replyToName = rep?.displayName,
+                        replyToText = rep?.message,
+                        stickerId = stId
+                    )
+                )
+            },
+            bottomPaddingDp = 10
+        )
     }
 }

@@ -13,8 +13,10 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
@@ -412,6 +414,7 @@ fun RoomLobbyScreen(
     var chatInput by remember { mutableStateOf("") }
     var replyToMsg by remember { mutableStateOf<com.tahaddi.aloqool.data.model.RoomChatMessage?>(null) }
     var showRoomStickers by remember { mutableStateOf(false) }
+    val peerVoiceStates by vm.peerVoiceStates.collectAsState()
     var showInviteDialog by remember { mutableStateOf(false) }
     var chatFieldFocused by remember { mutableStateOf(false) }
     val density = androidx.compose.ui.platform.LocalDensity.current
@@ -419,6 +422,10 @@ fun RoomLobbyScreen(
     val compactForKeyboard = !isSpectating && (imeBottom > 0 || chatFieldFocused)
     val focusManager = androidx.compose.ui.platform.LocalFocusManager.current
     val roomChatListState = androidx.compose.foundation.lazy.rememberLazyListState()
+
+    LaunchedEffect(room.id) {
+        vm.onReturnedToRoomFromMatch()
+    }
 
     LaunchedEffect(state.roomMessages.size, compactForKeyboard) {
         if (state.roomMessages.isNotEmpty()) {
@@ -601,32 +608,42 @@ fun RoomLobbyScreen(
                             if (inVoice) {
                                 Text(
                                     when (voiceStatus) {
-                                        "CONNECTED" -> tr(lang, "متصل HD (عزل ضوضاء + إعادة اتصال تلقائي)", "Connected HD (NS + Auto-Reconnect)")
-                                        "RECONNECTING" -> tr(lang, "إعادة الاتصال بالصوت تلقائياً...", "Auto-Reconnecting...")
-                                        else -> tr(lang, "جاري ربط الصوت...", "Connecting audio...")
+                                        "CONNECTED" -> tr(lang, "متصل • ${if (micMuted) "المايك مكتوم" else "المايك يعمل"}", "Connected • ${if (micMuted) "Mic Muted" else "Mic Live"}")
+                                        "RECONNECTING" -> tr(lang, "جاري إعادة الاتصال بالصوت...", "Reconnecting audio...")
+                                        "DISCONNECTED" -> tr(lang, "انقطع الاتصال الصوتي", "Audio disconnected")
+                                        else -> tr(lang, "جاري الاتصال بالصوت...", "Connecting audio...")
                                     },
                                     fontSize = 11.sp,
-                                    color = RoyalEmerald
+                                    color = when (voiceStatus) {
+                                        "CONNECTED" -> if (micMuted) RoyalGold else RoyalEmerald
+                                        "DISCONNECTED" -> RoyalCrimson
+                                        else -> RoyalGold
+                                    }
                                 )
                             }
                         }
                         if (inVoice) {
-                            IconButton(onClick = { vm.toggleSpeakerphone() }) {
+                            IconButton(onClick = { vm.reconnectVoiceManually() }, modifier = Modifier.size(36.dp)) {
+                                Icon(Icons.Default.Refresh, contentDescription = "إعادة ربط الصوت", tint = RoyalGold, modifier = Modifier.size(18.dp))
+                            }
+                            IconButton(onClick = { vm.toggleSpeakerphone() }, modifier = Modifier.size(36.dp)) {
                                 Icon(
                                     if (speakerOn) Icons.Default.VolumeUp else Icons.Default.Hearing,
                                     contentDescription = null,
-                                    tint = if (speakerOn) RoyalGold else MaterialTheme.colorScheme.onSurfaceVariant
+                                    tint = if (speakerOn) RoyalGold else MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.size(20.dp)
                                 )
                             }
-                            IconButton(onClick = { vm.toggleMicMute() }) {
+                            IconButton(onClick = { vm.toggleMicMute() }, modifier = Modifier.size(36.dp)) {
                                 Icon(
                                     if (micMuted) Icons.Default.MicOff else Icons.Default.Mic,
                                     contentDescription = null,
-                                    tint = if (micMuted) RoyalCrimson else RoyalEmerald
+                                    tint = if (micMuted) RoyalCrimson else RoyalEmerald,
+                                    modifier = Modifier.size(20.dp)
                                 )
                             }
-                            IconButton(onClick = { vm.leaveRoomVoice() }) {
-                                Icon(Icons.Default.CallEnd, contentDescription = null, tint = RoyalCrimson)
+                            IconButton(onClick = { vm.leaveRoomVoice() }, modifier = Modifier.size(36.dp)) {
+                                Icon(Icons.Default.CallEnd, contentDescription = null, tint = RoyalCrimson, modifier = Modifier.size(20.dp))
                             }
                         } else {
                             Button(
@@ -663,7 +680,7 @@ fun RoomLobbyScreen(
             Spacer(Modifier.height(10.dp))
         }
 
-        // Ludo King-Style Player Seats List (with Active Speaker Glow + per-player mute)
+        // Ludo King-Style Player Seats List (with Active Speaker Glow + Per-Peer Live Connection State)
         Text("${tr(lang, "اللاعبون في الغرفة", "Players")} (${room.members.size}/${room.maxPlayers})", fontWeight = FontWeight.Bold, fontSize = 14.sp)
         Spacer(Modifier.height(6.dp))
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -673,6 +690,10 @@ fun RoomLobbyScreen(
                     activeSpeakerIds.contains(member.userId) ||
                         (member.userId == myId && activeSpeakerIds.contains(com.tahaddi.aloqool.data.voice.VoiceChatManager.LOCAL_SPEAKER_KEY))
                 )
+                val peerStateRaw = if (member.userId == myId) voiceStatus else (peerVoiceStates[member.userId] ?: if (member.inVoice) "CONNECTING" else "IDLE")
+                val peerVoiceLabel = if (!isSpectating && member.inVoice) {
+                    com.tahaddi.aloqool.data.voice.VoiceNegotiationPolicy.arabicPeerVoiceLabel(peerStateRaw, member.isMicMuted)
+                } else null
                 Card(
                     shape = RoundedCornerShape(14.dp),
                     border = if (isSpeakingNow) BorderStroke(2.dp, RoyalEmerald) else null,
@@ -696,7 +717,19 @@ fun RoomLobbyScreen(
                                     Text(tr(lang, "يتحدث الآن", "Speaking"), fontSize = 10.sp, fontWeight = FontWeight.ExtraBold, color = RoyalEmerald)
                                 }
                             }
-                            Text("Lv.${member.level} • ${if (member.isReady) tr(lang, "جاهز", "Ready") else tr(lang, "ينتظر", "Waiting")}", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(
+                                buildString {
+                                    append("Lv.${member.level} • ${if (member.isReady) tr(lang, "جاهز", "Ready") else tr(lang, "ينتظر", "Waiting")}")
+                                    if (!peerVoiceLabel.isNullOrBlank()) append(" • $peerVoiceLabel")
+                                },
+                                fontSize = 11.sp,
+                                color = when {
+                                    peerStateRaw == "DISCONNECTED" -> RoyalCrimson
+                                    peerStateRaw == "RECONNECTING" || peerStateRaw == "CONNECTING" -> RoyalGold
+                                    peerVoiceLabel != null && !member.isMicMuted -> RoyalEmerald
+                                    else -> MaterialTheme.colorScheme.onSurfaceVariant
+                                }
+                            )
                         }
                         if (!isSpectating && member.inVoice) {
                             Icon(
@@ -969,8 +1002,15 @@ fun MatchScreen(state: UiState, vm: GameViewModel, onRequestMicPermission: () ->
     val inVoice by vm.inVoice.collectAsState()
     val micMuted by vm.micMuted.collectAsState()
     val speakerOn by vm.speakerOn.collectAsState()
+    val voiceStatus by vm.voiceStatus.collectAsState()
     var openAnswerInput by remember(turn?.turnNumber) { mutableStateOf("") }
     var submittedTurn by remember(turn?.turnNumber) { mutableStateOf(false) }
+    val scrollState = rememberScrollState()
+
+    LaunchedEffect(turn?.turnNumber) {
+        // Ensure new question starts smoothly scrolled to top so question + all 4 options are immediately visible
+        scrollState.scrollTo(0)
+    }
 
     // Open-ended rubric vote state
     val voteEvent = state.pendingOpenVote
@@ -980,371 +1020,402 @@ fun MatchScreen(state: UiState, vm: GameViewModel, onRequestMicPermission: () ->
         }
     }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
-        // Top Spectator Privacy Bar OR Compact In-Match HD Voice Controls for Players
-        if (isSpectating) {
-            Card(
-                shape = RoundedCornerShape(14.dp),
-                colors = CardDefaults.cardColors(containerColor = RoyalGold.copy(alpha = 0.2f)),
-                border = BorderStroke(1.dp, RoyalGold),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Row(Modifier.padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Default.Visibility, contentDescription = null, tint = RoyalGold, modifier = Modifier.size(18.dp))
-                    Spacer(Modifier.width(8.dp))
-                    Text(
-                        tr(lang, "مشاهدة مباشرة فقط (الصوت والدردشة مخفيان)", "Spectating Live (No Voice/Chat)"),
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.Bold,
-                        modifier = Modifier.weight(1f)
-                    )
-                    TextButton(onClick = { vm.leaveActiveRoom() }) {
-                        Text(tr(lang, "خروج", "Exit"), color = RoyalCrimson, fontWeight = FontWeight.Bold)
-                    }
-                }
-            }
-        } else if (state.activeRoom?.voiceEnabled == true) {
-            Card(
-                shape = RoundedCornerShape(14.dp),
-                colors = CardDefaults.cardColors(containerColor = if (inVoice) RoyalEmerald.copy(alpha = 0.16f) else MaterialTheme.colorScheme.surfaceVariant),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Row(Modifier.padding(horizontal = 12.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Icon(
-                        if (inVoice) Icons.Default.GraphicEq else Icons.Default.Mic,
-                        contentDescription = null,
-                        tint = if (inVoice) RoyalEmerald else RoyalGold,
-                        modifier = Modifier.size(18.dp)
-                    )
-                    Spacer(Modifier.width(8.dp))
-                    Text(
-                        if (inVoice) tr(lang, "الصوت المباشر HD يعمل", "HD Voice Live")
-                        else tr(lang, "صوت المباراة المباشر", "Match Voice"),
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.Bold,
-                        modifier = Modifier.weight(1f)
-                    )
-                    if (inVoice) {
-                        IconButton(onClick = { vm.toggleSpeakerphone() }, modifier = Modifier.size(36.dp)) {
-                            Icon(if (speakerOn) Icons.Default.VolumeUp else Icons.Default.Hearing, contentDescription = null, tint = RoyalGold, modifier = Modifier.size(18.dp))
-                        }
-                        IconButton(onClick = { vm.toggleMicMute() }, modifier = Modifier.size(36.dp)) {
-                            Icon(if (micMuted) Icons.Default.MicOff else Icons.Default.Mic, contentDescription = null, tint = if (micMuted) RoyalCrimson else RoyalEmerald, modifier = Modifier.size(18.dp))
-                        }
-                        IconButton(onClick = { vm.leaveRoomVoice() }, modifier = Modifier.size(36.dp)) {
-                            Icon(Icons.Default.CallEnd, contentDescription = null, tint = RoyalCrimson, modifier = Modifier.size(18.dp))
-                        }
-                    } else {
-                        TextButton(onClick = onRequestMicPermission) {
-                            Text(tr(lang, "فتح المايك", "Join Mic"), color = RoyalEmerald, fontWeight = FontWeight.Bold)
-                        }
-                    }
-                }
-            }
-        }
-
-        // Sudden-Death Tie-Breaker Banner
-        if (match.status == "TIE_BREAKER" || state.tieBreakerBannerRound > 0) {
-            Card(
-                shape = RoundedCornerShape(16.dp),
-                colors = CardDefaults.cardColors(containerColor = RoyalCrimson),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text(
-                    text = tr(
-                        lang,
-                        "⚡ جولة كسر التعادل الحاسمة #${match.tieBreakerRounds.coerceAtLeast(1)} — أسئلة أصعب، لا تعادل!",
-                        "⚡ SUDDEN-DEATH TIE-BREAKER #${match.tieBreakerRounds.coerceAtLeast(1)} — Harder Questions, No Ties!"
-                    ),
-                    color = Color.White,
-                    fontWeight = FontWeight.ExtraBold,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth().padding(10.dp)
-                )
-            }
-        }
-
-        // Scoreboard Arena VS Header (Avatars + Level Badges + Glowing Active Turn Indicator)
-        Card(
-            shape = RoundedCornerShape(20.dp),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f)),
-            border = BorderStroke(1.2.dp, RoyalGold.copy(alpha = 0.45f)),
-            modifier = Modifier.fillMaxWidth()
+    Box(modifier = Modifier.fillMaxSize()) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .statusBarsPadding()
+                .navigationBarsPadding()
+                .imePadding()
+                .verticalScroll(scrollState)
+                .padding(horizontal = 14.dp, vertical = 10.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 12.dp),
-                horizontalArrangement = Arrangement.SpaceEvenly,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                match.players.forEach { p ->
-                    val active = turn?.playerId == p.userId
-                    Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.weight(1f)) {
-                        Box(contentAlignment = Alignment.BottomCenter) {
-                            Box(
-                                modifier = Modifier
-                                    .clip(CircleShape)
-                                    .background(if (active) RoyalGold.copy(alpha = 0.28f) else Color.Transparent)
-                                    .border(if (active) 2.5.dp else 1.dp, if (active) RoyalGold else Color.Gray.copy(alpha = 0.4f), CircleShape)
-                                    .padding(3.dp)
-                            ) {
-                                PlayerAvatar(p.photoUrl, p.displayName, if (active) 50 else 44)
-                            }
-                            Surface(
-                                shape = RoundedCornerShape(8.dp),
-                                color = if (active) RoyalGold else MaterialTheme.colorScheme.surfaceVariant
-                            ) {
-                                Text(
-                                    "Lv.${p.level}",
-                                    fontSize = 9.sp,
-                                    fontWeight = FontWeight.ExtraBold,
-                                    color = if (active) Color.Black else MaterialTheme.colorScheme.onSurface,
-                                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp)
-                                )
-                            }
+            // Top Spectator Privacy Bar OR Compact In-Match HD Voice Controls for Players
+            if (isSpectating) {
+                Card(
+                    shape = RoundedCornerShape(14.dp),
+                    colors = CardDefaults.cardColors(containerColor = RoyalGold.copy(alpha = 0.2f)),
+                    border = BorderStroke(1.dp, RoyalGold),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Row(Modifier.padding(horizontal = 12.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icons.Default.Visibility, contentDescription = null, tint = RoyalGold, modifier = Modifier.size(18.dp))
+                        Spacer(Modifier.width(8.dp))
+                        Text(
+                            tr(lang, "مشاهدة مباشرة فقط (الصوت والدردشة مخفيان)", "Spectating Live (No Voice/Chat)"),
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Bold,
+                            modifier = Modifier.weight(1f)
+                        )
+                        TextButton(onClick = { vm.leaveActiveRoom() }) {
+                            Text(tr(lang, "خروج", "Exit"), color = RoyalCrimson, fontWeight = FontWeight.Bold)
                         }
-                        Spacer(Modifier.height(4.dp))
-                        Text(p.displayName, fontWeight = FontWeight.Bold, fontSize = 12.sp, maxLines = 1)
-                        Text("${p.score} ${tr(lang, "نقطة", "pts")}", fontWeight = FontWeight.ExtraBold, fontSize = 16.sp, color = if (active) RoyalGold else RoyalEmerald)
-                        if (active) {
-                            Text(
-                                tr(lang, "الدور الحالي", "ACTIVE TURN"),
-                                fontSize = 9.sp,
-                                fontWeight = FontWeight.ExtraBold,
-                                color = RoyalGold
-                            )
-                        } else if (!p.connected) {
-                            Text(tr(lang, "منقطع...", "Offline..."), fontSize = 10.sp, color = RoyalCrimson)
+                    }
+                }
+            } else if (state.activeRoom?.voiceEnabled == true) {
+                Card(
+                    shape = RoundedCornerShape(14.dp),
+                    colors = CardDefaults.cardColors(containerColor = if (inVoice) RoyalEmerald.copy(alpha = 0.16f) else MaterialTheme.colorScheme.surfaceVariant),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Row(Modifier.padding(horizontal = 10.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Icon(
+                            if (inVoice) Icons.Default.GraphicEq else Icons.Default.Mic,
+                            contentDescription = null,
+                            tint = if (inVoice) RoyalEmerald else RoyalGold,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Spacer(Modifier.width(8.dp))
+                        Text(
+                            if (inVoice) com.tahaddi.aloqool.data.voice.VoiceNegotiationPolicy.arabicPeerVoiceLabel(voiceStatus, micMuted)
+                            else tr(lang, "صوت المباراة المباشر", "Match Voice"),
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Bold,
+                            modifier = Modifier.weight(1f)
+                        )
+                        if (inVoice) {
+                            IconButton(onClick = { vm.reconnectVoiceManually() }, modifier = Modifier.size(34.dp)) {
+                                Icon(Icons.Default.Refresh, contentDescription = "إعادة ربط", tint = RoyalGold, modifier = Modifier.size(16.dp))
+                            }
+                            IconButton(onClick = { vm.toggleSpeakerphone() }, modifier = Modifier.size(34.dp)) {
+                                Icon(if (speakerOn) Icons.Default.VolumeUp else Icons.Default.Hearing, contentDescription = null, tint = RoyalGold, modifier = Modifier.size(18.dp))
+                            }
+                            IconButton(onClick = { vm.toggleMicMute() }, modifier = Modifier.size(34.dp)) {
+                                Icon(if (micMuted) Icons.Default.MicOff else Icons.Default.Mic, contentDescription = null, tint = if (micMuted) RoyalCrimson else RoyalEmerald, modifier = Modifier.size(18.dp))
+                            }
+                            IconButton(onClick = { vm.leaveRoomVoice() }, modifier = Modifier.size(34.dp)) {
+                                Icon(Icons.Default.CallEnd, contentDescription = null, tint = RoyalCrimson, modifier = Modifier.size(18.dp))
+                            }
+                        } else {
+                            TextButton(onClick = onRequestMicPermission, contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp)) {
+                                Text(tr(lang, "فتح المايك", "Join Mic"), color = RoyalEmerald, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                            }
                         }
                     }
                 }
             }
-        }
 
-        // Countdown Timer Bar + Round & Category Info
-        val progress = (state.turnRemainingSeconds.toFloat() / match.timeLimitSeconds.coerceAtLeast(1)).coerceIn(0f, 1f)
-        val timerColor = when {
-            state.turnRemainingSeconds <= 5 -> RoyalCrimson
-            state.turnRemainingSeconds <= 10 -> RoyalGold
-            else -> RoyalEmerald
-        }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-                Surface(shape = RoundedCornerShape(10.dp), color = MaterialTheme.colorScheme.surfaceVariant) {
+            // Sudden-Death Tie-Breaker Banner
+            if (match.status == "TIE_BREAKER" || state.tieBreakerBannerRound > 0) {
+                Card(
+                    shape = RoundedCornerShape(14.dp),
+                    colors = CardDefaults.cardColors(containerColor = RoyalCrimson),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
                     Text(
-                        "${tr(lang, "الجولة", "Round")} ${turn?.roundNumber ?: match.roundNumber}/${match.roundsPerPlayer}",
-                        fontWeight = FontWeight.ExtraBold,
+                        text = tr(
+                            lang,
+                            "جولة كسر التعادل الحاسمة #${match.tieBreakerRounds.coerceAtLeast(1)} — أسئلة أصعب، لا تعادل!",
+                            "SUDDEN-DEATH TIE-BREAKER #${match.tieBreakerRounds.coerceAtLeast(1)} — Harder Questions, No Ties!"
+                        ),
+                        color = Color.White,
                         fontSize = 12.sp,
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
-                    )
-                }
-                Surface(shape = RoundedCornerShape(10.dp), color = RoyalBlue.copy(alpha = 0.18f)) {
-                    Text(
-                        DesignStudioCatalog.arabicCategoryName(match.categoryId),
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 11.sp,
-                        color = RoyalBlue,
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                        fontWeight = FontWeight.ExtraBold,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth().padding(8.dp)
                     )
                 }
             }
-            Surface(
-                shape = RoundedCornerShape(12.dp),
-                color = timerColor.copy(alpha = 0.18f),
-                border = BorderStroke(1.dp, timerColor)
+
+            // Compact Balanced Scoreboard Arena Header (frees vertical space so all 4 options stay in view!)
+            Card(
+                shape = RoundedCornerShape(18.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f)),
+                border = BorderStroke(1.2.dp, RoyalGold.copy(alpha = 0.45f)),
+                modifier = Modifier.fillMaxWidth()
             ) {
                 Row(
-                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 8.dp),
+                    horizontalArrangement = Arrangement.SpaceEvenly,
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Icon(Icons.Default.Timer, contentDescription = null, tint = timerColor, modifier = Modifier.size(15.dp))
-                    Text("${state.turnRemainingSeconds}s", fontWeight = FontWeight.ExtraBold, color = timerColor, fontSize = 14.sp)
+                    match.players.forEach { p ->
+                        val active = turn?.playerId == p.userId
+                        Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.weight(1f)) {
+                            Box(contentAlignment = Alignment.BottomCenter) {
+                                Box(
+                                    modifier = Modifier
+                                        .clip(CircleShape)
+                                        .background(if (active) RoyalGold.copy(alpha = 0.28f) else Color.Transparent)
+                                        .border(if (active) 2.2.dp else 1.dp, if (active) RoyalGold else Color.Gray.copy(alpha = 0.4f), CircleShape)
+                                        .padding(2.dp)
+                                ) {
+                                    PlayerAvatar(p.photoUrl, p.displayName, if (active) 42 else 36)
+                                }
+                                Surface(
+                                    shape = RoundedCornerShape(8.dp),
+                                    color = if (active) RoyalGold else MaterialTheme.colorScheme.surfaceVariant
+                                ) {
+                                    Text(
+                                        "Lv.${p.level}",
+                                        fontSize = 9.sp,
+                                        fontWeight = FontWeight.ExtraBold,
+                                        color = if (active) Color.Black else MaterialTheme.colorScheme.onSurface,
+                                        modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp)
+                                    )
+                                }
+                            }
+                            Spacer(Modifier.height(3.dp))
+                            Text(p.displayName, fontWeight = FontWeight.Bold, fontSize = 11.sp, maxLines = 1)
+                            Text("${p.score} ${tr(lang, "نقطة", "pts")}", fontWeight = FontWeight.ExtraBold, fontSize = 14.sp, color = if (active) RoyalGold else RoyalEmerald)
+                            if (active) {
+                                Text(
+                                    tr(lang, "الدور الحالي", "ACTIVE TURN"),
+                                    fontSize = 9.sp,
+                                    fontWeight = FontWeight.ExtraBold,
+                                    color = RoyalGold
+                                )
+                            } else if (!p.connected) {
+                                Text(tr(lang, "منقطع...", "Offline..."), fontSize = 9.sp, color = RoyalCrimson)
+                            }
+                        }
+                    }
                 }
             }
-        }
-        LinearProgressIndicator(
-            progress = { progress },
-            color = timerColor,
-            trackColor = MaterialTheme.colorScheme.surfaceVariant,
-            modifier = Modifier.fillMaxWidth().height(9.dp).clip(RoundedCornerShape(8.dp))
-        )
 
-        // Active Question Card (Styled by Active Design Template)
-        if (turn != null) {
-            val activePlayerName = match.players.find { it.userId == turn.playerId }?.displayName ?: ""
-            val qAccent = when (state.designConfig.questionStyle) {
-                "MILLIONAIRE_STAGE" -> Color(0xFF38BDF8)
-                "NEON_BORDER" -> Color(0xFF22D3EE)
-                "ESPORTS_HUD" -> Color(0xFFF43F5E)
-                else -> if (isMyTurn) RoyalGold else RoyalBlue
+            // Countdown Timer Bar + Round & Category Lock Badge
+            val progress = (state.turnRemainingSeconds.toFloat() / match.timeLimitSeconds.coerceAtLeast(1)).coerceIn(0f, 1f)
+            val timerColor = when {
+                state.turnRemainingSeconds <= 5 -> RoyalCrimson
+                state.turnRemainingSeconds <= 10 -> RoyalGold
+                else -> RoyalEmerald
             }
-            GameCard3D(accent = qAccent, modifier = Modifier.fillMaxWidth()) {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        text = if (isMyTurn) tr(lang, "دورك الآن للإجابة!", "YOUR TURN TO ANSWER!")
-                        else tr(lang, "دور اللاعب: $activePlayerName", "Waiting for $activePlayerName..."),
-                        color = if (isMyTurn) RoyalGold else RoyalBlue,
-                        fontWeight = FontWeight.ExtraBold,
-                        fontSize = 13.sp
-                    )
-                    Surface(shape = RoundedCornerShape(8.dp), color = qAccent.copy(alpha = 0.18f)) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Surface(shape = RoundedCornerShape(10.dp), color = MaterialTheme.colorScheme.surfaceVariant) {
                         Text(
-                            DesignStudioCatalog.arabicDifficultyName(turn.question.difficulty),
-                            color = qAccent,
+                            "${tr(lang, "الجولة", "Round")} ${turn?.roundNumber ?: match.roundNumber}/${match.roundsPerPlayer}",
+                            fontWeight = FontWeight.ExtraBold,
+                            fontSize = 11.sp,
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                        )
+                    }
+                    Surface(shape = RoundedCornerShape(10.dp), color = RoyalBlue.copy(alpha = 0.18f)) {
+                        Text(
+                            DesignStudioCatalog.arabicCategoryName(match.categoryId),
                             fontWeight = FontWeight.Bold,
                             fontSize = 11.sp,
-                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
+                            color = RoyalBlue,
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
                         )
                     }
                 }
-                Spacer(Modifier.height(10.dp))
-                Text(
-                    text = if (lang == "en") turn.question.textEn else turn.question.textAr,
-                    fontSize = 19.sp,
-                    lineHeight = 27.sp,
-                    fontWeight = FontWeight.ExtraBold
-                )
+                Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    color = timerColor.copy(alpha = 0.18f),
+                    border = BorderStroke(1.dp, timerColor)
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        Icon(Icons.Default.Timer, contentDescription = null, tint = timerColor, modifier = Modifier.size(14.dp))
+                        Text("${state.turnRemainingSeconds}s", fontWeight = FontWeight.ExtraBold, color = timerColor, fontSize = 13.sp)
+                    }
+                }
             }
+            LinearProgressIndicator(
+                progress = { progress },
+                color = timerColor,
+                trackColor = MaterialTheme.colorScheme.surfaceVariant,
+                modifier = Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(8.dp))
+            )
 
-            // Objective 4-option buttons OR Open-ended input/voting
-            if (voteEvent != null) {
-                Card(shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth()) {
-                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        Text(tr(lang, "إجابة اللاعب:", "Player's Answer:"), fontWeight = FontWeight.Bold, color = RoyalGold)
-                        Text(voteEvent.openAnswerText, fontSize = 15.sp)
-                        if (!isSpectating && voteEvent.playerId != myId) {
-                            Text(tr(lang, "قيّم الإجابة حسب المعايير (1 إلى 5):", "Rate answer by rubric (1 to 5):"), fontWeight = FontWeight.Bold)
-                            voteEvent.criteria.forEach { c ->
-                                val score = voteScores[c.key] ?: 3
-                                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-                                    Text(if (lang == "en") c.labelEn else c.labelAr, fontSize = 13.sp)
-                                    Row {
-                                        (1..c.maxScore).forEach { star ->
-                                            IconButton(onClick = { voteScores[c.key] = star }, modifier = Modifier.size(32.dp)) {
-                                                Icon(
-                                                    Icons.Default.Star,
-                                                    contentDescription = null,
-                                                    tint = if (star <= score) RoyalGold else Color.Gray
-                                                )
+            // Active Question Card (Readable & Proportionally Sized for All Screen Sizes)
+            if (turn != null) {
+                val activePlayerName = match.players.find { it.userId == turn.playerId }?.displayName ?: ""
+                val qAccent = when (state.designConfig.questionStyle) {
+                    "MILLIONAIRE_STAGE" -> Color(0xFF38BDF8)
+                    "NEON_BORDER" -> Color(0xFF22D3EE)
+                    "ESPORTS_HUD" -> Color(0xFFF43F5E)
+                    else -> if (isMyTurn) RoyalGold else RoyalBlue
+                }
+                GameCard3D(accent = qAccent, modifier = Modifier.fillMaxWidth()) {
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            text = if (isMyTurn) tr(lang, "دورك الآن للإجابة!", "YOUR TURN TO ANSWER!")
+                            else tr(lang, "دور اللاعب: $activePlayerName", "Waiting for $activePlayerName..."),
+                            color = if (isMyTurn) RoyalGold else RoyalBlue,
+                            fontWeight = FontWeight.ExtraBold,
+                            fontSize = 12.sp
+                        )
+                        Surface(shape = RoundedCornerShape(8.dp), color = qAccent.copy(alpha = 0.18f)) {
+                            Text(
+                                DesignStudioCatalog.arabicDifficultyName(turn.question.difficulty),
+                                color = qAccent,
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 11.sp,
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
+                            )
+                        }
+                    }
+                    Spacer(Modifier.height(8.dp))
+                    Text(
+                        text = if (lang == "en") turn.question.textEn else turn.question.textAr,
+                        fontSize = 17.sp,
+                        lineHeight = 24.sp,
+                        fontWeight = FontWeight.ExtraBold
+                    )
+                }
+
+                // Objective 4-option buttons OR Open-ended input/voting — ALL 4 ALWAYS VISIBLE & TAPPABLE!
+                if (voteEvent != null) {
+                    Card(shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth()) {
+                        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Text(tr(lang, "إجابة اللاعب:", "Player's Answer:"), fontWeight = FontWeight.Bold, color = RoyalGold)
+                            Text(voteEvent.openAnswerText, fontSize = 15.sp)
+                            if (!isSpectating && voteEvent.playerId != myId) {
+                                Text(tr(lang, "قيّم الإجابة حسب المعايير (1 إلى 5):", "Rate answer by rubric (1 to 5):"), fontWeight = FontWeight.Bold)
+                                voteEvent.criteria.forEach { c ->
+                                    val score = voteScores[c.key] ?: 3
+                                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+                                        Text(if (lang == "en") c.labelEn else c.labelAr, fontSize = 13.sp)
+                                        Row {
+                                            (1..c.maxScore).forEach { star ->
+                                                IconButton(onClick = { voteScores[c.key] = star }, modifier = Modifier.size(32.dp)) {
+                                                    Icon(
+                                                        Icons.Default.Star,
+                                                        contentDescription = null,
+                                                        tint = if (star <= score) RoyalGold else Color.Gray
+                                                    )
+                                                }
                                             }
                                         }
                                     }
                                 }
+                                GameButton3D(
+                                    text = tr(lang, "تأكيد التقييم", "Submit Rating"),
+                                    onClick = { vm.submitOpenVote(voteScores.toMap()) },
+                                    modifier = Modifier.fillMaxWidth(),
+                                    height = 48.dp
+                                )
+                            } else {
+                                Text(tr(lang, "بانتظار تقييم الخصم لإجابتك...", "Waiting for opponent rating..."), color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
-                            GameButton3D(
-                                text = tr(lang, "تأكيد التقييم", "Submit Rating"),
-                                onClick = { vm.submitOpenVote(voteScores.toMap()) },
-                                modifier = Modifier.fillMaxWidth(),
-                                height = 50.dp
-                            )
-                        } else {
-                            Text(tr(lang, "بانتظار تقييم الخصم لإجابتك...", "Waiting for opponent rating..."), color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
-                }
-            } else if (turn.question.questionType == "objective") {
-                val options = (if (lang == "en") turn.question.optionsEn else turn.question.optionsAr) ?: emptyList()
-                val letters = listOf("أ", "ب", "ج", "د")
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    options.forEachIndexed { idx, optText ->
-                        val enabledOpt = isMyTurn && !submittedTurn
-                        Surface(
-                            shape = RoundedCornerShape(16.dp),
-                            color = if (enabledOpt) MaterialTheme.colorScheme.surfaceVariant else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.65f),
-                            border = BorderStroke(1.3.dp, if (enabledOpt) qAccent.copy(alpha = 0.6f) else Color.Gray.copy(alpha = 0.25f)),
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .heightIn(min = 56.dp)
-                                .clickable(enabled = enabledOpt) {
-                                    submittedTurn = true
-                                    vm.submitObjectiveAnswer(idx)
-                                }
-                        ) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 12.dp),
-                                verticalAlignment = Alignment.CenterVertically
+                } else if (turn.question.questionType == "objective") {
+                    val options = (if (lang == "en") turn.question.optionsEn else turn.question.optionsAr) ?: emptyList()
+                    val letters = listOf("أ", "ب", "ج", "د")
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                        options.forEachIndexed { idx, optText ->
+                            val enabledOpt = isMyTurn && !submittedTurn
+                            Surface(
+                                shape = RoundedCornerShape(15.dp),
+                                color = if (enabledOpt) MaterialTheme.colorScheme.surfaceVariant else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.65f),
+                                border = BorderStroke(1.3.dp, if (enabledOpt) qAccent.copy(alpha = 0.65f) else Color.Gray.copy(alpha = 0.25f)),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .heightIn(min = 52.dp)
+                                    .clickable(enabled = enabledOpt) {
+                                        submittedTurn = true
+                                        vm.submitObjectiveAnswer(idx)
+                                    }
                             ) {
-                                Box(
-                                    modifier = Modifier
-                                        .size(30.dp)
-                                        .clip(CircleShape)
-                                        .background(qAccent.copy(alpha = 0.22f)),
-                                    contentAlignment = Alignment.Center
+                                Row(
+                                    modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp),
+                                    verticalAlignment = Alignment.CenterVertically
                                 ) {
-                                    Text(letters.getOrElse(idx) { "${idx + 1}" }, color = qAccent, fontWeight = FontWeight.ExtraBold, fontSize = 13.sp)
+                                    Box(
+                                        modifier = Modifier
+                                            .size(28.dp)
+                                            .clip(CircleShape)
+                                            .background(qAccent.copy(alpha = 0.22f)),
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        Text(letters.getOrElse(idx) { "${idx + 1}" }, color = qAccent, fontWeight = FontWeight.ExtraBold, fontSize = 13.sp)
+                                    }
+                                    Spacer(Modifier.width(10.dp))
+                                    Text(
+                                        text = optText,
+                                        fontSize = 15.sp,
+                                        lineHeight = 20.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        modifier = Modifier.weight(1f)
+                                    )
                                 }
-                                Spacer(Modifier.width(12.dp))
-                                Text(optText, fontSize = 15.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
                             }
                         }
                     }
-                }
-            } else {
-                // Open-Ended Answer Input
-                if (isMyTurn && !submittedTurn) {
-                    OutlinedTextField(
-                        value = openAnswerInput,
-                        onValueChange = { openAnswerInput = it },
-                        label = { Text(tr(lang, "اكتب إجابتك بوضوح وعمق...", "Write a clear, thoughtful answer...")) },
-                        minLines = 3,
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                    GameButton3D(
-                        text = tr(lang, "إرسال الإجابة للتقييم", "Submit Answer for Rating"),
-                        onClick = {
-                            if (openAnswerInput.trim().length >= 3) {
-                                submittedTurn = true
-                                vm.submitOpenAnswer(openAnswerInput.trim())
-                            }
-                        },
-                        modifier = Modifier.fillMaxWidth(),
-                        height = 50.dp
-                    )
                 } else {
-                    Text(
-                        tr(lang, "بانتظار إجابة اللاعب...", "Waiting for player's answer..."),
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier.fillMaxWidth()
-                    )
+                    // Open-Ended Answer Input
+                    if (isMyTurn && !submittedTurn) {
+                        OutlinedTextField(
+                            value = openAnswerInput,
+                            onValueChange = { openAnswerInput = it },
+                            label = { Text(tr(lang, "اكتب إجابتك بوضوح وعمق...", "Write a clear, thoughtful answer...")) },
+                            minLines = 3,
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                        GameButton3D(
+                            text = tr(lang, "إرسال الإجابة للتقييم", "Submit Answer for Rating"),
+                            onClick = {
+                                if (openAnswerInput.trim().length >= 3) {
+                                    submittedTurn = true
+                                    vm.submitOpenAnswer(openAnswerInput.trim())
+                                }
+                            },
+                            modifier = Modifier.fillMaxWidth(),
+                            height = 48.dp
+                        )
+                    } else {
+                        Text(
+                            tr(lang, "بانتظار إجابة اللاعب...", "Waiting for player's answer..."),
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    }
                 }
             }
+
+            // Latest Turn Result Feedback Banner (Correct / Wrong + Points Delta)
+            state.lastTurnResult?.let { res ->
+                Card(
+                    shape = RoundedCornerShape(16.dp),
+                    colors = CardDefaults.cardColors(
+                        containerColor = if (res.isCorrect) RoyalEmerald.copy(alpha = 0.22f) else RoyalCrimson.copy(alpha = 0.22f)
+                    ),
+                    border = BorderStroke(1.2.dp, if (res.isCorrect) RoyalEmerald else RoyalCrimson),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Icon(
+                            if (res.isCorrect) Icons.Default.CheckCircle else Icons.Default.Cancel,
+                            contentDescription = null,
+                            tint = if (res.isCorrect) RoyalEmerald else RoyalCrimson,
+                            modifier = Modifier.size(24.dp)
+                        )
+                        Spacer(Modifier.width(10.dp))
+                        Column(Modifier.weight(1f)) {
+                            Text(
+                                if (res.isCorrect) tr(lang, "إجابة صحيحة! (+${res.pointsAwarded} نقطة)", "Correct! (+${res.pointsAwarded} pts)")
+                                else tr(lang, "إجابة غير صحيحة أو انتهى الوقت", "Incorrect or Time Expired"),
+                                fontWeight = FontWeight.ExtraBold,
+                                color = if (res.isCorrect) RoyalEmerald else RoyalCrimson
+                            )
+                            val exp = if (lang == "en") res.explanationEn else res.explanationAr
+                            if (exp.isNotBlank()) Text(exp, fontSize = 12.sp)
+                        }
+                    }
+                }
+            }
+
+            // Safe bottom breathing room so option #4 & feedback are NEVER covered by Android nav bar or floating chat button
+            Spacer(Modifier.height(64.dp))
         }
 
-        // Latest Turn Result Feedback Banner (Correct / Wrong + Points Delta)
-        state.lastTurnResult?.let { res ->
-            Card(
-                shape = RoundedCornerShape(16.dp),
-                colors = CardDefaults.cardColors(
-                    containerColor = if (res.isCorrect) RoyalEmerald.copy(alpha = 0.22f) else RoyalCrimson.copy(alpha = 0.22f)
-                ),
-                border = BorderStroke(1.2.dp, if (res.isCorrect) RoyalEmerald else RoyalCrimson),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Icon(
-                        if (res.isCorrect) Icons.Default.CheckCircle else Icons.Default.Cancel,
-                        contentDescription = null,
-                        tint = if (res.isCorrect) RoyalEmerald else RoyalCrimson,
-                        modifier = Modifier.size(26.dp)
-                    )
-                    Spacer(Modifier.width(10.dp))
-                    Column(Modifier.weight(1f)) {
-                        Text(
-                            if (res.isCorrect) tr(lang, "إجابة صحيحة! (+${res.pointsAwarded} نقطة)", "Correct! (+${res.pointsAwarded} pts)")
-                            else tr(lang, "إجابة غير صحيحة أو انتهى الوقت", "Incorrect or Time Expired"),
-                            fontWeight = FontWeight.ExtraBold,
-                            color = if (res.isCorrect) RoyalEmerald else RoyalCrimson
-                        )
-                        val exp = if (lang == "en") res.explanationEn else res.explanationAr
-                        if (exp.isNotBlank()) Text(exp, fontSize = 12.sp)
-                    }
-                }
-            }
+        // Phase 9: Non-Blocking Live In-Match Text Chat Overlay (Players ONLY — completely separate from Voice Mic!)
+        if (!isSpectating) {
+            InMatchChatOverlay(
+                messages = state.roomMessages,
+                myUserId = myId,
+                language = lang,
+                onSendMessage = { txt, rep, stId -> vm.sendRoomChat(txt, rep, stId) },
+                onToggleReaction = { msgId, field, active -> vm.toggleRoomCommentReaction(msgId, field, active) },
+                bottomPaddingDp = 12
+            )
         }
     }
 }
