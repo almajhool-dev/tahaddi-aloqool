@@ -22,6 +22,7 @@
 -keep class com.tahaddi.aloqool.data.local.BilliardsState { *; }
 -keep class com.tahaddi.aloqool.data.local.LicensedAudioTrack { *; }
 -keep class com.tahaddi.aloqool.data.local.ListenSessionDto { *; }
+-keep class com.tahaddi.aloqool.data.local.StreamAvailability { *; }
 -keep class com.tahaddi.aloqool.data.local.AudioSourceId { *; }
 -keep class com.tahaddi.aloqool.data.local.AudioRejectionReason { *; }
 -keep class com.tahaddi.aloqool.data.local.AudioSourceHealth { *; }
@@ -32,6 +33,9 @@
 -keep class com.tahaddi.aloqool.data.local.ParsedAudioQuery { *; }
 -keep class com.tahaddi.aloqool.data.local.AudioMatchEvaluation { *; }
 -keep class com.tahaddi.aloqool.data.local.AudioDiscoveryResult { *; }
+-keep class com.tahaddi.aloqool.data.local.ArtistAlbumGroup { *; }
+-keep class com.tahaddi.aloqool.data.local.ArtistProfileBundle { *; }
+-keep class com.tahaddi.aloqool.data.local.ProviderBatch { *; }
 -keep class com.tahaddi.aloqool.service.UserAudioPlaylist { *; }
 -keep class com.tahaddi.aloqool.service.AudioRepeatMode { *; }
 -keep class com.tahaddi.aloqool.service.GlobalAudioUiState { *; }

@@ -1888,7 +1888,138 @@ class CorePlatformUnitTests {
         tel.applyRemoteConfig(mapOf("audioSrcAudius" to "true", "audioSrcArchive" to "true"))
         tel.resetMetrics()
     }
+
+    // =========================================================================
+    // v14.0.0 FULL-TRACK AUDIO PROVIDER MANAGER & DURATION HONESTY SUITE
+    // =========================================================================
+
+    @Test
+    fun v14AudioSourceCapabilitiesAndStreamAvailabilityClassificationTest() {
+        val sources = com.tahaddi.aloqool.data.local.AudioSourceId.entries
+        assertEquals("Expected 8 audited audio providers in registry", 8, sources.size)
+
+        val fullSources = sources.filter { it.streamCapability == com.tahaddi.aloqool.data.local.StreamAvailability.FULL_STREAM }
+        val previewSources = sources.filter { it.streamCapability == com.tahaddi.aloqool.data.local.StreamAvailability.PREVIEW_ONLY }
+        assertEquals("Expected 6 FULL_STREAM providers", 6, fullSources.size)
+        assertEquals("Expected 2 PREVIEW_ONLY commercial preview providers", 2, previewSources.size)
+
+        // Deezer preview URLs expire; Internet Archive / Audius / Owner Cloud do not
+        assertTrue(com.tahaddi.aloqool.data.local.AudioSourceId.DEEZER_PREVIEW.urlsExpire)
+        assertFalse(com.tahaddi.aloqool.data.local.AudioSourceId.INTERNET_ARCHIVE.urlsExpire)
+        assertFalse(com.tahaddi.aloqool.data.local.AudioSourceId.AUDIUS.urlsExpire)
+        // Jamendo requires API key; Archive/Audius/Wikimedia do not
+        assertTrue(com.tahaddi.aloqool.data.local.AudioSourceId.JAMENDO.requiresApiKey)
+        assertFalse(com.tahaddi.aloqool.data.local.AudioSourceId.INTERNET_ARCHIVE.requiresApiKey)
+        assertFalse(com.tahaddi.aloqool.data.local.AudioSourceId.INTERNET_ARCHIVE_MUSIC.requiresApiKey)
+        assertFalse(com.tahaddi.aloqool.data.local.AudioSourceId.AUDIUS.requiresApiKey)
+        assertFalse(com.tahaddi.aloqool.data.local.AudioSourceId.WIKIMEDIA.requiresApiKey)
+
+        // Licensed policy must allow v14 new legal full-stream licenses
+        val policy = com.tahaddi.aloqool.data.local.LicensedAudioPolicy
+        assertTrue(policy.isAllowedLicense("archive_music_audio", "https://archive.org/download/oud_test/track.mp3"))
+        assertTrue(policy.isAllowedLicense("jamendo_cc_audio", "https://prod-1.storage.jamendo.com/track.mp3"))
+    }
+
+    @Test
+    fun v14AntiSpamArchiveSolrQueryAndEntityAlbumQualificationTest() {
+        val engine = com.tahaddi.aloqool.data.local.SmartAudioDiscoveryEngine
+        val mgr = com.tahaddi.aloqool.data.local.AudioProviderManager
+
+        // 1. Entity queries MUST scope to title:/creator: AND exclude 604-page Quran tag-spam!
+        val qKadim = engine.analyzeQuery("كاظم الساهر")
+        val solrKadim = mgr.buildCleanArchiveSolrQuery(qKadim, musicCollectionOnly = false)
+        assertTrue("Solr query must scope entity to title:!", solrKadim.contains("title:\"كاظم الساهر\""))
+        assertTrue("Solr query must exclude Quran spam!", solrKadim.contains("NOT title:(مصحف"))
+        assertTrue("Solr query must exclude 604-page spam!", solrKadim.contains("604 صفحة"))
+
+        // 2. Music collection provider must strictly scope to audio_music/netlabels/opensource_audio
+        val qSad = engine.analyzeQuery("موسيقى حزينة")
+        val solrMusic = mgr.buildCleanArchiveSolrQuery(qSad, musicCollectionOnly = true)
+        assertTrue(solrMusic.contains("collection:(audio_music OR netlabels OR opensource_audio)"))
+
+        // 3. Album query with generic word "البوم" MUST match album tracks cleanly!
+        val qAlbum = engine.analyzeQuery("البوم حاتم العراقي سنين ومرت")
+        assertNotNull(qAlbum.matchedEntity)
+        assertEquals("حاتم العراقي", qAlbum.matchedEntity?.canonicalAr)
+        val albumEval = engine.evaluateMatch(
+            parsed = qAlbum,
+            title = "خبر فرقاك",
+            artist = "حاتم العراقي",
+            album = "سنين ومرت",
+            extraTags = "Album_HatimAliraqi_Snin_W_Marrat",
+            trackCategory = "iraqi"
+        )
+        assertTrue("Album track from «سنين ومرت» by حاتم العراقي must pass evaluateMatch!", albumEval.accepted)
+
+        // 4. Non-music Quran 604-page spam MUST be blocked by hygiene check even if title contains artist names!
+        val hygieneSpam = com.tahaddi.aloqool.data.local.AudioValidationSystem.checkMetadataHygiene(
+            title = "مصحف رواية ورش 604 صفحة كاظم الساهر",
+            artist = "rabiea",
+            fileName = "001.mp3",
+            sourceName = "Internet Archive",
+            durationMs = 240_000L,
+            isPreview = false
+        )
+        assertNotNull("604-page Quran tag spam must be rejected by hygiene gate!", hygieneSpam)
+    }
+
+    @Test
+    fun v14PhysicalDurationHonestyGuardAndJamendoConfigTest() {
+        val logic = com.tahaddi.aloqool.service.AudioPlayerLogic
+        val fullMetaTrack = com.tahaddi.aloqool.data.local.LicensedAudioTrack(
+            id = "test_full",
+            title = "أغنية اختبار",
+            artist = "كاظم الساهر",
+            category = "iraqi",
+            streamUrl = "https://archive.org/download/test/track.mp3",
+            durationMs = 240_000L, // metadata claims 4:00
+            originalDurationMs = 240_000L,
+            isPreview = false,
+            streamAvailability = com.tahaddi.aloqool.data.local.StreamAvailability.FULL_STREAM,
+            sourceIdKey = "internet_archive"
+        )
+
+        // Case A: MediaPlayer actually decoded a 29.8s clip! MUST NEVER fake 4:00 -> auto-downgrades to PREVIEW_ONLY!
+        val (honestShort, realShortDur) = logic.resolveHonestPlaybackTrackAndDuration(fullMetaTrack, 29_800L)
+        assertEquals("Must report exact physical duration 29800ms, NEVER 240000ms!", 29_800L, realShortDur)
+        assertTrue("Unexpected 30s file must auto-flag isPreview=true!", honestShort.isPreview)
+        assertEquals(com.tahaddi.aloqool.data.local.StreamAvailability.PREVIEW_ONLY, honestShort.streamAvailability)
+        assertTrue(honestShort.durationLabel.contains("معاينة"))
+
+        // Case B: MediaPlayer decoded a real 5:12 full stream -> stays FULL_STREAM with exact real duration!
+        val (honestFull, realFullDur) = logic.resolveHonestPlaybackTrackAndDuration(fullMetaTrack, 312_000L)
+        assertEquals(312_000L, realFullDur)
+        assertFalse(honestFull.isPreview)
+        assertEquals(com.tahaddi.aloqool.data.local.StreamAvailability.FULL_STREAM, honestFull.streamAvailability)
+
+        // Playlist codec preserves v14 streamAvailability & sourceIdKey across JSON roundtrip
+        val encoded = logic.playlistsToJson(
+            listOf(com.tahaddi.aloqool.service.UserAudioPlaylist("p1", "تجربة", listOf(honestShort, honestFull)))
+        )
+        val decoded = logic.playlistsFromJson(encoded)
+        assertEquals(com.tahaddi.aloqool.data.local.StreamAvailability.PREVIEW_ONLY, decoded[0].tracks[0].streamAvailability)
+        assertEquals(com.tahaddi.aloqool.data.local.StreamAvailability.FULL_STREAM, decoded[0].tracks[1].streamAvailability)
+        assertEquals("internet_archive", decoded[0].tracks[1].sourceIdKey)
+
+        // Jamendo client_id dynamic configuration switches status from NEEDS_API_KEY -> ONLINE
+        val tel = com.tahaddi.aloqool.data.local.AudioSearchTelemetry
+        tel.applyRemoteConfig(mapOf("jamendoClientId" to ""))
+        assertEquals("", tel.getJamendoClientId())
+        assertEquals(
+            "NEEDS_API_KEY",
+            tel.snapshot.value.sources.firstOrNull { it.sourceId == com.tahaddi.aloqool.data.local.AudioSourceId.JAMENDO }?.status
+        )
+        tel.applyRemoteConfig(mapOf("jamendoClientId" to "demo_client_123"))
+        assertEquals("demo_client_123", tel.getJamendoClientId())
+        assertEquals(
+            "ONLINE",
+            tel.snapshot.value.sources.firstOrNull { it.sourceId == com.tahaddi.aloqool.data.local.AudioSourceId.JAMENDO }?.status
+        )
+        // Clean up back to empty
+        tel.applyRemoteConfig(mapOf("jamendoClientId" to ""))
+    }
 }
+
 
 
 

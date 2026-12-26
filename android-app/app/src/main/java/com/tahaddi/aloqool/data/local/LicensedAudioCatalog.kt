@@ -12,6 +12,8 @@ data class LicensedAudioTrack(
     val durationMs: Long = 0L,
     val originalDurationMs: Long = 0L,
     val isPreview: Boolean = false,
+    val streamAvailability: StreamAvailability = if (isPreview) StreamAvailability.PREVIEW_ONLY else StreamAvailability.FULL_STREAM,
+    val sourceIdKey: String = "internet_archive",
     val licenseName: String = "Creative Commons",
     val licenseUrl: String = "",
     val sourceName: String = "Internet Archive",
@@ -47,7 +49,7 @@ data class ListenSessionDto(
  * - Strictly blocks YouTube/Spotify/SoundCloud/Anghami/TikTok/Instagram unauthorized scraping URLs,
  *   cleartext HTTP, and private/local IP addresses.
  * - Allows verified HTTPS Creative Commons, Public Domain, Owner-Licensed, Audius Open Full Streams,
- *   Internet Archive Public Full Audio, Wikimedia Commons, and clearly badged iTunes/Deezer 30s previews.
+ *   Internet Archive Public Full Audio & Music Collections, Jamendo CC, Wikimedia Commons, and clearly badged iTunes/Deezer 30s previews.
  * - Strictly enforces explicit Friend Consent before synchronized playback can start!
  */
 object LicensedAudioPolicy {
@@ -75,6 +77,8 @@ object LicensedAudioPolicy {
             lowLic == "owner_licensed" ||
             lowLic == "audius_open_stream" ||
             lowLic == "archive_public_audio" ||
+            lowLic == "archive_music_audio" ||
+            lowLic == "jamendo_cc_audio" ||
             lowLic == "wikimedia_cc_audio" ||
             lowLic == "itunes_official_preview" ||
             lowLic == "deezer_official_preview"

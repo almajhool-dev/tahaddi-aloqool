@@ -1445,9 +1445,12 @@ fun AdminStudioScreen(
                     }
                 }
 
-                // TAB 6: AUDIO SEARCH MANAGEMENT (Live Sources Control, Match Quality, Rejection Reasons, Dead Links & Cloud Library)
+                // TAB 6: AUDIO SEARCH MANAGEMENT (Live Sources Control, FULL_STREAM vs PREVIEW_ONLY Capabilities, Jamendo Client ID, Rejection Reasons & Cloud Library)
                 6 -> {
                     val audioTelemetry by com.tahaddi.aloqool.data.local.AudioSearchTelemetry.snapshot.collectAsState()
+                    var jamendoKeyInput by remember(state.remoteConfig["jamendoClientId"]) {
+                        mutableStateOf(state.remoteConfig["jamendoClientId"].orEmpty())
+                    }
                     var addTitle by remember { mutableStateOf("") }
                     var addArtist by remember { mutableStateOf("") }
                     var addAlbum by remember { mutableStateOf("") }
@@ -1464,9 +1467,9 @@ fun AdminStudioScreen(
                             GameCard3D(accent = RoyalGold, modifier = Modifier.fillMaxWidth()) {
                                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
                                     Column(Modifier.weight(1f)) {
-                                        Text("AUDIO SEARCH MANAGEMENT", fontWeight = FontWeight.ExtraBold, color = RoyalGold, fontSize = 15.sp)
+                                        Text("AUDIO PROVIDER MANAGER & SEARCH CONTROL", fontWeight = FontWeight.ExtraBold, color = RoyalGold, fontSize = 14.sp)
                                         Text(
-                                            "إدارة مصادر البحث الصوتي ومراقبة جودة المطابقة والروابط التالفة مباشرة",
+                                            "إدارة مصادر التشغيل الكامل (FULL_STREAM) ومراقبة المطابقة والروابط التالفة مباشرة",
                                             fontSize = 11.sp,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
@@ -1480,36 +1483,39 @@ fun AdminStudioScreen(
                                 }
                                 Spacer(Modifier.height(10.dp))
                                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                    AdminKpiChip("عمليات البحث", "${audioTelemetry.totalSearches}", Color(0xFF38BDF8), Modifier.weight(1f))
-                                    AdminKpiChip("نتائج مقبولة", "${audioTelemetry.totalReturnedResults}", RoyalEmerald, Modifier.weight(1f))
-                                    AdminKpiChip("نتائج مرفوضة", "${audioTelemetry.totalRejectedResults}", RoyalCrimson, Modifier.weight(1f))
+                                    AdminKpiChip("بث كامل", "${audioTelemetry.totalFullStreamResults}", RoyalEmerald, Modifier.weight(1f))
+                                    AdminKpiChip("معاينة 30ث", "${audioTelemetry.totalPreviewOnlyResults}", RoyalGold, Modifier.weight(1f))
+                                    AdminKpiChip("تمت ترقيتها", "${audioTelemetry.totalUpgradedFromPreview}", Color(0xFF38BDF8), Modifier.weight(1f))
                                 }
                                 Spacer(Modifier.height(6.dp))
                                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                     AdminKpiChip("جودة المطابقة", "${audioTelemetry.matchQualityPercent}%", RoyalGold, Modifier.weight(1f))
-                                    AdminKpiChip("أخطاء تشغيل", "${audioTelemetry.playbackErrors}", Color(0xFFF97316), Modifier.weight(1f))
+                                    AdminKpiChip("مرفوضة", "${audioTelemetry.totalRejectedResults}", RoyalCrimson, Modifier.weight(1f))
                                     AdminKpiChip("روابط منتهية", "${audioTelemetry.expiredLinks}", Color(0xFFA855F7), Modifier.weight(1f))
                                 }
                             }
                         }
 
-                        // Connected Legal Audio Sources with Live Owner Enable/Disable Switches
+                        // Connected Legal Audio Sources with Full Capability Matrix & Live Switches
                         item {
                             GameCard3D(accent = RoyalEmerald, modifier = Modifier.fillMaxWidth()) {
-                                Text("مصادر البحث الصوتي المتصلة (تحكم فوري لجميع المستخدمين)", fontWeight = FontWeight.ExtraBold, fontSize = 14.sp, color = RoyalEmerald)
+                                Text("مصادر الصوت المتصلة (FULL_STREAM vs PREVIEW_ONLY)", fontWeight = FontWeight.ExtraBold, fontSize = 14.sp, color = RoyalEmerald)
                                 Spacer(Modifier.height(8.dp))
                                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                     audioTelemetry.sources.forEach { src ->
                                         val statusColor = when (src.status) {
                                             "ONLINE" -> RoyalEmerald
+                                            "NEEDS_API_KEY" -> RoyalGold
                                             "DEGRADED" -> Color(0xFFF59E0B)
                                             else -> RoyalCrimson
                                         }
                                         val statusAr = when (src.status) {
                                             "ONLINE" -> "متصل"
+                                            "NEEDS_API_KEY" -> "يحتاج مفتاح API"
                                             "DEGRADED" -> "متعثر"
                                             else -> "معطّل"
                                         }
+                                        val capColor = if (src.sourceId.streamCapability == com.tahaddi.aloqool.data.local.StreamAvailability.FULL_STREAM) RoyalEmerald else RoyalGold
                                         Surface(
                                             shape = RoundedCornerShape(12.dp),
                                             color = MaterialTheme.colorScheme.surfaceVariant,
@@ -1520,18 +1526,27 @@ fun AdminStudioScreen(
                                                 verticalAlignment = Alignment.CenterVertically
                                             ) {
                                                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                                                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                                        Text(src.sourceId.displayNameAr, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                                                    Text(src.sourceId.displayNameAr, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                                                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                                        Surface(shape = RoundedCornerShape(5.dp), color = capColor.copy(alpha = 0.2f)) {
+                                                            Text(
+                                                                src.sourceId.streamCapability.name,
+                                                                fontSize = 9.sp,
+                                                                color = capColor,
+                                                                fontWeight = FontWeight.ExtraBold,
+                                                                modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp)
+                                                            )
+                                                        }
+                                                        Text(
+                                                            "الحالة: $statusAr • ${src.lastLatencyMs}ms",
+                                                            fontSize = 10.sp,
+                                                            color = statusColor,
+                                                            fontWeight = FontWeight.SemiBold
+                                                        )
                                                     }
                                                     Text(
-                                                        "الحالة: $statusAr • ${if (src.sourceId.isFullLength) "تشغيل كامل" else "معاينة 30ث فقط"} • استجابة: ${src.lastLatencyMs}ms",
-                                                        fontSize = 10.sp,
-                                                        color = statusColor,
-                                                        fontWeight = FontWeight.SemiBold
-                                                    )
-                                                    Text(
-                                                        "مقبول: ${src.acceptedCount} • مرفوض: ${src.rejectedCount} • أخطاء: ${src.errorCount}",
-                                                        fontSize = 10.sp,
+                                                        "مقبول: ${src.acceptedCount} • مرفوض: ${src.rejectedCount} • ${if (src.sourceId.urlsExpire) "روابط مؤقتة" else "روابط دائمة"} • ${src.sourceId.rateLimitNoteAr}",
+                                                        fontSize = 9.sp,
                                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                                     )
                                                     if (src.lastError.isNotBlank()) {
@@ -1551,6 +1566,39 @@ fun AdminStudioScreen(
                                             }
                                         }
                                     }
+                                }
+                            }
+                        }
+
+                        // Optional Jamendo API v3 Client ID Config (Activates 600K+ CC Full-Length Music Live!)
+                        item {
+                            GameCard3D(accent = Color(0xFF38BDF8), modifier = Modifier.fillMaxWidth()) {
+                                Text("تفعيل Jamendo API v3 (اختياري — بث كامل CC)", fontWeight = FontWeight.ExtraBold, fontSize = 14.sp, color = Color(0xFF38BDF8))
+                                Text(
+                                    "إذا أنشأت مفتاح Client ID مجاني من devportal.jamendo.com، ضعه هنا لتفعيل مئات الآلاف من المعزوفات والموسيقى الكاملة فوراً لجميع اللاعبين دون تحديث التطبيق.",
+                                    fontSize = 10.sp,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                                Spacer(Modifier.height(6.dp))
+                                OutlinedTextField(
+                                    value = jamendoKeyInput,
+                                    onValueChange = { jamendoKeyInput = it },
+                                    label = { Text("Jamendo Client ID") },
+                                    singleLine = true,
+                                    modifier = Modifier.fillMaxWidth()
+                                )
+                                Spacer(Modifier.height(6.dp))
+                                Button(
+                                    onClick = {
+                                        vm.adminSaveRemoteConfig(
+                                            mapOf("jamendoClientId" to jamendoKeyInput.trim()),
+                                            "تم حفظ مفتاح Jamendo وتفعيله للجميع!"
+                                        )
+                                    },
+                                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF0EA5E9)),
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    Text("حفظ وتفعيل Jamendo للجميع", color = Color.White, fontWeight = FontWeight.Bold)
                                 }
                             }
                         }

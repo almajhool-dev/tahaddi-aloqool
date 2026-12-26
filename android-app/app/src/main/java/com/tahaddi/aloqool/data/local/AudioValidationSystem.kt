@@ -13,58 +13,121 @@ import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicLong
 
 /**
- * Managed legal audio discovery sources controlled live from the Owner Admin Panel
- * (`AUDIO SEARCH MANAGEMENT`) via Firestore `config/public`.
+ * Explicit legal streaming capability classification for every audio provider AND every track.
+ * NEVER disguises a 30-second preview as a full stream!
+ */
+enum class StreamAvailability(val labelAr: String) {
+    FULL_STREAM("بث كامل"),
+    PREVIEW_ONLY("معاينة 30ث فقط"),
+    UNAVAILABLE("غير متاح للتشغيل")
+}
+
+/**
+ * Complete legal audio source registry with audited API capabilities, key requirements,
+ * rate limits, geo restrictions, and URL expiration behavior.
  */
 enum class AudioSourceId(
     val key: String,
     val configKey: String,
     val displayNameAr: String,
-    val isFullLength: Boolean,
+    val streamCapability: StreamAvailability,
+    val supportsSearch: Boolean = true,
+    val requiresApiKey: Boolean = false,
+    val urlsExpire: Boolean = false,
+    val rateLimitNoteAr: String = "مفتوح بدون حدود صارمة",
+    val geoNoteAr: String = "عالمي (بلا قيود جغرافية)",
     val defaultEnabled: Boolean = true
 ) {
     OWNER_CLOUD(
         key = "owner_cloud",
         configKey = "audioSrcOwnerCloud",
-        displayNameAr = "مكتبة تحدّي العقول المرخّصة (السحابية)",
-        isFullLength = true,
+        displayNameAr = "مكتبة تحدّي العقول السحابية (كامل)",
+        streamCapability = StreamAvailability.FULL_STREAM,
+        requiresApiKey = false,
+        urlsExpire = false,
+        rateLimitNoteAr = "Firebase Spark مجاني",
+        geoNoteAr = "عالمي",
         defaultEnabled = true
     ),
     INTERNET_ARCHIVE(
         key = "internet_archive",
         configKey = "audioSrcArchive",
-        displayNameAr = "أرشيف الصوتيات المفتوح (Internet Archive)",
-        isFullLength = true,
+        displayNameAr = "أرشيف الصوتيات العالمي (Internet Archive)",
+        streamCapability = StreamAvailability.FULL_STREAM,
+        requiresApiKey = false,
+        urlsExpire = false,
+        rateLimitNoteAr = "مفتوح (استخدام عادل)",
+        geoNoteAr = "عالمي",
+        defaultEnabled = true
+    ),
+    INTERNET_ARCHIVE_MUSIC(
+        key = "internet_archive_music",
+        configKey = "audioSrcArchiveMusic",
+        displayNameAr = "مكتبة الموسيقى والألبومات المفتوحة (Archive Music & Netlabels)",
+        streamCapability = StreamAvailability.FULL_STREAM,
+        requiresApiKey = false,
+        urlsExpire = false,
+        rateLimitNoteAr = "مفتوح (استخدام عادل)",
+        geoNoteAr = "عالمي",
         defaultEnabled = true
     ),
     AUDIUS(
         key = "audius",
         configKey = "audioSrcAudius",
-        displayNameAr = "منصة Audius الرسمية (مقاطع كاملة)",
-        isFullLength = true,
+        displayNameAr = "منصة Audius الرسمية (مقاطع كاملة 320kbps)",
+        streamCapability = StreamAvailability.FULL_STREAM,
+        requiresApiKey = false,
+        urlsExpire = false,
+        rateLimitNoteAr = "مفتوح عبر app_name رسمي",
+        geoNoteAr = "عالمي",
         defaultEnabled = true
     ),
     WIKIMEDIA(
         key = "wikimedia",
         configKey = "audioSrcWikimedia",
-        displayNameAr = "ويكيميديا كومنز (CC / Public Domain)",
-        isFullLength = true,
+        displayNameAr = "ويكيميديا كومنز (معزوفات CC / Public Domain)",
+        streamCapability = StreamAvailability.FULL_STREAM,
+        requiresApiKey = false,
+        urlsExpire = false,
+        rateLimitNoteAr = "مفتوح مع User-Agent رسمي",
+        geoNoteAr = "عالمي",
+        defaultEnabled = true
+    ),
+    JAMENDO(
+        key = "jamendo",
+        configKey = "audioSrcJamendo",
+        displayNameAr = "منصة Jamendo API v3 (موسيقى CC كاملة)",
+        streamCapability = StreamAvailability.FULL_STREAM,
+        requiresApiKey = true,
+        urlsExpire = false,
+        rateLimitNoteAr = "35,000 طلب/شهر (يحتاج Client ID مجاني)",
+        geoNoteAr = "عالمي (استخدام غير تجاري مجاني)",
         defaultEnabled = true
     ),
     ITUNES_PREVIEW(
         key = "itunes_preview",
         configKey = "audioSrcItunesPreview",
-        displayNameAr = "Apple iTunes (معاينة رسمية 30ث فقط)",
-        isFullLength = false,
+        displayNameAr = "Apple iTunes API (معاينة رسمية 30ث فقط)",
+        streamCapability = StreamAvailability.PREVIEW_ONLY,
+        requiresApiKey = false,
+        urlsExpire = false,
+        rateLimitNoteAr = "~20 طلب/دقيقة",
+        geoNoteAr = "عالمي",
         defaultEnabled = true
     ),
     DEEZER_PREVIEW(
         key = "deezer_preview",
         configKey = "audioSrcDeezerPreview",
-        displayNameAr = "Deezer API (معاينة رسمية 30ث فقط)",
-        isFullLength = false,
+        displayNameAr = "Deezer API (معاينة 30ث فقط — روابط مؤقتة)",
+        streamCapability = StreamAvailability.PREVIEW_ONLY,
+        requiresApiKey = false,
+        urlsExpire = true,
+        rateLimitNoteAr = "50 طلب / 5 ثوانٍ",
+        geoNoteAr = "بعض المقاطع مقيّدة إقليمياً",
         defaultEnabled = true
-    )
+    );
+
+    val isFullLength: Boolean get() = streamCapability == StreamAvailability.FULL_STREAM
 }
 
 enum class AudioRejectionReason(val labelAr: String) {
@@ -77,13 +140,15 @@ enum class AudioRejectionReason(val labelAr: String) {
     TOO_SHORT_OR_EMPTY("مدة قصيرة جداً أو ملف فارغ"),
     LOW_BITRATE_OR_CORRUPT("جودة تالفة أو معدل بت منخفض جداً"),
     DUPLICATE_RESULT("نتيجة مكررة"),
-    SOURCE_DISABLED("مصدر معطّل من لوحة المالك")
+    SOURCE_DISABLED("مصدر معطّل من لوحة المالك"),
+    PREVIEW_UPGRADED_TO_FULL("تمت ترقية المعاينة تلقائياً إلى بث كامل"),
+    NEEDS_API_KEY("يتطلب مفتاح API رسمي")
 }
 
 data class AudioSourceHealth(
     val sourceId: AudioSourceId,
     val enabled: Boolean = true,
-    val status: String = "ONLINE", // ONLINE, DEGRADED, DISABLED
+    val status: String = "ONLINE", // ONLINE, DEGRADED, DISABLED, NEEDS_API_KEY
     val lastLatencyMs: Long = 0L,
     val acceptedCount: Int = 0,
     val rejectedCount: Int = 0,
@@ -92,28 +157,39 @@ data class AudioSourceHealth(
 )
 
 data class AudioSearchTelemetrySnapshot(
-    val sources: List<AudioSourceHealth> = AudioSourceId.entries.map { AudioSourceHealth(it, it.defaultEnabled) },
+    val sources: List<AudioSourceHealth> = AudioSourceId.entries.map {
+        AudioSourceHealth(
+            sourceId = it,
+            enabled = it.defaultEnabled,
+            status = if (it.requiresApiKey) "NEEDS_API_KEY" else "ONLINE"
+        )
+    },
     val totalSearches: Int = 0,
     val totalReturnedResults: Int = 0,
+    val totalFullStreamResults: Int = 0,
+    val totalPreviewOnlyResults: Int = 0,
+    val totalUpgradedFromPreview: Int = 0,
     val totalRejectedResults: Int = 0,
     val rejectionBreakdown: Map<String, Int> = emptyMap(),
     val playbackErrors: Int = 0,
     val expiredLinks: Int = 0,
     val matchQualityPercent: Int = 100,
+    val jamendoKeyConfigured: Boolean = false,
     val topQueries: List<Pair<String, Int>> = emptyList(),
     val recentEvents: List<String> = emptyList()
 )
 
 /**
  * Thread-safe telemetry & Owner remote-config hub for `AUDIO SEARCH MANAGEMENT`.
- * Tracks every search, accepted match, rejection reason, dead/expired link, and playback error.
+ * Tracks every search, FULL_STREAM vs PREVIEW_ONLY ratio, auto-upgrades, rejection reasons,
+ * dead/expired links, playback errors, and Owner API keys (e.g. optional Jamendo Client ID).
  */
 object AudioSearchTelemetry {
     private val enabledMap = ConcurrentHashMap<AudioSourceId, Boolean>().apply {
         AudioSourceId.entries.forEach { put(it, it.defaultEnabled) }
     }
     private val statusMap = ConcurrentHashMap<AudioSourceId, String>().apply {
-        AudioSourceId.entries.forEach { put(it, "ONLINE") }
+        AudioSourceId.entries.forEach { put(it, if (it.requiresApiKey) "NEEDS_API_KEY" else "ONLINE") }
     }
     private val latencyMap = ConcurrentHashMap<AudioSourceId, AtomicLong>().apply {
         AudioSourceId.entries.forEach { put(it, AtomicLong(0L)) }
@@ -129,8 +205,14 @@ object AudioSearchTelemetry {
     }
     private val lastErrMap = ConcurrentHashMap<AudioSourceId, String>()
 
+    @Volatile
+    private var jamendoClientId: String = ""
+
     private val totalSearches = AtomicInteger(0)
     private val totalReturned = AtomicInteger(0)
+    private val totalFullStreams = AtomicInteger(0)
+    private val totalPreviewOnly = AtomicInteger(0)
+    private val totalUpgraded = AtomicInteger(0)
     private val totalRejected = AtomicInteger(0)
     private val playbackErrors = AtomicInteger(0)
     private val expiredLinks = AtomicInteger(0)
@@ -144,8 +226,15 @@ object AudioSearchTelemetry {
     private val _snapshot = MutableStateFlow(buildSnapshot())
     val snapshot: StateFlow<AudioSearchTelemetrySnapshot> = _snapshot.asStateFlow()
 
+    fun getJamendoClientId(): String = jamendoClientId
+
     fun applyRemoteConfig(cfg: Map<String, String>) {
         var changed = false
+        val newJamendoKey = cfg["jamendoClientId"]?.trim().orEmpty()
+        if (newJamendoKey != jamendoClientId) {
+            jamendoClientId = newJamendoKey
+            changed = true
+        }
         AudioSourceId.entries.forEach { src ->
             val raw = cfg[src.configKey]
             val targetEnabled = when (raw?.trim()?.lowercase()) {
@@ -153,14 +242,20 @@ object AudioSearchTelemetry {
                 "true", "1", "on" -> true
                 else -> src.defaultEnabled
             }
-            if (enabledMap[src] != targetEnabled) {
+            val targetStatus = when {
+                !targetEnabled -> "DISABLED"
+                src == AudioSourceId.JAMENDO && jamendoClientId.isBlank() -> "NEEDS_API_KEY"
+                else -> "ONLINE"
+            }
+            if (enabledMap[src] != targetEnabled || statusMap[src] != targetStatus) {
                 enabledMap[src] = targetEnabled
-                statusMap[src] = if (targetEnabled) "ONLINE" else "DISABLED"
+                statusMap[src] = targetStatus
                 changed = true
             }
         }
         if (changed) {
             SmartAudioDiscoveryEngine.clearCache()
+            AudioProviderManager.clearCache()
             publish()
         }
     }
@@ -169,8 +264,13 @@ object AudioSearchTelemetry {
 
     fun setSourceEnabledLocal(sourceId: AudioSourceId, enabled: Boolean) {
         enabledMap[sourceId] = enabled
-        statusMap[sourceId] = if (enabled) "ONLINE" else "DISABLED"
+        statusMap[sourceId] = when {
+            !enabled -> "DISABLED"
+            sourceId == AudioSourceId.JAMENDO && jamendoClientId.isBlank() -> "NEEDS_API_KEY"
+            else -> "ONLINE"
+        }
         SmartAudioDiscoveryEngine.clearCache()
+        AudioProviderManager.clearCache()
         pushEvent("${if (enabled) "تفعيل" else "تعطيل"} المصدر: ${sourceId.displayNameAr}")
         publish()
     }
@@ -188,10 +288,10 @@ object AudioSearchTelemetry {
         if (!errorMsg.isNullOrBlank()) {
             errorMap[sourceId]?.incrementAndGet()
             lastErrMap[sourceId] = errorMsg.take(140)
-            statusMap[sourceId] = if (isSourceEnabled(sourceId)) "DEGRADED" else "DISABLED"
+            statusMap[sourceId] = if (!isSourceEnabled(sourceId)) "DISABLED" else if (sourceId == AudioSourceId.JAMENDO && jamendoClientId.isBlank()) "NEEDS_API_KEY" else "DEGRADED"
             pushEvent("خطأ مصدر [${sourceId.key}]: ${errorMsg.take(90)}")
         } else if (isSourceEnabled(sourceId)) {
-            statusMap[sourceId] = "ONLINE"
+            statusMap[sourceId] = if (sourceId == AudioSourceId.JAMENDO && jamendoClientId.isBlank()) "NEEDS_API_KEY" else "ONLINE"
         }
         publish()
     }
@@ -203,14 +303,25 @@ object AudioSearchTelemetry {
         if (reason == AudioRejectionReason.UNREACHABLE_OR_EXPIRED) {
             expiredLinks.incrementAndGet()
         }
+        if (reason == AudioRejectionReason.PREVIEW_UPGRADED_TO_FULL) {
+            totalUpgraded.incrementAndGet()
+        }
         if (detail.isNotBlank()) {
             pushEvent("رفض [${sourceId.key}] (${reason.labelAr}): ${detail.take(70)}")
         }
     }
 
-    fun recordSearchCompleted(query: String, returnedCount: Int, avgMatchScore: Int) {
+    fun recordSearchCompleted(
+        query: String,
+        returnedCount: Int,
+        avgMatchScore: Int,
+        fullCount: Int = returnedCount,
+        previewCount: Int = 0
+    ) {
         totalSearches.incrementAndGet()
         totalReturned.addAndGet(returnedCount.coerceAtLeast(0))
+        totalFullStreams.addAndGet(fullCount.coerceAtLeast(0))
+        totalPreviewOnly.addAndGet(previewCount.coerceAtLeast(0))
         if (returnedCount > 0 && avgMatchScore > 0) {
             totalMatchScoreSum.addAndGet(avgMatchScore.toLong() * returnedCount)
             totalMatchScoreCount.addAndGet(returnedCount)
@@ -218,7 +329,7 @@ object AudioSearchTelemetry {
         val cleanQ = query.trim().take(60)
         if (cleanQ.isNotBlank()) {
             queryCounts.computeIfAbsent(cleanQ) { AtomicInteger(0) }.incrementAndGet()
-            pushEvent("بحث «$cleanQ» -> $returnedCount نتيجة مطابقة (دقة $avgMatchScore%)")
+            pushEvent("بحث «$cleanQ» -> $fullCount كامل + $previewCount معاينة (دقة $avgMatchScore%)")
         }
         publish()
     }
@@ -233,6 +344,9 @@ object AudioSearchTelemetry {
     fun resetMetrics() {
         totalSearches.set(0)
         totalReturned.set(0)
+        totalFullStreams.set(0)
+        totalPreviewOnly.set(0)
+        totalUpgraded.set(0)
         totalRejected.set(0)
         playbackErrors.set(0)
         expiredLinks.set(0)
@@ -247,9 +361,14 @@ object AudioSearchTelemetry {
             errorMap[src]?.set(0)
             latencyMap[src]?.set(0L)
             lastErrMap.remove(src)
-            statusMap[src] = if (isSourceEnabled(src)) "ONLINE" else "DISABLED"
+            statusMap[src] = when {
+                !isSourceEnabled(src) -> "DISABLED"
+                src == AudioSourceId.JAMENDO && jamendoClientId.isBlank() -> "NEEDS_API_KEY"
+                else -> "ONLINE"
+            }
         }
         SmartAudioDiscoveryEngine.clearCache()
+        AudioProviderManager.clearCache()
         publish()
     }
 
@@ -277,10 +396,15 @@ object AudioSearchTelemetry {
             .take(10)
             .map { it.key to it.value.get() }
         val srcList = AudioSourceId.entries.map { src ->
+            val st = when {
+                !isSourceEnabled(src) -> "DISABLED"
+                src == AudioSourceId.JAMENDO && jamendoClientId.isBlank() -> "NEEDS_API_KEY"
+                else -> statusMap[src] ?: "ONLINE"
+            }
             AudioSourceHealth(
                 sourceId = src,
                 enabled = isSourceEnabled(src),
-                status = if (!isSourceEnabled(src)) "DISABLED" else (statusMap[src] ?: "ONLINE"),
+                status = st,
                 lastLatencyMs = latencyMap[src]?.get() ?: 0L,
                 acceptedCount = acceptedMap[src]?.get() ?: 0,
                 rejectedCount = rejectedMap[src]?.get() ?: 0,
@@ -292,11 +416,15 @@ object AudioSearchTelemetry {
             sources = srcList,
             totalSearches = totalSearches.get(),
             totalReturnedResults = totalReturned.get(),
+            totalFullStreamResults = totalFullStreams.get(),
+            totalPreviewOnlyResults = totalPreviewOnly.get(),
+            totalUpgradedFromPreview = totalUpgraded.get(),
             totalRejectedResults = totalRejected.get(),
             rejectionBreakdown = breakdown,
             playbackErrors = playbackErrors.get(),
             expiredLinks = expiredLinks.get(),
             matchQualityPercent = avgQuality,
+            jamendoKeyConfigured = jamendoClientId.isNotBlank(),
             topQueries = topQ,
             recentEvents = recentEvents.toList()
         )
@@ -350,17 +478,13 @@ object AudioValidationSystem {
     private val NON_MUSIC_SPOKEN_KEYWORDS = listOf(
         "podcast", "episode #", "episode ", "audiobook", "librivox", "radio broadcast",
         "news bulletin", "interview with", "lecture ", "webinar", "بودكاست", "حلقة رقم",
-        "نشرة أخبار", "نشرة اخبار", "كتاب صوتي"
+        "نشرة أخبار", "نشرة اخبار", "كتاب صوتي", "مصحف", "رواية ورش", "604 صفحة", "604-part"
     )
 
     private val PLACEHOLDER_ARTWORK_PATTERNS = listOf(
         "_spectrogram", "spectrogram.png", "waveform.png", "default_cover", "no_cover", "placeholder"
     )
 
-    /**
-     * Checks metadata hygiene to permanently block raw, noise, blank, untitled, test,
-     * podcast/audiobook, or untrusted entries from ever appearing as songs or latmiyat.
-     */
     fun checkMetadataHygiene(
         title: String,
         artist: String,
@@ -378,12 +502,10 @@ object AudioValidationSystem {
         if (PURE_NUMBER_OR_TRACK_REGEX.matches(cleanTitle)) {
             return AudioRejectionReason.RAW_OR_NOISE_AUDIO
         }
-        // Reject generic "01 Track 1" / "05 Track 5" patterns
         val strippedLead = cleanTitle.replace(Regex("""^\d{1,3}[\s._\-]+"""), "").trim()
         if (strippedLead.length < 2 || PURE_NUMBER_OR_TRACK_REGEX.matches(strippedLead)) {
             return AudioRejectionReason.RAW_OR_NOISE_AUDIO
         }
-        // Reject titles that are mostly symbols/numbers without letters
         val letterCount = cleanTitle.count { it.isLetter() }
         if (letterCount < 2) {
             return AudioRejectionReason.RAW_OR_NOISE_AUDIO
@@ -396,37 +518,26 @@ object AudioValidationSystem {
         if (!allowSpoken && NON_MUSIC_SPOKEN_KEYWORDS.any { combinedLower.contains(it) }) {
             return AudioRejectionReason.RAW_OR_NOISE_AUDIO
         }
-
-        // Enforce real minimum duration for full-length tracks
         if (!isPreview && durationMs in 1L until MIN_FULL_TRACK_DURATION_MS) {
             return AudioRejectionReason.TOO_SHORT_OR_EMPTY
         }
         return null
     }
 
-    /**
-     * Returns true ONLY if artworkUrl is a real HTTPS image URL and NOT a waveform/spectrogram/placeholder.
-     */
     fun isRealArtworkUrl(url: String?, audioFileName: String = ""): Boolean {
         val clean = url?.trim().orEmpty()
         if (!clean.startsWith("https://")) return false
         val low = clean.lowercase()
         if (PLACEHOLDER_ARTWORK_PATTERNS.any { low.contains(it) }) return false
-        // Internet Archive generates `<audioBaseName>.png` waveforms — skip them!
         if (audioFileName.isNotBlank()) {
             val base = audioFileName.substringBeforeLast('.').lowercase()
-            if (base.length >= 3 && low.endsWith("/$base.png") || low.contains("${base}_spectrogram")) {
+            if (base.length >= 3 && (low.endsWith("/$base.png") || low.contains("${base}_spectrogram"))) {
                 return false
             }
         }
         return true
     }
 
-    /**
-     * Pure binary audio header / magic-byte detector.
-     * Detects MP3 (ID3v2 or MPEG frame sync), OGG, FLAC, MP4/M4A/AAC, WAV/RIFF.
-     * Explicitly rejects HTML, JSON, XML, and plain-text error pages disguised behind audio URLs!
-     */
     fun detectAudioFormatFromHeader(headerBytes: ByteArray, contentType: String = ""): String? {
         if (headerBytes.size < 4) return null
         val b0 = headerBytes[0].toInt() and 0xFF
@@ -434,7 +545,6 @@ object AudioValidationSystem {
         val b2 = headerBytes[2].toInt() and 0xFF
         val b3 = headerBytes[3].toInt() and 0xFF
 
-        // Reject HTML / XML / JSON / plain-text payloads immediately!
         val asciiPrefix = String(headerBytes, 0, minOf(headerBytes.size, 64), Charsets.ISO_8859_1)
             .trimStart()
             .lowercase()
@@ -458,19 +568,13 @@ object AudioValidationSystem {
             return null
         }
 
-        // 1. MP3 ID3v2 header ("ID3")
         if (b0 == 0x49 && b1 == 0x44 && b2 == 0x33) return "MP3"
-        // 2. Raw MPEG Audio frame sync (0xFF followed by 0xE0..0xFF, excluding 0xFF 0xFF)
         if (b0 == 0xFF && (b1 and 0xE0) == 0xE0 && b1 != 0xFF) {
-            // Distinguish ADTS AAC (0xFFF1 / 0xFFF9) from MPEG-1/2 Layer III MP3
             if (b1 == 0xF1 || b1 == 0xF9) return "AAC"
             return "MP3"
         }
-        // 3. Ogg container ("OggS")
         if (b0 == 0x4F && b1 == 0x67 && b2 == 0x67 && b3 == 0x53) return "OGG"
-        // 4. FLAC ("fLaC")
         if (b0 == 0x66 && b1 == 0x4C && b2 == 0x61 && b3 == 0x43) return "FLAC"
-        // 5. MP4 / M4A ISO Base Media container ("ftyp" at offset 4..7)
         if (headerBytes.size >= 8 &&
             headerBytes[4].toInt() == 0x66 &&
             headerBytes[5].toInt() == 0x74 &&
@@ -479,7 +583,6 @@ object AudioValidationSystem {
         ) {
             return "M4A"
         }
-        // 6. RIFF / WAVE
         if (b0 == 0x52 && b1 == 0x49 && b2 == 0x46 && b3 == 0x46 &&
             headerBytes.size >= 12 &&
             headerBytes[8].toInt() == 0x57 &&
@@ -489,7 +592,6 @@ object AudioValidationSystem {
         ) {
             return "WAV"
         }
-        // 7. Leading zero-padding before MP3 frame sync (some VBR MP3s pad up to 256 zero bytes)
         var nonZeroIdx = 0
         while (nonZeroIdx < minOf(headerBytes.size - 3, 512) && headerBytes[nonZeroIdx].toInt() == 0) {
             nonZeroIdx++
@@ -502,7 +604,6 @@ object AudioValidationSystem {
                 return "MP3"
             }
         }
-        // Fallback ONLY if server explicitly gave a strict audio/* MIME AND header wasn't text/html/json
         if (mime.startsWith("audio/")) {
             return when {
                 mime.contains("mpeg") || mime.contains("mp3") -> "MP3"
@@ -516,9 +617,6 @@ object AudioValidationSystem {
         return null
     }
 
-    /**
-     * Computes clean Arabic/technical audio quality label from format + bitrate or size/duration.
-     */
     fun buildQualityLabel(format: String, declaredBitrateKbps: Int, sizeBytes: Long, durationMs: Long): Pair<Int, String> {
         val computedKbps = when {
             declaredBitrateKbps >= MIN_VALID_BITRATE_KBPS -> declaredBitrateKbps
@@ -539,13 +637,6 @@ object AudioValidationSystem {
         return computedKbps to label
     }
 
-    /**
-     * Performs a fast live HTTP Range probe (`bytes=0-2047`) following redirects (max 5 hops):
-     * - Verifies HTTP 200/206 reachability.
-     * - Verifies real binary audio magic bytes (rejects HTML/JSON/XML/corrupt files).
-     * - Extracts real total file size from `Content-Range` or `Content-Length`.
-     * - Enforces minimum playable byte size and minimum bitrate.
-     */
     suspend fun validateStreamLive(
         rawUrl: String,
         isPreview: Boolean = false,
@@ -577,7 +668,7 @@ object AudioValidationSystem {
                     instanceFollowRedirects = false
                     connectTimeout = timeoutMs
                     readTimeout = timeoutMs
-                    setRequestProperty("User-Agent", "TahaddiAloqool/13.0 (Legal Audio Validator)")
+                    setRequestProperty("User-Agent", "TahaddiAloqool/14.0 (https://almajhool-dev.github.io/tahaddi-aloqool/)")
                     setRequestProperty("Range", "bytes=0-2047")
                     setRequestProperty("Accept", "audio/*,*/*;q=0.5")
                 }

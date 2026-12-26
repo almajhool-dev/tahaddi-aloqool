@@ -97,6 +97,8 @@ object AudioPlayerLogic {
                 tobj.addProperty("durationMs", t.durationMs)
                 tobj.addProperty("originalDurationMs", t.originalDurationMs)
                 tobj.addProperty("isPreview", t.isPreview)
+                tobj.addProperty("streamAvailability", t.streamAvailability.name)
+                tobj.addProperty("sourceIdKey", t.sourceIdKey)
                 tobj.addProperty("licenseName", t.licenseName)
                 tobj.addProperty("licenseUrl", t.licenseUrl)
                 tobj.addProperty("sourceName", t.sourceName)
@@ -129,6 +131,14 @@ object AudioPlayerLogic {
                                 val t = te.asJsonObject
                                 val streamUrl = t.str("streamUrl").trim()
                                 if (streamUrl.isBlank()) continue
+                                val isPrev = t.bool("isPreview", false)
+                                val avail = runCatching {
+                                    com.tahaddi.aloqool.data.local.StreamAvailability.valueOf(t.str("streamAvailability"))
+                                }.getOrNull() ?: if (isPrev) {
+                                    com.tahaddi.aloqool.data.local.StreamAvailability.PREVIEW_ONLY
+                                } else {
+                                    com.tahaddi.aloqool.data.local.StreamAvailability.FULL_STREAM
+                                }
                                 add(
                                     LicensedAudioTrack(
                                         id = t.str("id"),
@@ -141,7 +151,9 @@ object AudioPlayerLogic {
                                         artworkUrl = t.str("artworkUrl"),
                                         durationMs = t.lng("durationMs", 0L),
                                         originalDurationMs = t.lng("originalDurationMs", 0L),
-                                        isPreview = t.bool("isPreview", false),
+                                        isPreview = isPrev,
+                                        streamAvailability = avail,
+                                        sourceIdKey = t.str("sourceIdKey", "internet_archive"),
                                         licenseName = t.str("licenseName", "Creative Commons"),
                                         licenseUrl = t.str("licenseUrl"),
                                         sourceName = t.str("sourceName", "Internet Archive"),
@@ -163,6 +175,33 @@ object AudioPlayerLogic {
                 }
             }
         }.getOrDefault(emptyList())
+    }
+
+    /**
+     * Enforces physical duration honesty: NEVER displays a 3-minute seekbar on an actual 30-second audio file!
+     * Always trusts the real MediaPlayer decoded duration when > 0, and detects unexpected preview-length streams.
+     */
+    fun resolveHonestPlaybackTrackAndDuration(
+        track: LicensedAudioTrack,
+        mediaPlayerDurationMs: Long
+    ): Pair<LicensedAudioTrack, Long> {
+        val realDur = if (mediaPlayerDurationMs > 0L) {
+            mediaPlayerDurationMs
+        } else {
+            track.durationMs.coerceAtLeast(1000L)
+        }
+        val isActuallyShortPreview = mediaPlayerDurationMs in 1L..35_000L
+        val honestTrack = if (isActuallyShortPreview && (!track.isPreview || track.streamAvailability != com.tahaddi.aloqool.data.local.StreamAvailability.PREVIEW_ONLY)) {
+            track.copy(
+                durationMs = realDur,
+                isPreview = true,
+                streamAvailability = com.tahaddi.aloqool.data.local.StreamAvailability.PREVIEW_ONLY,
+                durationLabel = "معاينة ${com.tahaddi.aloqool.data.local.SmartAudioDiscoveryEngine.formatDuration(realDur)} فقط"
+            )
+        } else {
+            track.copy(durationMs = realDur)
+        }
+        return honestTrack to realDur
     }
 
     private fun JsonObject.str(key: String, def: String = ""): String =
@@ -477,7 +516,10 @@ class GlobalAudioPlayerController(
                         runCatching { ready.release() }
                         return@setOnPreparedListener
                     }
-                    val realDur = ready.duration.toLong().coerceAtLeast(track.durationMs).coerceAtLeast(1000L)
+                    val (honestTrack, realDur) = AudioPlayerLogic.resolveHonestPlaybackTrackAndDuration(
+                        track = track,
+                        mediaPlayerDurationMs = ready.duration.toLong()
+                    )
                     if (startAtMs in 1L until realDur) {
                         runCatching { ready.seekTo(startAtMs.toInt()) }
                     }
@@ -487,6 +529,7 @@ class GlobalAudioPlayerController(
                     }
                     _state.update {
                         it.copy(
+                            currentTrack = honestTrack,
                             isBuffering = false,
                             isPlaying = shouldStart,
                             durationMs = realDur,
@@ -734,8 +777,8 @@ class GlobalAudioPlayerController(
                 }
                 if (snap != null) {
                     val (pos, rawDur) = snap
-                    val dur = rawDur.coerceAtLeast(_state.value.durationMs).coerceAtLeast(1000L)
-                    _state.update { it.copy(positionMs = pos, durationMs = dur) }
+                    val dur = if (rawDur > 0L) rawDur else _state.value.durationMs.coerceAtLeast(1000L)
+                    _state.update { it.copy(positionMs = pos.coerceIn(0L, dur), durationMs = dur) }
                 }
                 delay(450L)
             }
