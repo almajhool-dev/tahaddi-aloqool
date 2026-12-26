@@ -39,8 +39,8 @@ android {
         applicationId = "com.tahaddi.aloqool"
         minSdk = 23
         targetSdk = 35
-        versionCode = 22
-        versionName = "12.0.0"
+        versionCode = 23
+        versionName = "13.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {

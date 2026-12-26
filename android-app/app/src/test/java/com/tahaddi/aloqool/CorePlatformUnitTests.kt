@@ -1696,7 +1696,200 @@ class CorePlatformUnitTests {
         val stackStr = agg.compactStackSummary(IllegalStateException())
         assertTrue(stackStr.startsWith("IllegalStateException"))
     }
+
+    @Test
+    fun v13SmartAudioArabicNormalizationEntityLockAndZeroFalsePositivesTest() {
+        val engine = com.tahaddi.aloqool.data.local.SmartAudioDiscoveryEngine
+
+        // 1. Arabic normalization & variant unification (hamzas, taa marbuta, alif maqsura, tashkeel, tatweel, ال-prefix)
+        assertEquals("باسم الكربلايي", engine.normalizeArabic("بَاسِـمُ الكَرْبَلائِيّ"))
+        assertEquals("اغاني عراقيه", engine.normalizeArabic("أغاني عراقية"))
+        assertEquals("مرتضي حرب", engine.normalizeArabic("مرتضى حرب"))
+        assertEquals(engine.stemArabicToken("الكربلايي"), engine.stemArabicToken("كربلايي"))
+        // Windows-1256 Arabic ID3v1 mojibake repair
+        assertEquals("أحاديث", engine.repairArabicMojibake("ÃÍÇÏíË"))
+        assertEquals("شمس", engine.repairArabicMojibake("ÔãÓ"))
+        // Calm music Arabic query intent detection («هادئة» normalized to «هاديه»)
+        assertEquals(com.tahaddi.aloqool.data.local.AudioQueryIntent.CALM_MUSIC, engine.analyzeQuery("موسيقى هادئة").intent)
+
+        // 2. Scenario 1 & 9: Specific Radood & Alternate Arabic Spelling («باسم الكربلائي» <-> «باسم كربلائي»)
+        val qBasim1 = engine.analyzeQuery("باسم الكربلائي")
+        val qBasim2 = engine.analyzeQuery("باسم كربلائي")
+        assertNotNull(qBasim1.matchedEntity)
+        assertEquals(qBasim1.matchedEntity?.canonicalAr, qBasim2.matchedEntity?.canonicalAr)
+        assertTrue(engine.evaluateMatch(qBasim1, "أقول اسمك", "Basim Karbalaei", "", "", "latmiyat").accepted)
+        assertTrue(engine.evaluateMatch(qBasim2, "أقول اسمك باسم الكربلائي", "باسم الكربلائي", "", "", "latmiyat").accepted)
+        // Strict Entity Lock: random unrelated tracks or other artists MUST be rejected (score 0)!
+        assertFalse(engine.evaluateMatch(qBasim1, "Subtronics - Obnoxious (Dubstep)", "Subtronics", "", "", "global").accepted)
+        assertFalse(engine.evaluateMatch(qBasim1, "راح اموت", "مرتضى حرب", "", "", "latmiyat").accepted)
+
+        // 3. Scenario 2: Specific Latmiya phrase («يا يمه شلون») — stop-word «يا» alone MUST NEVER match!
+        val qPhrase = engine.analyzeQuery("يا يمه شلون")
+        assertTrue(engine.evaluateMatch(qPhrase, "يا يمة شلون أنساك", "باسم الكربلائي", "", "", "latmiyat").accepted)
+        assertFalse(engine.evaluateMatch(qPhrase, "يا حبيبي يا غالي", "فنان عشوائي", "", "", "arabic").accepted)
+        assertFalse(engine.evaluateMatch(qPhrase, "دقائق مع الله لمن يريد النجاة", "محاضر", "", "", "other").accepted)
+
+        // 4. Scenario 8: Non-existent / nonsense query MUST reject EVERY track including Audius random fallback!
+        val qNonsense = engine.analyzeQuery("xyzqwk_nonexistent_track_998877")
+        assertFalse(engine.evaluateMatch(qNonsense, "Subtronics - Obnoxious", "Subtronics", "", "", "global").accepted)
+        assertFalse(engine.evaluateMatch(qNonsense, "أقول اسمك", "باسم الكربلائي", "", "", "latmiyat").accepted)
+        assertFalse(engine.evaluateMatch(qNonsense, "Sad Piano", "Michael Lerm", "", "", "sad").accepted)
+
+        // 5. Scenario 5: Specific singer («كاظم الساهر») accepts Kadim (Ar/En) and rejects unrelated singers
+        val qKadim = engine.analyzeQuery("كاظم الساهر")
+        assertTrue(engine.evaluateMatch(qKadim, "دلوعتي كاظم الساهر", "كاظم الساهر", "", "", "iraqi").accepted)
+        assertTrue(engine.evaluateMatch(qKadim, "Hal Endak Shak", "Kadim Al Sahir", "Hafiat Al Kadamain", "", "iraqi").accepted)
+        assertFalse(engine.evaluateMatch(qKadim, "أغنية أخرى", "فنان آخر", "", "", "arabic").accepted)
+    }
+
+    @Test
+    fun v13AudioValidationBinaryMagicBytesAndNoiseBlockingTest() {
+        val validator = com.tahaddi.aloqool.data.local.AudioValidationSystem
+        val policy = com.tahaddi.aloqool.data.local.LicensedAudioPolicy
+
+        // 1. Valid audio magic bytes detection
+        assertEquals("MP3", validator.detectAudioFormatFromHeader(byteArrayOf(0x49, 0x44, 0x33, 0x03, 0x00, 0x00, 0x00, 0x10), "audio/mpeg"))
+        assertEquals("MP3", validator.detectAudioFormatFromHeader(byteArrayOf(0xFF.toByte(), 0xFB.toByte(), 0x90.toByte(), 0x00), "application/octet-stream"))
+        assertEquals("OGG", validator.detectAudioFormatFromHeader("OggS\u0000\u0002\u0000\u0000".toByteArray(), "audio/ogg"))
+        assertEquals("FLAC", validator.detectAudioFormatFromHeader("fLaC\u0000\u0000\u0000\u0022".toByteArray(), "audio/flac"))
+        assertEquals("M4A", validator.detectAudioFormatFromHeader(byteArrayOf(0, 0, 0, 0x18, 0x66, 0x74, 0x79, 0x70, 0x4D, 0x34, 0x41, 0x20), "audio/mp4"))
+        assertEquals("WAV", validator.detectAudioFormatFromHeader("RIFF\u0024\u0000\u0000\u0000WAVE".toByteArray(), "audio/wav"))
+
+        // 2. HTML / JSON / XML / corrupt payloads MUST be rejected even behind audio URLs!
+        assertNull(validator.detectAudioFormatFromHeader("<!DOCTYPE html><html><body>404</body></html>".toByteArray(), "audio/mpeg"))
+        assertNull(validator.detectAudioFormatFromHeader("{\"error\":\"expired\"}".toByteArray(), "application/json"))
+        assertNull(validator.detectAudioFormatFromHeader("<?xml version=\"1.0\"?><Error/>".toByteArray(), "text/xml"))
+        assertNull(validator.detectAudioFormatFromHeader(byteArrayOf(0x01, 0x02), "audio/mpeg"))
+
+        // 3. Raw / Noise / Untitled / Test / Podcast / Short clips MUST be blocked!
+        assertNotNull(validator.checkMetadataHygiene("01 Track 1", "Unknown", "01 Track 1.mp3", "Internet Archive"))
+        assertNotNull(validator.checkMetadataHygiene("05", "", "05.mp3", "Internet Archive"))
+        assertNotNull(validator.checkMetadataHygiene("تشغيل الفيديو (2)", "user", "videoplayback.mp3", "Internet Archive"))
+        assertNotNull(validator.checkMetadataHygiene("Arabic Mp 3 Song", "Unknown", "a.mp3", "Internet Archive"))
+        assertNotNull(validator.checkMetadataHygiene("White Noise Mic Test", "Tester", "noise.mp3", "Audius"))
+        assertNotNull(validator.checkMetadataHygiene("Episode #767 Radio Podcast", "Radio", "ep767.mp3", "Internet Archive"))
+        assertNotNull(validator.checkMetadataHygiene("مقطع قصير", "فنان", "short.mp3", "Internet Archive", durationMs = 18_000L, isPreview = false))
+        // Clean full-length track MUST pass!
+        assertNull(validator.checkMetadataHygiene("أقول اسمك", "باسم الكربلائي", "aqool.mp3", "Internet Archive", durationMs = 563_000L, isPreview = false))
+
+        // 4. Waveform / Spectrogram placeholder artwork MUST be rejected; real cover art accepted
+        assertFalse(validator.isRealArtworkUrl("https://archive.org/download/x/song_spectrogram.png"))
+        assertFalse(validator.isRealArtworkUrl("https://archive.org/download/x/song.png", "song.mp3"))
+        assertTrue(validator.isRealArtworkUrl("https://archive.org/download/x/cover.jpg", "song.mp3"))
+
+        // 5. Blocked unauthorized scraping hosts & cleartext HTTP
+        assertFalse(policy.isAllowedStreamUrl("https://www.youtube.com/watch?v=abc"))
+        assertFalse(policy.isAllowedStreamUrl("https://open.spotify.com/track/123"))
+        assertFalse(policy.isAllowedStreamUrl("http://archive.org/download/a/b.mp3"))
+        assertTrue(policy.isAllowedStreamUrl("https://archive.org/download/BasimKarbalaei/track.mp3"))
+
+        // 6. Quality bitrate computation from size & duration
+        val (kbps, qLabel) = validator.buildQualityLabel("VBR MP3", 0, 22_604_900L, 563_890L)
+        assertTrue("Expected ~320 kbps, got $kbps", kbps in 300..330)
+        assertTrue(qLabel.contains("MP3"))
+    }
+
+    @Test
+    fun v13Audio15CategoriesIsolationAndClassificationTest() {
+        val engine = com.tahaddi.aloqool.data.local.SmartAudioDiscoveryEngine
+        assertEquals(15, engine.AUDIO_CATEGORIES_15.size)
+        val expectedKeys = setOf(
+            "iraqi", "arabic", "gulf", "global", "sad", "calm", "soundtrack",
+            "latmiyat", "raddat", "qasaid", "rawadeed", "nasheed", "artists", "albums", "other"
+        )
+        assertEquals(expectedKeys, engine.AUDIO_CATEGORIES_15.map { it.first }.toSet())
+
+        // Verify strict content-based classification (ZERO category mixing!)
+        assertEquals("latmiyat", engine.classifyTrackCategory("أقول اسمك", "باسم الكربلائي"))
+        assertEquals("latmiyat", engine.classifyTrackCategory("هلي كون بجنح طير محرم 1443", "مرتضى حرب"))
+        assertEquals("raddat", engine.classifyTrackCategory("ردة حسينية حماسية", "رادود"))
+        assertEquals("qasaid", engine.classifyTrackCategory("قصيدة حسينية — مجلس عاشوراء", "الشيخ"))
+        assertEquals("iraqi", engine.classifyTrackCategory("دلوعتي", "كاظم الساهر"))
+        assertEquals("gulf", engine.classifyTrackCategory("الأماكن", "محمد عبده"))
+        assertEquals("arabic", engine.classifyTrackCategory("نسم علينا الهوى", "فيروز"))
+        assertEquals("nasheed", engine.classifyTrackCategory("يا نبي سلام عليك", "ماهر زين"))
+        assertEquals("sad", engine.classifyTrackCategory("Sad Piano Documentary", "BeardMusicStock"))
+        assertEquals("calm", engine.classifyTrackCategory("Never Again Relaxing Piano Music", "Artist"))
+        assertEquals("soundtrack", engine.classifyTrackCategory("Epic Orchestral Cinematic Score", "Composer"))
+        assertEquals("global", engine.classifyTrackCategory("Midnight City Lights", "Nova Band"))
+    }
+
+    @Test
+    fun v13AudioPlayerQueueRepeatPlaylistCodecAndTelemetryTest() {
+        val logic = com.tahaddi.aloqool.service.AudioPlayerLogic
+        val off = com.tahaddi.aloqool.service.AudioRepeatMode.OFF
+        val all = com.tahaddi.aloqool.service.AudioRepeatMode.ALL
+        val one = com.tahaddi.aloqool.service.AudioRepeatMode.ONE
+
+        // Single-track queue MUST NOT loop infinitely when repeatMode == OFF!
+        assertEquals(-1, logic.nextQueueIndex(0, 1, off, fromAutoComplete = true))
+        assertEquals(0, logic.nextQueueIndex(0, 1, one, fromAutoComplete = true))
+        assertEquals(0, logic.nextQueueIndex(0, 1, all, fromAutoComplete = true))
+        // Multi-track queue navigation
+        assertEquals(1, logic.nextQueueIndex(0, 3, off, fromAutoComplete = true))
+        assertEquals(-1, logic.nextQueueIndex(2, 3, off, fromAutoComplete = true))
+        assertEquals(0, logic.nextQueueIndex(2, 3, all, fromAutoComplete = true))
+        assertEquals(2, logic.previousQueueIndex(0, 3))
+        assertEquals(1, logic.previousQueueIndex(2, 3))
+
+        // Reflection-free playlist JSON roundtrip (100% R8 safe!)
+        val pl = listOf(
+            com.tahaddi.aloqool.service.UserAudioPlaylist(
+                id = "pl_1",
+                name = "لطميات محرم",
+                tracks = listOf(
+                    com.tahaddi.aloqool.data.local.LicensedAudioTrack(
+                        id = "t1",
+                        title = "أقول اسمك",
+                        artist = "باسم الكربلائي",
+                        album = "إصدار محرم",
+                        category = "latmiyat",
+                        streamUrl = "https://archive.org/download/BasimKarbalaei/track.mp3",
+                        durationMs = 563_890L,
+                        originalDurationMs = 563_890L,
+                        qualityLabel = "MP3 • 320 kbps",
+                        bitrateKbps = 320,
+                        licenseUrl = "archive_public_audio",
+                        sourceName = "Internet Archive"
+                    )
+                )
+            )
+        )
+        val encoded = logic.playlistsToJson(pl)
+        val restored = logic.playlistsFromJson(encoded)
+        assertEquals(1, restored.size)
+        assertEquals("لطميات محرم", restored[0].name)
+        assertEquals("إصدار محرم", restored[0].tracks[0].album)
+        assertEquals("MP3 • 320 kbps", restored[0].tracks[0].qualityLabel)
+        assertEquals(320, restored[0].tracks[0].bitrateKbps)
+
+        // AudioSearchTelemetry Owner Remote-Config toggle & metrics verification
+        val tel = com.tahaddi.aloqool.data.local.AudioSearchTelemetry
+        tel.resetMetrics()
+        tel.applyRemoteConfig(mapOf("audioSrcAudius" to "false", "audioSrcArchive" to "true"))
+        assertFalse(tel.isSourceEnabled(com.tahaddi.aloqool.data.local.AudioSourceId.AUDIUS))
+        assertTrue(tel.isSourceEnabled(com.tahaddi.aloqool.data.local.AudioSourceId.INTERNET_ARCHIVE))
+        tel.recordRejection(
+            com.tahaddi.aloqool.data.local.AudioSourceId.AUDIUS,
+            com.tahaddi.aloqool.data.local.AudioRejectionReason.RELEVANCE_MISMATCH,
+            "Random Dubstep"
+        )
+        tel.recordSearchCompleted("باسم الكربلائي", 5, 96)
+        tel.recordPlaybackError("Expired Track", "https://example.com/x.mp3", "HTTP 404", isExpired = true)
+        val snap = tel.snapshot.value
+        assertEquals(1, snap.totalSearches)
+        assertEquals(5, snap.totalReturnedResults)
+        assertEquals(1, snap.totalRejectedResults)
+        assertEquals(96, snap.matchQualityPercent)
+        assertEquals(1, snap.playbackErrors)
+        assertEquals(1, snap.expiredLinks)
+        assertEquals("باسم الكربلائي", snap.topQueries.first().first)
+        // Restore defaults
+        tel.applyRemoteConfig(mapOf("audioSrcAudius" to "true", "audioSrcArchive" to "true"))
+        tel.resetMetrics()
+    }
 }
+
 
 
 

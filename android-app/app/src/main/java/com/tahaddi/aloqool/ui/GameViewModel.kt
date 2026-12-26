@@ -395,6 +395,8 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             val turnCred = cfg["turnCredential"].orEmpty()
             voice.configureTurnServers(turnUrls, turnUser, turnCred)
             directCallVoice.configureTurnServers(turnUrls, turnUser, turnCred)
+            // Dynamically apply Owner-configured Audio Search source toggles live for all users!
+            com.tahaddi.aloqool.data.local.AudioSearchTelemetry.applyRemoteConfig(cfg)
         }
         _state.update { it.copy(favoriteTemplateIds = session.getFavoriteTemplateIds()) }
         themeListener = firebase.observeThemeMedia { logo, prevLogo, bg, idVer ->
@@ -1470,6 +1472,39 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     fun refreshCloudAudioTracks() = launchSafe {
         val tracks = firebase.getLicensedCloudAudioTracks()
         _state.update { it.copy(cloudAudioTracks = tracks) }
+    }
+
+    fun adminAddLicensedAudioTrack(
+        title: String,
+        artist: String,
+        album: String,
+        category: String,
+        streamUrl: String,
+        artworkUrl: String = ""
+    ) {
+        if (!_state.value.isAdmin) return
+        if (title.isBlank() || artist.isBlank() || streamUrl.isBlank()) {
+            _state.update { it.copy(error = "أدخل عنوان المقطع واسم الفنان/الرادود ورابط الصوت المباشر.") }
+            return
+        }
+        launchSafe {
+            val vr = com.tahaddi.aloqool.data.local.AudioValidationSystem.validateStreamLive(streamUrl.trim(), isPreview = false)
+            if (!vr.valid) {
+                _state.update { it.copy(error = "فشل التحقق من الملف الصوتي: ${vr.rejectionReason?.labelAr ?: vr.detail}") }
+                return@launchSafe
+            }
+            firebase.adminAddLicensedAudioTrack(
+                title = title,
+                artist = artist,
+                album = album,
+                category = category,
+                streamUrl = vr.resolvedUrl.ifBlank { streamUrl.trim() },
+                artworkUrl = artworkUrl.trim()
+            )
+            com.tahaddi.aloqool.data.local.SmartAudioDiscoveryEngine.clearCache()
+            refreshCloudAudioTracks()
+            _state.update { it.copy(info = "تم التحقق من الملف الصوتي وإضافته للمكتبة السحابية للجميع!") }
+        }
     }
 
     fun inviteFriendToListenTogether(

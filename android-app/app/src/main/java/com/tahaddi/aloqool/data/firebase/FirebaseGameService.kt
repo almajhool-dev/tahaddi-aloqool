@@ -2790,23 +2790,64 @@ class FirebaseGameService(
     // --- Priority 5: Legal Licensed Audio Tracks (`audio_tracks`) & Consent-Gated Listen Together (`listen_sessions`) ---
     suspend fun getLicensedCloudAudioTracks(): List<com.tahaddi.aloqool.data.local.LicensedAudioTrack> {
         return runCatching {
-            val snap = db.collection("audio_tracks").limit(60).get().await()
+            val snap = db.collection("audio_tracks").limit(120).get().await()
             snap.documents.mapNotNull { d ->
                 val url = d.getString("streamUrl").orEmpty()
                 val licUrl = d.getString("licenseUrl") ?: "owner_licensed"
                 if (!com.tahaddi.aloqool.data.local.LicensedAudioPolicy.isAllowedLicense(licUrl, url)) return@mapNotNull null
+                val durMs = d.getLong("durationMs") ?: 0L
+                val kbps = (d.getLong("bitrateKbps") ?: 0L).toInt()
                 com.tahaddi.aloqool.data.local.LicensedAudioTrack(
                     id = "fs_aud_${d.id}",
                     title = d.getString("title").orEmpty(),
                     artist = d.getString("artist").orEmpty(),
+                    album = d.getString("album").orEmpty(),
                     category = d.getString("category") ?: "latmiyat",
                     streamUrl = url,
+                    artworkUrl = d.getString("artworkUrl").orEmpty(),
+                    durationMs = durMs,
+                    originalDurationMs = durMs,
+                    durationLabel = d.getString("durationLabel").orEmpty().ifBlank {
+                        if (durMs > 0L) "${com.tahaddi.aloqool.data.local.SmartAudioDiscoveryEngine.formatDuration(durMs)} • كامل" else "كامل • مرخّص"
+                    },
+                    qualityLabel = d.getString("qualityLabel").orEmpty().ifBlank { if (kbps > 0) "MP3 • $kbps kbps" else "MP3 • سحابي" },
+                    bitrateKbps = kbps,
+                    contentValidated = true,
                     licenseName = d.getString("licenseName") ?: "مرخّص من المالك",
                     licenseUrl = licUrl,
                     sourceName = d.getString("sourceName") ?: "مكتبة تحدّي العقول المرخّصة"
                 )
             }
         }.getOrDefault(emptyList())
+    }
+
+    suspend fun adminAddLicensedAudioTrack(
+        title: String,
+        artist: String,
+        album: String,
+        category: String,
+        streamUrl: String,
+        artworkUrl: String = "",
+        licenseName: String = "مرخّص من المالك"
+    ) {
+        if (!isCurrentUserAdmin()) throw SecurityException("صلاحية المدير فقط")
+        if (!com.tahaddi.aloqool.data.local.LicensedAudioPolicy.isAllowedStreamUrl(streamUrl)) {
+            throw IllegalArgumentException("الرابط غير مسموح به قانونياً — يجب أن يكون رابط HTTPS مباشر ومسموح.")
+        }
+        val data = mapOf(
+            "title" to title.trim(),
+            "artist" to artist.trim(),
+            "album" to album.trim(),
+            "category" to category.trim().ifBlank { "other" },
+            "streamUrl" to streamUrl.trim(),
+            "artworkUrl" to artworkUrl.trim(),
+            "licenseName" to licenseName.trim().ifBlank { "مرخّص من المالك" },
+            "licenseUrl" to "owner_licensed",
+            "sourceName" to "مكتبة تحدّي العقول المرخّصة",
+            "createdAt" to nowIso()
+        )
+        db.collection("audio_tracks").document().set(data).await()
+        adminLogAction("AUDIO_TRACK_ADD", "${title.trim()} — ${artist.trim()}")
     }
 
     suspend fun createListenInvite(

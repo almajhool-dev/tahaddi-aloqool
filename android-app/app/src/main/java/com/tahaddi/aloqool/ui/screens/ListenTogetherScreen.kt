@@ -1,5 +1,7 @@
 package com.tahaddi.aloqool.ui.screens
 
+import android.content.Context
+import android.content.Intent
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -22,29 +24,36 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
+import com.tahaddi.aloqool.data.local.AudioDiscoveryResult
 import com.tahaddi.aloqool.data.local.LicensedAudioCatalog
 import com.tahaddi.aloqool.data.local.LicensedAudioPolicy
 import com.tahaddi.aloqool.data.local.LicensedAudioTrack
+import com.tahaddi.aloqool.data.local.SmartAudioDiscoveryEngine
+import com.tahaddi.aloqool.service.AudioRepeatMode
 import com.tahaddi.aloqool.service.PerformanceMonitor
 import com.tahaddi.aloqool.ui.GameViewModel
 import com.tahaddi.aloqool.ui.UiState
 import com.tahaddi.aloqool.ui.theme.*
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlin.math.abs
 
 /**
- * «MUSIC & AUDIO CENTER — استمع مع صديق» (v11.0.0 Full-Length Persistent Edition — Section 2):
- * - Powered by `vm.globalAudio` (`GlobalAudioPlayerController`) so full-length audio NEVER stops when leaving the screen!
- * - Synchronized seamlessly with the Persistent Mini-Player bar AND Android Lock-Screen / Notification Media Controls!
- * - Legal Full-Length Search: **Audius Open Full-Length API** + **Internet Archive Open Full Audio** + **Owner Cloud Tracks**.
- * - «المقاطع الكاملة فقط» toggle is ON by default (never mislabels 30s previews as full tracks!).
- * - Supports Next/Previous queue navigation, -10s/+10s, Seek bar, Custom User Playlists, Favorites, Listening History, and Consent-Gated Listen Together!
+ * «SMART MUSIC & HUSSAINI AUDIO CENTER» (v13.0.0):
+ * - Powered by `SmartAudioDiscoveryEngine` + `AudioValidationSystem` (zero raw/noise/random audio!).
+ * - Strict 15 separate non-mixed audio categories (`AUDIO_CATEGORIES_15`) + Favorites / History / Playlists.
+ * - Single stable `GlobalAudioPlayerController` with Audio Focus, single-player generation lock,
+ *   background playback, Lock-Screen MediaSession controls, Repeat Mode, and Listen Together sync.
+ * - Rich Track Cards: real verified cover artwork, title, artist/radood, album, real duration,
+ *   audio quality/bitrate, verified source, Play, Favorite, Add-to-Playlist, and Share!
  */
 @Composable
 fun ListenTogetherScreen(
@@ -52,6 +61,7 @@ fun ListenTogetherScreen(
     vm: GameViewModel,
     onBack: () -> Unit
 ) {
+    val context = LocalContext.current
     val lang = state.language
     val scope = rememberCoroutineScope()
     val myUid = state.user?.id.orEmpty()
@@ -61,9 +71,9 @@ fun ListenTogetherScreen(
     var selectedCategory by remember { mutableStateOf("all") }
     var searchQuery by remember { mutableStateOf("") }
     var fullTracksOnly by remember { mutableStateOf(true) }
-    var remoteResults by remember { mutableStateOf<List<LicensedAudioTrack>>(emptyList()) }
+    var lastDiscovery by remember { mutableStateOf<AudioDiscoveryResult?>(null) }
     var searchingRemote by remember { mutableStateOf(false) }
-    var searchStatusNote by remember { mutableStateOf<String?>(null) }
+    var activeSearchJob by remember { mutableStateOf<Job?>(null) }
 
     var favoriteIds by remember { mutableStateOf(vm.session.getFavoriteAudioIds()) }
     var recentIds by remember { mutableStateOf(vm.session.getRecentAudioHistory()) }
@@ -85,29 +95,40 @@ fun ListenTogetherScreen(
     val volumeLevel = audioState.volume
     val playerError = audioState.error
 
-    val allLocalAndCloud = remember(state.cloudAudioTracks, remoteResults) {
-        (remoteResults + state.cloudAudioTracks + LicensedAudioCatalog.curatedTracks).distinctBy { it.streamUrl }
+    val isSearchMode = lastDiscovery != null && searchQuery.trim().length >= 2
+
+    val baseCatalog = remember(state.cloudAudioTracks) {
+        (state.cloudAudioTracks + LicensedAudioCatalog.curatedTracks).distinctBy { it.streamUrl }
     }
 
+    // Strict non-mixed category filtering:
+    // - In Search Mode: show ONLY verified search results matching `lastDiscovery` (further strictly filtered if user picks a specific category!)
+    // - In Browse Mode: show ONLY tracks genuinely classified under `selectedCategory` (ZERO category mixing!)
     val visibleTracks = remember(
-        allLocalAndCloud, selectedCategory, searchQuery, favoriteIds, recentIds, remoteResults, fullTracksOnly, activePlaylistId, audioState.playlists
+        baseCatalog, lastDiscovery, isSearchMode, selectedCategory, favoriteIds, recentIds, fullTracksOnly, activePlaylistId, audioState.playlists
     ) {
-        if (selectedCategory == "playlists" && !activePlaylistId.isNullOrBlank()) {
-            return@remember audioState.playlists.firstOrNull { it.id == activePlaylistId }?.tracks.orEmpty()
+        if (selectedCategory == "playlists") {
+            if (!activePlaylistId.isNullOrBlank()) {
+                return@remember audioState.playlists.firstOrNull { it.id == activePlaylistId }?.tracks.orEmpty()
+            }
+            return@remember emptyList()
         }
-        val q = searchQuery.trim().lowercase()
-        allLocalAndCloud.filter { t ->
+
+        val sourcePool = if (isSearchMode) {
+            lastDiscovery?.tracks.orEmpty()
+        } else {
+            val discoveredPool = lastDiscovery?.tracks.orEmpty()
+            (discoveredPool + baseCatalog).distinctBy { it.streamUrl }
+        }
+
+        sourcePool.filter { t ->
             if (fullTracksOnly && t.isPreview) return@filter false
-            val fromRemoteSearch = remoteResults.any { it.id == t.id }
-            val catOk = when (selectedCategory) {
+            when (selectedCategory) {
                 "all" -> true
                 "favorites" -> t.id in favoriteIds
                 "recent" -> t.id in recentIds
-                "playlists" -> false
-                else -> fromRemoteSearch || t.category == selectedCategory
+                else -> t.category == selectedCategory
             }
-            val qOk = q.isBlank() || fromRemoteSearch || t.title.lowercase().contains(q) || t.artist.lowercase().contains(q)
-            catOk && qOk
         }
     }
 
@@ -117,23 +138,49 @@ fun ListenTogetherScreen(
         recentIds = vm.session.getRecentAudioHistory()
     }
 
-    fun runGlobalAudioSearch(qText: String = searchQuery) {
+    fun runSmartAudioSearch(qText: String = searchQuery, catOverride: String = selectedCategory) {
         val clean = qText.trim()
-        if (clean.length < 2) return
+        if (clean.length < 2) {
+            lastDiscovery = null
+            return
+        }
         searchQuery = clean
+        activeSearchJob?.cancel()
         searchingRemote = true
-        searchStatusNote = null
-        scope.launch {
-            val res = LicensedAudioCatalog.searchGlobalLicensedAudio(clean, selectedCategory, fullTracksOnly = fullTracksOnly)
-            remoteResults = res
+        val effectiveCat = if (catOverride in SmartAudioDiscoveryEngine.CATEGORY_LABEL_MAP) catOverride else "all"
+        activeSearchJob = scope.launch {
+            val discovery = SmartAudioDiscoveryEngine.search(
+                query = clean,
+                selectedCategory = effectiveCat,
+                fullTracksOnly = fullTracksOnly,
+                cloudTracks = state.cloudAudioTracks,
+                localTracks = LicensedAudioCatalog.curatedTracks,
+                validateLiveStreams = true
+            )
+            lastDiscovery = discovery
             searchingRemote = false
-            val fullCount = res.count { !it.isPreview }
-            searchStatusNote = if (res.isEmpty()) {
-                if (fullTracksOnly) "لم نجد مقاطع كاملة مرخّصة لـ «$clean» — جرّب اسماً آخر أو أوقف خيار «الكاملة فقط» لعرض معاينات 30 ثانية."
-                else "لم نعثر على مقاطع صوتية لـ «$clean» — جرّب اسم الفنان أو الرادود."
-            } else {
-                "تم العثور على ${res.size} نتيجة ($fullCount مقطع كامل مرخّص) لـ «$clean»"
+        }
+    }
+
+    fun shareTrack(ctx: Context, track: LicensedAudioTrack) {
+        val albumPart = if (track.album.isNotBlank()) "\nالألبوم: ${track.album}" else ""
+        val catLabel = SmartAudioDiscoveryEngine.CATEGORY_LABEL_MAP[track.category] ?: "صوتيات"
+        val durPart = track.durationLabel.ifBlank { SmartAudioDiscoveryEngine.formatDuration(track.durationMs) }
+        val shareText = buildString {
+            append("🎧 أستمع الآن في تطبيق «تحدّي العقول»:\n")
+            append("المقطع: ${track.title}\n")
+            append("الفنان / الرادود: ${track.artist}")
+            append(albumPart)
+            append("\nالتصنيف: $catLabel • المدة: $durPart")
+            append("\nالمصدر: ${track.sourceName}")
+        }
+        runCatching {
+            val sendIntent = Intent(Intent.ACTION_SEND).apply {
+                type = "text/plain"
+                putExtra(Intent.EXTRA_SUBJECT, track.title)
+                putExtra(Intent.EXTRA_TEXT, shareText)
             }
+            ctx.startActivity(Intent.createChooser(sendIntent, "مشاركة المقطع الصوتي"))
         }
     }
 
@@ -186,10 +233,7 @@ fun ListenTogetherScreen(
         }
     }
 
-    fun formatTime(ms: Long): String {
-        val totalSec = (ms / 1000L).coerceAtLeast(0L)
-        return "%02d:%02d".format(totalSec / 60, totalSec % 60)
-    }
+    fun formatTime(ms: Long): String = SmartAudioDiscoveryEngine.formatDuration(ms)
 
     LazyColumn(
         modifier = Modifier
@@ -214,8 +258,17 @@ fun ListenTogetherScreen(
                 }
                 Spacer(Modifier.width(10.dp))
                 Column(Modifier.weight(1f)) {
-                    Text(tr(lang, "MUSIC & AUDIO CENTER", "MUSIC & AUDIO CENTER"), fontWeight = FontWeight.ExtraBold, fontSize = 17.sp, color = RoyalGold)
-                    Text("صوتيات كاملة مرخّصة (Audius + Internet Archive) • تشغيل مستمر بالخلفية", fontSize = 10.sp, color = RoyalEmerald)
+                    Text(
+                        tr(lang, "محرك الصوتيات الذكي", "SMART AUDIO DISCOVERY"),
+                        fontWeight = FontWeight.ExtraBold,
+                        fontSize = 17.sp,
+                        color = RoyalGold
+                    )
+                    Text(
+                        "بحث ذكي بدون أصوات عشوائية • 15 تصنيفاً منفصلاً • تشغيل كامل ومستمر",
+                        fontSize = 10.sp,
+                        color = RoyalEmerald
+                    )
                 }
             }
         }
@@ -284,14 +337,14 @@ fun ListenTogetherScreen(
             }
         }
 
-        // Full-Featured Persistent Audio Player Card
+        // Full-Featured Single Stable Audio Player Card
         item {
             val active = currentTrack
             GameCard3D(accent = RoyalPurple, modifier = Modifier.fillMaxWidth()) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Box(
                         modifier = Modifier
-                            .size(64.dp)
+                            .size(66.dp)
                             .clip(RoundedCornerShape(16.dp))
                             .background(Brush.linearGradient(listOf(RoyalPurple, RoyalBlue))),
                         contentAlignment = Alignment.Center
@@ -309,44 +362,72 @@ fun ListenTogetherScreen(
                     }
                     Column(Modifier.weight(1f)) {
                         Text(
-                            active?.title ?: "اختر مقطعاً كاملاً أو ابحث عن فنان / رادود أدناه",
+                            active?.title ?: "ابحث عن رادود أو لطمية أو أغنية أو موسيقى أدناه",
                             fontWeight = FontWeight.ExtraBold,
                             fontSize = 15.sp,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
                         if (active != null) {
-                            Text("${active.artist} • ${active.sourceName}", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            val albumTxt = if (active.album.isNotBlank()) " • ${active.album}" else ""
                             Text(
-                                text = if (active.isPreview) "معاينة رسمية 0:30 فقط (${active.licenseName})"
-                                else "مقطع كامل • ${formatTime(durationMs.coerceAtLeast(active.durationMs))}",
+                                "${active.artist}$albumTxt",
+                                fontSize = 11.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                            val qualPart = if (active.qualityLabel.isNotBlank()) " • ${active.qualityLabel}" else ""
+                            Text(
+                                text = if (active.isPreview) {
+                                    "معاينة رسمية 0:30 فقط • ${active.sourceName}"
+                                } else {
+                                    "مقطع كامل • ${formatTime(durationMs.coerceAtLeast(active.durationMs))}$qualPart"
+                                },
                                 fontSize = 10.sp,
                                 color = if (active.isPreview) RoyalGold else RoyalEmerald,
-                                fontWeight = FontWeight.Bold
+                                fontWeight = FontWeight.Bold,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
                             )
                         }
                     }
                     if (active != null) {
-                        IconButton(onClick = { favoriteIds = vm.session.toggleFavoriteAudio(active.id) }) {
-                            Icon(
-                                if (active.id in favoriteIds) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
-                                contentDescription = "مفضلة",
-                                tint = if (active.id in favoriteIds) RoyalCrimson else Color.Gray
-                            )
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            IconButton(onClick = { favoriteIds = vm.session.toggleFavoriteAudio(active.id) }, modifier = Modifier.size(34.dp)) {
+                                Icon(
+                                    if (active.id in favoriteIds) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
+                                    contentDescription = "مفضلة",
+                                    tint = if (active.id in favoriteIds) RoyalCrimson else Color.Gray,
+                                    modifier = Modifier.size(20.dp)
+                                )
+                            }
+                            IconButton(onClick = { shareTrack(context, active) }, modifier = Modifier.size(34.dp)) {
+                                Icon(Icons.Default.Share, contentDescription = "مشاركة", tint = Color(0xFF38BDF8), modifier = Modifier.size(18.dp))
+                            }
                         }
                     }
                 }
 
                 if (playerError != null) {
                     Spacer(Modifier.height(6.dp))
-                    Text(playerError, color = RoyalCrimson, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Text(playerError, color = RoyalCrimson, fontSize = 11.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                        TextButton(onClick = { vm.globalAudio.retryCurrentTrack() }) {
+                            Text("إعادة المحاولة", color = RoyalGold, fontWeight = FontWeight.ExtraBold, fontSize = 11.sp)
+                        }
+                    }
                 }
 
                 if (active != null) {
                     Spacer(Modifier.height(8.dp))
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                         Text(formatTime(positionMs), fontSize = 10.sp, color = RoyalGold)
-                        Text(if (isBuffering) "جاري التحقق والتشغيل..." else formatTime(durationMs), fontSize = 10.sp, color = RoyalGold)
+                        Text(if (isBuffering) "جاري التحقق من سلامة الصوت..." else formatTime(durationMs), fontSize = 10.sp, color = RoyalGold)
                     }
                     Slider(
                         value = if (durationMs > 0L) (positionMs.toFloat() / durationMs.toFloat()).coerceIn(0f, 1f) else 0f,
@@ -391,6 +472,14 @@ fun ListenTogetherScreen(
                             IconButton(onClick = { vm.globalAudio.playNext() }, modifier = Modifier.size(34.dp)) {
                                 Icon(Icons.Default.SkipNext, contentDescription = "التالي", tint = Color.White)
                             }
+                            IconButton(onClick = { vm.globalAudio.toggleRepeatMode() }, modifier = Modifier.size(32.dp)) {
+                                Icon(
+                                    imageVector = if (audioState.repeatMode == AudioRepeatMode.ONE) Icons.Default.RepeatOne else Icons.Default.Repeat,
+                                    contentDescription = audioState.repeatMode.labelAr,
+                                    tint = if (audioState.repeatMode == AudioRepeatMode.OFF) Color.Gray else RoyalEmerald,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                            }
                         }
 
                         OutlinedButton(
@@ -418,22 +507,41 @@ fun ListenTogetherScreen(
             }
         }
 
-        // Global Full-Length Audio Search + Full-Only Toggle
+        // SMART AUDIO DISCOVERY Search Box + Full-Only Toggle
         item {
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     OutlinedTextField(
                         value = searchQuery,
-                        onValueChange = { searchQuery = it },
-                        placeholder = { Text("ابحث: باسم الكربلائي، لطميات، أغاني، موسيقى...", fontSize = 12.sp) },
+                        onValueChange = {
+                            searchQuery = it
+                            if (it.trim().isEmpty()) {
+                                activeSearchJob?.cancel()
+                                searchingRemote = false
+                                lastDiscovery = null
+                            }
+                        },
+                        placeholder = { Text("ابحث: باسم الكربلائي، مرتضى حرب، لطميات محرم، كاظم الساهر...", fontSize = 12.sp) },
                         singleLine = true,
+                        trailingIcon = {
+                            if (searchQuery.isNotEmpty()) {
+                                IconButton(onClick = {
+                                    activeSearchJob?.cancel()
+                                    searchingRemote = false
+                                    searchQuery = ""
+                                    lastDiscovery = null
+                                }) {
+                                    Icon(Icons.Default.Close, contentDescription = "مسح")
+                                }
+                            }
+                        },
                         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                        keyboardActions = KeyboardActions(onSearch = { runGlobalAudioSearch() }),
+                        keyboardActions = KeyboardActions(onSearch = { runSmartAudioSearch() }),
                         shape = RoundedCornerShape(14.dp),
                         modifier = Modifier.weight(1f)
                     )
                     Button(
-                        onClick = { runGlobalAudioSearch() },
+                        onClick = { runSmartAudioSearch() },
                         enabled = !searchingRemote && searchQuery.trim().length >= 2,
                         colors = ButtonDefaults.buttonColors(containerColor = RoyalGold, contentColor = Color(0xFF111827)),
                         shape = RoundedCornerShape(14.dp),
@@ -456,7 +564,8 @@ fun ListenTogetherScreen(
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     Text(
-                        if (fullTracksOnly) "عرض المقاطع الكاملة فقط (Audius + Archive)" else "شامل المقاطع الكاملة + معاينات 30 ثانية (بشارة واضحة)",
+                        if (fullTracksOnly) "المقاطع الكاملة فقط (Archive + Audius + Wikimedia + السحابة)"
+                        else "الكاملة + معاينات رسمية 30ث (iTunes/Deezer بشارة واضحة)",
                         fontSize = 11.sp,
                         color = if (fullTracksOnly) RoyalEmerald else RoyalGold,
                         fontWeight = FontWeight.Bold,
@@ -466,7 +575,7 @@ fun ListenTogetherScreen(
                         checked = fullTracksOnly,
                         onCheckedChange = {
                             fullTracksOnly = it
-                            if (searchQuery.trim().length >= 2) runGlobalAudioSearch()
+                            if (searchQuery.trim().length >= 2) runSmartAudioSearch()
                         }
                     )
                 }
@@ -474,23 +583,57 @@ fun ListenTogetherScreen(
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     items(LicensedAudioCatalog.quickSearchSuggestions) { (queryStr, chipLabel) ->
                         AssistChip(
-                            onClick = { runGlobalAudioSearch(queryStr) },
+                            onClick = {
+                                selectedCategory = "all"
+                                runSmartAudioSearch(queryStr, "all")
+                            },
                             label = { Text(chipLabel, fontSize = 11.sp, fontWeight = FontWeight.Bold) }
                         )
                     }
                 }
 
-                searchStatusNote?.let { note ->
-                    Text(note, fontSize = 11.sp, color = RoyalEmerald, fontWeight = FontWeight.Bold)
+                // Smart Discovery Status Summary Banner
+                lastDiscovery?.let { disc ->
+                    if (!searchingRemote && disc.tracks.isNotEmpty()) {
+                        val fullCount = disc.tracks.count { !it.isPreview }
+                        val cacheTag = if (disc.fromCache) " • ذاكرة سريعة" else ""
+                        Surface(
+                            shape = RoundedCornerShape(10.dp),
+                            color = RoyalEmerald.copy(alpha = 0.14f),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.SpaceBetween
+                            ) {
+                                Text(
+                                    "✔ ${disc.tracks.size} نتيجة مطابقة ($fullCount كامل) • ${disc.detectedIntentLabel}$cacheTag",
+                                    fontSize = 11.sp,
+                                    color = RoyalEmerald,
+                                    fontWeight = FontWeight.Bold,
+                                    modifier = Modifier.weight(1f)
+                                )
+                                if (disc.totalRejected > 0) {
+                                    Text(
+                                        "استُبعد ${disc.totalRejected}",
+                                        fontSize = 10.sp,
+                                        color = RoyalGold,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                }
+                            }
+                        }
+                    }
                 }
             }
         }
 
-        // Category + Playlists Chips
+        // ALL 15 Distinct Non-Mixed Categories + Favorites / Recent / Playlists
         item {
             val allCats = LicensedAudioCatalog.categories + ("playlists" to "قوائم التشغيل (${audioState.playlists.size})")
             LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                items(allCats) { (key, label) ->
+                items(allCats, key = { it.first }) { (key, label) ->
                     FilterChip(
                         selected = selectedCategory == key,
                         onClick = {
@@ -557,18 +700,72 @@ fun ListenTogetherScreen(
             }
         }
 
-        // Tracks List
-        if (visibleTracks.isEmpty() && selectedCategory != "playlists") {
+        // Loading Skeleton / Progress while Smart Search Runs
+        if (searchingRemote) {
             item {
-                Text(
-                    "لا توجد مقاطع مطابقة محلياً — اضغط زر «بحث» أعلاه للبحث المباشر عن مقاطع كاملة مرخّصة.",
-                    fontSize = 12.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+                GameCard3D(accent = RoyalGold, modifier = Modifier.fillMaxWidth()) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        CircularProgressIndicator(modifier = Modifier.size(26.dp), strokeWidth = 2.5.dp, color = RoyalGold)
+                        Column {
+                            Text("جاري البحث الذكي والتحقق من سلامة الصوت...", fontWeight = FontWeight.ExtraBold, fontSize = 13.sp, color = RoyalGold)
+                            Text("يتم فحص المطابقة والترويسات الصوتية واستبعاد الأصوات العشوائية تلقائياً", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+                }
+            }
+        }
+
+        // Tracks List OR Exact Strict Empty State Message
+        if (!searchingRemote && visibleTracks.isEmpty() && selectedCategory != "playlists") {
+            item {
+                GameCard3D(accent = RoyalBlue, modifier = Modifier.fillMaxWidth()) {
+                    Column(
+                        modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Icon(Icons.Default.SearchOff, contentDescription = null, tint = RoyalGold, modifier = Modifier.size(34.dp))
+                        Text(
+                            text = if (isSearchMode) {
+                                SmartAudioDiscoveryEngine.EMPTY_SEARCH_MESSAGE_AR
+                            } else {
+                                "لا توجد مقاطع محلية في تصنيف «${SmartAudioDiscoveryEngine.CATEGORY_LABEL_MAP[selectedCategory] ?: "هذا القسم"}» — استخدم البحث الذكي أعلاه لجلب مقاطع موثّقة في هذا التصنيف."
+                            },
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.Bold,
+                            textAlign = TextAlign.Center
+                        )
+                        if (isSearchMode && fullTracksOnly) {
+                            OutlinedButton(
+                                onClick = {
+                                    fullTracksOnly = false
+                                    runSmartAudioSearch()
+                                }
+                            ) {
+                                Text("البحث أيضاً في المعاينات الرسمية (30ث)", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = RoyalGold)
+                            }
+                        } else if (!isSearchMode && selectedCategory in SmartAudioDiscoveryEngine.CATEGORY_LABEL_MAP) {
+                            val catLabel = SmartAudioDiscoveryEngine.CATEGORY_LABEL_MAP[selectedCategory].orEmpty()
+                            Button(
+                                onClick = { runSmartAudioSearch(catLabel, selectedCategory) },
+                                colors = ButtonDefaults.buttonColors(containerColor = RoyalGold, contentColor = Color(0xFF111827))
+                            ) {
+                                Icon(Icons.Default.Search, contentDescription = null, modifier = Modifier.size(16.dp))
+                                Spacer(Modifier.width(6.dp))
+                                Text("بحث مباشر في «$catLabel»", fontSize = 12.sp, fontWeight = FontWeight.ExtraBold)
+                            }
+                        }
+                    }
+                }
             }
         } else if (visibleTracks.isNotEmpty()) {
             items(visibleTracks, key = { "${it.id}_${it.streamUrl.hashCode()}" }) { track ->
                 val isCurrent = currentTrack?.streamUrl == track.streamUrl
+                val catArabic = SmartAudioDiscoveryEngine.CATEGORY_LABEL_MAP[track.category] ?: "صوتيات"
                 Surface(
                     shape = RoundedCornerShape(16.dp),
                     color = if (isCurrent) RoyalPurple.copy(alpha = 0.22f) else MaterialTheme.colorScheme.surfaceVariant,
@@ -580,46 +777,139 @@ fun ListenTogetherScreen(
                         }
                     }
                 ) {
-                    Row(Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Box(
-                            modifier = Modifier
-                                .size(48.dp)
-                                .clip(RoundedCornerShape(12.dp))
-                                .background(RoyalPurple.copy(alpha = 0.25f)),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            if (track.artworkUrl.isNotBlank()) {
-                                AsyncImage(
-                                    model = track.artworkUrl,
-                                    contentDescription = track.title,
-                                    contentScale = ContentScale.Crop,
-                                    modifier = Modifier.fillMaxSize()
+                    Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Box(
+                                modifier = Modifier
+                                    .size(54.dp)
+                                    .clip(RoundedCornerShape(12.dp))
+                                    .background(Brush.linearGradient(listOf(RoyalPurple.copy(alpha = 0.35f), RoyalBlue.copy(alpha = 0.35f)))),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                if (track.artworkUrl.isNotBlank()) {
+                                    AsyncImage(
+                                        model = track.artworkUrl,
+                                        contentDescription = track.title,
+                                        contentScale = ContentScale.Crop,
+                                        modifier = Modifier.fillMaxSize()
+                                    )
+                                } else {
+                                    Icon(
+                                        if (isCurrent && isPlaying) Icons.Default.PauseCircle else Icons.Default.PlayCircle,
+                                        contentDescription = null,
+                                        tint = RoyalGold,
+                                        modifier = Modifier.size(30.dp)
+                                    )
+                                }
+                            }
+                            Spacer(Modifier.width(10.dp))
+                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                Text(
+                                    track.title,
+                                    fontWeight = FontWeight.ExtraBold,
+                                    fontSize = 14.sp,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
                                 )
-                            } else {
-                                Icon(if (isCurrent && isPlaying) Icons.Default.PauseCircle else Icons.Default.PlayCircle, contentDescription = null, tint = RoyalGold, modifier = Modifier.size(30.dp))
+                                Text(
+                                    buildString {
+                                        append(track.artist)
+                                        if (track.album.isNotBlank()) append(" • ${track.album}")
+                                    },
+                                    fontSize = 11.sp,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                                Text(
+                                    buildString {
+                                        append(track.durationLabel.ifBlank { if (track.isPreview) "معاينة رسمية 0:30 فقط" else "${formatTime(track.durationMs)} • كامل" })
+                                        if (track.qualityLabel.isNotBlank()) append(" • ${track.qualityLabel}")
+                                    },
+                                    fontSize = 10.sp,
+                                    color = if (track.isPreview) RoyalGold else RoyalEmerald,
+                                    fontWeight = FontWeight.Bold,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
+                            // Play/Pause, Share, Playlist, Favorite buttons
+                            IconButton(
+                                onClick = {
+                                    if (isCurrent) vm.globalAudio.togglePlayPause() else playFromHere(track)
+                                },
+                                modifier = Modifier.size(32.dp)
+                            ) {
+                                Icon(
+                                    if (isCurrent && isPlaying) Icons.Default.PauseCircle else Icons.Default.PlayCircle,
+                                    contentDescription = "تشغيل",
+                                    tint = RoyalGold,
+                                    modifier = Modifier.size(22.dp)
+                                )
                             }
                         }
-                        Spacer(Modifier.width(10.dp))
-                        Column(Modifier.weight(1f)) {
-                            Text(track.title, fontWeight = FontWeight.Bold, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                            Text(
-                                "${track.artist} • ${track.durationLabel.ifBlank { if (track.isPreview) "معاينة 0:30" else formatTime(track.durationMs) }}",
-                                fontSize = 11.sp,
-                                color = if (track.isPreview) RoyalGold else RoyalEmerald,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                        }
-                        IconButton(onClick = { trackForPlaylist = track }, modifier = Modifier.size(32.dp)) {
-                            Icon(Icons.Default.PlaylistAdd, contentDescription = "إضافة لقائمة", tint = Color(0xFF38BDF8), modifier = Modifier.size(20.dp))
-                        }
-                        IconButton(onClick = { favoriteIds = vm.session.toggleFavoriteAudio(track.id) }, modifier = Modifier.size(32.dp)) {
-                            Icon(
-                                if (track.id in favoriteIds) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
-                                contentDescription = null,
-                                tint = if (track.id in favoriteIds) RoyalCrimson else Color.Gray,
-                                modifier = Modifier.size(19.dp)
-                            )
+
+                        // Metadata Pills + Action Row (Category, Verified Source, Accuracy, Favorite, Playlist, Share)
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Row(
+                                horizontalArrangement = Arrangement.spacedBy(5.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                modifier = Modifier.weight(1f)
+                            ) {
+                                Surface(shape = RoundedCornerShape(6.dp), color = RoyalBlue.copy(alpha = 0.22f)) {
+                                    Text(
+                                        catArabic,
+                                        fontSize = 9.sp,
+                                        color = Color(0xFF93C5FD),
+                                        fontWeight = FontWeight.Bold,
+                                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+                                        maxLines = 1
+                                    )
+                                }
+                                Surface(shape = RoundedCornerShape(6.dp), color = RoyalEmerald.copy(alpha = 0.16f)) {
+                                    Text(
+                                        (if (track.contentValidated) "✔ " else "") + track.sourceName,
+                                        fontSize = 9.sp,
+                                        color = RoyalEmerald,
+                                        fontWeight = FontWeight.Bold,
+                                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                }
+                                if (isSearchMode && track.relevanceScore > 0) {
+                                    Surface(shape = RoundedCornerShape(6.dp), color = RoyalGold.copy(alpha = 0.18f)) {
+                                        Text(
+                                            "مطابقة ${track.relevanceScore}%",
+                                            fontSize = 9.sp,
+                                            color = RoyalGold,
+                                            fontWeight = FontWeight.Bold,
+                                            modifier = Modifier.padding(horizontal = 5.dp, vertical = 2.dp)
+                                        )
+                                    }
+                                }
+                            }
+
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                IconButton(onClick = { trackForPlaylist = track }, modifier = Modifier.size(30.dp)) {
+                                    Icon(Icons.Default.PlaylistAdd, contentDescription = "إضافة لقائمة", tint = Color(0xFF38BDF8), modifier = Modifier.size(18.dp))
+                                }
+                                IconButton(onClick = { shareTrack(context, track) }, modifier = Modifier.size(30.dp)) {
+                                    Icon(Icons.Default.Share, contentDescription = "مشاركة", tint = Color(0xFFA78BFA), modifier = Modifier.size(17.dp))
+                                }
+                                IconButton(onClick = { favoriteIds = vm.session.toggleFavoriteAudio(track.id) }, modifier = Modifier.size(30.dp)) {
+                                    Icon(
+                                        if (track.id in favoriteIds) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
+                                        contentDescription = "مفضلة",
+                                        tint = if (track.id in favoriteIds) RoyalCrimson else Color.Gray,
+                                        modifier = Modifier.size(18.dp)
+                                    )
+                                }
+                            }
                         }
                     }
                 }
