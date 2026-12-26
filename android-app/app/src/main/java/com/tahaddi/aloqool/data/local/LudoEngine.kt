@@ -1,6 +1,8 @@
 package com.tahaddi.aloqool.data.local
 
-import com.google.gson.Gson
+import com.google.gson.JsonArray
+import com.google.gson.JsonObject
+import com.google.gson.JsonParser
 import java.security.MessageDigest
 import java.security.SecureRandom
 
@@ -48,7 +50,6 @@ data class LudoState(
 }
 
 object LudoEngine {
-    private val gson = Gson()
     private val secureRng = SecureRandom()
 
     const val HOME_YARD = -1
@@ -137,7 +138,7 @@ object LudoEngine {
         return when {
             progress == HOME_YARD -> YARD_TOKEN_COORDS[seat.coerceIn(0, 3)][tokenIdx.coerceIn(0, 3)]
             progress in 0..MAIN_RING_END -> {
-                val trackIdx = toGlobalTrackIndex(seat, progress)!!
+                val trackIdx = (toGlobalTrackIndex(seat, progress) ?: 0).coerceIn(0, MAIN_PATH_COORDS.lastIndex)
                 val (c, r) = MAIN_PATH_COORDS[trackIdx]
                 (c + 0.5f) to (r + 0.5f)
             }
@@ -404,6 +405,106 @@ object LudoEngine {
         }
     }
 
-    fun toJson(state: LudoState): String = gson.toJson(state)
-    fun fromJson(json: String): LudoState? = runCatching { gson.fromJson(json, LudoState::class.java) }.getOrNull()
+    const val JSON_SCHEMA_VERSION = 2
+
+    fun isLegacyObfuscatedJson(raw: String): Boolean = runCatching {
+        val el = JsonParser.parseString(raw)
+        if (!el.isJsonObject) return false
+        val obj = el.asJsonObject
+        !obj.has("activeSeats") && !obj.has("tokens") && (obj.has("a") || obj.has("b"))
+    }.getOrDefault(false)
+
+    private fun JsonObject.optInt(key: String): Int? =
+        get(key)?.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isNumber }?.let { runCatching { it.asInt }.getOrNull() }
+
+    private fun JsonObject.optString(key: String, default: String): String =
+        get(key)?.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isString }?.let { runCatching { it.asString }.getOrNull() } ?: default
+
+    fun toJson(state: LudoState): String {
+        val root = JsonObject()
+        root.addProperty("schemaVersion", JSON_SCHEMA_VERSION)
+        root.add("activeSeats", JsonArray().apply { state.activeSeats.forEach { add(it) } })
+        root.add("tokens", JsonArray().apply {
+            state.tokens.forEach { row ->
+                add(JsonArray().apply { row.forEach { add(it) } })
+            }
+        })
+        root.addProperty("currentTurnPos", state.currentTurnPos)
+        if (state.diceValue != null) root.addProperty("diceValue", state.diceValue)
+        root.addProperty("consecutiveSixes", state.consecutiveSixes)
+        if (state.winnerSeat != null) root.addProperty("winnerSeat", state.winnerSeat)
+        root.addProperty("lastEventAr", state.lastEventAr)
+        root.addProperty("turnSeq", state.turnSeq)
+        root.addProperty("turnHash", state.turnHash)
+        root.addProperty("lastRolledDice", state.lastRolledDice)
+        root.addProperty("lastMoveSeat", state.lastMoveSeat)
+        root.addProperty("lastMoveTokenIdx", state.lastMoveTokenIdx)
+        root.addProperty("lastMoveFromPos", state.lastMoveFromPos)
+        root.addProperty("lastMoveToPos", state.lastMoveToPos)
+        root.addProperty("lastCapturedSeat", state.lastCapturedSeat)
+        root.addProperty("lastCapturedPos", state.lastCapturedPos)
+        return root.toString()
+    }
+
+    fun fromJson(json: String): LudoState? = runCatching {
+        if (json.isBlank()) return null
+        val el = JsonParser.parseString(json)
+        if (!el.isJsonObject) return null
+        val root = el.asJsonObject
+        if (!root.has("activeSeats") || !root.has("tokens")) return null
+
+        val seatsArr = root.get("activeSeats")?.takeIf { it.isJsonArray }?.asJsonArray ?: return null
+        val seats = seatsArr.mapNotNull { e ->
+            if (e.isJsonPrimitive && e.asJsonPrimitive.isNumber) runCatching { e.asInt }.getOrNull()?.takeIf { it in 0..3 } else null
+        }.distinct()
+        if (seats.size !in 2..4) return null
+
+        val tokArr = root.get("tokens")?.takeIf { it.isJsonArray }?.asJsonArray ?: return null
+        if (tokArr.size() != 4) return null
+        val tokens = mutableListOf<List<Int>>()
+        for (rowEl in tokArr) {
+            if (!rowEl.isJsonArray) return null
+            val rArr = rowEl.asJsonArray
+            if (rArr.size() != 4) return null
+            val row = rArr.map { cell ->
+                val v = if (cell.isJsonPrimitive && cell.asJsonPrimitive.isNumber) runCatching { cell.asInt }.getOrDefault(HOME_YARD) else HOME_YARD
+                v.coerceIn(HOME_YARD, FINISH_POS)
+            }
+            tokens.add(row)
+        }
+
+        val safeTurnPos = (root.optInt("currentTurnPos") ?: 0).coerceIn(0, seats.lastIndex)
+        val safeDice = root.optInt("diceValue")?.takeIf { it in 1..6 }
+        val safeWinner = root.optInt("winnerSeat")?.takeIf { it in 0..3 }
+
+        LudoState(
+            activeSeats = seats,
+            tokens = tokens,
+            currentTurnPos = safeTurnPos,
+            diceValue = safeDice,
+            consecutiveSixes = (root.optInt("consecutiveSixes") ?: 0).coerceIn(0, 3),
+            winnerSeat = safeWinner,
+            lastEventAr = root.optString("lastEventAr", "مباراة لودو جارية").ifBlank { "مباراة لودو جارية" },
+            turnSeq = (root.optInt("turnSeq") ?: 0).coerceAtLeast(0),
+            turnHash = root.optString("turnHash", ""),
+            lastRolledDice = (root.optInt("lastRolledDice") ?: 0).coerceIn(0, 6),
+            lastMoveSeat = (root.optInt("lastMoveSeat") ?: -1).coerceIn(-1, 3),
+            lastMoveTokenIdx = (root.optInt("lastMoveTokenIdx") ?: -1).coerceIn(-1, 3),
+            lastMoveFromPos = (root.optInt("lastMoveFromPos") ?: -1).coerceIn(HOME_YARD, FINISH_POS),
+            lastMoveToPos = (root.optInt("lastMoveToPos") ?: -1).coerceIn(HOME_YARD, FINISH_POS),
+            lastCapturedSeat = (root.optInt("lastCapturedSeat") ?: -1).coerceIn(-1, 3),
+            lastCapturedPos = (root.optInt("lastCapturedPos") ?: -1).coerceIn(HOME_YARD, FINISH_POS)
+        )
+    }.getOrNull()
+
+    fun shouldAcceptIncomingState(local: LudoState, incoming: LudoState, isInitialSync: Boolean = false): Boolean {
+        if (isInitialSync) return true
+        if (local.winnerSeat != null && incoming.winnerSeat == null && incoming.turnSeq == 0) return true
+        if (incoming.turnSeq == local.turnSeq + 1) {
+            return if (local.turnHash.isNotBlank() && incoming.turnHash.isNotBlank()) {
+                verifyTransition(local, incoming)
+            } else true
+        }
+        return incoming.turnSeq > local.turnSeq
+    }
 }

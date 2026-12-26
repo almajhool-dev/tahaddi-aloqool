@@ -396,7 +396,24 @@ fun RoomLobbyScreen(
     onEditSettings: () -> Unit
 ) {
     val lang = state.language
-    val room = state.activeRoom ?: return
+    val room = state.activeRoom
+    if (room == null) {
+        Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
+            GameCard3D(accent = RoyalGold, modifier = Modifier.fillMaxWidth()) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Icon(Icons.Default.MeetingRoom, contentDescription = null, tint = RoyalGold, modifier = Modifier.size(36.dp))
+                    Text(tr(lang, "انتهت جلسة الغرفة أو تم إغلاقها", "Room session ended or closed"), fontWeight = FontWeight.ExtraBold, color = RoyalGold)
+                    GameButton3D(
+                        text = tr(lang, "العودة للرئيسية", "Back to Home"),
+                        onClick = { vm.leaveActiveRoom() },
+                        modifier = Modifier.fillMaxWidth(),
+                        height = 44.dp
+                    )
+                }
+            }
+        }
+        return
+    }
     val myId = state.user?.id ?: ""
     val isSpectating = state.isSpectating
     val isHost = !isSpectating && room.hostId == myId
@@ -999,7 +1016,25 @@ fun RoomLobbyScreen(
 @Composable
 fun MatchScreen(state: UiState, vm: GameViewModel, onRequestMicPermission: () -> Unit = {}) {
     val lang = state.language
-    val match = state.activeMatch ?: return
+    val perf by com.tahaddi.aloqool.service.PerformanceMonitor.snapshot.collectAsState()
+    val match = state.activeMatch
+    if (match == null) {
+        Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
+            GameCard3D(accent = RoyalGold, modifier = Modifier.fillMaxWidth()) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    CircularProgressIndicator(color = RoyalGold, modifier = Modifier.size(32.dp))
+                    Text(tr(lang, "جاري استعادة بيانات المباراة...", "Restoring live match..."), fontWeight = FontWeight.ExtraBold, color = RoyalGold)
+                    GameButton3D(
+                        text = tr(lang, "العودة للرئيسية", "Back to Home"),
+                        onClick = { vm.leaveActiveRoom() },
+                        modifier = Modifier.fillMaxWidth(),
+                        height = 44.dp
+                    )
+                }
+            }
+        }
+        return
+    }
     val turn = match.currentTurn
     val myId = state.user?.id ?: ""
     val isSpectating = state.isSpectating
@@ -1011,6 +1046,10 @@ fun MatchScreen(state: UiState, vm: GameViewModel, onRequestMicPermission: () ->
     var openAnswerInput by remember(turn?.turnNumber) { mutableStateOf("") }
     var submittedTurn by remember(turn?.turnNumber) { mutableStateOf(false) }
     val scrollState = rememberScrollState()
+
+    LaunchedEffect(match.matchId) {
+        com.tahaddi.aloqool.service.GlobalGameHealthEngine.updateScreenContext("match", "QUIZ", match.matchId)
+    }
 
     LaunchedEffect(turn?.turnNumber) {
         // Ensure new question starts smoothly scrolled to top so question + all 4 options are immediately visible
@@ -1036,6 +1075,7 @@ fun MatchScreen(state: UiState, vm: GameViewModel, onRequestMicPermission: () ->
                 .padding(horizontal = 14.dp, vertical = 10.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
+            MiniGameConnectionBanner(isOnline = perf.isNetworkOnline, networkType = perf.networkType)
             // Top Spectator Privacy Bar OR Compact In-Match HD Voice Controls for Players
             if (isSpectating) {
                 Card(

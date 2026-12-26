@@ -73,19 +73,22 @@ fun DominoScreen(
     val myUid = state.user?.id.orEmpty()
     val myName = state.user?.displayName ?: "أنت"
     val onlineRoom = state.activeGameRoom?.takeIf { it.gameType == "DOMINO" }
+    val perf by com.tahaddi.aloqool.service.PerformanceMonitor.snapshot.collectAsState()
 
-    // Initial restoration from persistent session vault
+    // Initial restoration from hardened persistent session vault (never crashes on legacy/corrupt blobs!)
     val initialSavedMode = remember { vm.gameSessions.loadEngineMode("DOMINO") }
+    val initialSavedRoomId = remember { vm.gameSessions.loadEngineRoomId("DOMINO") }
     val initialSavedState = remember {
-        vm.gameSessions.loadEngineStateJson("DOMINO")?.let { DominoEngine.fromJson(it) }
+        onlineRoom?.stateJson?.let { DominoEngine.fromJson(it) }
+            ?: vm.gameSessions.loadEngineStateJson("DOMINO")?.let { DominoEngine.fromJson(it) }
     }
 
     var mode by remember {
         mutableStateOf(
             when {
                 onlineRoom != null -> "ONLINE"
-                initialSavedMode == "AI" && initialSavedState != null -> "AI"
-                initialSavedMode == "ONLINE" && initialSavedState != null -> "ONLINE"
+                initialSavedMode == "ONLINE" && !initialSavedRoomId.isNullOrBlank() -> "ONLINE"
+                initialSavedMode == "AI" && initialSavedState != null && initialSavedState.matchWinner == null -> "AI"
                 else -> "MENU"
             }
         )
@@ -93,6 +96,8 @@ fun DominoScreen(
     var dominoState by remember {
         mutableStateOf(initialSavedState ?: DominoEngine.newMatch(targetScore = 100))
     }
+    var syncedRoomId by remember { mutableStateOf<String?>(null) }
+    var lastSubmittedKey by remember { mutableStateOf("") }
 
     // Menu configuration options
     var configPlayerMode by remember { mutableStateOf("2P") } // "2P" | "4P_FFA" | "4P_TEAM"
@@ -112,6 +117,15 @@ fun DominoScreen(
     var userPanX by remember { mutableFloatStateOf(0f) }
     var userPanY by remember { mutableFloatStateOf(0f) }
 
+    // Update Global Health context with exact screen & matchId
+    LaunchedEffect(mode, onlineRoom?.id) {
+        com.tahaddi.aloqool.service.GlobalGameHealthEngine.updateScreenContext(
+            screen = "domino",
+            gameType = "DOMINO",
+            matchId = onlineRoom?.id ?: if (mode == "AI") "local_ai" else ""
+        )
+    }
+
     // Smooth glide animation for each newly placed tile
     val landingAnim = remember { Animatable(1f) }
     LaunchedEffect(dominoState.turnSeq, dominoState.board.size) {
@@ -130,7 +144,7 @@ fun DominoScreen(
         label = "dropPulseVal"
     )
 
-    // Attempt automatic recovery of saved online room if we arrived with saved ONLINE session
+    // Attempt automatic server-first recovery when opening saved ONLINE session
     LaunchedEffect(Unit) {
         if (onlineRoom == null && vm.gameSessions.loadEngineMode("DOMINO") == "ONLINE") {
             vm.recoverOnlineMiniGameRoom("DOMINO")
@@ -145,19 +159,31 @@ fun DominoScreen(
         }
     }
 
-    // Sync Firestore room state into local DominoState
+    // Sync Firestore room state into local DominoState with monotonic anti-rollback protection
     val myOnlineSeat = remember(onlineRoom, myUid) {
         if (onlineRoom == null) 0 else onlineRoom.playerIds.indexOf(myUid).coerceAtLeast(0)
     }
-    LaunchedEffect(onlineRoom?.id, onlineRoom?.stateJson, onlineRoom?.status) {
+    LaunchedEffect(onlineRoom?.id, onlineRoom?.stateVersion, onlineRoom?.stateJson, onlineRoom?.status) {
         if (onlineRoom != null) {
             mode = "ONLINE"
+            val isFirstSyncForRoom = syncedRoomId != onlineRoom.id
             val parsed = DominoEngine.fromJson(onlineRoom.stateJson)
             if (parsed != null) {
-                if (parsed.turnSeq > dominoState.turnSeq && parsed.board.size > dominoState.board.size) {
-                    vm.gameAudio.playDominoClack()
+                if (DominoEngine.shouldAcceptIncomingState(dominoState, parsed, isInitialSync = isFirstSyncForRoom)) {
+                    if (!isFirstSyncForRoom && parsed.turnSeq > dominoState.turnSeq && parsed.board.size > dominoState.board.size) {
+                        vm.gameAudio.playDominoClack()
+                    }
+                    dominoState = parsed
+                    syncedRoomId = onlineRoom.id
+                    lastSubmittedKey = ""
                 }
-                dominoState = parsed
+            } else if (onlineRoom.stateJson.isNotBlank()) {
+                com.tahaddi.aloqool.service.GlobalGameHealthEngine.recordEngineError(
+                    gameType = "DOMINO",
+                    matchId = onlineRoom.id,
+                    reason = "تعذّر قراءة حالة طاولة الدومنة الواردة من السيرفر",
+                    recoveryAction = "الاحتفاظ بآخر حالة صالحة على الطاولة ومنع الخروج المفاجئ"
+                )
             }
         }
     }
@@ -170,17 +196,27 @@ fun DominoScreen(
             val mySeat = if (mode == "ONLINE") myOnlineSeat else 0
             val won = DominoEngine.isSameTeam(mw, mySeat, dominoState)
             vm.recordMiniGameResult("DOMINO", won = won)
+            if (mode == "AI") vm.gameSessions.clearEngineState("DOMINO")
             if (won) vm.sounds.playWin() else vm.sounds.playLose()
         }
     }
 
-    // Strategic AI Turn loop (handles ALL AI seats in both 2P and 4P!)
+    // Strategic AI Turn loop with Anti-Freeze Stall Recovery (handles ALL AI seats in 2P & 4P!)
     LaunchedEffect(mode, dominoState.currentPlayer, dominoState.turnSeq, dominoState.roundWinner) {
         if (mode == "AI" && dominoState.roundWinner == null && dominoState.matchWinner == null && dominoState.currentPlayer != 0) {
             delay(620)
             val prevBoardSize = dominoState.board.size
             val prevYardSize = dominoState.boneyard.size
-            val next = DominoEngine.takeAiStep(dominoState, dominoState.currentPlayer)
+            val next = runCatching { DominoEngine.takeAiStep(dominoState, dominoState.currentPlayer) }.getOrElse { err ->
+                com.tahaddi.aloqool.service.GlobalGameHealthEngine.recordEngineError(
+                    gameType = "DOMINO",
+                    matchId = "local_ai",
+                    reason = "خطأ في دور الذكاء الاصطناعي في الدومنة",
+                    throwable = err,
+                    recoveryAction = "تمرير الدور تلقائياً لمنع تجمّد الطاولة"
+                )
+                DominoEngine.passTurn(dominoState, dominoState.currentPlayer) ?: dominoState
+            }
             if (next != dominoState) {
                 when {
                     next.board.size > prevBoardSize -> vm.gameAudio.playDominoClack()
@@ -188,12 +224,33 @@ fun DominoScreen(
                     else -> vm.sounds.playTick()
                 }
                 dominoState = next
-                vm.gameSessions.saveEngineState("DOMINO", "AI", DominoEngine.toJson(next))
+                if (next.matchWinner != null) vm.gameSessions.clearEngineState("DOMINO")
+                else vm.gameSessions.saveEngineState("DOMINO", "AI", DominoEngine.toJson(next))
+            } else {
+                // Stall safeguard: never leave AI frozen on its turn
+                val forced = DominoEngine.passTurn(dominoState, dominoState.currentPlayer)
+                if (forced != null) {
+                    dominoState = forced
+                    vm.gameSessions.saveEngineState("DOMINO", "AI", DominoEngine.toJson(forced))
+                }
             }
         }
     }
 
-    fun applyMyMove(next: DominoState, isDraw: Boolean = false) {
+    fun applyMyMove(next: DominoState, isDraw: Boolean = false, allowRematchReset: Boolean = false) {
+        val moveKey = "${next.roundNumber}:${next.turnSeq}:${next.turnHash}:$allowRematchReset"
+        if (moveKey == lastSubmittedKey && !allowRematchReset) return
+        if (mode == "ONLINE" && onlineRoom == null) {
+            com.tahaddi.aloqool.service.GlobalGameHealthEngine.recordSyncConflict(
+                gameType = "DOMINO",
+                matchId = "",
+                reason = "محاولة تنفيذ حركة قبل اكتمال استعادة الغرفة الأونلاين",
+                recoveryAction = "حماية جلسة الأونلاين من التحول إلى AI وإعادة طلب المزامنة"
+            )
+            vm.recoverOnlineMiniGameRoom("DOMINO", forceServerLookup = true)
+            return
+        }
+        lastSubmittedKey = moveKey
         if (isDraw) vm.gameAudio.playDominoDraw() else vm.gameAudio.playDominoClack()
         selectedTileIdx = null
         dominoState = next
@@ -204,10 +261,12 @@ fun DominoScreen(
                 roomId = onlineRoom.id,
                 stateJson = json,
                 status = if (next.matchWinner != null) "FINISHED" else "PLAYING",
-                winnerId = winnerUid
+                winnerId = winnerUid,
+                allowRematchReset = allowRematchReset
             )
-        } else {
-            vm.gameSessions.saveEngineState("DOMINO", "AI", json)
+        } else if (mode == "AI") {
+            if (next.matchWinner != null) vm.gameSessions.clearEngineState("DOMINO")
+            else vm.gameSessions.saveEngineState("DOMINO", "AI", json)
         }
     }
 
@@ -247,7 +306,9 @@ fun DominoScreen(
                     }
                 }
 
-                // Resume saved match banner if exists
+                MiniGameConnectionBanner(isOnline = perf.isNetworkOnline, networkType = perf.networkType)
+
+                // Resume saved match banner if a valid non-finished match exists
                 if (vm.gameSessions.hasActiveSavedMatch("DOMINO")) {
                     GameCard3D(accent = RoyalGold, modifier = Modifier.fillMaxWidth()) {
                         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -260,9 +321,16 @@ fun DominoScreen(
                             Button(
                                 onClick = {
                                     val m = vm.gameSessions.loadEngineMode("DOMINO")
-                                    vm.gameSessions.loadEngineStateJson("DOMINO")?.let { DominoEngine.fromJson(it) }?.let { dominoState = it }
-                                    if (m == "ONLINE") vm.recoverOnlineMiniGameRoom("DOMINO")
-                                    mode = if (m == "ONLINE") "ONLINE" else "AI"
+                                    val savedParsed = vm.gameSessions.loadEngineStateJson("DOMINO")?.let { DominoEngine.fromJson(it) }
+                                    if (savedParsed != null) dominoState = savedParsed
+                                    if (m == "ONLINE") {
+                                        mode = "ONLINE"
+                                        vm.recoverOnlineMiniGameRoom("DOMINO", forceServerLookup = true)
+                                    } else if (savedParsed != null && savedParsed.matchWinner == null) {
+                                        mode = "AI"
+                                    } else {
+                                        vm.gameSessions.clearEngineState("DOMINO")
+                                    }
                                 },
                                 colors = ButtonDefaults.buttonColors(containerColor = RoyalGold, contentColor = Color.Black)
                             ) { Text("استئناف", fontWeight = FontWeight.ExtraBold) }
@@ -327,6 +395,7 @@ fun DominoScreen(
                         icon = Icons.Default.SmartToy,
                         onClick = {
                             recordedMatchEnd = false
+                            lastSubmittedKey = ""
                             val init = buildConfiguredMatch()
                             dominoState = init
                             selectedTileIdx = null
@@ -340,14 +409,17 @@ fun DominoScreen(
                     )
                     Spacer(Modifier.height(10.dp))
                     GameButton3D(
-                        text = "إنشاء غرفة خاصة مع أصدقاء (أونلاين)",
+                        text = if (state.miniGameBusy) "جاري إنشاء الغرفة..." else "إنشاء غرفة خاصة مع أصدقاء (أونلاين)",
                         icon = Icons.Default.GroupAdd,
+                        enabled = !state.miniGameBusy && perf.isNetworkOnline,
                         topColor = Color(0xFF34D399),
                         bottomColor = Color(0xFF059669),
                         lipColor = Color(0xFF065F46),
                         textColor = Color.White,
                         onClick = {
                             recordedMatchEnd = false
+                            lastSubmittedKey = ""
+                            syncedRoomId = null
                             val init = buildConfiguredMatch()
                             dominoState = init
                             userZoom = 1f; userPanX = 0f; userPanY = 0f
@@ -359,6 +431,7 @@ fun DominoScreen(
                     Spacer(Modifier.height(10.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                         OutlinedButton(
+                            enabled = !state.miniGameBusy && perf.isNetworkOnline,
                             onClick = { showJoinDialog = true },
                             shape = RoundedCornerShape(14.dp),
                             modifier = Modifier.weight(1f).height(48.dp)
@@ -368,8 +441,11 @@ fun DominoScreen(
                             Text("انضمام بكود", fontWeight = FontWeight.Bold, fontSize = 12.sp)
                         }
                         OutlinedButton(
+                            enabled = !state.miniGameBusy && perf.isNetworkOnline,
                             onClick = {
                                 recordedMatchEnd = false
+                                lastSubmittedKey = ""
+                                syncedRoomId = null
                                 val init = buildConfiguredMatch()
                                 dominoState = init
                                 userZoom = 1f; userPanX = 0f; userPanY = 0f
@@ -384,6 +460,20 @@ fun DominoScreen(
                         }
                     }
                 }
+            }
+        } else if (mode == "ONLINE" && onlineRoom == null) {
+            // Safe Online Recovery Screen (NEVER freezes on null room or overwrites with AI!)
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                MiniGameRecoveryOverlay(
+                    gameNameAr = "الدومنة",
+                    status = state.miniGameRecoveryStatus,
+                    message = state.miniGameRecoveryMessage,
+                    onRetry = { vm.recoverOnlineMiniGameRoom("DOMINO", forceServerLookup = true) },
+                    onBackToMenu = {
+                        vm.clearMiniGameRecoveryStatus()
+                        mode = "MENU"
+                    }
+                )
             }
         } else {
             val mySeat = if (mode == "ONLINE") myOnlineSeat else 0
@@ -412,6 +502,9 @@ fun DominoScreen(
                 modifier = Modifier.fillMaxSize().padding(horizontal = 10.dp, vertical = 6.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
+                if (mode == "ONLINE") {
+                    MiniGameConnectionBanner(isOnline = perf.isNetworkOnline, networkType = perf.networkType)
+                }
                 // Top Bar: Back (keeps match alive!), Title, Invite Friend, Copy Code, End Match
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     IconButton(onClick = onBack, modifier = Modifier.size(34.dp)) {
@@ -709,8 +802,8 @@ fun DominoScreen(
                 }
 
                 // Round / Match Finished Banner
-                if (dominoState.roundWinner != null) {
-                    val rw = dominoState.roundWinner!!
+                val rw = dominoState.roundWinner
+                if (rw != null) {
                     val mw = dominoState.matchWinner
                     GameCard3D(accent = RoyalGold, modifier = Modifier.fillMaxWidth()) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
@@ -734,16 +827,17 @@ fun DominoScreen(
                                     if (mw != null) {
                                         recordedMatchEnd = false
                                         applyMyMove(
-                                            DominoEngine.newMatch(
+                                            next = DominoEngine.newMatch(
                                                 targetScore = dominoState.targetScore,
                                                 playerCount = dominoState.playerCount,
                                                 partnersMode = dominoState.partnersMode,
                                                 gameRule = dominoState.gameRule
-                                            )
+                                            ),
+                                            allowRematchReset = true
                                         )
                                     } else {
                                         applyMyMove(
-                                            DominoEngine.dealRound(
+                                            next = DominoEngine.dealRound(
                                                 scores = dominoState.scores,
                                                 roundNumber = dominoState.roundNumber + 1,
                                                 targetScore = dominoState.targetScore,

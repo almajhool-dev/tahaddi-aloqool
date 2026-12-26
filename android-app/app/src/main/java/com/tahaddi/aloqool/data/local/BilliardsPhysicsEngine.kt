@@ -1,6 +1,8 @@
 package com.tahaddi.aloqool.data.local
 
-import com.google.gson.Gson
+import com.google.gson.JsonArray
+import com.google.gson.JsonObject
+import com.google.gson.JsonParser
 import kotlin.math.*
 import kotlin.random.Random
 
@@ -85,7 +87,6 @@ data class BilliardsState(
 )
 
 object BilliardsPhysicsEngine {
-    private val gson = Gson()
 
     const val TABLE_W = 1.0f
     const val TABLE_H = 1.92f
@@ -585,7 +586,7 @@ object BilliardsPhysicsEngine {
      */
     fun computeAiShot(state: BilliardsState, aiPlayer: Int = 1, rng: Random = Random): Pair<Float, Float> {
         val cue = state.balls.firstOrNull { it.isCue && !it.pocketed } ?: return (-PI / 2).toFloat() to 0.7f
-        val myGroup = state.playerGroups[aiPlayer]
+        val myGroup = state.playerGroups.getOrElse(aiPlayer) { "OPEN" }
         val groupTargets = state.balls.filter { b ->
             !b.pocketed && when (myGroup) {
                 "SOLIDS" -> b.isSolid
@@ -623,6 +624,143 @@ object BilliardsPhysicsEngine {
         return bestAngle to bestPower
     }
 
-    fun toJson(state: BilliardsState): String = gson.toJson(state)
-    fun fromJson(json: String): BilliardsState? = runCatching { gson.fromJson(json, BilliardsState::class.java) }.getOrNull()
+    const val JSON_SCHEMA_VERSION = 2
+
+    fun isLegacyObfuscatedJson(raw: String): Boolean = runCatching {
+        val el = JsonParser.parseString(raw)
+        if (!el.isJsonObject) return false
+        val obj = el.asJsonObject
+        !obj.has("balls") && (obj.has("a") || obj.has("b"))
+    }.getOrDefault(false)
+
+    private fun Float.safeFinite(default: Float = 0f): Float = if (isNaN() || isInfinite()) default else this
+
+    private fun JsonObject.optInt(key: String): Int? =
+        get(key)?.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isNumber }?.let { runCatching { it.asInt }.getOrNull() }
+
+    private fun JsonObject.optFloat(key: String, default: Float = 0f): Float =
+        get(key)?.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isNumber }
+            ?.let { runCatching { it.asFloat.safeFinite(default) }.getOrDefault(default) } ?: default
+
+    private fun JsonObject.optBoolean(key: String, default: Boolean = false): Boolean =
+        get(key)?.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isBoolean }
+            ?.let { runCatching { it.asBoolean }.getOrDefault(default) } ?: default
+
+    private fun JsonObject.optString(key: String, default: String = ""): String =
+        get(key)?.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isString }
+            ?.let { runCatching { it.asString }.getOrDefault(default) } ?: default
+
+    fun toJson(state: BilliardsState): String {
+        val root = JsonObject()
+        root.addProperty("schemaVersion", JSON_SCHEMA_VERSION)
+        root.add("balls", JsonArray().apply {
+            state.balls.forEach { b ->
+                add(JsonObject().apply {
+                    addProperty("id", b.id)
+                    addProperty("x", b.x.safeFinite(TABLE_W / 2f))
+                    addProperty("y", b.y.safeFinite(TABLE_H / 2f))
+                    addProperty("vx", b.vx.safeFinite(0f))
+                    addProperty("vy", b.vy.safeFinite(0f))
+                    addProperty("pocketed", b.pocketed)
+                })
+            }
+        })
+        root.addProperty("currentPlayer", state.currentPlayer)
+        root.add("playerGroups", JsonArray().apply {
+            state.playerGroups.take(2).forEach { add(it) }
+        })
+        root.addProperty("isMoving", state.isMoving)
+        root.add("pocketedThisShot", JsonArray().apply { state.pocketedThisShot.forEach { add(it) } })
+        if (state.winner != null) root.addProperty("winner", state.winner)
+        root.addProperty("statusAr", state.statusAr)
+        root.addProperty("ballInHand", state.ballInHand)
+        root.addProperty("cueSpinX", state.cueSpinX.safeFinite(0f))
+        root.addProperty("cueSpinY", state.cueSpinY.safeFinite(0f))
+        root.addProperty("shotSeq", state.shotSeq)
+        state.lastShot?.let { s ->
+            root.add("lastShot", JsonObject().apply {
+                addProperty("shotSeq", s.shotSeq)
+                addProperty("shooterSeat", s.shooterSeat)
+                addProperty("angleRad", s.angleRad.safeFinite(0f))
+                addProperty("power", s.power.safeFinite(0.6f))
+                addProperty("spinX", s.spinX.safeFinite(0f))
+                addProperty("spinY", s.spinY.safeFinite(0f))
+            })
+        }
+        return root.toString()
+    }
+
+    fun fromJson(json: String): BilliardsState? = runCatching {
+        if (json.isBlank()) return null
+        val el = JsonParser.parseString(json)
+        if (!el.isJsonObject) return null
+        val root = el.asJsonObject
+        if (!root.has("balls")) return null
+
+        val ballsArr = root.get("balls")?.takeIf { it.isJsonArray }?.asJsonArray ?: return null
+        if (ballsArr.size() != 16) return null
+        val balls = mutableListOf<PoolBall>()
+        val seenIds = mutableSetOf<Int>()
+        for (bEl in ballsArr) {
+            if (!bEl.isJsonObject) return null
+            val bo = bEl.asJsonObject
+            val id = bo.optInt("id") ?: return null
+            if (id !in 0..15 || !seenIds.add(id)) return null
+            val pocketed = bo.optBoolean("pocketed", false)
+            val x = bo.optFloat("x", TABLE_W / 2f).coerceIn(BALL_RADIUS, TABLE_W - BALL_RADIUS)
+            val y = bo.optFloat("y", TABLE_H / 2f).coerceIn(BALL_RADIUS, TABLE_H - BALL_RADIUS)
+            val vx = bo.optFloat("vx", 0f).coerceIn(-MAX_SHOT_SPEED * 2f, MAX_SHOT_SPEED * 2f)
+            val vy = bo.optFloat("vy", 0f).coerceIn(-MAX_SHOT_SPEED * 2f, MAX_SHOT_SPEED * 2f)
+            balls.add(PoolBall(id = id, x = x, y = y, vx = vx, vy = vy, pocketed = pocketed))
+        }
+
+        val groupsRaw = mutableListOf<String>()
+        root.get("playerGroups")?.takeIf { it.isJsonArray }?.asJsonArray?.forEach { g ->
+            val str = if (g.isJsonPrimitive && g.asJsonPrimitive.isString) g.asString else "OPEN"
+            groupsRaw.add(if (str in setOf("OPEN", "SOLIDS", "STRIPES")) str else "OPEN")
+        }
+        val safeGroups = List(2) { idx -> groupsRaw.getOrElse(idx) { "OPEN" } }
+
+        val pocketedThisShot = mutableListOf<Int>()
+        root.get("pocketedThisShot")?.takeIf { it.isJsonArray }?.asJsonArray?.forEach { p ->
+            if (p.isJsonPrimitive && p.asJsonPrimitive.isNumber) {
+                runCatching { p.asInt }.getOrNull()?.takeIf { it in 0..15 }?.let { pocketedThisShot.add(it) }
+            }
+        }
+
+        val lastShotObj = root.get("lastShot")?.takeIf { it.isJsonObject }?.asJsonObject
+        val lastShot = lastShotObj?.let { s ->
+            PoolShotCommand(
+                shotSeq = (s.optInt("shotSeq") ?: 0).coerceAtLeast(0),
+                shooterSeat = (s.optInt("shooterSeat") ?: 0).coerceIn(0, 1),
+                angleRad = s.optFloat("angleRad", 0f),
+                power = s.optFloat("power", 0.65f).coerceIn(0.1f, 1.0f),
+                spinX = s.optFloat("spinX", 0f).coerceIn(-1f, 1f),
+                spinY = s.optFloat("spinY", 0f).coerceIn(-1f, 1f)
+            )
+        }
+
+        BilliardsState(
+            balls = balls,
+            currentPlayer = (root.optInt("currentPlayer") ?: 0).coerceIn(0, 1),
+            playerGroups = safeGroups,
+            isMoving = root.optBoolean("isMoving", false),
+            pocketedThisShot = pocketedThisShot,
+            winner = root.optInt("winner")?.takeIf { it in 0..1 },
+            statusAr = root.optString("statusAr", "مباراة بليارد جارية").ifBlank { "مباراة بليارد جارية" },
+            ballInHand = root.optBoolean("ballInHand", false),
+            cueSpinX = root.optFloat("cueSpinX", 0f).coerceIn(-1f, 1f),
+            cueSpinY = root.optFloat("cueSpinY", 0f).coerceIn(-1f, 1f),
+            shotSeq = (root.optInt("shotSeq") ?: 0).coerceAtLeast(0),
+            lastShot = lastShot
+        )
+    }.getOrNull()
+
+    fun shouldAcceptIncomingState(local: BilliardsState, incoming: BilliardsState, isInitialSync: Boolean = false): Boolean {
+        if (isInitialSync) return true
+        if (local.winner != null && incoming.winner == null && incoming.shotSeq == 0) return true
+        if (incoming.shotSeq > local.shotSeq) return true
+        if (incoming.shotSeq == local.shotSeq && local.isMoving && !incoming.isMoving) return true
+        return false
+    }
 }

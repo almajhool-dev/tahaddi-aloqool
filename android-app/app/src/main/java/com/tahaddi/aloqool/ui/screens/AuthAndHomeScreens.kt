@@ -446,8 +446,8 @@ fun HomeScreen(
                 }
             }
 
-            // 1c. Active Mini-Game Session Recovery Banner (Domino / Ludo / Billiards)
-            val activeMiniType = state.activeGameRoom?.gameType
+            // 1c. Active Mini-Game Session Recovery Banner (Domino / Ludo / Billiards — strictly non-finished valid matches!)
+            val activeMiniType = state.activeGameRoom?.takeIf { it.status != "FINISHED" }?.gameType
                 ?: listOf("DOMINO", "LUDO", "BILLIARDS").firstOrNull { vm.gameSessions.hasActiveSavedMatch(it) }
             if (activeMiniType != null) {
                 item(key = "sec_active_minigame_recovery") {

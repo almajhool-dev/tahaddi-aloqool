@@ -3068,7 +3068,7 @@ class FirebaseGameService(
         }
     }
 
-    // --- Global Multi-Game Platform: Real-Time Online Game Rooms (DOMINO | LUDO | BILLIARDS) ---
+    // --- Global Multi-Game Platform: Atomic Transactional Online Game Rooms (DOMINO | LUDO | BILLIARDS) ---
     suspend fun createMiniGameRoom(
         gameType: String,
         visibility: String,
@@ -3090,7 +3090,9 @@ class FirebaseGameService(
             "maxPlayers" to maxPlayers.coerceIn(2, 4),
             "playerIds" to listOf(me.id),
             "playerNames" to playerNames,
+            "lastHeartbeats" to mapOf(me.id to nowMs),
             "stateJson" to initialStateJson,
+            "stateVersion" to 1L,
             "winnerId" to null,
             "updatedAtMs" to nowMs
         )
@@ -3106,37 +3108,69 @@ class FirebaseGameService(
             maxPlayers = maxPlayers.coerceIn(2, 4),
             playerIds = listOf(me.id),
             playerNames = playerNames,
+            lastHeartbeats = mapOf(me.id to nowMs),
             stateJson = initialStateJson,
+            stateVersion = 1L,
             updatedAtMs = nowMs
         )
     }
 
     suspend fun joinMiniGameRoomByCode(code: String, expectedGameType: String, me: UserProfile): GameRoomDto {
         val clean = code.trim().uppercase()
+        if (clean.length < 4) throw IllegalStateException("أدخل كود غرفة صحيح")
         val snap = db.collection("game_rooms")
             .whereEqualTo("code", clean)
-            .limit(1)
+            .limit(3)
             .get()
             .await()
-        val doc = snap.documents.firstOrNull() ?: throw IllegalStateException("لم يتم العثور على غرفة بهذا الكود")
-        val room = mapGameRoom(doc.id, doc.data ?: emptyMap())
-        if (!room.gameType.equals(expectedGameType, ignoreCase = true)) {
-            throw IllegalStateException("هذا الكود مخصص للعبة أخرى (${room.gameType})")
-        }
-        if (me.id in room.playerIds) return room
-        if (room.playerIds.size >= room.maxPlayers) throw IllegalStateException("الغرفة ممتلئة حالياً")
-        val nextIds = room.playerIds + me.id
-        val nextNames = room.playerNames.toMutableMap().apply { put(me.id, me.displayName) }
-        val nextStatus = if (nextIds.size >= 2) "PLAYING" else room.status
-        doc.reference.update(
-            mapOf(
-                "playerIds" to nextIds,
-                "playerNames" to nextNames,
-                "status" to nextStatus,
-                "updatedAtMs" to System.currentTimeMillis()
+        val doc = snap.documents.firstOrNull { d -> (d.getString("status") ?: "WAITING") != "FINISHED" }
+            ?: snap.documents.firstOrNull()
+            ?: throw IllegalStateException("لم يتم العثور على غرفة بهذا الكود")
+
+        val docRef = doc.reference
+        return db.runTransaction { tx ->
+            val freshSnap = tx.get(docRef)
+            if (!freshSnap.exists()) throw IllegalStateException("انتهت هذه الغرفة ولم تعد متاحة")
+            val room = mapGameRoom(freshSnap.id, freshSnap.data ?: emptyMap())
+            if (!room.gameType.equals(expectedGameType, ignoreCase = true)) {
+                throw IllegalStateException("هذا الكود مخصص للعبة أخرى (${room.gameType})")
+            }
+            if (room.status == "FINISHED") {
+                throw IllegalStateException("هذه المباراة انتهت بالفعل ولا يمكن الدخول إليها")
+            }
+            val nowMs = System.currentTimeMillis()
+            if (me.id in room.playerIds) {
+                tx.update(docRef, mapOf("lastHeartbeats.${me.id}" to nowMs, "updatedAtMs" to nowMs))
+                return@runTransaction room.copy(
+                    lastHeartbeats = room.lastHeartbeats + (me.id to nowMs),
+                    updatedAtMs = nowMs
+                )
+            }
+            if (room.playerIds.size >= room.maxPlayers) {
+                throw IllegalStateException("الغرفة ممتلئة حالياً")
+            }
+            val nextIds = room.playerIds + me.id
+            val nextNames = room.playerNames.toMutableMap().apply { put(me.id, me.displayName) }
+            val nextHb = room.lastHeartbeats.toMutableMap().apply { put(me.id, nowMs) }
+            val nextStatus = if (nextIds.size >= room.maxPlayers) "PLAYING" else if (nextIds.size >= 2) "PLAYING" else room.status
+            tx.update(
+                docRef,
+                mapOf(
+                    "playerIds" to nextIds,
+                    "playerNames" to nextNames,
+                    "lastHeartbeats" to nextHb,
+                    "status" to nextStatus,
+                    "updatedAtMs" to nowMs
+                )
             )
-        ).await()
-        return room.copy(playerIds = nextIds, playerNames = nextNames, status = nextStatus)
+            room.copy(
+                playerIds = nextIds,
+                playerNames = nextNames,
+                lastHeartbeats = nextHb,
+                status = nextStatus,
+                updatedAtMs = nowMs
+            )
+        }.await()
     }
 
     suspend fun findOrCreateRandomMiniGameRoom(
@@ -3149,43 +3183,183 @@ class FirebaseGameService(
             .whereEqualTo("gameType", gameType.uppercase())
             .whereEqualTo("visibility", "PUBLIC")
             .whereEqualTo("status", "WAITING")
-            .limit(10)
+            .limit(12)
             .get()
             .await()
-        val openDoc = snap.documents.firstOrNull { d ->
+        val cutoffMs = System.currentTimeMillis() - 30 * 60_000L // Ignore stale abandoned waiting lobbies older than 30 min
+        val candidates = snap.documents.filter { d ->
             val r = mapGameRoom(d.id, d.data ?: emptyMap())
-            r.playerIds.size < r.maxPlayers && me.id !in r.playerIds
+            r.playerIds.size < r.maxPlayers &&
+                r.maxPlayers == maxPlayers.coerceIn(2, 4) &&
+                me.id !in r.playerIds &&
+                r.updatedAtMs >= cutoffMs
         }
-        if (openDoc != null) {
-            val room = mapGameRoom(openDoc.id, openDoc.data ?: emptyMap())
-            val nextIds = room.playerIds + me.id
-            val nextNames = room.playerNames.toMutableMap().apply { put(me.id, me.displayName) }
-            val nextStatus = if (nextIds.size >= 2) "PLAYING" else "WAITING"
-            openDoc.reference.update(
-                mapOf(
-                    "playerIds" to nextIds,
-                    "playerNames" to nextNames,
-                    "status" to nextStatus,
-                    "updatedAtMs" to System.currentTimeMillis()
-                )
-            ).await()
-            return room.copy(playerIds = nextIds, playerNames = nextNames, status = nextStatus)
+        for (openDoc in candidates) {
+            val joined = runCatching {
+                db.runTransaction { tx ->
+                    val fresh = tx.get(openDoc.reference)
+                    if (!fresh.exists()) return@runTransaction null
+                    val room = mapGameRoom(fresh.id, fresh.data ?: emptyMap())
+                    if (room.status != "WAITING" || room.playerIds.size >= room.maxPlayers || me.id in room.playerIds) {
+                        return@runTransaction null
+                    }
+                    val nowMs = System.currentTimeMillis()
+                    val nextIds = room.playerIds + me.id
+                    val nextNames = room.playerNames.toMutableMap().apply { put(me.id, me.displayName) }
+                    val nextHb = room.lastHeartbeats.toMutableMap().apply { put(me.id, nowMs) }
+                    val nextStatus = if (nextIds.size >= 2) "PLAYING" else "WAITING"
+                    tx.update(
+                        openDoc.reference,
+                        mapOf(
+                            "playerIds" to nextIds,
+                            "playerNames" to nextNames,
+                            "lastHeartbeats" to nextHb,
+                            "status" to nextStatus,
+                            "updatedAtMs" to nowMs
+                        )
+                    )
+                    room.copy(
+                        playerIds = nextIds,
+                        playerNames = nextNames,
+                        lastHeartbeats = nextHb,
+                        status = nextStatus,
+                        updatedAtMs = nowMs
+                    )
+                }.await()
+            }.getOrNull()
+            if (joined != null) return joined
         }
         return createMiniGameRoom(gameType, "PUBLIC", maxPlayers, initialStateJson, me)
     }
 
-    suspend fun updateMiniGameRoomState(roomId: String, stateJson: String, status: String? = null, winnerId: String? = null) {
-        val updates = mutableMapOf<String, Any?>(
-            "stateJson" to stateJson,
-            "updatedAtMs" to System.currentTimeMillis()
-        )
-        if (status != null) updates["status"] = status
-        if (winnerId != null) updates["winnerId"] = winnerId
-        db.collection("game_rooms").document(roomId).update(updates).await()
+    /**
+     * Extracts canonical `(roundNumber, sequenceNumber)` from any Domino / Ludo / Billiards state JSON
+     * so Firestore transactions reject stale/conflicting concurrent writes automatically!
+     */
+    private fun extractMonotonicOrder(gameType: String, stateJson: String): Pair<Int, Int>? = when (gameType.uppercase()) {
+        "DOMINO" -> com.tahaddi.aloqool.data.local.DominoEngine.fromJson(stateJson)?.let { it.roundNumber to it.turnSeq }
+        "LUDO" -> com.tahaddi.aloqool.data.local.LudoEngine.fromJson(stateJson)?.let { 1 to it.turnSeq }
+        "BILLIARDS" -> com.tahaddi.aloqool.data.local.BilliardsPhysicsEngine.fromJson(stateJson)?.let { 1 to it.shotSeq }
+        else -> null
     }
 
+    /**
+     * Atomic Conflict-Safe Mini-Game State Commit via Firestore Transaction:
+     * - Prevents concurrent players or reconnecting phones from overwriting newer moves!
+     * - Blocks writes to already FINISHED rooms unless `allowRematchReset == true`.
+     * - On conflict, returns the authoritative latest server `GameRoomDto` so the caller resyncs immediately!
+     */
+    suspend fun updateMiniGameRoomState(
+        roomId: String,
+        stateJson: String,
+        status: String? = null,
+        winnerId: String? = null,
+        allowRematchReset: Boolean = false
+    ): MiniGameStateWriteResult {
+        val docRef = db.collection("game_rooms").document(roomId)
+        val uid = currentUid()
+        return db.runTransaction { tx ->
+            val snap = tx.get(docRef)
+            if (!snap.exists()) {
+                return@runTransaction MiniGameStateWriteResult(
+                    accepted = false,
+                    authoritativeRoom = null,
+                    conflictReason = "الغرفة لم تعد موجودة على السيرفر"
+                )
+            }
+            val current = mapGameRoom(snap.id, snap.data ?: emptyMap())
+            if (uid != null && uid !in current.playerIds) {
+                return@runTransaction MiniGameStateWriteResult(
+                    accepted = false,
+                    authoritativeRoom = current,
+                    conflictReason = "أنت لست ضمن لاعبي هذه الغرفة"
+                )
+            }
+            if (current.status == "FINISHED" && !allowRematchReset) {
+                return@runTransaction MiniGameStateWriteResult(
+                    accepted = false,
+                    authoritativeRoom = current,
+                    conflictReason = "المباراة انتهت بالفعل على السيرفر"
+                )
+            }
+
+            if (!allowRematchReset) {
+                val curOrd = extractMonotonicOrder(current.gameType, current.stateJson)
+                val incOrd = extractMonotonicOrder(current.gameType, stateJson)
+                if (curOrd != null && incOrd != null) {
+                    val isStale = incOrd.first < curOrd.first ||
+                        (incOrd.first == curOrd.first && incOrd.second < curOrd.second)
+                    if (isStale) {
+                        return@runTransaction MiniGameStateWriteResult(
+                            accepted = false,
+                            authoritativeRoom = current,
+                            conflictReason = "تم رفض حركة قديمة (محلي ${incOrd.first}:${incOrd.second} مقابل السيرفر ${curOrd.first}:${curOrd.second})"
+                        )
+                    }
+                }
+            }
+
+            val nowMs = System.currentTimeMillis()
+            val nextVersion = current.stateVersion + 1L
+            val updates = mutableMapOf<String, Any?>(
+                "stateJson" to stateJson,
+                "stateVersion" to nextVersion,
+                "updatedAtMs" to nowMs
+            )
+            if (status != null) updates["status"] = status
+            if (winnerId != null) updates["winnerId"] = winnerId
+            else if (allowRematchReset) updates["winnerId"] = null
+            if (uid != null) updates["lastHeartbeats.$uid"] = nowMs
+
+            tx.update(docRef, updates)
+            MiniGameStateWriteResult(
+                accepted = true,
+                authoritativeRoom = current.copy(
+                    stateJson = stateJson,
+                    stateVersion = nextVersion,
+                    status = status ?: current.status,
+                    winnerId = if (allowRematchReset && winnerId == null) null else (winnerId ?: current.winnerId),
+                    updatedAtMs = nowMs
+                )
+            )
+        }.await()
+    }
+
+    /**
+     * Server-First Active Match Discovery:
+     * Recovers a player's active DOMINO / LUDO / BILLIARDS room directly from Firestore even if local
+     * SharedPreferences were cleared, migrated from v11, or the user switched phones!
+     */
+    suspend fun findMyActiveMiniGameRoom(gameType: String, uid: String): GameRoomDto? = runCatching {
+        com.tahaddi.aloqool.service.PerformanceMonitor.recordFirestoreRead()
+        val snap = db.collection("game_rooms")
+            .whereArrayContains("playerIds", uid)
+            .limit(15)
+            .get()
+            .await()
+        val cutoffMs = System.currentTimeMillis() - 24L * 60 * 60_000L
+        snap.documents
+            .map { mapGameRoom(it.id, it.data ?: emptyMap()) }
+            .filter {
+                it.gameType.equals(gameType, ignoreCase = true) &&
+                    it.status != "FINISHED" &&
+                    it.updatedAtMs >= cutoffMs
+            }
+            .maxByOrNull { it.updatedAtMs }
+    }.getOrNull()
+
     fun observeMiniGameRoom(roomId: String, onUpdate: (GameRoomDto?) -> Unit): ListenerRegistration {
-        return db.collection("game_rooms").document(roomId).addSnapshotListener { snap, _ ->
+        return db.collection("game_rooms").document(roomId).addSnapshotListener { snap, err ->
+            if (err != null) {
+                com.tahaddi.aloqool.service.GlobalGameHealthEngine.recordEvent(
+                    severity = "WARNING",
+                    category = "NETWORK_DISCONNECT",
+                    matchId = roomId,
+                    reason = "انقطع بث مزامنة الغرفة مؤقتاً: ${err.message}",
+                    recoveryAction = "استمرار المراقبة التلقائية لإعادة استلام آخر حالة من السيرفر"
+                )
+                return@addSnapshotListener
+            }
             if (snap == null || !snap.exists()) onUpdate(null)
             else onUpdate(mapGameRoom(snap.id, snap.data ?: emptyMap()))
         }
@@ -3268,16 +3442,17 @@ class FirebaseGameService(
             playerNames = rawNames.mapValues { it.value?.toString().orEmpty() },
             lastHeartbeats = rawHb.mapValues { (it.value as? Number)?.toLong() ?: 0L },
             stateJson = d["stateJson"] as? String ?: "",
+            stateVersion = (d["stateVersion"] as? Number)?.toLong() ?: 0L,
             winnerId = d["winnerId"] as? String,
             updatedAtMs = (d["updatedAtMs"] as? Number)?.toLong() ?: 0L
         )
     }
 
-    suspend fun getMiniGameRoomById(roomId: String): GameRoomDto? = runCatching {
+    suspend fun getMiniGameRoomById(roomId: String): GameRoomDto? {
         com.tahaddi.aloqool.service.PerformanceMonitor.recordFirestoreRead()
         val snap = db.collection("game_rooms").document(roomId).get().await()
-        if (snap.exists()) mapGameRoom(snap.id, snap.data ?: emptyMap()) else null
-    }.getOrNull()
+        return if (snap.exists()) mapGameRoom(snap.id, snap.data ?: emptyMap()) else null
+    }
 
     suspend fun pingMiniGameRoomHeartbeat(roomId: String) {
         val uid = currentUid() ?: return
@@ -3286,6 +3461,72 @@ class FirebaseGameService(
                 .update("lastHeartbeats.$uid", System.currentTimeMillis())
                 .await()
         }
+    }
+
+    // --- GLOBAL GAME HEALTH ENGINE: Cloud Crash & Stability Telemetry (`system_health_events`) ---
+    suspend fun uploadSystemHealthEvent(event: com.tahaddi.aloqool.service.HealthEventRecord) {
+        val uid = currentUid() ?: return
+        val doc = hashMapOf<String, Any?>(
+            "id" to event.id,
+            "timestampMs" to event.timestampMs,
+            "severity" to event.severity,
+            "category" to event.category,
+            "screen" to event.screen,
+            "gameType" to event.gameType,
+            "matchId" to event.matchId,
+            "userId" to uid,
+            "userName" to event.userName,
+            "appVersion" to event.appVersion,
+            "appVersionCode" to event.appVersionCode,
+            "reason" to event.reason.take(450),
+            "technicalDetails" to event.technicalDetails.take(650),
+            "recoveryAction" to event.recoveryAction.take(300),
+            "usedHeapMb" to event.usedHeapMb,
+            "maxHeapMb" to event.maxHeapMb,
+            "networkState" to event.networkState,
+            "latencyMs" to event.latencyMs
+        )
+        db.collection("system_health_events").document(event.id).set(doc).await()
+    }
+
+    suspend fun adminListSystemHealthEvents(limit: Long = 100L): List<com.tahaddi.aloqool.service.HealthEventRecord> = runCatching {
+        com.tahaddi.aloqool.service.PerformanceMonitor.recordFirestoreRead(limit)
+        val snap = db.collection("system_health_events")
+            .orderBy("timestampMs", com.google.firebase.firestore.Query.Direction.DESCENDING)
+            .limit(limit)
+            .get()
+            .await()
+        snap.documents.map { d ->
+            com.tahaddi.aloqool.service.HealthEventRecord(
+                id = d.id,
+                timestampMs = (d.get("timestampMs") as? Number)?.toLong() ?: 0L,
+                severity = d.getString("severity") ?: "ERROR",
+                category = d.getString("category") ?: "ENGINE_ERROR",
+                screen = d.getString("screen") ?: "unknown",
+                gameType = d.getString("gameType") ?: "SYSTEM",
+                matchId = d.getString("matchId").orEmpty(),
+                userId = d.getString("userId").orEmpty(),
+                userName = d.getString("userName").orEmpty(),
+                appVersion = d.getString("appVersion").orEmpty(),
+                appVersionCode = (d.get("appVersionCode") as? Number)?.toInt() ?: 0,
+                reason = d.getString("reason").orEmpty(),
+                technicalDetails = d.getString("technicalDetails").orEmpty(),
+                recoveryAction = d.getString("recoveryAction").orEmpty(),
+                usedHeapMb = (d.get("usedHeapMb") as? Number)?.toInt() ?: 0,
+                maxHeapMb = (d.get("maxHeapMb") as? Number)?.toInt() ?: 0,
+                networkState = d.getString("networkState") ?: "ONLINE",
+                latencyMs = (d.get("latencyMs") as? Number)?.toLong() ?: 0L,
+                syncedToCloud = true
+            )
+        }
+    }.getOrDefault(emptyList())
+
+    suspend fun adminClearSystemHealthEvents() {
+        val snap = db.collection("system_health_events").limit(100).get().await()
+        if (snap.isEmpty) return
+        val batch = db.batch()
+        snap.documents.forEach { batch.delete(it.reference) }
+        batch.commit().await()
     }
 
     suspend fun sendMiniGameInvite(room: GameRoomDto, friendUserId: String, me: UserProfile) {

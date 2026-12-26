@@ -49,6 +49,139 @@ fun OnlinePresenceDot(lastHeartbeatMs: Long, modifier: Modifier = Modifier) {
     )
 }
 
+/**
+ * Live Offline / Reconnecting Banner shown inside active multiplayer matches without resetting or losing state.
+ */
+@Composable
+fun MiniGameConnectionBanner(
+    isOnline: Boolean,
+    networkType: String,
+    modifier: Modifier = Modifier
+) {
+    if (isOnline) return
+    Surface(
+        shape = RoundedCornerShape(12.dp),
+        color = Color(0xFF7F1D1D).copy(alpha = 0.92f),
+        border = BorderStroke(1.dp, Color(0xFFF87171)),
+        modifier = modifier.fillMaxWidth()
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 7.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Icon(Icons.Default.WifiOff, contentDescription = null, tint = Color(0xFFFCA5A5), modifier = Modifier.size(18.dp))
+            Column(Modifier.weight(1f)) {
+                Text(
+                    "انقطع اتصال الإنترنت ($networkType)",
+                    color = Color.White,
+                    fontWeight = FontWeight.ExtraBold,
+                    fontSize = 11.sp
+                )
+                Text(
+                    "تم حفظ حالتك ولن تُفقد — جاري انتظار عودة الاتصال لإعادة المزامنة تلقائياً...",
+                    color = Color(0xFFFECACA),
+                    fontSize = 10.sp
+                )
+            }
+        }
+    }
+}
+
+/**
+ * Clean Recovery / Ended / Retryable Error Card shown whenever an Online match is reconnecting from Firestore
+ * so the game NEVER freezes on a null room and NEVER silently kicks the player to Home!
+ */
+@Composable
+fun MiniGameRecoveryOverlay(
+    gameNameAr: String,
+    status: String, // RECOVERING | ENDED | ERROR | IDLE
+    message: String?,
+    onRetry: () -> Unit,
+    onBackToMenu: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Surface(
+        shape = RoundedCornerShape(18.dp),
+        color = Color(0xFF0E1B2E),
+        border = BorderStroke(1.2.dp, if (status == "ERROR") Color(0xFFF59E0B) else RoyalGold.copy(alpha = 0.7f)),
+        modifier = modifier.fillMaxWidth().padding(16.dp)
+    ) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(18.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            when (status) {
+                "RECOVERING", "IDLE" -> {
+                    CircularProgressIndicator(color = RoyalGold, strokeWidth = 3.dp, modifier = Modifier.size(34.dp))
+                    Text(
+                        "جاري استعادة مباراة $gameNameAr من السيرفر...",
+                        color = RoyalGold,
+                        fontWeight = FontWeight.ExtraBold,
+                        fontSize = 15.sp
+                    )
+                    Text(
+                        message ?: "نسترجع آخر حالة مؤكدة للأحجار والنقاط والأدوار",
+                        color = Color(0xFFCBD5E1),
+                        fontSize = 12.sp
+                    )
+                }
+                "ERROR" -> {
+                    Icon(Icons.Default.CloudOff, contentDescription = null, tint = Color(0xFFF59E0B), modifier = Modifier.size(36.dp))
+                    Text(
+                        "تعذّر الاتصال بالسيرفر مؤقتاً",
+                        color = Color(0xFFFBBF24),
+                        fontWeight = FontWeight.ExtraBold,
+                        fontSize = 15.sp
+                    )
+                    Text(
+                        message ?: "حالة مباراتك محفوظة بأمان. اضغط إعادة المحاولة لاستكمال اللعب.",
+                        color = Color(0xFFCBD5E1),
+                        fontSize = 12.sp
+                    )
+                }
+                else -> {
+                    Icon(Icons.Default.Info, contentDescription = null, tint = RoyalGold, modifier = Modifier.size(36.dp))
+                    Text(
+                        "انتهت المباراة السابقة",
+                        color = RoyalGold,
+                        fontWeight = FontWeight.ExtraBold,
+                        fontSize = 15.sp
+                    )
+                    Text(
+                        message ?: "هذه الغرفة انتهت أو تم إغلاقها على السيرفر. يمكنك بدء مباراة جديدة الآن.",
+                        color = Color(0xFFCBD5E1),
+                        fontSize = 12.sp
+                    )
+                }
+            }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                if (status == "ERROR" || status == "RECOVERING") {
+                    Button(
+                        onClick = onRetry,
+                        colors = ButtonDefaults.buttonColors(containerColor = RoyalEmerald, contentColor = Color.White),
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Icon(Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
+                        Spacer(Modifier.width(4.dp))
+                        Text("إعادة المحاولة", fontWeight = FontWeight.ExtraBold, fontSize = 12.sp)
+                    }
+                }
+                OutlinedButton(
+                    onClick = onBackToMenu,
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Text("قائمة $gameNameAr", fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                }
+            }
+        }
+    }
+}
+
 @Composable
 fun MiniGameFriendInviteDialog(
     room: GameRoomDto,

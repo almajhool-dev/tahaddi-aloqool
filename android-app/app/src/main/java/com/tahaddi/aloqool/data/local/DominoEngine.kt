@@ -1,6 +1,9 @@
 package com.tahaddi.aloqool.data.local
 
-import com.google.gson.Gson
+import com.google.gson.JsonArray
+import com.google.gson.JsonElement
+import com.google.gson.JsonObject
+import com.google.gson.JsonParser
 import java.security.MessageDigest
 import kotlin.math.abs
 import kotlin.math.max
@@ -67,7 +70,6 @@ data class DominoState(
 )
 
 object DominoEngine {
-    private val gson = Gson()
 
     fun fullDoubleSixSet(): List<DominoTile> {
         val list = ArrayList<DominoTile>(28)
@@ -481,18 +483,171 @@ object DominoEngine {
         return digest.take(8).joinToString("") { "%02x".format(it) }
     }
 
-    fun toJson(state: DominoState): String = gson.toJson(state)
+    const val JSON_SCHEMA_VERSION = 2
+
+    fun isLegacyObfuscatedJson(raw: String): Boolean = runCatching {
+        val el = JsonParser.parseString(raw)
+        if (!el.isJsonObject) return false
+        val obj = el.asJsonObject
+        !obj.has("hands") && !obj.has("board") && (obj.has("a") || obj.has("b") || obj.has("d"))
+    }.getOrDefault(false)
+
+    private fun encodeTile(t: DominoTile): JsonObject = JsonObject().apply {
+        addProperty("left", t.left.coerceIn(0, 6))
+        addProperty("right", t.right.coerceIn(0, 6))
+    }
+
+    private fun decodeTile(el: JsonElement?): DominoTile? {
+        if (el == null || !el.isJsonObject) return null
+        val o = el.asJsonObject
+        val l = o.optInt("left") ?: return null
+        val r = o.optInt("right") ?: return null
+        if (l !in 0..6 || r !in 0..6) return null
+        return DominoTile(l, r)
+    }
+
+    private fun JsonObject.optInt(key: String): Int? =
+        get(key)?.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isNumber }?.let { runCatching { it.asInt }.getOrNull() }
+
+    private fun JsonObject.optBoolean(key: String, default: Boolean): Boolean =
+        get(key)?.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isBoolean }?.let { runCatching { it.asBoolean }.getOrNull() } ?: default
+
+    private fun JsonObject.optString(key: String, default: String): String =
+        get(key)?.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isString }?.let { runCatching { it.asString }.getOrNull() } ?: default
+
+    fun toJson(state: DominoState): String {
+        val root = JsonObject()
+        root.addProperty("schemaVersion", JSON_SCHEMA_VERSION)
+        root.add("board", JsonArray().apply { state.board.forEach { add(encodeTile(it)) } })
+        root.addProperty("leftEnd", state.leftEnd)
+        root.addProperty("rightEnd", state.rightEnd)
+        root.add("hands", JsonArray().apply {
+            state.hands.forEach { hand ->
+                add(JsonArray().apply { hand.forEach { add(encodeTile(it)) } })
+            }
+        })
+        root.add("boneyard", JsonArray().apply { state.boneyard.forEach { add(encodeTile(it)) } })
+        root.addProperty("currentPlayer", state.currentPlayer)
+        root.addProperty("playerCount", state.playerCount)
+        root.addProperty("partnersMode", state.partnersMode)
+        root.addProperty("gameRule", state.gameRule)
+        root.addProperty("consecutivePasses", state.consecutivePasses)
+        root.add("scores", JsonArray().apply { state.scores.forEach { add(it) } })
+        root.addProperty("targetScore", state.targetScore)
+        root.addProperty("roundNumber", state.roundNumber)
+        if (state.roundWinner != null) root.addProperty("roundWinner", state.roundWinner)
+        if (state.matchWinner != null) root.addProperty("matchWinner", state.matchWinner)
+        root.addProperty("lastActionAr", state.lastActionAr)
+        root.addProperty("turnSeq", state.turnSeq)
+        root.addProperty("turnHash", state.turnHash)
+        root.addProperty("lastPlacedIndex", state.lastPlacedIndex)
+        root.addProperty("lastPlacedEnd", state.lastPlacedEnd)
+        state.lastPlacedTile?.let { root.add("lastPlacedTile", encodeTile(it)) }
+        return root.toString()
+    }
+
     fun fromJson(json: String): DominoState? = runCatching {
-        val parsed = gson.fromJson(json, DominoState::class.java) ?: return null
-        // Defensive migration for older v9 JSON missing new fields
-        val fixedCount = if (parsed.hands.size == 4) 4 else 2
-        val fixedScores = List(fixedCount) { idx -> parsed.scores.getOrElse(idx) { 0 } }
-        parsed.copy(
-            playerCount = if (parsed.playerCount == 4) 4 else fixedCount,
+        if (json.isBlank()) return null
+        val rootEl = JsonParser.parseString(json)
+        if (!rootEl.isJsonObject) return null
+        val root = rootEl.asJsonObject
+        // Reject legacy R8-obfuscated payloads cleanly instead of producing half-null states
+        if (!root.has("hands") || !root.has("board")) return null
+
+        val handsArr = root.get("hands")?.takeIf { it.isJsonArray }?.asJsonArray ?: return null
+        val parsedHands = mutableListOf<List<DominoTile>>()
+        for (hEl in handsArr) {
+            if (!hEl.isJsonArray) return null
+            val hand = mutableListOf<DominoTile>()
+            for (tEl in hEl.asJsonArray) {
+                val tile = decodeTile(tEl) ?: return null
+                hand.add(tile)
+            }
+            parsedHands.add(hand)
+        }
+        val fixedCount = if (parsedHands.size == 4) 4 else if (parsedHands.size == 2) 2 else return null
+
+        val boardArr = root.get("board")?.takeIf { it.isJsonArray }?.asJsonArray ?: return null
+        val parsedBoard = mutableListOf<DominoTile>()
+        for (tEl in boardArr) {
+            val tile = decodeTile(tEl) ?: return null
+            parsedBoard.add(tile)
+        }
+
+        val yardList = mutableListOf<DominoTile>()
+        root.get("boneyard")?.takeIf { it.isJsonArray }?.asJsonArray?.forEach { tEl ->
+            decodeTile(tEl)?.let { yardList.add(it) }
+        }
+
+        val rawScores = mutableListOf<Int>()
+        root.get("scores")?.takeIf { it.isJsonArray }?.asJsonArray?.forEach { sEl ->
+            if (sEl.isJsonPrimitive && sEl.asJsonPrimitive.isNumber) {
+                rawScores.add(runCatching { sEl.asInt }.getOrDefault(0).coerceAtLeast(0))
+            }
+        }
+        val fixedScores = List(fixedCount) { idx -> rawScores.getOrElse(idx) { 0 } }
+
+        // Ensure non-empty game state (at least one tile exists across board/hands/yard)
+        val totalTiles = parsedBoard.size + parsedHands.sumOf { it.size } + yardList.size
+        if (totalTiles == 0) return null
+
+        val derivedLeft = if (parsedBoard.isEmpty()) -1 else root.optInt("leftEnd")?.takeIf { it in 0..6 } ?: parsedBoard.first().left
+        val derivedRight = if (parsedBoard.isEmpty()) -1 else root.optInt("rightEnd")?.takeIf { it in 0..6 } ?: parsedBoard.last().right
+        val rawCurrent = root.optInt("currentPlayer") ?: 0
+        val safeCurrent = rawCurrent.coerceIn(0, fixedCount - 1)
+        val rawRule = root.optString("gameRule", "DRAW").uppercase()
+        val safeRule = if (rawRule == "BLOCK") "BLOCK" else "DRAW"
+        val safeTarget = (root.optInt("targetScore") ?: 100).coerceIn(25, 500)
+        val safeRound = (root.optInt("roundNumber") ?: 1).coerceAtLeast(1)
+        val safeTurnSeq = (root.optInt("turnSeq") ?: 0).coerceAtLeast(0)
+        val safeRoundWinner = root.optInt("roundWinner")?.takeIf { it == -1 || it in 0 until fixedCount }
+        val safeMatchWinner = root.optInt("matchWinner")?.takeIf { it in 0 until fixedCount }
+        val safeLastPlacedIdx = (root.optInt("lastPlacedIndex") ?: -1).let { idx ->
+            if (idx in parsedBoard.indices) idx else -1
+        }
+
+        DominoState(
+            board = parsedBoard,
+            leftEnd = derivedLeft,
+            rightEnd = derivedRight,
+            hands = parsedHands,
+            boneyard = yardList,
+            currentPlayer = safeCurrent,
+            playerCount = fixedCount,
+            partnersMode = fixedCount == 4 && root.optBoolean("partnersMode", false),
+            gameRule = safeRule,
+            consecutivePasses = (root.optInt("consecutivePasses") ?: 0).coerceIn(0, fixedCount),
             scores = fixedScores,
-            gameRule = if (parsed.gameRule.isNullOrBlank()) "DRAW" else parsed.gameRule
+            targetScore = safeTarget,
+            roundNumber = safeRound,
+            roundWinner = safeRoundWinner,
+            matchWinner = safeMatchWinner,
+            lastActionAr = root.optString("lastActionAr", "مباراة دومنة جارية").ifBlank { "مباراة دومنة جارية" },
+            turnSeq = safeTurnSeq,
+            turnHash = root.optString("turnHash", ""),
+            lastPlacedIndex = safeLastPlacedIdx,
+            lastPlacedEnd = root.optString("lastPlacedEnd", ""),
+            lastPlacedTile = decodeTile(root.get("lastPlacedTile"))
         )
     }.getOrNull()
+
+    /**
+     * Prevents stale/out-of-order Firestore snapshots from reverting tiles or turns during reconnects,
+     * while cleanly accepting next-round deals and rematch resets!
+     */
+    fun shouldAcceptIncomingState(local: DominoState, incoming: DominoState, isInitialSync: Boolean = false): Boolean {
+        if (isInitialSync) return true
+        // Explicit rematch reset after previous match ended
+        if (local.matchWinner != null && incoming.matchWinner == null && incoming.roundNumber == 1) return true
+        // Advancing to a higher round
+        if (incoming.roundNumber > local.roundNumber) return true
+        // Reject regression to an older round
+        if (incoming.roundNumber < local.roundNumber) return false
+        // Same round: accept strictly newer or equal-seq-with-winner progression
+        if (incoming.turnSeq > local.turnSeq) return true
+        if (incoming.turnSeq == local.turnSeq && local.turnHash != incoming.turnHash && local.board.isEmpty() && incoming.board.isNotEmpty()) return true
+        return false
+    }
 }
 
 // =================================================================================================

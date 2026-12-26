@@ -261,14 +261,25 @@ class MainActivity : ComponentActivity() {
                 }
             }
 
-            // Handle reactive navigation triggers from ViewModel
+            // Handle reactive navigation triggers from ViewModel safely (never crashes on rapid triggers)
             LaunchedEffect(state.navigationTrigger) {
                 val target = state.navigationTrigger ?: return@LaunchedEffect
-                navController.navigate(target) {
-                    if (target == "home" || target == "login") {
-                        popUpTo(0) { inclusive = true }
+                runCatching {
+                    navController.navigate(target) {
+                        if (target == "home" || target == "login") {
+                            popUpTo(0) { inclusive = true }
+                        }
+                        launchSingleTop = true
                     }
-                    launchSingleTop = true
+                }.onFailure { err ->
+                    com.tahaddi.aloqool.service.GlobalGameHealthEngine.recordEvent(
+                        severity = "ERROR",
+                        category = "SCREEN_ERROR",
+                        screen = target,
+                        reason = "خطأ أثناء الانتقال إلى الشاشة ($target)",
+                        throwable = err,
+                        recoveryAction = "استهلاك أمر الانتقال بأمان دون إغلاق التطبيق"
+                    )
                 }
                 vm.consumeNavigationTrigger()
             }
@@ -297,6 +308,7 @@ class MainActivity : ComponentActivity() {
 
             LaunchedEffect(route) {
                 val t0 = System.currentTimeMillis()
+                com.tahaddi.aloqool.service.GlobalGameHealthEngine.updateScreenContext(route)
                 PerformanceMonitor.recordScreenTransition(route, System.currentTimeMillis() - t0)
             }
 

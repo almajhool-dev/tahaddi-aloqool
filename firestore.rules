@@ -366,6 +366,17 @@ service cloud.firestore {
       }
     }
 
+    // GLOBAL GAME HEALTH ENGINE — Crash, Freeze & Recovery Telemetry (Players create own events, Owner Admin reads/manages)
+    match /system_health_events/{eventId} {
+      allow create: if isSignedIn()
+        && isNotBanned()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.category is string
+        && request.resource.data.reason is string
+        && request.resource.data.reason.size() <= 500;
+      allow read, update, delete: if isAdmin();
+    }
+
     // Admin Audit Logs
     match /audit_logs/{logId} {
       allow read, write: if isAdmin();

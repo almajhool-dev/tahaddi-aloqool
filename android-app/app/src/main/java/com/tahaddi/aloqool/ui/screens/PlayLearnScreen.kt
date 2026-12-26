@@ -143,7 +143,8 @@ fun PlayLearnScreen(
             }
         }
 
-        if (activeGame == null) {
+        val currentGame = activeGame
+        if (currentGame == null) {
             // 1. Setup Student Stage, Grade, Subject, Curriculum & Language
             item {
                 GameCard3D(accent = RoyalEmerald, modifier = Modifier.fillMaxWidth()) {
@@ -406,7 +407,7 @@ fun PlayLearnScreen(
                 }
             }
         } else {
-            val game = activeGame!!
+            val game = currentGame
             val mastery = PlayLearnEngine.evaluateMastery(
                 totalItems = game.quizItems.size.coerceAtLeast(1),
                 progressMap = cardProgress,
@@ -602,12 +603,13 @@ fun PlayLearnScreen(
                                 ) {
                                     Text(itemQ.explanation, fontSize = 12.sp, color = RoyalEmerald, fontWeight = FontWeight.Bold, modifier = Modifier.padding(10.dp))
                                 }
-                                if (activeMode == StudyGameMode.FINAL_EXAM && finalExamScorePct != null) {
+                                val scorePctVal = finalExamScorePct
+                                if (activeMode == StudyGameMode.FINAL_EXAM && scorePctVal != null) {
                                     Spacer(Modifier.height(6.dp))
                                     Text(
-                                        "نتيجة الاختبار النهائي: $finalExamScorePct% ${if (finalExamScorePct!! >= 90) "— ممتاز! اجتزت معيار الإتقان الكامل" else "— راجع الفقرات ثم أعد الاختبار للوصول إلى 90%+"}",
+                                        "نتيجة الاختبار النهائي: $scorePctVal% ${if (scorePctVal >= 90) "— ممتاز! اجتزت معيار الإتقان الكامل" else "— راجع الفقرات ثم أعد الاختبار للوصول إلى 90%+"}",
                                         fontWeight = FontWeight.ExtraBold,
-                                        color = if (finalExamScorePct!! >= 90) RoyalEmerald else RoyalGold,
+                                        color = if (scorePctVal >= 90) RoyalEmerald else RoyalGold,
                                         fontSize = 12.sp
                                     )
                                 }

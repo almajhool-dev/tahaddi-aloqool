@@ -137,7 +137,13 @@ data class UiState(
     val sfxLibraryRevision: Int = 0,
     val preferredServerRegion: String = "AUTO",
     val activeDirectCall: DirectCallDto? = null,
-    val incomingDirectCall: DirectCallDto? = null
+    val incomingDirectCall: DirectCallDto? = null,
+
+    // v12.0.0 Zero-Crash / Zero-Freeze Stability & Health Engine State
+    val miniGameBusy: Boolean = false,
+    val miniGameRecoveryStatus: String = "IDLE", // IDLE | RECOVERING | ACTIVE | ENDED | ERROR
+    val miniGameRecoveryMessage: String? = null,
+    val adminHealthEvents: List<com.tahaddi.aloqool.service.HealthEventRecord> = emptyList()
 ) {
     /**
      * Strictly requires BOTH the authorized owner identity AND server-verified Firestore admin check.
@@ -344,9 +350,18 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
 
     init {
         com.tahaddi.aloqool.service.PerformanceMonitor.initNetworkObserver(application)
+        com.tahaddi.aloqool.service.GlobalGameHealthEngine.attachCloudSink { event ->
+            viewModelScope.launch(Dispatchers.IO) {
+                runCatching {
+                    firebase.uploadSystemHealthEvent(event)
+                    com.tahaddi.aloqool.service.GlobalGameHealthEngine.markEventSynced(event.id)
+                }
+            }
+        }
         viewModelScope.launch {
             var wasOnline = true
             com.tahaddi.aloqool.service.PerformanceMonitor.snapshot.collect { snap ->
+                _state.update { it.copy(socketConnected = snap.isNetworkOnline) }
                 if (!wasOnline && snap.isNetworkOnline) {
                     if (voice.inVoice.value) {
                         val myUid = firebase.currentUid().orEmpty()
@@ -362,6 +377,8 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                         val peerUid = if (call.callerId == myUid) call.calleeId else call.callerId
                         if (peerUid.isNotBlank()) directCallVoice.reconnectAfterNetworkRestore(listOf(peerUid))
                     }
+                    // Automatically resync any active online mini-game room after network restore!
+                    resyncActiveMiniGameAfterReconnect()
                 }
                 wasOnline = snap.isNetworkOnline
             }
@@ -404,6 +421,8 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         val uid = firebase.currentUid()
         val cached = session.getCachedUser()
         if (uid != null && cached != null && cached.id == uid) {
+            gameSessions.bindUser(cached.id)
+            com.tahaddi.aloqool.service.GlobalGameHealthEngine.updateUserContext(cached.id, cached.displayName)
             // 0ms Instant Startup from local cache, then silent live sync in background!
             _state.update {
                 it.copy(
@@ -421,6 +440,8 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             viewModelScope.launch {
                 runCatching { firebase.recordPrivateSessionTelemetry() }
                 runCatching { firebase.fetchMe() }.onSuccess { fresh ->
+                    gameSessions.bindUser(fresh.id)
+                    com.tahaddi.aloqool.service.GlobalGameHealthEngine.updateUserContext(fresh.id, fresh.displayName)
                     _state.update { it.copy(user = fresh) }
                 }
                 refreshHomeData()
@@ -431,6 +452,8 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             if (uid != null) {
                 runCatching { firebase.fetchMe() }
                     .onSuccess { user ->
+                        gameSessions.bindUser(user.id)
+                        com.tahaddi.aloqool.service.GlobalGameHealthEngine.updateUserContext(user.id, user.displayName)
                         _state.update {
                             it.copy(
                                 initialized = true,
@@ -447,8 +470,15 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                         launchSafe { firebase.recordPrivateSessionTelemetry() }
                         refreshHomeData()
                     }
-                    .onFailure {
-                        com.tahaddi.aloqool.service.PerformanceMonitor.recordError()
+                    .onFailure { err ->
+                        com.tahaddi.aloqool.service.GlobalGameHealthEngine.recordEvent(
+                            severity = "ERROR",
+                            category = "SCREEN_ERROR",
+                            screen = "splash",
+                            reason = "فشل تحميل ملف اللاعب عند التشغيل",
+                            throwable = err,
+                            recoveryAction = "الانتقال الآمن لشاشة تسجيل الدخول"
+                        )
                         _state.update { it.copy(initialized = true, user = null) }
                     }
             } else {
@@ -465,6 +495,18 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     private fun attachUserListeners() {
+        _state.value.user?.let { u ->
+            gameSessions.bindUser(u.id)
+            com.tahaddi.aloqool.service.GlobalGameHealthEngine.updateUserContext(u.id, u.displayName)
+            com.tahaddi.aloqool.service.GlobalGameHealthEngine.attachCloudSink { event ->
+                viewModelScope.launch(Dispatchers.IO) {
+                    runCatching {
+                        firebase.uploadSystemHealthEvent(event)
+                        com.tahaddi.aloqool.service.GlobalGameHealthEngine.markEventSynced(event.id)
+                    }
+                }
+            }
+        }
         notifListener?.remove()
         notifListener = firebase.observeNotifications { list ->
             val prevIds = _state.value.notifications.map { it.id }.toSet()
@@ -924,9 +966,11 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             runCatching {
                 when (draft.mode) {
                     "CHALLENGE" -> {
+                        val targetId = draft.targetFriendId?.takeIf { it.isNotBlank() }
+                            ?: throw IllegalStateException("الرجاء اختيار صديق أولاً لإرسال التحدي")
                         val ch = firebase.sendChallenge(
                             me = me,
-                            receiverId = draft.targetFriendId!!,
+                            receiverId = targetId,
                             receiverName = draft.targetFriendName ?: "صديق",
                             categoryId = draft.categoryId,
                             difficulty = draft.difficulty,
@@ -956,8 +1000,10 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                         refreshChallenges()
                     }
                     "EDIT_ROOM" -> {
+                        val editId = draft.editingRoomId?.takeIf { it.isNotBlank() }
+                            ?: throw IllegalStateException("معرّف الغرفة غير صالح")
                         val updated = firebase.updateRoomSettings(
-                            roomId = draft.editingRoomId!!,
+                            roomId = editId,
                             categoryId = draft.categoryId,
                             difficulty = draft.difficulty,
                             roundsPerPlayer = draft.roundsPerPlayer,
@@ -1562,12 +1608,14 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             val reportsDef = async { firebase.adminListReports() }
             val matchesDef = async { firebase.adminCountMatches() }
             val templatesDef = async { firebase.listCustomTemplates(includeHidden = true) }
+            val healthDef = async { firebase.adminListSystemHealthEvents(120L) }
             val users = usersDef.await()
             val rooms = roomsDef.await()
             val qs = qsDef.await()
             val reports = reportsDef.await()
             val matchCount = matchesDef.await()
             val templates = templatesDef.await()
+            val healthEvents = healthDef.await()
             _state.update {
                 it.copy(
                     adminUsers = users,
@@ -1575,9 +1623,29 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                     adminQuestions = qs,
                     adminReports = reports,
                     adminTotalMatches = matchCount,
-                    customTemplates = templates
+                    customTemplates = templates,
+                    adminHealthEvents = healthEvents
                 )
             }
+        }
+    }
+
+    fun refreshAdminHealthEvents() = launchSafe {
+        if (!_state.value.isAdmin) return@launchSafe
+        com.tahaddi.aloqool.service.PerformanceMonitor.refreshSnapshotNow()
+        val cloud = firebase.adminListSystemHealthEvents(120L)
+        _state.update { it.copy(adminHealthEvents = cloud) }
+    }
+
+    fun clearAdminHealthEvents() = launchSafe {
+        if (!_state.value.isAdmin) return@launchSafe
+        firebase.adminClearSystemHealthEvents()
+        com.tahaddi.aloqool.service.GlobalGameHealthEngine.clearLocalEvents()
+        _state.update {
+            it.copy(
+                adminHealthEvents = emptyList(),
+                info = "تم تنظيف سجلات الأعطال التي تمت معالجتها بنجاح"
+            )
         }
     }
 
@@ -2557,6 +2625,8 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         voice.leaveVoiceChannel()
         endPrivateVoiceCall()
         globalAudio.stopAndClear()
+        timerJob?.cancel()
+        directCallTimeoutJob?.cancel()
         lastSeenHeartbeatJob?.cancel()
         directMsgListener?.remove()
         directMetaListener?.remove()
@@ -2569,8 +2639,16 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         matchListener?.remove()
         notifListener?.remove()
         challengeListener?.remove()
+        pendingChallengeListener?.remove()
         listenSessionListener?.remove()
         incomingListenListener?.remove()
+        incomingGameInviteListener?.remove()
+        gameRoomListener?.remove()
+        gameRoomListener = null
+        gameChatListener?.remove()
+        gameChatListener = null
+        gameSessions.bindUser("")
+        com.tahaddi.aloqool.service.GlobalGameHealthEngine.updateUserContext("", "")
         firebase.auth.signOut()
         session.clearSession()
         _state.update {
@@ -2579,6 +2657,11 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                 isServerVerifiedAdmin = false,
                 adminBypassedUpdateOnce = false,
                 activeRoom = null,
+                activeGameRoom = null,
+                miniGameMessages = emptyList(),
+                miniGameBusy = false,
+                miniGameRecoveryStatus = "IDLE",
+                miniGameRecoveryMessage = null,
                 activeDirectPeer = null,
                 directMessages = emptyList(),
                 peerIsTyping = false,
@@ -2598,8 +2681,14 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     private fun launchSafe(block: suspend () -> Unit) {
         viewModelScope.launch {
             runCatching { block() }.onFailure { err ->
-                com.tahaddi.aloqool.service.PerformanceMonitor.recordError()
-                _state.update { it.copy(error = err.message) }
+                com.tahaddi.aloqool.service.GlobalGameHealthEngine.recordEvent(
+                    severity = "ERROR",
+                    category = "SCREEN_ERROR",
+                    reason = err.message?.takeIf { it.isNotBlank() } ?: "خطأ أثناء تنفيذ العملية",
+                    throwable = err,
+                    recoveryAction = "عرض رسالة خطأ واضحة للمستخدم دون إغلاق الشاشة"
+                )
+                _state.update { it.copy(error = err.message ?: "حدث خطأ مؤقت، حاول مجدداً") }
             }
         }
     }
@@ -2607,52 +2696,223 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     private var gameRoomListener: ListenerRegistration? = null
     private var gameChatListener: ListenerRegistration? = null
 
+    fun clearMiniGameRecoveryStatus() {
+        _state.update { it.copy(miniGameRecoveryStatus = "IDLE", miniGameRecoveryMessage = null) }
+    }
+
     fun createOnlineMiniGameRoom(gameType: String, visibility: String, maxPlayers: Int, initialStateJson: String) {
         val me = _state.value.user ?: return
-        launchSafe {
-            val room = firebase.createMiniGameRoom(gameType, visibility, maxPlayers, initialStateJson, me)
-            gameSessions.saveEngineState(gameType, "ONLINE", initialStateJson, room.id)
-            attachMiniGameRoomListeners(room)
-            _state.update { it.copy(info = "تم إنشاء غرفة ${gameType} — الكود: ${room.code}") }
+        if (_state.value.miniGameBusy) return
+        viewModelScope.launch {
+            _state.update { it.copy(miniGameBusy = true, error = null) }
+            runCatching {
+                val t0 = System.currentTimeMillis()
+                val room = firebase.createMiniGameRoom(gameType, visibility, maxPlayers, initialStateJson, me)
+                com.tahaddi.aloqool.service.PerformanceMonitor.recordActionLatency(System.currentTimeMillis() - t0)
+                gameSessions.saveEngineState(gameType, "ONLINE", initialStateJson, room.id)
+                attachMiniGameRoomListeners(room)
+                _state.update {
+                    it.copy(
+                        miniGameBusy = false,
+                        miniGameRecoveryStatus = "ACTIVE",
+                        miniGameRecoveryMessage = null,
+                        info = "تم إنشاء غرفة ${gameType} — الكود: ${room.code}"
+                    )
+                }
+            }.onFailure { err ->
+                com.tahaddi.aloqool.service.GlobalGameHealthEngine.recordEngineError(
+                    gameType = gameType,
+                    matchId = "",
+                    reason = "تعذّر إنشاء غرفة أونلاين: ${err.message}",
+                    throwable = err,
+                    recoveryAction = "إبقاء المستخدم في القائمة مع إمكانية إعادة المحاولة"
+                )
+                _state.update { it.copy(miniGameBusy = false, error = err.message ?: "تعذّر إنشاء الغرفة") }
+            }
         }
     }
 
     fun joinOnlineMiniGameRoomByCode(code: String, expectedGameType: String) {
         val me = _state.value.user ?: return
-        launchSafe {
-            val room = firebase.joinMiniGameRoomByCode(code, expectedGameType, me)
-            gameSessions.saveEngineState(expectedGameType, "ONLINE", room.stateJson, room.id)
-            attachMiniGameRoomListeners(room)
+        if (_state.value.miniGameBusy) return
+        viewModelScope.launch {
+            _state.update { it.copy(miniGameBusy = true, error = null) }
+            runCatching {
+                val t0 = System.currentTimeMillis()
+                val room = firebase.joinMiniGameRoomByCode(code, expectedGameType, me)
+                com.tahaddi.aloqool.service.PerformanceMonitor.recordActionLatency(System.currentTimeMillis() - t0)
+                gameSessions.saveEngineState(expectedGameType, "ONLINE", room.stateJson, room.id)
+                attachMiniGameRoomListeners(room)
+                _state.update { it.copy(miniGameBusy = false, miniGameRecoveryStatus = "ACTIVE", miniGameRecoveryMessage = null) }
+            }.onFailure { err ->
+                com.tahaddi.aloqool.service.GlobalGameHealthEngine.recordResumeFailure(
+                    gameType = expectedGameType,
+                    matchId = code,
+                    reason = "فشل الانضمام للغرفة بالكود ($code): ${err.message}",
+                    technicalDetails = com.tahaddi.aloqool.service.HealthAnalyticsAggregator.compactStackSummary(err),
+                    recoveryAction = "إبلاغ المستخدم بسبب الرفض دون إغلاق اللعبة"
+                )
+                _state.update { it.copy(miniGameBusy = false, error = err.message ?: "تعذّر الانضمام للغرفة") }
+            }
         }
     }
 
     fun findRandomOnlineMiniGameRoom(gameType: String, maxPlayers: Int, initialStateJson: String) {
         val me = _state.value.user ?: return
-        launchSafe {
-            val room = firebase.findOrCreateRandomMiniGameRoom(gameType, maxPlayers, initialStateJson, me)
-            gameSessions.saveEngineState(gameType, "ONLINE", room.stateJson, room.id)
-            attachMiniGameRoomListeners(room)
-            _state.update {
-                it.copy(
-                    info = if (room.playerIds.size >= 2) "تم العثور على منافس — ابدأ اللعب الآن!"
-                    else "بانتظار منافس عشوائي (كود الغرفة: ${room.code})..."
+        if (_state.value.miniGameBusy) return
+        viewModelScope.launch {
+            _state.update { it.copy(miniGameBusy = true, error = null) }
+            runCatching {
+                val t0 = System.currentTimeMillis()
+                val room = firebase.findOrCreateRandomMiniGameRoom(gameType, maxPlayers, initialStateJson, me)
+                com.tahaddi.aloqool.service.PerformanceMonitor.recordActionLatency(System.currentTimeMillis() - t0)
+                gameSessions.saveEngineState(gameType, "ONLINE", room.stateJson, room.id)
+                attachMiniGameRoomListeners(room)
+                _state.update {
+                    it.copy(
+                        miniGameBusy = false,
+                        miniGameRecoveryStatus = "ACTIVE",
+                        miniGameRecoveryMessage = null,
+                        info = if (room.playerIds.size >= 2) "تم العثور على منافس — ابدأ اللعب الآن!"
+                        else "بانتظار منافس عشوائي (كود الغرفة: ${room.code})..."
+                    )
+                }
+            }.onFailure { err ->
+                com.tahaddi.aloqool.service.GlobalGameHealthEngine.recordEngineError(
+                    gameType = gameType,
+                    matchId = "",
+                    reason = "تعذّر البحث عن منافس عشوائي: ${err.message}",
+                    throwable = err,
+                    recoveryAction = "إلغاء القفل وإتاحة إعادة المحاولة"
                 )
+                _state.update { it.copy(miniGameBusy = false, error = err.message ?: "تعذّر العثور على منافس") }
             }
         }
     }
 
-    fun recoverOnlineMiniGameRoom(gameType: String) {
+    /**
+     * Server-First Bulletproof Online Match Recovery:
+     * 1. Checks in-memory `activeGameRoom`.
+     * 2. Fetches saved `roomId` from Firestore.
+     * 3. Falls back to server-side `findMyActiveMiniGameRoom(gameType, uid)` (survives cache wipe / phone switch!).
+     * 4. Never silently freezes on null — transitions cleanly to `ACTIVE`, `ENDED`, or retryable `ERROR`!
+     */
+    fun recoverOnlineMiniGameRoom(gameType: String, forceServerLookup: Boolean = false) {
+        val gt = gameType.trim().uppercase()
         val existing = _state.value.activeGameRoom
-        if (existing != null && existing.gameType.equals(gameType, ignoreCase = true)) return
-        val savedRoomId = gameSessions.loadEngineRoomId(gameType) ?: return
-        if (gameSessions.loadEngineMode(gameType) != "ONLINE") return
+        if (!forceServerLookup && existing != null && existing.gameType.equals(gt, ignoreCase = true) && existing.status != "FINISHED") {
+            _state.update { it.copy(miniGameRecoveryStatus = "ACTIVE", miniGameRecoveryMessage = null) }
+            return
+        }
+        val uid = _state.value.user?.id ?: firebase.currentUid().orEmpty()
+        val savedRoomId = gameSessions.loadEngineRoomId(gt)
+        val savedMode = gameSessions.loadEngineMode(gt)
+        if (!forceServerLookup && savedMode != "ONLINE" && savedRoomId.isNullOrBlank()) return
+
         viewModelScope.launch {
-            val room = firebase.getMiniGameRoomById(savedRoomId)
-            if (room != null && room.status != "FINISHED") {
-                attachMiniGameRoomListeners(room)
-            } else {
-                gameSessions.clearEngineState(gameType)
+            _state.update { it.copy(miniGameRecoveryStatus = "RECOVERING", miniGameRecoveryMessage = "جاري استعادة المباراة من السيرفر...") }
+            val result = runCatching {
+                var room: GameRoomDto? = if (!savedRoomId.isNullOrBlank()) firebase.getMiniGameRoomById(savedRoomId) else null
+                if ((room == null || room.status == "FINISHED") && uid.isNotBlank()) {
+                    val discovered = firebase.findMyActiveMiniGameRoom(gt, uid)
+                    if (discovered != null) room = discovered
+                }
+                room
             }
+            result.onSuccess { room ->
+                if (room != null && room.status != "FINISHED") {
+                    // Reject legacy obfuscated server rooms gracefully instead of crashing!
+                    val isLegacyRoom = when (gt) {
+                        "DOMINO" -> com.tahaddi.aloqool.data.local.DominoEngine.isLegacyObfuscatedJson(room.stateJson)
+                        "LUDO" -> com.tahaddi.aloqool.data.local.LudoEngine.isLegacyObfuscatedJson(room.stateJson)
+                        "BILLIARDS" -> com.tahaddi.aloqool.data.local.BilliardsPhysicsEngine.isLegacyObfuscatedJson(room.stateJson)
+                        else -> false
+                    }
+                    if (isLegacyRoom) {
+                        gameSessions.clearEngineState(gt)
+                        com.tahaddi.aloqool.service.GlobalGameHealthEngine.recordResumeFailure(
+                            gameType = gt,
+                            matchId = room.id,
+                            reason = "غرفة قديمة من إصدار v11 بتنسيق JSON غير متوافق (Legacy R8 Schema)",
+                            technicalDetails = "Server room ${room.id} contains obfuscated single-letter keys",
+                            recoveryAction = "إنهاء جلسة الاستعادة القديمة بأمان ومنع الانهيار"
+                        )
+                        _state.update {
+                            it.copy(
+                                activeGameRoom = null,
+                                miniGameRecoveryStatus = "ENDED",
+                                miniGameRecoveryMessage = "هذه الغرفة من إصدار قديم قبل التحديث الجذري — يمكنك بدء مباراة جديدة مستقرة الآن."
+                            )
+                        }
+                    } else {
+                        gameSessions.saveEngineState(gt, "ONLINE", room.stateJson, room.id)
+                        attachMiniGameRoomListeners(room)
+                        com.tahaddi.aloqool.service.GlobalGameHealthEngine.recordRecovery(
+                            gameType = gt,
+                            matchId = room.id,
+                            reason = "تمت استعادة المباراة الأونلاين من السيرفر بنجاح",
+                            recoveryAction = "استكمال اللعب من آخر حالة مؤكدة (v${room.stateVersion})"
+                        )
+                        _state.update { it.copy(miniGameRecoveryStatus = "ACTIVE", miniGameRecoveryMessage = null) }
+                    }
+                } else {
+                    gameSessions.clearEngineState(gt)
+                    com.tahaddi.aloqool.service.GlobalGameHealthEngine.recordResumeFailure(
+                        gameType = gt,
+                        matchId = savedRoomId.orEmpty(),
+                        reason = if (room?.status == "FINISHED") "المباراة المحفوظة انتهت بالفعل على السيرفر" else "انتهت صلاحية الغرفة أو تم إغلاقها",
+                        recoveryAction = "تنظيف الجلسة المحلية وإبلاغ اللاعب دون تجميد اللوحة"
+                    )
+                    _state.update {
+                        it.copy(
+                            activeGameRoom = null,
+                            miniGameRecoveryStatus = "ENDED",
+                            miniGameRecoveryMessage = if (room?.status == "FINISHED") "هذه المباراة انتهت بالفعل — لا يمكن الدخول لمباراة منتهية."
+                            else "انتهت الغرفة السابقة أو أُغلقت على السيرفر."
+                        )
+                    }
+                }
+            }.onFailure { err ->
+                // NEVER wipe saved session on transient network failure! Allow seamless retry!
+                com.tahaddi.aloqool.service.GlobalGameHealthEngine.recordResumeFailure(
+                    gameType = gt,
+                    matchId = savedRoomId.orEmpty(),
+                    reason = "تعذّر الاتصال بالسيرفر أثناء استعادة المباراة: ${err.message}",
+                    technicalDetails = com.tahaddi.aloqool.service.HealthAnalyticsAggregator.compactStackSummary(err),
+                    recoveryAction = "الاحتفاظ ببيانات المباراة محلياً وإتاحة إعادة المحاولة الفورية"
+                )
+                _state.update {
+                    it.copy(
+                        miniGameRecoveryStatus = "ERROR",
+                        miniGameRecoveryMessage = "تعذّر الاتصال بالسيرفر حالياً — تم حفظ حالتك ولن تُفقد. اضغط إعادة المحاولة عند عودة الإنترنت."
+                    )
+                }
+            }
+        }
+    }
+
+    private fun resyncActiveMiniGameAfterReconnect() {
+        val room = _state.value.activeGameRoom
+        if (room != null && room.status != "FINISHED") {
+            viewModelScope.launch {
+                runCatching { firebase.getMiniGameRoomById(room.id) }.onSuccess { fresh ->
+                    if (fresh != null) {
+                        gameSessions.saveEngineState(fresh.gameType, "ONLINE", fresh.stateJson, fresh.id)
+                        _state.update { it.copy(activeGameRoom = fresh, miniGameRecoveryStatus = "ACTIVE", miniGameRecoveryMessage = null) }
+                        com.tahaddi.aloqool.service.GlobalGameHealthEngine.recordRecovery(
+                            gameType = fresh.gameType,
+                            matchId = fresh.id,
+                            reason = "إعادة مزامنة المباراة تلقائياً بعد عودة الإنترنت",
+                            recoveryAction = "تطبيق آخر حالة مؤكدة من السيرفر (v${fresh.stateVersion})"
+                        )
+                    }
+                }
+            }
+        } else if (_state.value.miniGameRecoveryStatus == "ERROR") {
+            val pendingType = listOf("DOMINO", "LUDO", "BILLIARDS").firstOrNull {
+                gameSessions.loadEngineMode(it) == "ONLINE" && !gameSessions.loadEngineRoomId(it).isNullOrBlank()
+            }
+            if (pendingType != null) recoverOnlineMiniGameRoom(pendingType, forceServerLookup = true)
         }
     }
 
@@ -2692,12 +2952,34 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     private fun attachMiniGameRoomListeners(room: GameRoomDto) {
         gameRoomListener?.remove()
         gameChatListener?.remove()
-        _state.update { it.copy(activeGameRoom = room, miniGameMessages = emptyList()) }
+        com.tahaddi.aloqool.service.GlobalGameHealthEngine.updateScreenContext(room.gameType.lowercase(), room.gameType, room.id)
+        _state.update {
+            it.copy(
+                activeGameRoom = room,
+                miniGameMessages = emptyList(),
+                miniGameRecoveryStatus = "ACTIVE",
+                miniGameRecoveryMessage = null
+            )
+        }
         gameRoomListener = firebase.observeMiniGameRoom(room.id) { fresh ->
             if (fresh != null) {
-                gameSessions.saveEngineState(fresh.gameType, "ONLINE", fresh.stateJson, fresh.id)
+                if (fresh.status == "FINISHED") {
+                    gameSessions.clearEngineState(fresh.gameType)
+                } else {
+                    gameSessions.saveEngineState(fresh.gameType, "ONLINE", fresh.stateJson, fresh.id)
+                }
+                _state.update { it.copy(activeGameRoom = fresh) }
+            } else {
+                // Room document was deleted by host
+                gameSessions.clearEngineState(room.gameType)
+                _state.update {
+                    it.copy(
+                        activeGameRoom = null,
+                        miniGameRecoveryStatus = "ENDED",
+                        miniGameRecoveryMessage = "تم إغلاق الغرفة من قِبل المضيف."
+                    )
+                }
             }
-            _state.update { it.copy(activeGameRoom = fresh) }
         }
         gameChatListener = firebase.observeMiniGameChat(room.id) { msgs ->
             _state.update { it.copy(miniGameMessages = msgs) }
@@ -2705,13 +2987,55 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         pingMiniGameRoomHeartbeat(room.id)
     }
 
-    fun pushOnlineMiniGameState(roomId: String, stateJson: String, status: String? = null, winnerId: String? = null) {
+    fun pushOnlineMiniGameState(
+        roomId: String,
+        stateJson: String,
+        status: String? = null,
+        winnerId: String? = null,
+        allowRematchReset: Boolean = false
+    ) {
         val curType = _state.value.activeGameRoom?.gameType
         if (curType != null) {
-            gameSessions.saveEngineState(curType, "ONLINE", stateJson, roomId)
+            if (status == "FINISHED") gameSessions.clearEngineState(curType)
+            else gameSessions.saveEngineState(curType, "ONLINE", stateJson, roomId)
         }
         viewModelScope.launch {
-            runCatching { firebase.updateMiniGameRoomState(roomId, stateJson, status, winnerId) }
+            val t0 = System.currentTimeMillis()
+            val writeRes = runCatching {
+                firebase.updateMiniGameRoomState(roomId, stateJson, status, winnerId, allowRematchReset)
+            }
+            writeRes.onSuccess { res ->
+                com.tahaddi.aloqool.service.PerformanceMonitor.recordActionLatency(System.currentTimeMillis() - t0)
+                if (!res.accepted) {
+                    com.tahaddi.aloqool.service.GlobalGameHealthEngine.recordSyncConflict(
+                        gameType = curType ?: "MINIGAME",
+                        matchId = roomId,
+                        reason = res.conflictReason ?: "تعارض في تزامن الحركة مع السيرفر",
+                        recoveryAction = "استرجاع آخر حالة مؤكدة من السيرفر تلقائياً لمنع تضارب النتائج"
+                    )
+                    res.authoritativeRoom?.let { authRoom ->
+                        _state.update { it.copy(activeGameRoom = authRoom) }
+                    }
+                }
+            }.onFailure { err ->
+                // Automatic single retry after brief backoff for transient mobile packet loss
+                delay(900L)
+                val retry = runCatching {
+                    firebase.updateMiniGameRoomState(roomId, stateJson, status, winnerId, allowRematchReset)
+                }
+                retry.onFailure { err2 ->
+                    com.tahaddi.aloqool.service.GlobalGameHealthEngine.recordSyncConflict(
+                        gameType = curType ?: "MINIGAME",
+                        matchId = roomId,
+                        reason = "فشل إرسال الحركة للسيرفر بعد إعادة المحاولة: ${err2.message}",
+                        recoveryAction = "تم حفظ الحالة محلياً وستُعاد المزامنة فور استقرار الاتصال"
+                    )
+                }.onSuccess { res ->
+                    if (!res.accepted && res.authoritativeRoom != null) {
+                        _state.update { it.copy(activeGameRoom = res.authoritativeRoom) }
+                    }
+                }
+            }
         }
     }
 
@@ -2735,7 +3059,14 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         gameRoomListener = null
         gameChatListener?.remove()
         gameChatListener = null
-        _state.update { it.copy(activeGameRoom = null, miniGameMessages = emptyList()) }
+        _state.update {
+            it.copy(
+                activeGameRoom = null,
+                miniGameMessages = emptyList(),
+                miniGameRecoveryStatus = "IDLE",
+                miniGameRecoveryMessage = null
+            )
+        }
     }
 
     fun recordMiniGameResult(gameType: String, won: Boolean, opponentLevel: Int = 1) {

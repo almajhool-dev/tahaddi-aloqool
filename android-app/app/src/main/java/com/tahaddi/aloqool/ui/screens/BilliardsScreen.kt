@@ -71,24 +71,28 @@ fun BilliardsScreen(
     val myUid = state.user?.id.orEmpty()
     val myName = state.user?.displayName ?: "أنت"
     val onlineRoom = state.activeGameRoom?.takeIf { it.gameType == "BILLIARDS" }
+    val perf by com.tahaddi.aloqool.service.PerformanceMonitor.snapshot.collectAsState()
 
     val initialSavedMode = remember { vm.gameSessions.loadEngineMode("BILLIARDS") }
+    val initialSavedRoomId = remember { vm.gameSessions.loadEngineRoomId("BILLIARDS") }
     val initialSavedState = remember {
-        vm.gameSessions.loadEngineStateJson("BILLIARDS")?.let { BilliardsPhysicsEngine.fromJson(it) }
+        onlineRoom?.stateJson?.let { BilliardsPhysicsEngine.fromJson(it) }
+            ?: vm.gameSessions.loadEngineStateJson("BILLIARDS")?.let { BilliardsPhysicsEngine.fromJson(it) }
     }
 
     var mode by remember {
         mutableStateOf(
             when {
                 onlineRoom != null -> "ONLINE"
-                initialSavedMode == "AI" && initialSavedState != null -> "AI"
-                initialSavedMode == "ONLINE" && initialSavedState != null -> "ONLINE"
+                initialSavedMode == "ONLINE" && !initialSavedRoomId.isNullOrBlank() -> "ONLINE"
+                initialSavedMode == "AI" && initialSavedState != null && initialSavedState.winner == null -> "AI"
                 else -> "MENU"
             }
         )
     }
     var selectedTheme by remember { mutableStateOf(BilliardsPhysicsEngine.tableThemes.first()) }
     var poolState by remember { mutableStateOf(initialSavedState ?: BilliardsPhysicsEngine.newRack()) }
+    var syncedRoomId by remember { mutableStateOf<String?>(null) }
     var aimAngle by remember { mutableFloatStateOf((-PI / 2.0).toFloat()) }
     var pullPower by remember { mutableFloatStateOf(0f) } // 0..1 active pullback while dragging power gauge
     var isPullingCue by remember { mutableStateOf(false) }
@@ -103,6 +107,14 @@ fun BilliardsScreen(
     var showExitConfirm by remember { mutableStateOf(false) }
     var recordedMatchEnd by remember { mutableStateOf(false) }
     val localChatMessages = remember { mutableStateListOf<RoomChatMessage>() }
+
+    LaunchedEffect(mode, onlineRoom?.id) {
+        com.tahaddi.aloqool.service.GlobalGameHealthEngine.updateScreenContext(
+            screen = "billiards",
+            gameType = "BILLIARDS",
+            matchId = onlineRoom?.id ?: if (mode == "AI") "local_ai" else ""
+        )
+    }
 
     val myOnlineSeat = remember(onlineRoom, myUid) {
         if (onlineRoom == null) 0 else onlineRoom.playerIds.indexOf(myUid).coerceAtLeast(0)
@@ -129,23 +141,25 @@ fun BilliardsScreen(
         placingBallInHand = poolState.ballInHand && poolState.currentPlayer == mySeat && !poolState.isMoving
     }
 
-    // Sync online Firestore room state + Live 60FPS Opponent Shot Replay!
-    LaunchedEffect(onlineRoom?.id, onlineRoom?.stateJson, onlineRoom?.status) {
+    // Sync online Firestore room state + Live 60FPS Opponent Shot Replay with monotonic guard!
+    LaunchedEffect(onlineRoom?.id, onlineRoom?.stateVersion, onlineRoom?.stateJson, onlineRoom?.status) {
         if (onlineRoom != null) {
             mode = "ONLINE"
+            val isFirstSync = syncedRoomId != onlineRoom.id
             val parsed = BilliardsPhysicsEngine.fromJson(onlineRoom.stateJson)
-            if (parsed != null) {
+            if (parsed != null && BilliardsPhysicsEngine.shouldAcceptIncomingState(poolState, parsed, isInitialSync = isFirstSync)) {
                 val incomingShot = parsed.lastShot
-                if (parsed.isMoving && incomingShot != null && incomingShot.shotSeq > lastReplayedShotSeq && incomingShot.shooterSeat != myOnlineSeat) {
+                if (!isFirstSync && parsed.isMoving && incomingShot != null && incomingShot.shotSeq > lastReplayedShotSeq && incomingShot.shooterSeat != myOnlineSeat) {
                     // Replay opponent's EXACT deterministic 60FPS shot live on our table!
                     lastReplayedShotSeq = incomingShot.shotSeq
                     aimAngle = incomingShot.angleRad
                     vm.gameAudio.playPoolCueStrike(incomingShot.power)
                     poolState = parsed
-                } else if (!parsed.isMoving && !poolState.isMoving) {
+                } else if (!parsed.isMoving && (!poolState.isMoving || isFirstSync)) {
                     lastReplayedShotSeq = maxOf(lastReplayedShotSeq, parsed.shotSeq)
                     poolState = parsed
                 }
+                syncedRoomId = onlineRoom.id
             }
         }
     }
@@ -157,11 +171,16 @@ fun BilliardsScreen(
             val mySeat = if (mode == "ONLINE") myOnlineSeat else 0
             val won = w == mySeat
             vm.recordMiniGameResult("BILLIARDS", won = won)
+            if (mode == "AI") vm.gameSessions.clearEngineState("BILLIARDS")
             if (won) vm.sounds.playWin() else vm.sounds.playLose()
         }
     }
 
     fun fireShot(angle: Float, power: Float, sX: Float, sY: Float) {
+        if (mode == "ONLINE" && onlineRoom == null) {
+            vm.recoverOnlineMiniGameRoom("BILLIARDS", forceServerLookup = true)
+            return
+        }
         val clampedPower = power.coerceIn(0.14f, 1.0f)
         placingBallInHand = false
         val shotState = BilliardsPhysicsEngine.shootCueBall(poolState, angle, clampedPower, sX, sY)
@@ -182,12 +201,14 @@ fun BilliardsScreen(
         spinY = 0f
     }
 
-    // Real 60Hz Sub-Stepped Physics Simulation Loop with Authentic Procedural Acoustics!
+    // Real 60Hz Sub-Stepped Physics Simulation Loop with Finite-Step Anti-Freeze Cap!
     LaunchedEffect(poolState.isMoving) {
         if (!poolState.isMoving) return@LaunchedEffect
         var lastBallClickMs = 0L
         var lastRailThudMs = 0L
-        while (poolState.isMoving) {
+        var frames = 0
+        while (poolState.isMoving && frames < 1500) {
+            frames++
             val res = BilliardsPhysicsEngine.stepFrame(poolState, 1f / 60f)
             val now = System.currentTimeMillis()
             val intensity = (res.maxImpactSpeed / BilliardsPhysicsEngine.MAX_SHOT_SPEED).coerceIn(0.15f, 1f)
@@ -215,12 +236,21 @@ fun BilliardsScreen(
                             winnerId = winUid
                         )
                     }
-                } else {
-                    vm.gameSessions.saveEngineState("BILLIARDS", "AI", settledJson)
+                } else if (mode == "AI") {
+                    if (res.state.winner != null) vm.gameSessions.clearEngineState("BILLIARDS")
+                    else vm.gameSessions.saveEngineState("BILLIARDS", "AI", settledJson)
                 }
                 break
             }
             delay(16L)
+        }
+        // Safety cap: if balls somehow kept oscillating past 25s, force clean settle
+        if (poolState.isMoving) {
+            val settled = poolState.copy(
+                balls = poolState.balls.map { it.copy(vx = 0f, vy = 0f) },
+                isMoving = false
+            )
+            poolState = settled
         }
     }
 
@@ -257,6 +287,8 @@ fun BilliardsScreen(
                     }
                 }
 
+                MiniGameConnectionBanner(isOnline = perf.isNetworkOnline, networkType = perf.networkType)
+
                 // Resume saved match banner
                 if (vm.gameSessions.hasActiveSavedMatch("BILLIARDS")) {
                     GameCard3D(accent = RoyalGold, modifier = Modifier.fillMaxWidth()) {
@@ -270,9 +302,16 @@ fun BilliardsScreen(
                             Button(
                                 onClick = {
                                     val m = vm.gameSessions.loadEngineMode("BILLIARDS")
-                                    vm.gameSessions.loadEngineStateJson("BILLIARDS")?.let { BilliardsPhysicsEngine.fromJson(it) }?.let { poolState = it }
-                                    if (m == "ONLINE") vm.recoverOnlineMiniGameRoom("BILLIARDS")
-                                    mode = if (m == "ONLINE") "ONLINE" else "AI"
+                                    val savedParsed = vm.gameSessions.loadEngineStateJson("BILLIARDS")?.let { BilliardsPhysicsEngine.fromJson(it) }
+                                    if (savedParsed != null) poolState = savedParsed
+                                    if (m == "ONLINE") {
+                                        mode = "ONLINE"
+                                        vm.recoverOnlineMiniGameRoom("BILLIARDS", forceServerLookup = true)
+                                    } else if (savedParsed != null && savedParsed.winner == null) {
+                                        mode = "AI"
+                                    } else {
+                                        vm.gameSessions.clearEngineState("BILLIARDS")
+                                    }
                                 },
                                 colors = ButtonDefaults.buttonColors(containerColor = RoyalGold, contentColor = Color.Black)
                             ) { Text("استئناف", fontWeight = FontWeight.ExtraBold) }
@@ -313,14 +352,16 @@ fun BilliardsScreen(
                     )
                     Spacer(Modifier.height(10.dp))
                     GameButton3D(
-                        text = "إنشاء غرفة بليارد خاصة بكود مع صديق",
+                        text = if (state.miniGameBusy) "جاري إنشاء الغرفة..." else "إنشاء غرفة بليارد خاصة بكود مع صديق",
                         icon = Icons.Default.GroupAdd,
+                        enabled = !state.miniGameBusy && perf.isNetworkOnline,
                         topColor = Color(0xFF34D399),
                         bottomColor = Color(0xFF059669),
                         lipColor = Color(0xFF065F46),
                         textColor = Color.White,
                         onClick = {
                             recordedMatchEnd = false
+                            syncedRoomId = null
                             val init = BilliardsPhysicsEngine.newRack()
                             poolState = init
                             vm.createOnlineMiniGameRoom("BILLIARDS", "PRIVATE", 2, BilliardsPhysicsEngine.toJson(init))
@@ -331,13 +372,16 @@ fun BilliardsScreen(
                     Spacer(Modifier.height(10.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                         OutlinedButton(
+                            enabled = !state.miniGameBusy && perf.isNetworkOnline,
                             onClick = { showJoinDialog = true },
                             shape = RoundedCornerShape(14.dp),
                             modifier = Modifier.weight(1f).height(48.dp)
                         ) { Text("انضمام بكود", fontWeight = FontWeight.Bold, fontSize = 12.sp) }
                         OutlinedButton(
+                            enabled = !state.miniGameBusy && perf.isNetworkOnline,
                             onClick = {
                                 recordedMatchEnd = false
+                                syncedRoomId = null
                                 val init = BilliardsPhysicsEngine.newRack()
                                 poolState = init
                                 vm.findRandomOnlineMiniGameRoom("BILLIARDS", 2, BilliardsPhysicsEngine.toJson(init))
@@ -347,6 +391,19 @@ fun BilliardsScreen(
                         ) { Text("منافس عشوائي", fontWeight = FontWeight.Bold, fontSize = 12.sp) }
                     }
                 }
+            }
+        } else if (mode == "ONLINE" && onlineRoom == null) {
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                MiniGameRecoveryOverlay(
+                    gameNameAr = "البليارد",
+                    status = state.miniGameRecoveryStatus,
+                    message = state.miniGameRecoveryMessage,
+                    onRetry = { vm.recoverOnlineMiniGameRoom("BILLIARDS", forceServerLookup = true) },
+                    onBackToMenu = {
+                        vm.clearMiniGameRecoveryStatus()
+                        mode = "MENU"
+                    }
+                )
             }
         } else {
             val mySeat = if (mode == "ONLINE") myOnlineSeat else 0
@@ -369,9 +426,12 @@ fun BilliardsScreen(
             }
 
             Column(
-                modifier = Modifier.fillMaxSize().padding(horizontal = 8.dp, vertical = 5.dp),
+                modifier = Modifier.fillMaxSize().padding(horizontal = 10.dp, vertical = 6.dp),
                 verticalArrangement = Arrangement.spacedBy(5.dp)
             ) {
+                if (mode == "ONLINE") {
+                    MiniGameConnectionBanner(isOnline = perf.isNetworkOnline, networkType = perf.networkType)
+                }
                 // Header: Back (preserves match!), Group, Invite Friend, Copy Code, End Match
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     IconButton(onClick = onBack, modifier = Modifier.size(32.dp)) {
@@ -816,8 +876,14 @@ fun BilliardsScreen(
                                     poolState = fresh
                                     lastReplayedShotSeq = 0
                                     if (mode == "ONLINE" && onlineRoom != null) {
-                                        vm.pushOnlineMiniGameState(onlineRoom.id, BilliardsPhysicsEngine.toJson(fresh), "PLAYING", null)
-                                    } else {
+                                        vm.pushOnlineMiniGameState(
+                                            roomId = onlineRoom.id,
+                                            stateJson = BilliardsPhysicsEngine.toJson(fresh),
+                                            status = "PLAYING",
+                                            winnerId = null,
+                                            allowRematchReset = true
+                                        )
+                                    } else if (mode == "AI") {
                                         vm.gameSessions.saveEngineState("BILLIARDS", "AI", BilliardsPhysicsEngine.toJson(fresh))
                                     }
                                 },

@@ -132,9 +132,10 @@ fun VoiceStudioScreen(
                             fontSize = 12.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
-                        if (!statusBanner.isNullOrBlank()) {
+                        val bannerMsg = statusBanner
+                        if (!bannerMsg.isNullOrBlank()) {
                             Spacer(Modifier.height(8.dp))
-                            Text(statusBanner!!, color = RoyalGold, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                            Text(bannerMsg, color = RoyalGold, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                         }
                     }
                 }

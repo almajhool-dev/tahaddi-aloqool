@@ -66,9 +66,13 @@ fun AdminStudioScreen(
 
     val context = androidx.compose.ui.platform.LocalContext.current
     val perf by PerformanceMonitor.snapshot.collectAsState()
+    val localHealthEvents by com.tahaddi.aloqool.service.GlobalGameHealthEngine.events.collectAsState()
     var selectedTab by remember { mutableIntStateOf(0) }
+    var healthFilter by remember { mutableStateOf("ALL") }
+    var showClearHealthConfirm by remember { mutableStateOf(false) }
     LaunchedEffect(selectedTab) {
-        if (selectedTab == 2) PerformanceMonitor.refreshSnapshotNow()
+        if (selectedTab == 2 || selectedTab == 5) PerformanceMonitor.refreshSnapshotNow()
+        if (selectedTab == 5) vm.refreshAdminHealthEvents()
     }
     val cfg = state.remoteConfig
     val design = state.designConfig
@@ -184,6 +188,7 @@ fun AdminStudioScreen(
                 Tab(selected = selectedTab == 2, onClick = { selectedTab = 2 }, text = { Text("الإحصائيات و OTA", fontWeight = FontWeight.Bold, fontSize = 12.sp) })
                 Tab(selected = selectedTab == 3, onClick = { selectedTab = 3 }, text = { Text("اللاعبون والبلاغات", fontWeight = FontWeight.Bold, fontSize = 12.sp) })
                 Tab(selected = selectedTab == 4, onClick = { selectedTab = 4 }, text = { Text("الغرف والأسئلة", fontWeight = FontWeight.Bold, fontSize = 12.sp) })
+                Tab(selected = selectedTab == 5, onClick = { selectedTab = 5 }, text = { Text("صحة النظام والأعطال", fontWeight = FontWeight.ExtraBold, fontSize = 12.sp) })
             }
 
             when (selectedTab) {
@@ -1210,8 +1215,254 @@ fun AdminStudioScreen(
                         }
                     }
                 }
+
+                // TAB 5: SYSTEM HEALTH & CRASH MONITOR (Real Cloud + Local Crash, Freeze, Disconnect & Recovery Telemetry)
+                5 -> {
+                    val mergedHealth = remember(state.adminHealthEvents, localHealthEvents) {
+                        (state.adminHealthEvents + localHealthEvents)
+                            .associateBy { it.id }
+                            .values
+                            .sortedByDescending { it.timestampMs }
+                    }
+                    val healthSummary = remember(mergedHealth) {
+                        com.tahaddi.aloqool.service.HealthAnalyticsAggregator.summarize(mergedHealth)
+                    }
+                    val filteredHealth = remember(mergedHealth, healthFilter) {
+                        when (healthFilter) {
+                            "CRASH" -> mergedHealth.filter { it.category in setOf("CRASH", "SUDDEN_EXIT") }
+                            "FREEZE" -> mergedHealth.filter { it.category == "UI_FREEZE" }
+                            "RESUME" -> mergedHealth.filter { it.category == "RESUME_FAILURE" }
+                            "NETWORK" -> mergedHealth.filter { it.category == "NETWORK_DISCONNECT" }
+                            "SYNC" -> mergedHealth.filter { it.category in setOf("SYNC_CONFLICT", "ENGINE_ERROR", "SCREEN_ERROR") }
+                            "RECOVERY" -> mergedHealth.filter { it.category == "RECOVERY_SUCCESS" }
+                            else -> mergedHealth
+                        }
+                    }
+                    val timeFmt = remember { java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.US) }
+
+                    LazyColumn(
+                        modifier = Modifier.fillMaxSize().padding(horizontal = 14.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                        contentPadding = PaddingValues(vertical = 12.dp)
+                    ) {
+                        item {
+                            GameCard3D(accent = RoyalEmerald, modifier = Modifier.fillMaxWidth()) {
+                                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+                                    Column(Modifier.weight(1f)) {
+                                        Text("SYSTEM HEALTH & CRASH MONITOR", fontWeight = FontWeight.ExtraBold, color = RoyalGold, fontSize = 15.sp)
+                                        Text(
+                                            "مراقبة حقيقية ومباشرة من محرك GLOBAL GAME HEALTH ENGINE (${mergedHealth.size} سجل)",
+                                            fontSize = 11.sp,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                    }
+                                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                        IconButton(onClick = { vm.refreshAdminHealthEvents() }, modifier = Modifier.size(34.dp)) {
+                                            Icon(Icons.Default.Refresh, contentDescription = "تحديث", tint = RoyalGold)
+                                        }
+                                        IconButton(onClick = { showClearHealthConfirm = true }, modifier = Modifier.size(34.dp)) {
+                                            Icon(Icons.Default.DeleteSweep, contentDescription = "تنظيف السجل", tint = RoyalCrimson)
+                                        }
+                                    }
+                                }
+                                Spacer(Modifier.height(10.dp))
+                                // Live Infrastructure Status Row
+                                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                    AdminKpiChip(
+                                        label = "الاتصال",
+                                        value = if (perf.isNetworkOnline) perf.networkType else "منقطع",
+                                        color = if (perf.isNetworkOnline) RoyalEmerald else RoyalCrimson,
+                                        modifier = Modifier.weight(1f)
+                                    )
+                                    AdminKpiChip(
+                                        label = "الاستجابة",
+                                        value = "${perf.avgActionLatencyMs}ms",
+                                        color = Color(0xFF38BDF8),
+                                        modifier = Modifier.weight(1f)
+                                    )
+                                    AdminKpiChip(
+                                        label = "الذاكرة MB",
+                                        value = "${perf.usedHeapMb}/${perf.maxHeapMb}",
+                                        color = if (perf.maxHeapMb > 0 && perf.usedHeapMb * 100 / perf.maxHeapMb > 80) RoyalCrimson else RoyalGold,
+                                        modifier = Modifier.weight(1f)
+                                    )
+                                }
+                                Spacer(Modifier.height(8.dp))
+                                // Crash / Freeze / Disconnect KPI Grid
+                                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                    AdminKpiChip("أعطال حرجة", "${healthSummary.totalCrashes}", RoyalCrimson, Modifier.weight(1f))
+                                    AdminKpiChip("خروج مفاجئ", "${healthSummary.suddenExits}", Color(0xFFFB7185), Modifier.weight(1f))
+                                    AdminKpiChip("حالات تجمّد", "${healthSummary.uiFreezes}", Color(0xFFF59E0B), Modifier.weight(1f))
+                                }
+                                Spacer(Modifier.height(6.dp))
+                                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                    AdminKpiChip("انقطاعات", "${healthSummary.disconnects}", Color(0xFF38BDF8), Modifier.weight(1f))
+                                    AdminKpiChip("فشل استكمال", "${healthSummary.resumeFailures}", Color(0xFFA855F7), Modifier.weight(1f))
+                                    AdminKpiChip("استعادة ناجحة", "${healthSummary.recoveries}", RoyalEmerald, Modifier.weight(1f))
+                                }
+                            }
+                        }
+
+                        // Top Affected Screens & Games + Resume Failure Causes
+                        if (healthSummary.topErrorScreens.isNotEmpty() || healthSummary.topAffectedGames.isNotEmpty() || healthSummary.topResumeFailureReasons.isNotEmpty()) {
+                            item {
+                                GameCard3D(accent = Color(0xFFF59E0B), modifier = Modifier.fillMaxWidth()) {
+                                    Text("تحليل النقاط الأكثر تأثراً", fontWeight = FontWeight.ExtraBold, color = RoyalGold, fontSize = 14.sp)
+                                    Spacer(Modifier.height(8.dp))
+                                    if (healthSummary.topErrorScreens.isNotEmpty()) {
+                                        Text("أكثر الصفحات تسجيلاً للأخطاء:", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                                        Spacer(Modifier.height(4.dp))
+                                        healthSummary.topErrorScreens.forEach { (scr, cnt) ->
+                                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                                                Text("• $scr", fontSize = 12.sp)
+                                                Text("$cnt خطأ", fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, color = RoyalCrimson)
+                                            }
+                                        }
+                                        Spacer(Modifier.height(8.dp))
+                                    }
+                                    if (healthSummary.topAffectedGames.isNotEmpty()) {
+                                        Text("أكثر الألعاب تأثراً:", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                                        Spacer(Modifier.height(4.dp))
+                                        healthSummary.topAffectedGames.forEach { (gm, cnt) ->
+                                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                                                Text("• $gm", fontSize = 12.sp)
+                                                Text("$cnt حدث", fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, color = RoyalGold)
+                                            }
+                                        }
+                                        Spacer(Modifier.height(8.dp))
+                                    }
+                                    if (healthSummary.topResumeFailureReasons.isNotEmpty()) {
+                                        Text("أسباب فشل استكمال المباريات:", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color(0xFFC084FC))
+                                        Spacer(Modifier.height(4.dp))
+                                        healthSummary.topResumeFailureReasons.forEach { (rsn, cnt) ->
+                                            Text("• ($cnt×) $rsn", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                        // Filter Chips
+                        item {
+                            LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                val filters = listOf(
+                                    "ALL" to "الكل (${mergedHealth.size})",
+                                    "CRASH" to "أعطال حرجة",
+                                    "FREEZE" to "تجمّد",
+                                    "RESUME" to "استكمال",
+                                    "NETWORK" to "شبكة",
+                                    "SYNC" to "تزامن ومحركات",
+                                    "RECOVERY" to "استعادة ناجحة"
+                                )
+                                items(filters, key = { it.first }) { (key, label) ->
+                                    FilterChip(
+                                        selected = healthFilter == key,
+                                        onClick = { healthFilter = key },
+                                        label = { Text(label, fontSize = 11.sp, fontWeight = FontWeight.Bold) }
+                                    )
+                                }
+                            }
+                        }
+
+                        if (filteredHealth.isEmpty()) {
+                            item {
+                                GameCard3D(accent = RoyalEmerald, modifier = Modifier.fillMaxWidth()) {
+                                    Column(
+                                        Modifier.fillMaxWidth().padding(vertical = 12.dp),
+                                        horizontalAlignment = Alignment.CenterHorizontally,
+                                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                                    ) {
+                                        Icon(Icons.Default.VerifiedUser, contentDescription = null, tint = RoyalEmerald, modifier = Modifier.size(34.dp))
+                                        Text("لا توجد أعطال مسجّلة في هذا الفلتر حالياً", fontWeight = FontWeight.ExtraBold, color = RoyalEmerald, fontSize = 14.sp)
+                                        Text("أي خطأ أو تجمّد أو تعارض مزامنة يُسجّل هنا فورياً مع الوقت والسبب والإجراء العلاجي", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+                                    }
+                                }
+                            }
+                        } else {
+                            items(filteredHealth, key = { it.id }) { ev ->
+                                val badgeColor = when (ev.severity) {
+                                    "CRITICAL" -> RoyalCrimson
+                                    "ERROR" -> Color(0xFFF97316)
+                                    "WARNING" -> RoyalGold
+                                    else -> RoyalEmerald
+                                }
+                                GameCard3D(accent = badgeColor, modifier = Modifier.fillMaxWidth()) {
+                                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                                        Surface(shape = RoundedCornerShape(8.dp), color = badgeColor.copy(alpha = 0.2f)) {
+                                            Text(
+                                                "${ev.severity} • ${ev.category}",
+                                                color = badgeColor,
+                                                fontWeight = FontWeight.ExtraBold,
+                                                fontSize = 10.sp,
+                                                modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp)
+                                            )
+                                        }
+                                        Text(
+                                            if (ev.timestampMs > 0L) timeFmt.format(java.util.Date(ev.timestampMs)) else "",
+                                            fontSize = 10.sp,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                    }
+                                    Spacer(Modifier.height(6.dp))
+                                    Text(ev.reason, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                                    Spacer(Modifier.height(4.dp))
+                                    Text(
+                                        "اللعبة: ${ev.gameType} • الشاشة: ${ev.screen} • الإصدار: v${ev.appVersion.ifBlank { "?" }} • الشبكة: ${ev.networkState} • RAM: ${ev.usedHeapMb}/${ev.maxHeapMb}MB",
+                                        fontSize = 10.sp,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                    if (ev.userName.isNotBlank() || ev.matchId.isNotBlank()) {
+                                        Text(
+                                            "المستخدم: ${ev.userName.ifBlank { ev.userId.take(8) }} ${if (ev.matchId.isNotBlank()) "• معرّف المباراة: ${ev.matchId.take(16)}" else ""}",
+                                            fontSize = 10.sp,
+                                            color = RoyalGold
+                                        )
+                                    }
+                                    if (ev.technicalDetails.isNotBlank()) {
+                                        Spacer(Modifier.height(4.dp))
+                                        Surface(shape = RoundedCornerShape(8.dp), color = Color.Black.copy(alpha = 0.25f), modifier = Modifier.fillMaxWidth()) {
+                                            Text(
+                                                ev.technicalDetails,
+                                                fontSize = 10.sp,
+                                                color = Color(0xFFFCA5A5),
+                                                modifier = Modifier.padding(6.dp)
+                                            )
+                                        }
+                                    }
+                                    if (ev.recoveryAction.isNotBlank()) {
+                                        Spacer(Modifier.height(4.dp))
+                                        Text(
+                                            "المعالجة التلقائية: ${ev.recoveryAction}",
+                                            fontSize = 11.sp,
+                                            color = RoyalEmerald,
+                                            fontWeight = FontWeight.SemiBold
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
             }
         }
+    }
+
+    if (showClearHealthConfirm) {
+        AlertDialog(
+            onDismissRequest = { showClearHealthConfirm = false },
+            title = { Text("تنظيف سجلات صحة النظام؟", fontWeight = FontWeight.ExtraBold) },
+            text = { Text("سيتم حذف سجلات الأعطال والمزامنة السابقة من لوحة المراقبة بعد مراجعتها.") },
+            confirmButton = {
+                Button(
+                    colors = ButtonDefaults.buttonColors(containerColor = RoyalCrimson),
+                    onClick = {
+                        showClearHealthConfirm = false
+                        vm.clearAdminHealthEvents()
+                    }
+                ) { Text("تنظيف السجل", color = Color.White, fontWeight = FontWeight.Bold) }
+            },
+            dismissButton = { TextButton(onClick = { showClearHealthConfirm = false }) { Text("إلغاء") } }
+        )
     }
 
     // Interactive Icon Crop / Zoom / Position Editor Dialog

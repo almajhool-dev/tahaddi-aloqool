@@ -1405,6 +1405,298 @@ class CorePlatformUnitTests {
         assertEquals("READ", msgRead.deliveryStatus)
         assertTrue(msgRead.isRead)
     }
+
+    // =========================================================================
+    // v12.0.0 ZERO-CRASH / ZERO-FREEZE STABILITY & GLOBAL GAME HEALTH SUITE
+    // =========================================================================
+
+    @Test
+    fun v12DominoCanonicalJsonAndZeroCrashCorruptLegacyResilienceTest() {
+        val eng = com.tahaddi.aloqool.data.local.DominoEngine
+        val init = eng.newMatch(targetScore = 100, seed = 42L, playerCount = 2, gameRule = "DRAW")
+        val played = eng.takeAiStep(init, init.currentPlayer)
+        val json = eng.toJson(played)
+
+        // Canonical schema MUST have human-readable field names & schemaVersion=2 (100% immune to R8 renaming!)
+        assertTrue(json.contains("\"schemaVersion\":2"))
+        assertTrue(json.contains("\"board\":"))
+        assertTrue(json.contains("\"hands\":"))
+        assertTrue(json.contains("\"boneyard\":"))
+        assertTrue(json.contains("\"scores\":"))
+        assertTrue(json.contains("\"turnSeq\":"))
+        assertFalse(eng.isLegacyObfuscatedJson(json))
+
+        val restored = eng.fromJson(json)
+        assertNotNull("Valid canonical Domino JSON must restore cleanly!", restored)
+        assertEquals(played.board, restored!!.board)
+        assertEquals(played.hands, restored.hands)
+        assertEquals(played.boneyard, restored.boneyard)
+        assertEquals(played.scores, restored.scores)
+        assertEquals(played.currentPlayer, restored.currentPlayer)
+        assertEquals(played.turnSeq, restored.turnSeq)
+        assertEquals(played.leftEnd, restored.leftEnd)
+        assertEquals(played.rightEnd, restored.rightEnd)
+
+        // Legacy v11 R8-obfuscated JSON MUST be detected and safely rejected (NEVER half-null NPE!)
+        val legacyObfuscated = """{"a":[{"a":6,"b":6}],"b":6,"c":6,"d":[[{"a":1,"b":2}],[{"a":3,"b":4}]],"f":1,"g":2}"""
+        assertTrue(eng.isLegacyObfuscatedJson(legacyObfuscated))
+        assertNull("Legacy obfuscated Domino JSON must return null cleanly instead of corrupt state!", eng.fromJson(legacyObfuscated))
+
+        // Corrupt / truncated / null / out-of-range payloads MUST NEVER throw!
+        val corruptPayloads = listOf(
+            "",
+            "{}",
+            "not-json",
+            """{"board":null,"hands":null}""",
+            """{"board":[],"hands":[[],[]],"boneyard":[]}""", // 0 total tiles!
+            """{"board":[{"left":99,"right":-5}],"hands":[[{"left":1,"right":2}],[{"left":3,"right":4}]]}""",
+            """{"board":[], "hands":[[{"left":1,"right":2}]]}""" // only 1 hand!
+        )
+        corruptPayloads.forEach { bad ->
+            assertNull("Corrupt Domino payload should safely return null: $bad", eng.fromJson(bad))
+        }
+    }
+
+    @Test
+    fun v12LudoCanonicalJsonAndExactLiveV11ObfuscatedPayloadResilienceTest() {
+        val eng = com.tahaddi.aloqool.data.local.LudoEngine
+        var st = eng.newGame(4)
+        st = eng.applyDiceRoll(st, 6)
+        st = eng.moveToken(st, 0)!!
+        val json = eng.toJson(st)
+
+        assertTrue(json.contains("\"schemaVersion\":2"))
+        assertTrue(json.contains("\"activeSeats\":"))
+        assertTrue(json.contains("\"tokens\":"))
+        assertFalse(eng.isLegacyObfuscatedJson(json))
+
+        val restored = eng.fromJson(json)
+        assertNotNull(restored)
+        assertEquals(st.activeSeats, restored!!.activeSeats)
+        assertEquals(st.tokens, restored.tokens)
+        assertEquals(st.currentTurnPos, restored.currentTurnPos)
+        assertEquals(st.turnSeq, restored.turnSeq)
+        assertEquals(st.turnHash, restored.turnHash)
+
+        // EXACT obfuscated payload captured from live Firestore game_rooms/so5P9vvHwa1rbrWQRb8M under v11.0.0!
+        val realLiveV11Payload = """{"a":[0,2],"b":[[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1]],"c":0,"e":0,"g":"بدأت مباراة اللودو (2 لاعبين) — دور الأحمر!"}"""
+        assertTrue("Must detect real live v11 obfuscated Ludo payload!", eng.isLegacyObfuscatedJson(realLiveV11Payload))
+        assertNull("Must reject obfuscated Ludo payload cleanly without crashing!", eng.fromJson(realLiveV11Payload))
+
+        // Corrupt payloads must safely return null
+        assertNull(eng.fromJson(""))
+        assertNull(eng.fromJson("""{"activeSeats":[0],"tokens":[]}"""))
+        assertNull(eng.fromJson("""{"activeSeats":[0,2],"tokens":[[-1,-1]]}"""))
+    }
+
+    @Test
+    fun v12BilliardsCanonicalJsonNaNAndCorruptBallResilienceTest() {
+        val eng = com.tahaddi.aloqool.data.local.BilliardsPhysicsEngine
+        val rack = eng.newRack()
+        val shot = eng.shootCueBall(rack, (-kotlin.math.PI / 2.0).toFloat(), 0.72f, 0.2f, -0.3f)
+        val json = eng.toJson(shot)
+
+        assertTrue(json.contains("\"schemaVersion\":2"))
+        assertTrue(json.contains("\"balls\":"))
+        assertTrue(json.contains("\"lastShot\":"))
+        assertFalse(eng.isLegacyObfuscatedJson(json))
+
+        val restored = eng.fromJson(json)
+        assertNotNull(restored)
+        assertEquals(16, restored!!.balls.size)
+        assertEquals(shot.shotSeq, restored.shotSeq)
+        assertEquals(shot.currentPlayer, restored.currentPlayer)
+        assertNotNull(restored.lastShot)
+        assertEquals(shot.lastShot!!.shotSeq, restored.lastShot!!.shotSeq)
+
+        // NaN floats in state MUST be sanitized to finite numbers on serialize/deserialize
+        val nanState = rack.copy(
+            balls = rack.balls.mapIndexed { i, b -> if (i == 0) b.copy(vx = Float.NaN, vy = Float.POSITIVE_INFINITY) else b }
+        )
+        val safeJson = eng.toJson(nanState)
+        val safeRestored = eng.fromJson(safeJson)!!
+        assertFalse(safeRestored.balls[0].vx.isNaN())
+        assertFalse(safeRestored.balls[0].vy.isInfinite())
+
+        // Legacy obfuscated & partial balls (<16) must return null cleanly
+        val legacyObf = """{"a":[{"a":0,"b":0.5,"c":1.4}],"b":0}"""
+        assertTrue(eng.isLegacyObfuscatedJson(legacyObf))
+        assertNull(eng.fromJson(legacyObf))
+        assertNull(eng.fromJson("""{"balls":[{"id":0,"x":0.5,"y":0.5}]}"""))
+    }
+
+    @Test
+    fun v12DominoExitResumeRestartMultiCycleZeroDataLossTest() {
+        val eng = com.tahaddi.aloqool.data.local.DominoEngine
+        // Test BOTH 2P Draw AND 4P Partners Block across repeated simulated exit/save/restart/resume cycles!
+        listOf(
+            Triple(2, false, "DRAW"),
+            Triple(4, true, "BLOCK")
+        ).forEach { (pCount, partners, rule) ->
+            var state = eng.newMatch(targetScore = 100, seed = 2026L + pCount, playerCount = pCount, partnersMode = partners, gameRule = rule)
+            var step = 0
+            while (state.roundWinner == null && step < 40) {
+                // Play one legal move
+                val beforeTurn = state.currentPlayer
+                val next = eng.takeAiStep(state, beforeTurn)
+                assertNotEquals("Engine must never stall during active round!", state, next)
+
+                // Simulate full app exit -> JSON save -> process kill -> fresh restore on resume!
+                val saved = eng.toJson(next)
+                val resumed = eng.fromJson(saved)
+                assertNotNull("Resume at step $step must never fail!", resumed)
+                assertEquals("Scores must never reset on resume!", next.scores, resumed!!.scores)
+                assertEquals("Board tiles must never disappear on resume!", next.board, resumed.board)
+                assertEquals("Hands must never change on resume!", next.hands, resumed.hands)
+                assertEquals("Boneyard must never change on resume!", next.boneyard, resumed.boneyard)
+                assertEquals("Current player turn must never change on resume!", next.currentPlayer, resumed.currentPlayer)
+                assertEquals("Turn sequence must stay exact!", next.turnSeq, resumed.turnSeq)
+                // Total double-six tile conservation check!
+                val totalConserved = resumed.board.size + resumed.hands.sumOf { it.size } + resumed.boneyard.size
+                assertEquals("Exact tile conservation violated!", if (pCount == 2 && rule == "BLOCK") 14 else 28, totalConserved)
+
+                state = resumed
+                step++
+            }
+        }
+    }
+
+    @Test
+    fun v12MonotonicSyncConflictAndRematchGuardAcrossAllEnginesTest() {
+        // 1. Domino monotonic anti-rollback + next round + rematch
+        val dEng = com.tahaddi.aloqool.data.local.DominoEngine
+        val d0 = dEng.newMatch(targetScore = 50, seed = 77L)
+        val d1 = dEng.takeAiStep(d0, d0.currentPlayer)
+        val d2 = dEng.takeAiStep(d1, d1.currentPlayer)
+        assertTrue("Initial sync must accept", dEng.shouldAcceptIncomingState(d0, d2, isInitialSync = true))
+        assertTrue("Strictly newer turnSeq must accept", dEng.shouldAcceptIncomingState(d1, d2, isInitialSync = false))
+        assertFalse("Stale older turnSeq MUST be rejected to prevent disappearing tiles!", dEng.shouldAcceptIncomingState(d2, d1, isInitialSync = false))
+        assertFalse("Identical seq must not trigger redundant overwrite", dEng.shouldAcceptIncomingState(d2, d2, isInitialSync = false))
+
+        val nextRound = dEng.dealRound(scores = listOf(20, 0), roundNumber = 2, targetScore = 50)
+        assertTrue("Next round deal must be accepted even when turnSeq resets to 0!", dEng.shouldAcceptIncomingState(d2, nextRound, isInitialSync = false))
+        assertFalse("Older round snapshot must be rejected!", dEng.shouldAcceptIncomingState(nextRound, d2, isInitialSync = false))
+
+        val finishedDomino = d2.copy(matchWinner = 0, roundWinner = 0)
+        val rematchDomino = dEng.newMatch(targetScore = 50, seed = 88L)
+        assertTrue("Rematch after match end must be accepted!", dEng.shouldAcceptIncomingState(finishedDomino, rematchDomino, isInitialSync = false))
+
+        // 2. Ludo monotonic guard
+        val lEng = com.tahaddi.aloqool.data.local.LudoEngine
+        val l0 = lEng.newGame(2)
+        val l1 = lEng.applyDiceRoll(l0, 6)
+        val l2 = lEng.moveToken(l1, 0)!!
+        assertTrue(lEng.shouldAcceptIncomingState(l1, l2, isInitialSync = false))
+        assertFalse("Stale Ludo snapshot must be rejected!", lEng.shouldAcceptIncomingState(l2, l0, isInitialSync = false))
+
+        // 3. Billiards monotonic guard
+        val bEng = com.tahaddi.aloqool.data.local.BilliardsPhysicsEngine
+        val b0 = bEng.newRack()
+        val b1 = bEng.shootCueBall(b0, -1.5f, 0.7f)
+        val b1Settled = b1.copy(isMoving = false)
+        assertTrue(bEng.shouldAcceptIncomingState(b0, b1, isInitialSync = false))
+        assertTrue("Settled shot of same shotSeq must be accepted!", bEng.shouldAcceptIncomingState(b1, b1Settled, isInitialSync = false))
+        assertFalse("Older shotSeq must be rejected!", bEng.shouldAcceptIncomingState(b1Settled, b0, isInitialSync = false))
+    }
+
+    @Test
+    fun v12DominoLongMatchIllegalMoveAndDynamicBoardStressTest() {
+        val eng = com.tahaddi.aloqool.data.local.DominoEngine
+        var state = eng.newMatch(targetScore = 100, seed = 999L, playerCount = 2, gameRule = "DRAW")
+        var totalMoves = 0
+        while (state.matchWinner == null && totalMoves < 300) {
+            if (state.roundWinner != null) {
+                state = eng.dealRound(state.scores, state.roundNumber + 1, state.targetScore, playerCount = 2, gameRule = "DRAW")
+                continue
+            }
+            // Attempt illegal out-of-turn move (must return null and never corrupt state!)
+            val wrongSeat = 1 - state.currentPlayer
+            assertNull("Out-of-turn move must be strictly rejected!", eng.playTile(state, wrongSeat, 0, com.tahaddi.aloqool.data.local.DominoEnd.LEFT))
+            assertNull("Out-of-bounds tile index must be strictly rejected!", eng.playTile(state, state.currentPlayer, 999, com.tahaddi.aloqool.data.local.DominoEnd.RIGHT))
+
+            state = eng.takeAiStep(state, state.currentPlayer)
+            // Verify serpentine layout never overlaps or produces NaN at ANY board size!
+            if (state.board.isNotEmpty()) {
+                val layout = com.tahaddi.aloqool.data.local.DynamicDominoBoardLayout.layout(
+                    board = state.board,
+                    leftEnd = state.leftEnd,
+                    rightEnd = state.rightEnd,
+                    viewportWidth = 360f,
+                    viewportHeight = 460f,
+                    includeDropTargets = true
+                )
+                assertFalse("Zero overlapping tiles allowed on step $totalMoves!", com.tahaddi.aloqool.data.local.DynamicDominoBoardLayout.hasAnyOverlap(layout.placements))
+                assertFalse(layout.camera.scale.isNaN())
+                assertTrue(layout.camera.scale > 0f)
+            }
+            totalMoves++
+        }
+        assertNotNull("Long 100-pt Domino match must complete cleanly without stalling!", state.matchWinner)
+    }
+
+    @Test
+    fun v12GlobalGameHealthAggregatorMetricsAndSerializationRoundtripTest() {
+        val agg = com.tahaddi.aloqool.service.HealthAnalyticsAggregator
+        val events = listOf(
+            com.tahaddi.aloqool.service.HealthEventRecord(
+                id = "e1", timestampMs = 1000L, severity = "CRITICAL", category = "CRASH",
+                screen = "domino", gameType = "DOMINO", matchId = "room_1", userId = "u1", userName = "محمد",
+                reason = "NullPointerException in Domino", technicalDetails = "DominoScreen:401",
+                recoveryAction = "Saved crash snapshot"
+            ),
+            com.tahaddi.aloqool.service.HealthEventRecord(
+                id = "e2", timestampMs = 2000L, severity = "ERROR", category = "UI_FREEZE",
+                screen = "domino", gameType = "DOMINO", matchId = "room_1",
+                reason = "MainThread blocked 2200ms", recoveryAction = "Logged freeze"
+            ),
+            com.tahaddi.aloqool.service.HealthEventRecord(
+                id = "e3", timestampMs = 3000L, severity = "ERROR", category = "RESUME_FAILURE",
+                screen = "ludo", gameType = "LUDO", matchId = "room_2",
+                reason = "Legacy R8 schema mismatch", recoveryAction = "Cleaned stale cache"
+            ),
+            com.tahaddi.aloqool.service.HealthEventRecord(
+                id = "e4", timestampMs = 4000L, severity = "WARNING", category = "NETWORK_DISCONNECT",
+                screen = "billiards", gameType = "BILLIARDS",
+                reason = "Offline", recoveryAction = "Preserved local state"
+            ),
+            com.tahaddi.aloqool.service.HealthEventRecord(
+                id = "e5", timestampMs = 5000L, severity = "WARNING", category = "SYNC_CONFLICT",
+                screen = "domino", gameType = "DOMINO",
+                reason = "Rejected stale move", recoveryAction = "Loaded authoritative server state"
+            ),
+            com.tahaddi.aloqool.service.HealthEventRecord(
+                id = "e6", timestampMs = 6000L, severity = "INFO", category = "RECOVERY_SUCCESS",
+                screen = "domino", gameType = "DOMINO",
+                reason = "Recovered online match", recoveryAction = "Resumed smoothly"
+            )
+        )
+
+        // Reflection-free JSON roundtrip
+        val json = agg.toJsonArray(events)
+        val restored = agg.fromJsonArray(json)
+        assertEquals(events.size, restored.size)
+        assertEquals(events[0].reason, restored[0].reason)
+        assertEquals(events[2].recoveryAction, restored[2].recoveryAction)
+
+        // Real analytics aggregation verification
+        val summary = agg.summarize(restored)
+        assertEquals(6, summary.totalEvents)
+        assertEquals(1, summary.totalCrashes)
+        assertEquals(1, summary.uiFreezes)
+        assertEquals(1, summary.resumeFailures)
+        assertEquals(1, summary.disconnects)
+        assertEquals(1, summary.syncConflicts)
+        assertEquals(1, summary.recoveries)
+        assertEquals("domino", summary.topErrorScreens.first().first)
+        assertEquals(3, summary.topErrorScreens.first().second)
+        assertEquals("DOMINO", summary.topAffectedGames.first().first)
+        assertEquals("Legacy R8 schema mismatch", summary.topResumeFailureReasons.first().first)
+
+        // Compact stack trace helper must never throw even on null message
+        val stackStr = agg.compactStackSummary(IllegalStateException())
+        assertTrue(stackStr.startsWith("IllegalStateException"))
+    }
 }
+
 
 

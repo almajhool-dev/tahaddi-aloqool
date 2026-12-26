@@ -93,9 +93,10 @@ fun SmartImage(
                 }
             }
         }
-        if (decoded != null) {
+        val imgBmp = decoded
+        if (imgBmp != null) {
             Image(
-                bitmap = decoded!!,
+                bitmap = imgBmp,
                 contentDescription = contentDescription,
                 contentScale = contentScale,
                 modifier = modifier
@@ -690,9 +691,10 @@ fun ForceUpdateOverlay3D(
                         textAlign = TextAlign.Center
                     )
                 }
-                if (!statusError.isNullOrBlank()) {
+                val errStr = statusError
+                if (!errStr.isNullOrBlank()) {
                     Spacer(Modifier.height(8.dp))
-                    Text(statusError!!, color = RoyalCrimson, fontSize = 12.sp, textAlign = TextAlign.Center)
+                    Text(errStr, color = RoyalCrimson, fontSize = 12.sp, textAlign = TextAlign.Center)
                 }
                 Spacer(Modifier.height(16.dp))
                 GameButton3D(

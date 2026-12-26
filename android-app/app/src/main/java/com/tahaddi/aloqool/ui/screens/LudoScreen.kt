@@ -74,18 +74,21 @@ fun LudoScreen(
     val myUid = state.user?.id.orEmpty()
     val myName = state.user?.displayName ?: "أنت"
     val onlineRoom = state.activeGameRoom?.takeIf { it.gameType == "LUDO" }
+    val perf by com.tahaddi.aloqool.service.PerformanceMonitor.snapshot.collectAsState()
 
     val initialSavedMode = remember { vm.gameSessions.loadEngineMode("LUDO") }
+    val initialSavedRoomId = remember { vm.gameSessions.loadEngineRoomId("LUDO") }
     val initialSavedState = remember {
-        vm.gameSessions.loadEngineStateJson("LUDO")?.let { LudoEngine.fromJson(it) }
+        onlineRoom?.stateJson?.let { LudoEngine.fromJson(it) }
+            ?: vm.gameSessions.loadEngineStateJson("LUDO")?.let { LudoEngine.fromJson(it) }
     }
 
     var mode by remember {
         mutableStateOf(
             when {
                 onlineRoom != null -> "ONLINE"
-                initialSavedMode == "AI" && initialSavedState != null -> "AI"
-                initialSavedMode == "ONLINE" && initialSavedState != null -> "ONLINE"
+                initialSavedMode == "ONLINE" && !initialSavedRoomId.isNullOrBlank() -> "ONLINE"
+                initialSavedMode == "AI" && initialSavedState != null && initialSavedState.winnerSeat == null -> "AI"
                 else -> "MENU"
             }
         )
@@ -93,6 +96,7 @@ fun LudoScreen(
     var selectedPlayerCount by remember { mutableIntStateOf(2) }
     var selectedDiceStyle by remember { mutableStateOf(LudoEngine.diceStyles.first()) }
     var ludoState by remember { mutableStateOf(initialSavedState ?: LudoEngine.newGame(2)) }
+    var syncedRoomId by remember { mutableStateOf<String?>(null) }
 
     // 3D Tumbling Dice animation states
     var isRollingVisual by remember { mutableStateOf(false) }
@@ -117,6 +121,14 @@ fun LudoScreen(
     var showExitConfirm by remember { mutableStateOf(false) }
     var recordedMatchEnd by remember { mutableStateOf(false) }
     val localChatMessages = remember { mutableStateListOf<RoomChatMessage>() }
+
+    LaunchedEffect(mode, onlineRoom?.id) {
+        com.tahaddi.aloqool.service.GlobalGameHealthEngine.updateScreenContext(
+            screen = "ludo",
+            gameType = "LUDO",
+            matchId = onlineRoom?.id ?: if (mode == "AI") "local_ai" else ""
+        )
+    }
 
     val seatColors = listOf(
         Color(0xFFEF4444), // 0: Ruby
@@ -198,29 +210,21 @@ fun LudoScreen(
         }
     }
 
-    // Sync online Firestore room state with sequential transition check
-    LaunchedEffect(onlineRoom?.id, onlineRoom?.stateJson, onlineRoom?.status) {
+    // Sync online Firestore room state with monotonic transition check
+    LaunchedEffect(onlineRoom?.id, onlineRoom?.stateVersion, onlineRoom?.stateJson, onlineRoom?.status) {
         if (onlineRoom != null) {
             mode = "ONLINE"
+            val isFirstSync = syncedRoomId != onlineRoom.id
             val parsed = LudoEngine.fromJson(onlineRoom.stateJson)
             if (parsed != null && parsed != ludoState) {
-                // Reject clearly forged single-step transitions when we already hold the previous sequence
-                val accept = when {
-                    ludoState.turnSeq == 0 || parsed.turnSeq == 0 -> true
-                    parsed.turnSeq == ludoState.turnSeq + 1 ->
-                        if (ludoState.turnHash.isNotBlank() && parsed.turnHash.isNotBlank())
-                            LudoEngine.verifyTransition(ludoState, parsed)
-                        else true
-                    parsed.turnSeq > ludoState.turnSeq + 1 -> true // Reconnect catch-up snapshot
-                    else -> false
-                }
-                if (accept) {
-                    if (parsed.lastRolledDice in 1..6 && parsed.diceValue != null) {
+                if (LudoEngine.shouldAcceptIncomingState(ludoState, parsed, isInitialSync = isFirstSync)) {
+                    if (!isFirstSync && parsed.lastRolledDice in 1..6 && parsed.diceValue != null) {
                         tumblingDiceFace = parsed.lastRolledDice
                         diceSpinCounter++
                         vm.gameAudio.playDiceShake()
                     }
                     ludoState = parsed
+                    syncedRoomId = onlineRoom.id
                 }
             }
         }
@@ -233,11 +237,16 @@ fun LudoScreen(
             val mySeat = if (mode == "ONLINE") myOnlineSeat else ludoState.activeSeats.first()
             val won = w == mySeat
             vm.recordMiniGameResult("LUDO", won = won)
+            if (mode == "AI") vm.gameSessions.clearEngineState("LUDO")
             if (won) vm.sounds.playWin() else vm.sounds.playLose()
         }
     }
 
-    fun pushLudoState(next: LudoState) {
+    fun pushLudoState(next: LudoState, allowRematchReset: Boolean = false) {
+        if (mode == "ONLINE" && onlineRoom == null) {
+            vm.recoverOnlineMiniGameRoom("LUDO", forceServerLookup = true)
+            return
+        }
         ludoState = next
         val json = LudoEngine.toJson(next)
         if (mode == "ONLINE" && onlineRoom != null) {
@@ -249,10 +258,12 @@ fun LudoScreen(
                 roomId = onlineRoom.id,
                 stateJson = json,
                 status = if (next.winnerSeat != null) "FINISHED" else "PLAYING",
-                winnerId = winUid
+                winnerId = winUid,
+                allowRematchReset = allowRematchReset
             )
-        } else {
-            vm.gameSessions.saveEngineState("LUDO", "AI", json)
+        } else if (mode == "AI") {
+            if (next.winnerSeat != null) vm.gameSessions.clearEngineState("LUDO")
+            else vm.gameSessions.saveEngineState("LUDO", "AI", json)
         }
     }
 
@@ -292,6 +303,9 @@ fun LudoScreen(
                     LudoEngine.moveToken(ludoState, pick)?.let { next ->
                         pushLudoState(next)
                     }
+                } else {
+                    val nextTurnPos = (ludoState.currentTurnPos + 1) % ludoState.activeSeats.size.coerceAtLeast(1)
+                    pushLudoState(ludoState.copy(currentTurnPos = nextTurnPos, diceValue = null, turnSeq = ludoState.turnSeq + 1))
                 }
             }
         }
@@ -331,6 +345,8 @@ fun LudoScreen(
                     }
                 }
 
+                MiniGameConnectionBanner(isOnline = perf.isNetworkOnline, networkType = perf.networkType)
+
                 // Resume saved Ludo match banner
                 if (vm.gameSessions.hasActiveSavedMatch("LUDO")) {
                     GameCard3D(accent = RoyalGold, modifier = Modifier.fillMaxWidth()) {
@@ -344,9 +360,16 @@ fun LudoScreen(
                             Button(
                                 onClick = {
                                     val m = vm.gameSessions.loadEngineMode("LUDO")
-                                    vm.gameSessions.loadEngineStateJson("LUDO")?.let { LudoEngine.fromJson(it) }?.let { ludoState = it }
-                                    if (m == "ONLINE") vm.recoverOnlineMiniGameRoom("LUDO")
-                                    mode = if (m == "ONLINE") "ONLINE" else "AI"
+                                    val savedParsed = vm.gameSessions.loadEngineStateJson("LUDO")?.let { LudoEngine.fromJson(it) }
+                                    if (savedParsed != null) ludoState = savedParsed
+                                    if (m == "ONLINE") {
+                                        mode = "ONLINE"
+                                        vm.recoverOnlineMiniGameRoom("LUDO", forceServerLookup = true)
+                                    } else if (savedParsed != null && savedParsed.winnerSeat == null) {
+                                        mode = "AI"
+                                    } else {
+                                        vm.gameSessions.clearEngineState("LUDO")
+                                    }
                                 },
                                 colors = ButtonDefaults.buttonColors(containerColor = RoyalGold, contentColor = Color.Black)
                             ) { Text("استئناف", fontWeight = FontWeight.ExtraBold) }
@@ -398,14 +421,16 @@ fun LudoScreen(
                     )
                     Spacer(Modifier.height(10.dp))
                     GameButton3D(
-                        text = "إنشاء غرفة أصدقاء خاصة بكود (أونلاين)",
+                        text = if (state.miniGameBusy) "جاري إنشاء الغرفة..." else "إنشاء غرفة أصدقاء خاصة بكود (أونلاين)",
                         icon = Icons.Default.GroupAdd,
+                        enabled = !state.miniGameBusy && perf.isNetworkOnline,
                         topColor = Color(0xFF34D399),
                         bottomColor = Color(0xFF059669),
                         lipColor = Color(0xFF065F46),
                         textColor = Color.White,
                         onClick = {
                             recordedMatchEnd = false
+                            syncedRoomId = null
                             val init = LudoEngine.newGame(selectedPlayerCount)
                             ludoState = init
                             vm.createOnlineMiniGameRoom("LUDO", "PRIVATE", selectedPlayerCount, LudoEngine.toJson(init))
@@ -416,13 +441,16 @@ fun LudoScreen(
                     Spacer(Modifier.height(10.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                         OutlinedButton(
+                            enabled = !state.miniGameBusy && perf.isNetworkOnline,
                             onClick = { showJoinDialog = true },
                             shape = RoundedCornerShape(14.dp),
                             modifier = Modifier.weight(1f).height(48.dp)
                         ) { Text("انضمام بكود", fontWeight = FontWeight.Bold, fontSize = 12.sp) }
                         OutlinedButton(
+                            enabled = !state.miniGameBusy && perf.isNetworkOnline,
                             onClick = {
                                 recordedMatchEnd = false
+                                syncedRoomId = null
                                 val init = LudoEngine.newGame(2)
                                 ludoState = init
                                 vm.findRandomOnlineMiniGameRoom("LUDO", 2, LudoEngine.toJson(init))
@@ -433,13 +461,27 @@ fun LudoScreen(
                     }
                 }
             }
+        } else if (mode == "ONLINE" && onlineRoom == null) {
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                MiniGameRecoveryOverlay(
+                    gameNameAr = "اللودو",
+                    status = state.miniGameRecoveryStatus,
+                    message = state.miniGameRecoveryMessage,
+                    onRetry = { vm.recoverOnlineMiniGameRoom("LUDO", forceServerLookup = true) },
+                    onBackToMenu = {
+                        vm.clearMiniGameRecoveryStatus()
+                        mode = "MENU"
+                    }
+                )
+            }
         } else {
             val mySeat = if (mode == "ONLINE") myOnlineSeat else ludoState.activeSeats.first()
             val waitingOnline = mode == "ONLINE" && (onlineRoom?.playerIds?.size ?: 0) < 2
             val isMyTurn = !waitingOnline && ludoState.winnerSeat == null && ludoState.currentSeat == mySeat && animTokenSeat == -1 && !isRollingVisual
             val movableTokens = remember(ludoState, isMyTurn) {
-                if (isMyTurn && ludoState.diceValue != null) {
-                    LudoEngine.movableTokenIndices(ludoState, mySeat, ludoState.diceValue!!)
+                val dv = ludoState.diceValue
+                if (isMyTurn && dv != null) {
+                    LudoEngine.movableTokenIndices(ludoState, mySeat, dv)
                 } else emptyList()
             }
 
@@ -447,6 +489,9 @@ fun LudoScreen(
                 modifier = Modifier.fillMaxSize().padding(horizontal = 10.dp, vertical = 6.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
+                if (mode == "ONLINE") {
+                    MiniGameConnectionBanner(isOnline = perf.isNetworkOnline, networkType = perf.networkType)
+                }
                 // Header: Back (preserves match!), Status, Invite Friend, Room Code, End Match
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     IconButton(onClick = onBack, modifier = Modifier.size(34.dp)) {
@@ -665,12 +710,13 @@ fun LudoScreen(
                 }
 
                 // Bottom Dice & Quick Token Controls
-                if (ludoState.winnerSeat != null) {
+                val winnerSeat = ludoState.winnerSeat
+                if (winnerSeat != null) {
                     GameCard3D(accent = RoyalGold, modifier = Modifier.fillMaxWidth().padding(bottom = 52.dp)) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
                             Text(
-                                if (ludoState.winnerSeat == mySeat) "مبارك! أنت بطل اللودو الملكية!"
-                                else "فاز ${LudoEngine.seatNameAr(ludoState.winnerSeat!!)} بالمباراة!",
+                                if (winnerSeat == mySeat) "مبارك! أنت بطل اللودو الملكية!"
+                                else "فاز ${LudoEngine.seatNameAr(winnerSeat)} بالمباراة!",
                                 color = RoyalGold,
                                 fontWeight = FontWeight.ExtraBold,
                                 fontSize = 16.sp
@@ -680,7 +726,7 @@ fun LudoScreen(
                                 text = "مباراة جديدة",
                                 onClick = {
                                     recordedMatchEnd = false
-                                    pushLudoState(LudoEngine.newGame(ludoState.activeSeats.size))
+                                    pushLudoState(LudoEngine.newGame(ludoState.activeSeats.size), allowRematchReset = true)
                                 },
                                 modifier = Modifier.fillMaxWidth(),
                                 height = 44.dp

@@ -22,6 +22,7 @@ data class PerformanceSnapshot(
     val maxHeapMb: Int = 0,
     val isNetworkOnline: Boolean = true,
     val networkType: String = "WIFI",
+    val reconnectEpoch: Int = 0,
     val errorCount: Int = 0,
     val firestoreReadCount: Long = 0L,
     val cacheHitCount: Long = 0L,
@@ -57,19 +58,19 @@ object PerformanceMonitor {
         networkRegistered = true
         runCatching {
             val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager ?: return
-            updateCurrentNetwork(cm)
+            updateCurrentNetwork(cm, initial = true)
             val req = NetworkRequest.Builder()
                 .addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
                 .build()
             cm.registerNetworkCallback(req, object : ConnectivityManager.NetworkCallback() {
-                override fun onAvailable(network: Network) = updateCurrentNetwork(cm)
-                override fun onLost(network: Network) = updateCurrentNetwork(cm)
-                override fun onCapabilitiesChanged(network: Network, caps: NetworkCapabilities) = updateCurrentNetwork(cm)
+                override fun onAvailable(network: Network) = updateCurrentNetwork(cm, initial = false)
+                override fun onLost(network: Network) = updateCurrentNetwork(cm, initial = false)
+                override fun onCapabilitiesChanged(network: Network, caps: NetworkCapabilities) = updateCurrentNetwork(cm, initial = false)
             })
         }
     }
 
-    private fun updateCurrentNetwork(cm: ConnectivityManager) {
+    private fun updateCurrentNetwork(cm: ConnectivityManager, initial: Boolean) {
         val active = cm.activeNetwork
         val caps = active?.let { cm.getNetworkCapabilities(it) }
         val online = caps?.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) == true
@@ -80,8 +81,26 @@ object PerformanceMonitor {
             else -> "ONLINE"
         }
         val cur = _snapshot.value
+        val transitionedOffline = !initial && cur.isNetworkOnline && !online
+        val transitionedOnline = !initial && !cur.isNetworkOnline && online
         if (cur.isNetworkOnline != online || cur.networkType != type) {
-            _snapshot.update { it.copy(isNetworkOnline = online, networkType = type) }
+            _snapshot.update {
+                it.copy(
+                    isNetworkOnline = online,
+                    networkType = type,
+                    reconnectEpoch = if (transitionedOnline) it.reconnectEpoch + 1 else it.reconnectEpoch
+                )
+            }
+            if (transitionedOffline) {
+                GlobalGameHealthEngine.recordDisconnect(type)
+            } else if (transitionedOnline) {
+                GlobalGameHealthEngine.recordRecovery(
+                    gameType = "SYSTEM",
+                    matchId = "",
+                    reason = "عادت خدمة الإنترنت ($type)",
+                    recoveryAction = "تفعيل إعادة المزامنة التلقائية للمباريات الجارية"
+                )
+            }
         }
     }
 

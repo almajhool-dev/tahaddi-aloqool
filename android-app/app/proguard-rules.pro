@@ -4,13 +4,27 @@
 -optimizationpasses 5
 -renamesourcefileattribute SourceFile
 
-# Keep Gson / Firestore data models & local vault deserialization
+# Keep Gson / Firestore data models & local vault deserialization (ZERO field-renaming crashes across updates!)
 -keep class com.tahaddi.aloqool.data.model.** { *; }
 -keep class com.tahaddi.aloqool.data.local.LocalQuestion { *; }
 -keep class com.tahaddi.aloqool.data.local.QuestionHistoryRecord { *; }
 -keep class com.tahaddi.aloqool.data.local.PlayLearnCardProgress { *; }
 -keep class com.tahaddi.aloqool.data.local.SavedStudentLesson { *; }
 -keep class com.tahaddi.aloqool.data.local.LessonMetadata { *; }
+-keep class com.tahaddi.aloqool.data.local.DominoTile { *; }
+-keep class com.tahaddi.aloqool.data.local.DominoState { *; }
+-keep class com.tahaddi.aloqool.data.local.DominoMove { *; }
+-keep class com.tahaddi.aloqool.data.local.DominoEnd { *; }
+-keep class com.tahaddi.aloqool.data.local.LudoState { *; }
+-keep class com.tahaddi.aloqool.data.local.LudoDiceStyle { *; }
+-keep class com.tahaddi.aloqool.data.local.PoolBall { *; }
+-keep class com.tahaddi.aloqool.data.local.PoolShotCommand { *; }
+-keep class com.tahaddi.aloqool.data.local.BilliardsState { *; }
+-keep class com.tahaddi.aloqool.data.local.LicensedAudioTrack { *; }
+-keep class com.tahaddi.aloqool.data.local.ListenSessionDto { *; }
+-keep class com.tahaddi.aloqool.service.UserAudioPlaylist { *; }
+-keep class com.tahaddi.aloqool.service.HealthEventRecord { *; }
+-keep class com.tahaddi.aloqool.service.CrashSnapshot { *; }
 -keepattributes Signature
 -keepattributes *Annotation*
 

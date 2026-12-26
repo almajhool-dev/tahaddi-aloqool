@@ -532,8 +532,15 @@ data class GameRoomDto(
     val playerNames: Map<String, String> = emptyMap(),
     val lastHeartbeats: Map<String, Long> = emptyMap(),
     val stateJson: String = "",
+    val stateVersion: Long = 0L,
     val winnerId: String? = null,
     val updatedAtMs: Long = 0L
+)
+
+data class MiniGameStateWriteResult(
+    val accepted: Boolean,
+    val authoritativeRoom: GameRoomDto? = null,
+    val conflictReason: String? = null
 )
 
 data class GameInviteDto(

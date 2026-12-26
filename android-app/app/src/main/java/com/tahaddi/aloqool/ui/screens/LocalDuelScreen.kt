@@ -404,7 +404,10 @@ fun LocalDuelScreen(
                 Spacer(Modifier.height(10.dp))
                 Text(tr(language, "أنهيت جميع الأسئلة الجديدة في هذا المستوى!", "All Unseen Questions Completed!"), fontWeight = FontWeight.ExtraBold, fontSize = 18.sp, color = RoyalGold)
                 Spacer(Modifier.height(8.dp))
-                Text(exhaustedNotice!!, fontSize = 14.sp, lineHeight = 22.sp)
+                val noticeStr = exhaustedNotice
+                if (noticeStr != null) {
+                    Text(noticeStr, fontSize = 14.sp, lineHeight = 22.sp)
+                }
                 Spacer(Modifier.height(16.dp))
                 GameButton3D(
                     text = tr(language, "اختيار قسم أو مستوى صعوبة آخر", "Choose Another Category or Tier"),
@@ -570,7 +573,7 @@ fun LocalDuelScreen(
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        Text(feedbackText!!, fontWeight = FontWeight.Bold)
+                        Text(feedbackText.orEmpty(), fontWeight = FontWeight.Bold)
                         Button(
                             onClick = { advanceTurn() },
                             colors = ButtonDefaults.buttonColors(containerColor = RoyalGold, contentColor = Color(0xFF111827)),

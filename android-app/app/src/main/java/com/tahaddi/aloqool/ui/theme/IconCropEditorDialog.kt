@@ -316,14 +316,16 @@ fun IconCropEditorDialog(
                     }
                 }
 
-                if (loadError != null) {
-                    Text(loadError!!, color = RoyalCrimson, fontSize = 13.sp, textAlign = TextAlign.Center)
+                val errMsg = loadError
+                val previewBmp = croppedPreview
+                if (errMsg != null) {
+                    Text(errMsg, color = RoyalCrimson, fontSize = 13.sp, textAlign = TextAlign.Center)
                 } else if (loadedBitmap == null) {
                     Box(Modifier.size(210.dp), contentAlignment = Alignment.Center) {
                         CircularProgressIndicator(color = RoyalGold)
                     }
-                } else if (previewMode && croppedPreview != null) {
-                    val previewImg = remember(croppedPreview) { croppedPreview!!.asImageBitmap() }
+                } else if (previewMode && previewBmp != null) {
+                    val previewImg = remember(previewBmp) { previewBmp.asImageBitmap() }
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
